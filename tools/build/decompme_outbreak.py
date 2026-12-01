@@ -4,8 +4,9 @@ data/outbreak-matches.tsv.
 
     python3 -I tools/build/decompme_outbreak.py WORK [OUTBREAK_REPO]
 
-Reads data/decompme/decompme-ps2-*.json (the browser download, whole or in parts; scratches with score 0 or a match
-override). It can run again as parts arrive: what an earlier run compiled is reused.
+Reads data/decompme/decompme-ps2-*.json (the browser download, whole or in parts). Every scratch is used, matched
+or not: what decides is whether its code equals Outbreak's, and an unfinished scratch can still be exact or near
+for Outbreak. It can run again as parts arrive: what an earlier run compiled is reused.
 Each scratch (its context, then its source) is compiled with its own compiler and flags, and an ee-gcc scratch also
 with Outbreak's two library settings (ee-gcc2.96 -O2 -G0; ee-gcc2.9-991111-01 assembled with 2.96's as, -O2 -G0).
 ee-gcc runs in the Lima VM, so WORK must be a folder the VM sees (on this Mac, under ~/Developer/outbreak-decomp);
@@ -48,8 +49,6 @@ def scratches():
             data += json.loads(gzip.open(path).read() if path.suffix == ".gz" else path.read_text())
     seen, out = set(), []
     for s in data:
-        if not (s.get("score") == 0 or s.get("match_override")):
-            continue
         text = (s.get("context") or "") + "\n" + (s.get("source") or "")
         key = hashlib.sha1(f"{s.get('compiler')}|{s.get('flags')}|{text}".encode()).hexdigest()
         if key not in seen:               # the same scratch forked many times
