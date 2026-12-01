@@ -145,7 +145,8 @@ def asm_functions(text_s):
             cur = m.group(1)
             out[cur] = [None, []]
         elif cur and (m := INSN.match(line)):
-            addr, word, op, args = int(m.group(1), 16), int(m.group(2), 16), m.group(3), m.group(4)
+            # splat prints an instruction's bytes in file order: little-endian, so read them back that way
+            addr, word, op, args = int(m.group(1), 16), int.from_bytes(bytes.fromhex(m.group(2)), "little"), m.group(3), m.group(4)
             if out[cur][0] is None:
                 out[cur][0] = addr
             if re.search(r"%(hi|lo|gp_rel)\(", args):
@@ -169,6 +170,9 @@ def match(work, asm_dirs):
             for fn, (addr, words) in asm_functions(t).items():
                 games.setdefault(tuple(words), []).append((a.name, t.parent.name, fn, addr))
     rows, seen = [], set()
+    # compiler, flags and defines of each object, without the include paths (those depend on the work folder)
+    how = {(lib, ver, name, cc): f"{cc} {flags} " + " ".join(a for a in args if not a.startswith(("-I", "-idirafter")))
+           for lib, ver, src, name, args, cc, flags in jobs(work)}
     for o in sorted((work / "obj").rglob("*.o")):
         cc, ver = o.parts[-3], o.parts[-2]
         lib, _, src = o.stem.partition("__")
@@ -179,14 +183,25 @@ def match(work, asm_dirs):
                 if key in seen:
                     continue
                 seen.add(key)
-                rows.append({"library": lib, "version": ver, "compiler": cc, "source": src, "function": fn,
+                rows.append({"library": lib, "version": ver, "compiler_flags": how.get((lib, ver, src, cc), cc).strip(),
+                             "source": src, "function": fn,
                              "game": game, "target": target, "game_function": gfn, "address": f"0x{addr:08X}",
                              "instructions": len(words)})
-    out = ROOT / "data/upstream-matches.tsv"
-    with open(out, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ["library"], delimiter="\t", lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
+    # data/: matches of 10+ instructions (short functions look alike everywhere), one row per game address, the
+    # oldest library version and the first compiler that rebuilds it; every match goes to build/ for reference
+    game_key = {"SLPM_654.28": "f1", "SLPM_656.92": "f2"}
+    best = {}
+    for r in sorted(rows, key=lambda r: (r["version"], r["compiler_flags"])):
+        if r["instructions"] >= 10:
+            best.setdefault((r["game"], r["address"]), {**r, "game": game_key.get(r["game"], r["game"])})
+    for path, data in ((ROOT / "data/upstream-matches.tsv", sorted(best.values(), key=lambda r: (r["game"], r["address"]))),
+                       (ROOT / "build/upstream-matches-all.tsv", rows)):
+        path.parent.mkdir(exist_ok=True)
+        with open(path, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ["library"], delimiter="\t",
+                               lineterminator="\n")
+            w.writeheader()
+            w.writerows(data)
     long_ = [r for r in rows if r["instructions"] >= 10]
     print(f"match: {len(rows)} matches ({len(long_)} of 10+ instructions), "
           f"{len({(r['library'], r['function']) for r in long_})} distinct long functions")
