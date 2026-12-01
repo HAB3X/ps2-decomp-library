@@ -1,0 +1,58 @@
+2ez4gcx/ff7-ps1-decomp	Final Fantasy VII (PS1, USA) . No game data: bring your own disc
+andrewnakas/thrasher-skate-decomp	Thrasher: Skate and Destroy (PS1) : C that rebuilds SLUS_009.35 byte for byte. D
+beruanglaut-com/backtonature-decompiled	Decompiled and Deconstructed Source Code of Harvest Moon:  Back to Nature SLUS_0
+BrothaOnAcid/SYPHON-FILTER-2-PSX-SCUS_944.51---MAD-SKILLZ-DECOMP	SYPHON-FILTER-2-PSX-SCUS_944.51---MAD-SKILLZ-DECOMP
+cdlewis/snowboardkidsplus-decomp	Snowboard Kids Plus (PSX)
+celophi/lom-decomp	Legend of Mana / 聖剣伝説 LEGEND OF MANA (PS1) - NTSC-U / NTSC-J
+ChrisNonyminus/mml1	WIP  Megaman Legends (aka Rockman Dash) for the PlayStation 1
+CosmicScribe64/tokimemo-ps1-decomp	Matching PS1  and faithful English text and artwork patch for Tokimeki Memorial.
+Druthulu/BFM-decomp	Brave Fencer Musashi (PS1, SLUS-00726): 218 binaries rebuild byte-identical from
+Erizur/slpm86183	pop'n music CS1 PSX
+FFT-RE/FFT-1997-Decomp	attempt at a decompile for final fantasy tactics, starting with SCUS_942.21
+FrankTheRagnetto/colin-mcrae-rally-2-decomp	Colin McRae Rally 2.0 (PS1, USA). C that rebuilds the original byte for byte; br
+GabeRealB/parasite-eve-2-decomp	Completed  the US release of Parasite Eve 2 on the Playstation 1
+Gabriel-TwoBits/crash2-decomp	crash bandicoot 2 for the ps1, C code that compiles back to the original game by
+hcbt/tbuddies-decomp	Team Buddies (SLUS-008.69)
+kaikecarlos/philemon	An attempt to decompile Persona 2: Innocent Sin for the PSX
+khasinski/crash-bandicoot-decomp	Crash Bandicoot (PlayStation, USA SCUS-94900)
+khasinski/parasite-eve-decomp	Source-only Parasite Eve PS1
+klNuno/germs-decomp	Germs: Nerawareta Machi (PS1, SLPS-02107)
+lemiur/alien-trilogy-decomp	Alien Trilogy (PS1, SLUS_000.07)
+LuizORAS/fft-decomp	Final Fantasy Tactics (PS1, SCUS-94221) : C source that rebuilds the original di
+marcovoc/spyro2-decomp	Spyro 2: Gateway to Glimmer (PS1, SCES-021.04)
+martinbean/nitro	the WCW Nitro video game on PlayStation
+martinbean/smackdown2	WWF SmackDown! 2: Know Your Role video game on PlayStation
+martinbean/thunder	the WCW/nWo Thunder video game on PlayStation
+maurizi/ff9-decomp	Final Fantasy IX (PS1, NTSC-U)
+MeganGrass/bio2-ds	Resident Evil 2 Dual Shock Version (PS1/1998) Complete
+nikitastaf1996/civ2_decomp	Civilization II (PS1, SLUS-00792)
+ReGame-Labs/dtbe_decomp	Digimon Rumble Arena (Digimon Tamers: Battle Evolution, PS1, Japan)
+roengstrom/ff8-decomp	Work-in-progress Final Fantasy VIII  the PS1
+shdecompilations/silent-hill-decomp	An in-progress  Silent Hill on the PlayStation 1
+shohamc1/nascar98	NASCAR 98 (PSX)
+someone2639/azumanga	disasm/ Azumanga Donjara Daioh (PSX)
+SomeoneIsWorking/ctr-decomp	Crash Team Racing (USA) : splat configs for SCUS_944.26 and overlays 221-233, sy
+SomeoneIsWorking/tomba1-decomp	Tomba! (USA, SCUS-94236) : splat configs, symbol map and RE notes. Bring your ow
+SomeoneIsWorking/tomba2-decomp	Tomba! 2: The Evil Swine Return (USA, SCUS-94454): build-matched splat config, s
+SomeoneIsWorking/toystory2-decomp	Toy Story 2 (USA, SLUS-00893) : splat config, symbol map and RE notes. Bring you
+sozud/mmx4	A WIP  Mega Man X4 for the PS1
+SSZero88/apes-escaped	Ape Escape PS1
+StreamResearch/CrownDepths-ForsakenIsle-SlateOne-02-Decomp	Clean-room MIPS  research, binary format specifications, and portable . bundle f
+StreamResearch/MeadowValley-BackToEarth-SlateOne-04-Decomp	Clean-room MIPS  research, binary format specifications, and portable . bundle f
+tgg12321/ReBushido	ReBushido: a modded Bushido Blade 2 (PS1) on main, built on a byte- on  branch
+the-recreationist/re1-decomp	Byte- Resident Evil: Director's Cut (US, PS1, SLUS-00551). Bring your own disc; 
+thearchivalone/YabaDaba-Bowling-Decomp	WIP byte matched  Flintstones: Bedrock Bowling for the Playstation 1
+TheGh0stShip/BattleTanx-Global-Assault-PS1	100%  BattleTanx: Global Assault for PlayStation (SLUS-01044)
+theMagicalKarp/open-spyro	Spyro the Dragon (PS1, NTSC, SCUS_942.28)
+thingstuffs/azure-dreams-decomp	Azure Dreams (PlayStation, SLUS-006.14): readable, byte-exact C for the whole ga
+verdite-project/shadow-tower-decomp	Shadow Tower (US, SLUS-00863)
+Voicedrew11/kings-field-2-decomp	King's Field US (SLUS-00158)
+Voicedrew11/kings-field-3-decomp	King's Field III (US, SLUS-00255)
+wardboumans/dd2-psx-decomp	Faithfull  Destruction Derby 2 on the PSX
+waterrr1389/valkyrie-profile-decomp	Partial  Valkyrie Profile (PS1, JP Rev 1)
+Wyrelade/Armored-Core-Decomp	Work in progress  Armored Core (PSX, SCUS-94182)
+Wyrelade/Digimon-World-2-Decomp	Work in progress  Digimon World 2 (PSX, SLUS-01193)
+xcasadio/dbz-legends-decomp	**Dragon Ball Z: Legends** (SLPS-00355) for the Sony PlayStation
+Xeeynamo/sotn-decomp	Castlevania: Symphony of the Night (PSX, PSP, Saturn)
+Y0oshi/lain-psx-decompiled	Serial Experiments Lain (PlayStation) and a native Windows, macOS and Linux clie
+Zackmon/lunar2-psx-decomp	Lunar 2: Eternal Blue Complete on PSX

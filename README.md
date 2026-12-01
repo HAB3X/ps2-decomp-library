@@ -42,7 +42,9 @@ python3 -I tools/downloader/ps2_decomps.py all      # search, meta, classify, cl
 ```
 
 It needs the GitHub CLI (`gh`, signed in) and git, and only clones and reads code; it never builds or runs it. The
-decomps go into `decomps/` (not committed: other people's code, several GB). `data/` holds the search hits, every
+decomps go into `decomps/` (not committed: other people's code, several GB): PS2 game decomps at the top, PS1 decomps
+in `decomps/ps1/` (a different SDK, kept for a PS1 library later) and other-console decomps that carry CRI's
+ADX/Sofdec C in `decomps/cri/` (more versions of that middleware). `data/` holds the search hits, every
 candidate's details, the keep or drop verdict with its reason (`classified.tsv`, where hand-written verdicts override
 the script's), and `INDEX.md`, the list of what was downloaded. Each step only adds to what earlier runs found.
 

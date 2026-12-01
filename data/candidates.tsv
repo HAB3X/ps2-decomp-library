@@ -7,6 +7,7 @@ query	full_name	fork	parent	size_kb	stars	pushed	archived	license	branch	lang	de
 "code: ""mips-linux-gnu-"" ""r5900"""	220488/Sorting-Hat	false		54435	0	2026-11-11	false		main	Shell	harness router
 "code: ""SCUS_"" ""target_path"" extension:yaml"	2ez4gcx/ff7-ps1-decomp	false		5681	3	2026-12-01	false	GPL-3.0	main	C	Final Fantasy VII (PS1, USA) decompilation. No game data: bring your own disc.
 2gifts/george-decomp	2gifts/george-decomp	false		16602	1	2026-10-09	false	NOASSERTION	main	C	Matching decompilation research for George of the Jungle and the Search for the Secret (USA, PS2)
+code: CRI ADX/Sofdec C	2Jet2Set/Jet2	false		5503	2	2026-11-30	false	CC0-1.0	main	C++	Jet Set Radio Future decompiled
 "code: ""ee-as"" filename:Makefile"	2myaus/shrimp	false		419	1	2025-10-20	false	BSD-2-Clause	main	VHDL	
 2Tie/mh1j	2Tie/mh1j	false		2468	50	2026-11-30	false		main	C	A decompilation project for the initial Japanese release of Monster Hunter for PS2.
 PlayStation 2 decompilation in:readme	3sx-testing/3sx-arm64	false		47158	0	2026-02-23	false	AGPL-3.0	main	C	
@@ -27,6 +28,7 @@ aap/osdbits	aap/osdbits	false		2416	33	2026-09-02	false		master	C	parts of the P
 "code: ""ee-gcc"" filename:Makefile"	aap/xtc	false		1187	38	2026-11-19	false	NOASSERTION	master	C	A 3D rendering library for the Playstation2
 AaronWard/game-modder	AaronWard/game-modder	false		4938	5	2026-10-03	false	Apache-2.0	main	Shell	A guide for game recomps and passthrough modding (WIP)
 AberrantWolf/retro-junk	AberrantWolf/retro-junk	false		4729	2	2026-08-17	false	MIT	main	Rust	Tools for looking at and doing things with my retro game collection. Analysis, sorting, converting... and junk...
+code: CRI ADX/Sofdec C	abhidya/GotYaForce	false		434434	1	2026-11-18	false		main	C	
 PlayStation 2 decompilation in:readme	AcidReach/The-HALO-PS2-Project	false		4825	1	2026-11-22	false		main		A faithful Halo port for PlayStation 2. Public project overview and development screenshots.
 acklavidian/decomp_wots2	acklavidian/decomp_wots2	false		33716	23	2026-10-16	false		master	C++	Way of the Samurai 2 (PS2) — native Linux decompilation port
 AdamKarvon/crash-tag-team-racing-us-ps2-decompilation	AdamKarvon/crash-tag-team-racing-us-ps2-decompilation	false		549	3	2026-10-19	false	MIT	main	C#	Crash Tag Team Racing [US] PS2 Decompilation
@@ -36,6 +38,7 @@ PlayStation 2 decompilation in:readme	Adolini1715/AVP-Extinction-Port	false		476
 adonis-singh/re4	adonis-singh/re4	false		31210	413	2026-10-02	false	NOASSERTION	master	C++	Resident Evil 4 (GameCube, G4BE08 debug build) — complete byte-identical decompilation to C/C++
 PlayStation 2 decompilation in:readme	Adubbz/chronicletwo	false		2767	0	2026-10-04	false		master	C++	
 Adubbz/splat-ps2	Adubbz/splat-ps2	false		810	1	2023-06-02	false	MIT	master	Python	Very crude PS2 support for splat
+code: CRI ADX/Sofdec C	AFK-surf/monoid	false		870156	73	2026-12-01	false	MIT	main	MoonBit	Coding agents for team conversations, running on machines you control
 "code: ""SCUS_"" ""target_path"" extension:yaml"	afsenovilla/Tombi-Decomp	false		2436068	6	2026-11-30	false	MIT	master	C	A matching decompilation of Tombi! (known as Tomba! in North America and Ore! Tomba in Japan) for the original PlayStation. The goal is C source code that compiles, with the game's original toolchain, into byte-identical machine code.
 "code: ""ee-as"" filename:Makefile"	agentdavo/rpc_dram	false		2433	1	2026-02-17	false		main	Scala	
 AGENTSUBHRA007/PS26008_DIGITAL_TWIN	AGENTSUBHRA007/PS26008_DIGITAL_TWIN	false		2961	0	2026-09-24	false		main	Python	Industrial Digital Twin platform for conveyor belt systems featuring real-time physics simulation, LiDAR 3D Gaussian splatting, AI sensor fusion, IS standard safety compliance, and predictive maintenance with RUL estimation.
@@ -104,6 +107,7 @@ AngheloAlf/megaman_anniversary_collection	AngheloAlf/megaman_anniversary_collect
 "code: ""ee-gcc"" filename:Makefile"	anon767/Otter	false		244938	0	2023-12-21	false	NOASSERTION	main	C	Source Level Symbolic Executor for C
 "code: ""ee-as"" filename:Makefile"	ANSSI-FR/IPECC	false		35999	50	2026-07-21	false	GPL-2.0	main	VHDL	A VHDL IP for ECC (Elliptic Curve Cryptography) hardware acceleration
 anthoo582/retrace-mcp	anthoo582/retrace-mcp	false		1482	7	2026-11-30	false	MIT	master	TypeScript	Servidor MCP avanzado para ingeniería inversa y portabilidad de juegos de Nintendo 64 y PlayStation 2. Análisis de binarios MIPS, análisis forense de ROM/ELF, flujos de descompilación, análisis de memoria y automatización basada en evidencia.
+code: CRI ADX/Sofdec C	antoniocastelofilho/HigFlow	false		213360	6	2026-10-26	false		master	C	
 PlayStation 2 decompilation in:readme	anxiousintrovert/Chronicle-Mod-Framework	false		42648	1	2026-10-19	false		main	C++	Chronicle port mod framework: folder packages, Lua gameplay and quests, save-bound state, and in-game conflict manager. Derived from TheMoonPeople/Chronicle.
 "code: ""ee-as"" filename:Makefile"	apache/incubator-toree	false		11632	750	2026-11-27	false	Apache-2.0	master	Scala	Mirror of Apache Toree (Incubating)
 arastella625/castaway-ps2-decomp	arastella625/castaway-ps2-decomp	false		2059	1	2026-11-25	false	NOASSERTION	main	C++	Reverse-engineering The Sims 2: Castaway (PS2). No game data.
@@ -259,10 +263,14 @@ codepdbh/conker-bad-fur-day-pc	codepdbh/conker-bad-fur-day-pc	false		58734	4	202
 "code: ""-march=r5900"""	comex/vm-binutils-gdb	false		217713	0	2017-07-07	false	GPL-2.0	master	C	fork of git://sourceware.org/git/binutils-gdb.git
 conor-sometimes/bokura-no-kazoku-decomp	conor-sometimes/bokura-no-kazoku-decomp	false		2190	0	2026-11-22	false	GPL-3.0	main	C++	Matching decompilation of Bokura no Kazoku (PS2, Japan)
 conor-sometimes/workbench	conor-sometimes/workbench	false		240	0	2026-11-20	false	GPL-3.0	main	Nix	One declarative Nix environment per project (decomp toolchains, Python, Rust) as an FHS shell or an on-demand container. Three decompilations build byte-identical from a clean clone.
+code: CRI ADX/Sofdec C	consolesplayingconsoles/dc-decomp-kickoff	false		2583	7	2026-11-30	false		main	Python	Kick off a decompilation of a Sega Dreamcast (Katana) game: SDK names applied, one assembly file per function, a byte-identical build, and functions done when their C behaves like the original.
+code: CRI ADX/Sofdec C	consolesplayingconsoles/sonic-adventure-decomp	false		5111	9	2026-11-15	false		main	C	Sonic Adventure (Sega Dreamcast) decompilation, in progress. No game code: builds from your own disc.
+code: CRI ADX/Sofdec C	consolesplayingconsoles/virtua-tennis-decomp	false		87016	7	2026-11-23	false		main	C	Virtua Tennis (Sega Dreamcast) complete decompilation. No game code: builds from your own disc.
 "code: ""-march=r5900"""	Coolaid003/xqemu	false		224455	0	2025-06-22	false	NOASSERTION	master	C	
 "code: ""-march=r5900"""	copslock/binutils-2.24	false		30739	0	2019-12-05	false	GPL-2.0	master	C	
 "code: ""-march=r5900"""	copslock/gcc-4.9.3	false		30739	0	2019-11-26	false	GPL-2.0	master	C	
 CosmicScribe64/tokimemo-ps1-decomp	CosmicScribe64/tokimemo-ps1-decomp	false		100101	6	2026-11-03	false	CC0-1.0	main	C	Matching PS1 decompilation and faithful English text and artwork patch for Tokimeki Memorial. Patch your disc: https://cosmicscribe64.github.io/tokimemo-ps1-decomp/
+code: CRI ADX/Sofdec C	countallegrex/sa1-psp	false		3466	17	2026-10-28	false	NOASSERTION	main	C	Sonic Adventure (Dreamcast) statically recompiled to the PSP. Vibecoded; bring your own disc. Paused: forks welcome.
 "code: ""ee-as"" filename:Makefile"	cpldcpu/PCBFlow	false		4805	126	2025-01-13	false	BSD-2-Clause	main	Python	VHDL to Discrete Logic on PCB Flow
 cranebeaker/coop-anything	cranebeaker/coop-anything	false		7734	2243	2026-11-25	false	MIT	main	Python	Co-op Anything: point your AI agent at any single-player game and play it with friends (online and/or splitscreen!). MCP server and playbook to let you reverse engineer, fix, test, ship and share what it learns.
 crashbashash/DW4_Decomp	crashbashash/DW4_Decomp	false		47466	1	2026-11-24	false	NOASSERTION	main	Lua	Work-in-progress matching decompilation of Digimon World 4 (PS2, USA). No game data included.
@@ -358,6 +366,7 @@ denzi-gh/crashwoc-decomp-ps2	denzi-gh/crashwoc-decomp-ps2	false		3981	29	2026-11
 denzi-gh/crashwoc-nuworld	denzi-gh/crashwoc-nuworld	false		59069	107	2026-11-30	false	GPL-3.0	main	C	Native PC port of Crash Bandicoot: The Wrath of Cortex, built on its decompilation
 DeprivedPeasant/ape-escape-decomp-port	DeprivedPeasant/ape-escape-decomp-port	false		3683	0	2026-10-15	false	NOASSERTION	main	C	Readable decompilation and native port of Ape Escape (PS1, SCUS-94423): hand-ported C verified against the original instructions. No game data included.
 designgears/xsg-i-decomp	designgears/xsg-i-decomp	false		15829	10	2026-12-01	false		pc-port	Java	Matching decompilation of Xenosaga Episode I (PS2)
+code: CRI ADX/Sofdec C	dev-camo/shadow-decomp	false		306159	6	2026-11-14	false		main	C	A work-in-progress decompilation of Shadow the Hedgehog.
 "code: ""-march=r5900"""	DevCaf/binutils-uber	false		268565	0	2017-11-06	false	GPL-2.0	2.29-1	C	
 DevFoxyApollyon/recvx-ptbr	DevFoxyApollyon/recvx-ptbr	false		1756	1	2026-10-22	false	MIT	main	C	Resident Evil Code: Veronica X - port de PC em portugues (PT-BR). Baseado no recvx-enhanced-port de aikatore.
 devin-thomas/guilty-gear-x	devin-thomas/guilty-gear-x	false		1682	0	2026-11-21	false	CC0-1.0	main	C	Matching decompilation of Guilty Gear X
@@ -462,6 +471,7 @@ FFT-RE/FFT-1997-Decomp	FFT-RE/FFT-1997-Decomp	false		118366	7	2026-09-28	false		
 "code: ""-march=r5900"""	fheder/binutils-toolchain	false		307993	0	2020-06-08	false	GPL-2.0	binutils-2_34-branch-nullo		Fork to create nullO binutils builds
 fildicio/jak-project-nx	fildicio/jak-project-nx	false		404835	39	2026-11-29	false	ISC	deko3d-migration	Common Lisp	switch port of open goal
 filippgl/xena-psx-decomp	filippgl/xena-psx-decomp	false		3820	3	2026-10-31	false		main	C#	Xena: Warrior Princess (PS1, SLUS-00977) decompilation and native PC port. Bring your own disc.
+code: CRI ADX/Sofdec C	finalbillybong/pso_ver2_dc_decomp	false		24160	5	2026-11-06	false		main	C	
 "code: ""SLPS_"" ""target_path"" extension:yaml"	FirecatFG/lsddecomp	false		2685	15	2024-09-13	false		main	C	An attempt to decompile the 1998 videogame LSD: Dream Emulator
 Fixed-Seed/game-changer	Fixed-Seed/game-changer	false		28374	11	2026-10-10	false	MIT	main	Python	The AI game-modding toolkit from Fixed Seed: skills, the fsgc CLI, a FixedSeed MCP server and a shared knowledge base so any coding agent can mod almost any PC game you own.
 FIZL0/openmx	FIZL0/openmx	false		45916	17	2026-11-23	false	GPL-3.0	main	Rust	openMX: a remaster and rewrite of MX Unleashed (PS2 motocross) for PC, Steam Deck and the browser, with online play and mods (MX vs. ATV Unleashed tracks too)
@@ -522,6 +532,7 @@ GalaxyNostalgia/Outbreak-PC	GalaxyNostalgia/Outbreak-PC	false		214	0	2026-11-05	
 "code: ""SLES_"" ""target_path"" extension:yaml"	gascarcella/ddcb-pc_port	false		3342	2	2026-10-28	false	MIT	main	C	Fork of Digimon Digital Card Battle Decomp by ReGame-Labs to build a PC Port
 gascarcella/dw2003recomp	gascarcella/dw2003recomp	false		9821	32	2026-10-29	false	MIT	main	C	PC Port of Digimon World 2003 (PS1, EU) 
 gekoii/grandia_xtreme	gekoii/grandia_xtreme	false		3897	2	2026-11-23	false		main	C	Grandia Xtreme (PS2) decompilation and a native Windows port. Bring your own disc.
+code: CRI ADX/Sofdec C	GeneralAtrox/DecompPipeline	false		14081	61	2026-11-29	false	MIT	master	Python	Agent-run decompilation: per-CPU translators write C, an emulator-backed judge proves each function behaves exactly like the original, and a port kit builds native games. Dreamcast, Saturn, GameCube, Xbox 360.
 GeneralAtrox/PhantomCrash_Xbox_NativePort	GeneralAtrox/PhantomCrash_Xbox_NativePort	false		9468	18	2026-11-25	false	MIT	main	C++	Data-driven, moddable C++ source port of Phantom Crash (Europe, Original Xbox). Game data not included.
 "code: ""-march=r5900"""	gentoo/binutils-gdb	false		526642	3	2026-08-07	false	GPL-2.0	gentoo/binutils-2.29.1	C	[MIRROR] Gentoo vendor branches of the binutils / gdb code
 gerisson1996/RESIDENT-CODE-VERONICA-NX-PORT	gerisson1996/RESIDENT-CODE-VERONICA-NX-PORT	false		81125	14	2026-11-16	false	MIT	main	C	Resident Evil Code: Veronica X (PS2) running natively on Nintendo Switch — ARM64, OpenGL 3.3, gyro aiming, L3+R3 quick menu with cheats. No game files included.
@@ -529,8 +540,11 @@ germanalvarez15/nfsmw-vita	germanalvarez15/nfsmw-vita	false		1042	152	2026-11-30
 "code: ""-march=r5900"""	gevico/GW100	false		59574	1	2026-09-21	false		master	C	Full-stack GW100 accelerator on gem5: device/microarch, Linux KMD/UMD, assembler, and Triton — one operator end-to-end.
 "code: ""-march=r5900"""	gff-cw/dnp3fuzz	false		88933	2	2026-05-08	false	Apache-2.0	main	C	
 "code: ""ee-as"" filename:Makefile"	ghdl/ghdl	false		87032	2940	2026-11-28	false	GPL-2.0	master	VHDL	VHDL 2008/93/87 simulator
+code: CRI ADX/Sofdec C	gheskett/vgmstream-funkify	false		27764	0	2021-02-02	false	NOASSERTION	master	C	vgmstream - A library for playback of various streamed audio formats used in video games.
 ghh1125/MCP	ghh1125/MCP	false		3111394	0	2026-03-20	false		main	Jupyter Notebook	
 "code: ""ee-as"" filename:Makefile"	ghostbsd/ghostbsd-ports	false		2500949	47	2026-11-30	false	NOASSERTION	main	Makefile	FreeBSD ports with GhostBSD ports
+code: CRI ADX/Sofdec C	gibletto/cvs2-naomi-dc	false		11403	64	2026-11-30	false	AGPL-3.0	main	C	100% Byte Matching Decompilation and ports of NAOMI Game Capcom Vs. SNK 2
+code: CRI ADX/Sofdec C	gibletto/mvc2-naomi-dc	false		12811	104	2026-11-30	false	AGPL-3.0	main	C	100% Byte Matching Decompilation and ports of NAOMI Game Marvel Vs. Capcom 2
 gibletto/sfIII3-cps3-decomp	gibletto/sfIII3-cps3-decomp	false		24513	52	2026-11-02	false	AGPL-3.0	main	C	100% Byte-matched decomp of the CPS3 game Street Fighter III: 3rd Strike
 GinNoOokami/ffx-rearc	GinNoOokami/ffx-rearc	false		710	0	2026-11-10	false		main	C	
 "code: ""SCUS_"" ""target_path"" extension:yaml"	ginryuoku/gt2-reversing	false		7044	42	2024-09-20	false	CC0-1.0	main	C	RE repo for Gran Turismo 2 (PS1)
@@ -595,11 +609,14 @@ HenriqZimer/argocd-k8s-homelab	HenriqZimer/argocd-k8s-homelab	false		602	0	2026-
 HenryKun55/celosia	HenryKun55/celosia	false		54999	94	2026-12-01	false	GPL-3.0	main	C++	Native port of Shadow of the Colossus (PS2) to macOS and PS Vita: static recompilation with PS2Recomp, a native Metal/OpenGL renderer, and a decompilation in progress
 "code: ""ee-as"" filename:Makefile"	hevs-isi/SpinalLab	false		46	0	2019-04-14	false		master	Scala	
 "code: ""-march=r5900"""	hexa0/pmw2-chaos	false		26532	0	2026-05-12	false		main	C	WIP chaos edition mod for Pac-Man World 2
+code: CRI ADX/Sofdec C	HighwayFrogs/frogger2-dc	false		627513	7	2023-06-20	false		main	C	Official source code for Frogger 2: Swampy's Revenge (Dreamcast Version, Backup: 2000-10-10)
+code: CRI ADX/Sofdec C	HighwayFrogs/frogger2-vss	false		6429	119	2023-05-08	false		main	C	"An import of the Frogger 2 Visual Source Safe Backup 'FINAL 18042001.ssa' on the ""End of Project"" tape backup."
 "code: ""-march=r5900"""	hiroshiyui/netbsd-labs	false		481364	0	2026-02-10	false	CC0-1.0	main	C	Of course it builds NetBSD.
 "code: ""ee-gcc"" filename:Makefile"	historicalsource/kelly-slaters-pro-surfer	false		5388	97	2021-07-29	false		main	C++	Source Code for Kelly Slater's Pro Surfer (2002), a Playstation 2 Surfing Game
 "code: ""ee-gcc"" filename:Makefile"	hmofet/unodos	false		74492	33	2026-11-28	false	MPL-2.0	master	C	UnoDOS — active development (the forward, contract-driven line; master carries the pc64 x86-64/UEFI world). Frozen legacy (archived): hmofet/unodos-3-legacy.
 "code: ""ee-gcc"" filename:Makefile"	holodnak/nesemu	false		1024	2	2015-09-22	false		master	Assembly	nintendo nes emulator
 PlayStation 2 decompilation in:readme	hopsypopsy8/OpenSource-Library	false		23	0	2026-10-13	false	CC0-1.0	main		
+code: CRI ADX/Sofdec C	horsicq/xxfclib	false		63473	3	2026-11-30	false	MIT	master	C	
 hottabxp/re3	hottabxp/re3	false		51491	543	2026-11-16	false		master	C++	GTA III, Vice City
 "code: ""ee-as"" filename:Makefile"	houzhanwu/fltk1.4	false		53039	0	2024-12-17	false	NOASSERTION	master	C++	
 "code: ""ee-as"" filename:Makefile"	howerj/bit-serial	false		831	143	2024-09-01	false	MIT	master	VHDL	A bit-serial CPU written in VHDL, with a simulator written in C.
@@ -736,6 +753,7 @@ k64ret/cv64	k64ret/cv64	false		1117	69	2026-09-21	false		main	C	Decompilation of
 "code: ""SLPS_"" ""target_path"" extension:yaml"	kaikecarlos/philemon	false		4260	1	2024-05-10	false		master	Assembly	An attempt to decompile Persona 2: Innocent Sin for the PSX
 kaixinbaba/awesome-rea	kaixinbaba/awesome-rea	false		20484	35	2026-11-20	false	MIT	main	JavaScript	Open-source reverse-engineering projects, reimplementations and compatible alternatives. Primary sources, licenses and honest limits; REA usage optional.
 kakashisanfox-hue/Ps2decomp	kakashisanfox-hue/Ps2decomp	false		139	0	2026-10-20	false		main	Python	
+code: CRI ADX/Sofdec C	karamzov123/fzero-gx-decomp	false		91116	27	2026-12-01	false	CC0-1.0	main	C	F-Zero GX NTSC-U matching decompilation (GFZE01)
 katholt/RedDog	katholt/RedDog	false		11177	38	2022-04-14	false		master	Python	
 "code: ""-march=r5900"""	katsuster/binutils-gdb	false		516050	1	2026-06-02	false	GPL-2.0	master	C	
 PlayStation 2 decompilation in:readme	kauhat/bevy-playstation2	false		1880	0	2026-10-16	false		develop	Rust	WIP Playstation 2 demo app using Bevy
@@ -799,10 +817,12 @@ krystalgamer/psp-fws	krystalgamer/psp-fws	false		67771	1	2026-12-01	false		maste
 "code: ""SCUS_"" ""target_path"" extension:yaml"	Kyagara/tactical-decomp	false		747	0	2026-09-30	false		main	C	Final Fantasy Tactics decompilation and recompilation projects
 kyleckroeger/moh-frontline-decomp	kyleckroeger/moh-frontline-decomp	false		22263	9	2026-11-30	false	CC0-1.0	main	C++	Matching decompilation of Medal of Honor: Frontline (GameCube, GMFE69)
 Kymie131/openportsgames	Kymie131/openportsgames	false		44292	17	2026-11-30	false	MIT	main	TypeScript	Curated catalog of native PC and Android ports of classic games — decompilations, recompilations and reimplementations. Official sources only, never download links.
+code: CRI ADX/Sofdec C	kzaag/project67	false		541	0	2020-10-15	false	GPL-3.0	master	C	p2p communicator
 "code: ""-march=r5900"""	l-nic/binutils-gdb	false		297801	0	2019-11-15	false	GPL-2.0	amallery/binutils-dev	C	Fork of sourceware.org/git/binutils-gdb.git
 lagando/MKSM	lagando/MKSM	false		4412	5	2026-11-26	false	GPL-3.0	main	C++	Static recompilation of Mortal Kombat: Shaolin Monks (PS2) to native PC code with PS2Recomp. With RPG mode and 68 characters (experimental). Vulkan GS renderer, VU1 JIT. No game data included: bring your own copy.
 "code: ""ee-as"" filename:Makefile"	laines-it/Physic-Simulator	false		22447	0	2024-05-16	false		master	C	Made as Task2
 lamb2k/re4dc	lamb2k/re4dc	false		79677	52	2026-11-24	false	CC0-1.0	dreamcast-port	C++	Work-in-progress Resident Evil 4 port for Sega Dreamcast, with native PowerVR rendering, VMU saves and Flycast-tested play builds.
+code: CRI ADX/Sofdec C	lanceman2/quickscope_old	false		570	3	2022-11-30	false	GPL-3.0	master	C	software oscilloscope, GTK3/X11 GNU/Linux systems
 LANCommander/THPS	LANCommander/THPS	false		5270	4	2026-10-24	false		main	C++	
 "code: ""ee-as"" filename:Makefile"	larsks/ostree	false		3886	0	2016-03-24	false	NOASSERTION	master	C	
 "code: ""-march=r5900"""	lastweek/source-binutils	false		63529	0	2020-01-17	false		master	C	
@@ -819,9 +839,11 @@ leanndroguedes/re3-19feb21	leanndroguedes/re3-19feb21	false		32375	204	2021-04-1
 LeLiamn/SW2EPC	LeLiamn/SW2EPC	false		6890	0	2026-12-01	false		main	C	
 lemiur/alien-trilogy-decomp	lemiur/alien-trilogy-decomp	false		2509	12	2026-10-17	false	NOASSERTION	main	C	Matching decompilation of Alien Trilogy (PS1, SLUS_000.07)
 lemiur/Game-Decompilation-Skill-For-Claude	lemiur/Game-Decompilation-Skill-For-Claude	false		84	257	2026-11-21	false	CC-BY-4.0	main		Skill for creating a bytematching decompilation of a game with Claude
+code: CRI ADX/Sofdec C	LemonHaze420/DCMoHo	false		1234	15	2022-08-21	false		master	C++	Ball Breakers/MoHo for Dreamcast (Windows CE)/PC/PSX, special thanks to Comby Laurent and LemonHaze
 LemonHaze420/usm	LemonHaze420/usm	false		3315	1	2025-07-27	false		master	Python	
 "code: ""mips-linux-gnu-"" ""r5900"""	leonardo-spy/psxrecomp-private	false		314166	0	2026-04-07	false	NOASSERTION	master	C	
 lezzidan/spack	lezzidan/spack	false		85709	0	2023-05-23	false	NOASSERTION	2023-04-05	Python	Spack clone
+code: CRI ADX/Sofdec C	lhsazevedo/tbg-decomp	false		41928	39	2026-11-27	false		main	PHP	Decompiling Tokyo Bus Guide (東京バス案内) for the Sega Dreamcast
 "code: ""-march=r5900"""	lhtin/binutils-gdb	false		339767	0	2023-08-25	false	GPL-2.0	master	C	Unofficial mirror of binutils-gdb repository. Irregular update.
 "code: ""-march=r5900"""	libertine-linux-packages/binutils	false		38323	0	2019-11-17	false	NOASSERTION	master	C	Package of binutils for Libertine Linux
 "code: ""ee-gcc"" filename:Makefile"	libretro/mame2003-libretro	false		38575	99	2026-11-22	false	NOASSERTION	master	C	MAME 0.78 for libretro. Compatible with MAME 0.78 sets.
@@ -911,6 +933,7 @@ MatyMeatBoy/ReKHCoM	MatyMeatBoy/ReKHCoM	false		470681	94	2026-12-01	false	CC0-1.
 "code: ""SLUS_"" ""target_path"" extension:yaml"	maurizi/ff9-decomp	false		20562	11	2026-11-30	false		main	C	Matching decompilation of Final Fantasy IX (PS1, NTSC-U)
 "code: ""ee-gcc"" filename:Makefile"	mavy/PS2_SDK	false		15544	0	2012-11-24	false		master	C	SDK for PlayStation 2
 PlayStation 2 decompilation in:readme	max31000/SpaceCadetPinball	false		5959	0	2026-10-15	false	MIT	master	C++	Mirror of k4zmu2a/SpaceCadetPinball (upstream remote) + Emscripten port for Bliss
+code: CRI ADX/Sofdec C	maximqaxd/wince-dc	false		68500	120	2026-07-03	false		master	C	Windows CE Dreamcast Community Edition
 mbracali/prj-gd-engine	mbracali/prj-gd-engine	false		37950	110	2026-11-30	false	NOASSERTION	main	C++	This repo contains re-implementations of guitar musical games
 mbriney/Homepage	mbriney/Homepage	false		421000	0	2026-10-07	false		main	HTML	My personal homepage
 "code: ""SLUS_"" ""target_path"" extension:yaml"	Mc-muffin/kain2-splatdisasm	false		11343	1	2024-11-26	false	CC0-1.0	main	C	
@@ -918,8 +941,10 @@ mbriney/Homepage	mbriney/Homepage	false		421000	0	2026-10-07	false		main	HTML	My
 "code: ""-march=r5900"""	mcfi/MCFI	false		69085	44	2024-03-21	false	GPL-2.0	master	C++	MCFI/PICFI tool chain
 Mcsd7/OffTec-PortAI	Mcsd7/OffTec-PortAI	false		248	9	2026-11-19	false	NOASSERTION	main	Python	Assistente experimental para analisar projetos Windows e apoiar sua adaptação para Android no Termux.
 Mcsock/Mcsock-AI-repo	Mcsock/Mcsock-AI-repo	false		234148	0	2026-11-24	false		main	TypeScript	every repo i need to vibe code
+code: CRI ADX/Sofdec C	MDCIrony/re4-to-android	false		36270	0	2026-11-15	false	NOASSERTION	main	C++	
 PlayStation 2 decompilation in:readme	mdecicco/ps2dec	false		646	3	2025-01-20	false		main	TypeScript	Decompiler for the MIPS R5900 architecture (Playstation 2) written in TypeScript
 mechaivan/gex-enter-the-gecko-rezengineered	mechaivan/gex-enter-the-gecko-rezengineered	false		12360	3	2026-11-30	false	NOASSERTION	main	C	Reverse engineering and modernization of Gex: Enter the Gecko (PC), with a focus on native fixes, modern compatibility and preservation.
+code: CRI ADX/Sofdec C	MedicineHatMan/EggGame	false		5017	0	2026-11-15	false	MIT	main	C++	A decompilation of Billy Hatcher and the Giant Egg
 "code: ""SCUS_"" ""target_path"" extension:yaml"	MediEvilDecompilation/medievil-decomp	false		3104	73	2026-02-23	false	MIT	main	C	Decompilation of MediEvil 1
 Megami-Decomps/dds-decomp	Megami-Decomps/dds-decomp	false		403431	52	2026-11-20	false		main	C	Matching decompilation of Shin Megami Tensei: Digital Devil Saga 1 & 2 (PS2)
 Megami-Decomps/p3fes-decomp	Megami-Decomps/p3fes-decomp	false		11109	3	2026-11-30	false	CC0-1.0	main	C	Matching decompilation of Persona 3 FES (PS2, SLUS_216.21)
@@ -1060,6 +1085,9 @@ NobodyCatchMe-AZ92/CVX60---60fps-Patch-for-Resident-Evil-CODE-Veronica-PS2-and-G
 nomodev-xd/SCPSL-Decompilation	nomodev-xd/SCPSL-Decompilation	false		1949899	9	2026-04-24	false		master	C#	
 PlayStation 2 decompilation in:readme	nonoche2/the-macOS-game-workaround-repo	false		510	283	2026-11-09	false	MIT	main		a centralized list of every known way to make games run on macOS
 noprompt/rood-boi	noprompt/rood-boi	false		41757	43	2026-11-30	false	CC0-1.0	main	C	Native PC port of Vagrant Story on the rood-reverse decompilation: Vulkan ray tracing, path-traced GI, live editor. Bring your own disc.
+code: CRI ADX/Sofdec C	NoRain211/doa2u-re	false		6798	138	2026-12-01	false	GPL-3.0	main	C	Native Windows port of Dead or Alive 2 Ultimate (Xbox), built by static recompilation with a hand-written runtime. Requires your own copy of the game.
+code: CRI ADX/Sofdec C	NoRain211/doa3-re	false		10560	69	2026-11-29	false	GPL-3.0	main	C	Native Windows port of Dead or Alive 3 (Xbox), built by static recompilation with a hand-written runtime. Requires your own copy of the game.
+code: CRI ADX/Sofdec C	NoRain211/doaxvb-re	false		4002	282	2026-11-28	false	GPL-3.0	main	C	Native Windows port of Dead or Alive Xtreme Beach Volleyball (Xbox), built by static recompilation with a hand-written runtime. Requires your own copy of the game.
 PlayStation 2 decompilation in:readme	notmanrivera/ruleofrose-decomp	false		4895	10	2026-11-30	false	MIT	main	C++	
 "code: ""-march=r5900"""	novapkgs/binutils	false		297986	0	2019-10-24	false	GPL-2.0	master	C	GNU development tools
 novapowers0/DBZ-Budokai-3-HD-Collection	novapowers0/DBZ-Budokai-3-HD-Collection	false		88446	254	2026-11-30	false	MIT	master	C++	Recompilacion estatica (ReXGlue) de Dragon Ball Z: Budokai 3 HD Collection (Xbox 360) para Windows con launcher, sistema de mods y herramientas. No incluye datos del juego.
@@ -1174,8 +1202,10 @@ Pac-Kart/Pac-Kart	Pac-Kart/Pac-Kart	false		4261	7	2026-08-24	false		main	JavaScr
 "code: ""ee-as"" filename:Makefile"	PacoReinaCampo/vhdl2verilog	false		17960	17	2026-11-22	false	MIT	main	SystemVerilog	Hardware Description Language Translator
 "code: ""-march=r5900"""	palves/gdb	false		586865	9	2025-10-01	false	GPL-2.0	upstream/master	C	Some of Pedro Alves's in-progress GDB work.  See Wiki for more info.
 parappadev/parappa2	parappadev/parappa2	false		36060	211	2026-09-17	false		main	C	PaRappa the Rapper 2 (2001, PS2) decompilation
+code: CRI ADX/Sofdec C	parkerallan/doa3-recomp	false		70673	126	2026-10-24	false		master	Assembly	Dead or Alive 3 PC Port 
 "code: ""ee-as"" filename:Makefile"	patmaddox/test-subtree	false		452932	0	2024-10-11	false		main	C	
 patricklarose/awesome-game-revivals	patricklarose/awesome-game-revivals	false		69	11	2026-08-24	false	CC0-1.0	main		A curated list of community projects, ports, remakes, mods, and private servers that revive classic games.
+code: CRI ADX/Sofdec C	Patt92/recvx-native	false		18902	17	2026-11-30	false	NOASSERTION	main	C	native port of Resident Evil Code Veronica X decompilation
 pcs801/IsPurePC-matching	pcs801/IsPurePC-matching	false		1397	0	2026-11-28	false		master	C	
 pearmannick-prog/sfiii3-cps3-decomp	pearmannick-prog/sfiii3-cps3-decomp	false		1567	0	2026-10-12	false		main	C	AI driven decomp of 3rd Strike
 pendiego/harness	pendiego/harness	false		36437	0	2026-12-01	false		main	JavaScript	Harness de IA do Diego (omp): config, agentes, skills, MCP e um SETUP.md para sua IA instalar
@@ -1252,6 +1282,7 @@ PlayStation 2 decompilation in:readme	Randomno/pinballcore	false		5790	0	2026-09
 "code: ""-march=r5900"""	ranj063/gdb	false		280637	0	2019-04-12	false	GPL-2.0	gdb-8.1	C	
 "code: ""ee-gcc"" filename:Makefile"	Ravenslofty/biostation	false		60	26	2019-06-14	false	GPL-3.0	master	Assembly	Clean-room PS2 BIOS
 "code: ""-march=r5900"""	Ravenslofty/prussia	false		468	135	2025-05-16	false	NOASSERTION	master	Rust	Prussia - a Rust PS2 SDK.
+code: CRI ADX/Sofdec C	rayanht/fzgx	false		30362	10	2026-09-16	false	CC0-1.0	main	C	
 raydelto/eelinux	raydelto/eelinux	false		4772	1	2026-12-01	false	GPL-2.0	main	C	NTSC port work for eeLinux (GNU/Linux for PlayStation 2). Fork of https://eelinux.falanet.org/git/eelinux (GPL-2.0-only)
 RayneDuarte/NFS-Most-Wanted--Original-JDLZ-Compressor	RayneDuarte/NFS-Most-Wanted--Original-JDLZ-Compressor	false		1	0	2026-10-25	false		main		This is the source for the original JDLZ routine used to compress a lot of assets used by the game. This routine has been decompiled directly from ELF executable of PS2 game with the help of an AI Agent. The result is a compressed file identical byte to byte when compared with an original file. The JDLZ_File is an original file...
 reacher-z/Awesome-REA	reacher-z/Awesome-REA	false		130035	3820	2026-12-01	false	MIT	main	Python	Curated tools, case studies and papers for reverse engineering websites, games, apps, binaries, firmware and protocols. Source-reviewed, English and Chinese.
@@ -1265,6 +1296,8 @@ Redin00/BT-TagTeam-Web	Redin00/BT-TagTeam-Web	false		119552	0	2026-11-30	false		
 "code: ""SLUS_"" ""target_path"" extension:yaml"	ReGame-Labs/dw3_decomp	false		8324	23	2026-10-16	false	MIT	main	C	Digimon World 3 (2003)
 rehan-remade/universal-modder	rehan-remade/universal-modder	false		41875	9959	2026-12-01	false	MIT	main	Python	Point Claude at any game. Skills, tools and the fal MCP that let Claude Code mod almost any PC game you own: recon, reverse engineering, fal-generated art/3D/audio, in-game testing, showcase videos.
 Renzo-MGRR/Tenkaichi3Decomp	Renzo-MGRR/Tenkaichi3Decomp	false		17599	7	2026-11-16	false	AGPL-3.0	main	C	PS3 port of Dragon Ball Z: Budokai Tenkaichi 3, based on Tenkaichi3Decomp from z3xox.
+code: CRI ADX/Sofdec C	reshaped/sonic-adventure	false		14295	113	2026-11-30	false		main	C	A complete matching decompilation of the original Dreamcast release of Sonic Adventure
+code: CRI ADX/Sofdec C	reshaped/sonic-adventure-2	false		13440	76	2026-12-01	false		main	C	A complete matching decompilation of the original release of Sonic Adventure 2
 residualvm/residualvm	residualvm/residualvm	false		86440	400	2024-09-08	true	GPL-2.0	master	C++	ResidualVM main repository
 retro-meister/ddpdoj-decomp	retro-meister/ddpdoj-decomp	false		12528	4	2026-11-30	false		main	C	DoDonPachi DaiOuJou (PS2): Byte-Matching Decompilation & PC Port
 "code: ""-march=r5900"""	retro-vault/xyz	false		141486	23	2026-11-15	false		main	C	xyz is a complete operating system for zx spectrum 48k  consisting of: the x compiler suite, the y os and the z gui. 
@@ -1316,6 +1349,7 @@ RTAGlass/RTAGlass	RTAGlass/RTAGlass	false		1115	2	2026-11-11	false	MIT	main	C++	
 "code: ""ee-as"" filename:Makefile"	Rust-GCC/gccrs	false		1690160	2987	2026-11-30	false	GPL-2.0	master	C++	GCC Front-End for Rust
 "code: ""-march=r5900"""	RWTH-OS/binutils	false		286548	0	2018-05-19	false	GPL-2.0	hermit	C	Mirror of git://sourceware.org/git/binutils-gdb.git
 "code: ""ee-gcc"" filename:Makefile"	ryan-haver/retron-sq-cfw	false		1918240	0	2026-01-22	false		main	C	Custom firmware for Hyperkin Retron SQ (RK3128) - Fixes for cartridge-less boot, SD auto-partition, and aspect ratio
+code: CRI ADX/Sofdec C	ryanseddon/llm-dc	false		69229	0	2026-11-22	false		main	C	
 Ryzellx/godhand-port	Ryzellx/godhand-port	false		5561	14	2026-10-25	false	AGPL-3.0	main	C++	God Hand (PS2) native PC port — decomp + reimplementation
 "code: ""-march=r5900"""	saaadhu/dcpu16-as	false		221528	0	2014-03-29	false	GPL-2.0	dcpu16	C	GNU assembler port for dcpu16
 "code: ""-march=r5900"""	saagarjha/binutils-gdb	false		502453	2	2025-02-07	false	GPL-2.0	master	C	Used mostly for CI. See the ci branch for details.
@@ -1378,6 +1412,7 @@ SIGFAI/um-gta5-passthrough	SIGFAI/um-gta5-passthrough	false		23409	0	2026-10-07	
 silentsudin/RoadTripAdventure-recomp	silentsudin/RoadTripAdventure-recomp	false		8816	32	2026-11-01	false	GPL-3.0	main	C++	A static recompilation of Road Trip (Choro Q HG 2) for macOS and Android, built from your own disc
 Silentwarior112/gt3-decomp	Silentwarior112/gt3-decomp	false		8050	13	2026-11-16	false		main	C++	Gran Turismo 3 Decompilation project
 Silentwarior112/GT3-PC-ENHANCED	Silentwarior112/GT3-PC-ENHANCED	false		17055	297	2026-11-24	false		main	C++	Gran Turismo 3 Decompiled, ported to Windows, and enhanced.
+code: CRI ADX/Sofdec C	simontime/VGMPlayerNX	false		2421	4	2019-09-01	false	GPL-2.0	master	C	A WIP VGM player for Nintendo Switch.
 "code: ""-march=r5900"""	Sisyph/embRando	false		181772	0	2015-11-03	false		master	C	
 "code: ""ee-as"" filename:Makefile"	sjudson/soid	false		428008	2	2024-04-05	false	MIT	main	Python	SMT-based Oracles for Investigating Decisions
 "code: ""-march=r5900"""	skristiansson/or1k-src	false		87681	3	2014-04-13	false	GPL-2.0	or1k	C	OpenRISC 1000 port for sourceware.org's src tree (binutils, gdb, newlib, etc.)
@@ -1433,6 +1468,7 @@ st0rm94/mafia-ps2-decompiled	st0rm94/mafia-ps2-decompiled	false		2621	1	2026-06-
 st4rwhx/Resident-Evil-4-Native-Port	st4rwhx/Resident-Evil-4-Native-Port	false		64586	89	2026-11-30	false	CC0-1.0	main	C++	Nightjar: native port of Resident Evil 4 (GameCube), built from the game's decompilation. Experimental, Android arm64. Bring your own disc.
 stephen-cli/rac-editions	stephen-cli/rac-editions	false		12455	3	2026-11-29	false	NOASSERTION	main	C	Definitive-style editions of the PlayStation 2 Ratchet & Clank games, within PS2 hardware limits.
 "code: ""-march=r5900"""	StephenCao422/mpsafe	false		530727	0	2024-08-25	false		main	C	develop the MPsafe network driver in NetBSD
+code: CRI ADX/Sofdec C	stevefan1999-personal/MGS2-Source	false		190210	3	2026-05-04	false		main		mgs2 source code
 "code: ""-march=r5900"""	STMicroelectronics/gnu-tools-for-stm32	false		618380	60	2026-11-19	false	NOASSERTION	15.3.rel2	C	GNU Tools for STM32 toolchain sources
 StreamResearch/CrownDepths-ForsakenIsle-SlateOne-02-Decomp	StreamResearch/CrownDepths-ForsakenIsle-SlateOne-02-Decomp	false		1376	0	2026-11-28	false	MIT	main	Python	Clean-room MIPS decompilation research, binary format specifications, and portable .decomp bundle for SLUS-00158 (CrownDepths ForsakenIsle / SlateOne 02).
 StreamResearch/MeadowValley-BackToEarth-SlateOne-04-Decomp	StreamResearch/MeadowValley-BackToEarth-SlateOne-04-Decomp	false		6019	0	2026-11-26	false	MIT	main	Python	Clean-room MIPS decompilation research, binary format specifications, and portable .decomp bundle for SLUS-01115 (MeadowValley BackToEarth / SlateOne).
@@ -1440,6 +1476,7 @@ StreamResearch/MeadowValley-BackToEarth-SlateOne-04-Decomp	StreamResearch/Meadow
 "code: ""-march=r5900"""	strongcourage/uafbench	false		94349	60	2021-02-22	false		master	C	UAF Fuzzing Benchmark
 PlayStation 2 decompilation in:readme	strongyloides-stercoralis/DBT4-decompiler	false		5856	0	2026-10-15	false	MIT	main	C	none
 Subarasheese/pes6decomp	Subarasheese/pes6decomp	false		38893	22	2026-11-29	false		main	C	A decompilation of Pro Evolution Soccer 6 PS2 PAL (SLES-542.03)
+code: CRI ADX/Sofdec C	Subarasheese/powerstone-decomp	false		64598	6	2026-11-25	false		main	C	A decompilation of Power Stone (Dreamcast)
 SubhanHabib/OpenRAC-iOS	SubhanHabib/OpenRAC-iOS	false		43713	8	2026-11-14	false	NOASSERTION	main	C	
 SubmitGame/awesome-decomp-games	SubmitGame/awesome-decomp-games	false		15928	3260	2026-11-30	false	CC0-1.0	main	Python	Rated, auto-refreshed list of decompiled, recompiled & reverse-engineered games: decomps, static recomps, source ports, engine remakes, browser ports.
 Sumaiter/PS2DECOMP	Sumaiter/PS2DECOMP	false		2102	0	2026-11-15	false	GPL-3.0	main	Python	Local PS2 decompilation workbench for VS Code: guarded C search, byte and relocation checks, shared claims, and per-game adapters. English / German.
@@ -1588,6 +1625,7 @@ Voicedrew11/kings-field-2-decomp	Voicedrew11/kings-field-2-decomp	false		14092	0
 Voicedrew11/kings-field-3-decomp	Voicedrew11/kings-field-3-decomp	false		7538	0	2026-11-27	false	CC0-1.0	master	Python	Matching decompilation of King's Field III (US, SLUS-00255)
 PlayStation 2 decompilation in:readme	VortexHyperBeast/Area-51-Clean-Game	false		1108460	0	2026-11-30	false		flashpoint	C++	
 vs-sr-dev/pc-rpgmaker3	vs-sr-dev/pc-rpgmaker3	false		338	1	2026-10-02	false	MIT	main	Python	Native PC reimplementation of the RPG Maker 3 (PS2) engine - format documentation and tools (BYOA)
+code: CRI ADX/Sofdec C	Vtgamer998/DragonRage360	false		32153	0	2026-11-02	false	AGPL-3.0	main	C	Port nativo experimental de Budokai Tenkaichi 3 para Xbox 360 (sem dados do jogo)
 VX1D/Mulberry	VX1D/Mulberry	false		14344	0	2026-10-26	false	MIT	main	C	
 vyanhursky/DefJamFFNY-recomp	vyanhursky/DefJamFFNY-recomp	false		77437	293	2026-11-30	false	NOASSERTION	main	Python	Def Jam: Fight for NY PC port — static recompilation of the original Xbox game for native Windows and macOS (Direct3D 11 / Vulkan). Bring your own game dump.
 WadeWinningWilson/dmc3-decomp	WadeWinningWilson/dmc3-decomp	false		9695	8	2026-10-26	false	CC0-1.0	main	C++	Decompilation of Devil May Cry 3: Dante's Awakening (PS2)
@@ -1621,6 +1659,7 @@ Wyrelade/DW2-PC	Wyrelade/DW2-PC	false		55111	42	2026-10-15	false	CC0-1.0	main	C+
 "code: ""ee-as"" filename:Makefile"	wyvernSemi/pcievhost	false		12502	156	2026-06-16	false	GPL-3.0	master	C	PCIe (1.0a to 2.0) Virtual Root Complex model, in C,  co-simulating with Verilog, SystemVerilog and VHDL, with Endpoint capabilities
 x87/gta-extended	x87/gta-extended	false		82922	7	2025-01-06	true		miami	C++	
 xaskasdf/biw_engine	xaskasdf/biw_engine	false		31583	0	2026-07-08	false		main	C	PS2 Game Engine built for new games using new modern formats on classic hardware
+code: CRI ADX/Sofdec C	xbmc/audiodecoder.vgmstream	false		6494	5	2026-11-30	false	GPL-2.0	Q	C	VGM decoder addon for Kodi
 xcasadio/dbz-legends-decomp	xcasadio/dbz-legends-decomp	false		67546	0	2026-09-11	false	MIT	main	C#	A work-in-progress decompilation of **Dragon Ball Z: Legends** (SLPS-00355) for the Sony PlayStation.
 PlayStation 2 decompilation in:readme	xCENTx/reCOM	false		91489	1	2026-10-24	false		main	C++	A project to reverse engineer the SOCOM games and their engines. Work in progress!
 Xeeynamo/sotn-decomp	Xeeynamo/sotn-decomp	false		80285	1257	2026-11-25	false	AGPL-3.0	master	C	Decompilation of Castlevania: Symphony of the Night (PSX, PSP, Saturn)
@@ -1630,6 +1669,7 @@ xenosagaport/xenosaga-trilogy-port	xenosagaport/xenosaga-trilogy-port	false		189
 Xive080/project-blade-decomp	Xive080/project-blade-decomp	false		1737	1	2026-11-15	false		main	C	AirBlade (PS2 PAL) - decompilacion y port nativo
 Xive080/project-stake-decomp	Xive080/project-stake-decomp	false		1802	0	2026-11-15	false		main	C++	Vampire Night (PS2 PAL) - decompilacion y port nativo
 xmoezzz/rfvp	xmoezzz/rfvp	false		175201	158	2026-11-21	false	MPL-2.0	main	Rust	A Non-Official Rust cross-platform implementation of the FVP engine & IDE
+code: CRI ADX/Sofdec C	xntrz/tmnt2	false		31415	7	2026-08-26	false		master	C++	Reimplementation PC version of Teenage Mutant Ninja Turtles 2: Battle Nexus (2004)
 xsyetopz/skills	xsyetopz/skills	false		9001	1	2026-10-06	false		main	Python	
 "code: ""SLPS_"" ""target_path"" extension:yaml"	Y0oshi/lain-psx-decompiled	false		2120	183	2026-10-03	false	MIT	main	C	Decompilation of Serial Experiments Lain (PlayStation) and a native Windows, macOS and Linux client 
 YacaloX-Studios/cnk-decomp	YacaloX-Studios/cnk-decomp	false		6459	6	2026-09-07	false	MIT	master	Assembly	Crash Nitro Kart -PS2 Edition- decompilation project
@@ -1652,6 +1692,7 @@ yibie/awesome-rea	yibie/awesome-rea	false		100	339	2026-11-30	false	NOASSERTION	
 "code: ""-march=r5900"""	Yiruma96/MLARandom-repo	false		64758	151	2025-04-28	false		master	Makefile	
 PlayStation 2 decompilation in:readme	YodaMMM/NightfirePort	false		77519	19	2026-11-30	false	ISC	master	Rust	Nightfire Rust: a native Windows PC port of 007: Nightfire (PS2), written in Rust
 "code: ""ee-as"" filename:Makefile"	yol/ethernet_mac	false		141	186	2024-01-24	false	NOASSERTION	master	VHDL	Tri-mode (10/100/1000) full-duplex FPGA ethernet MAC in VHDL
+code: CRI ADX/Sofdec C	Yotona/twewy	false		9754	38	2026-10-30	false	CC0-1.0	main	C	"A reverse engineered implementation of ""The World Ends With You"" for the Nintendo DS"
 YousefAshraf4/ps2xdecompile	YousefAshraf4/ps2xdecompile	false		299099	1	2026-02-19	true	NOASSERTION	master	C++	Playstation 2 Decompilation & Recompilation Tool (not currently under active development)
 "code: ""ee-as"" filename:Makefile"	yukamurata27/CSCI520-MocapInterpolation	false		359521	1	2020-04-19	false		master	C++	
 "code: ""ee-as"" filename:Makefile"	YukunEthanZhou/PhysicalSimulationProjects	false		351198	0	2024-10-01	false		main	C++	
@@ -1660,6 +1701,7 @@ yyozcan/tobiichi-port	YYOzcan/Tobiichi-Port	false		7566	61	2026-10-15	false	GPL-
 z3xox/BT3-Decompiled	z3xox/BT3-Decompiled	false		7196	37	2026-10-25	false	CC0-1.0	main	C	Matching decompilation of Dragon Ball Z: Budokai Tenkaichi 3 (PS2, SLUS-21678).
 z3xox/Tenkaichi3Decomp	z3xox/Tenkaichi3Decomp	false		16029	805	2026-11-03	false	AGPL-3.0	main	C	PC port of Dragon Ball Z: Budokai Tenkaichi 3, built on the BT3-Decompiled project.
 "code: ""SLUS_"" ""target_path"" extension:yaml"	Zackmon/lunar2-psx-decomp	false		10238	15	2022-04-14	false		master	C	a decompilation project for Lunar 2: Eternal Blue Complete on PSX
+code: CRI ADX/Sofdec C	Zagrios/voile-lkd	false		2429	14	2026-11-27	false	GPL-3.0	main	C	Voile's Linux engine: LKD (Linux Kernel on Darwin), the fexdarwin host and the wsd window server.
 zaid-ismail031/WarOfTheMonsters_Decomp	zaid-ismail031/WarOfTheMonsters_Decomp	false		3088	0	2026-09-21	false		main	C	Partial decomp and modding of War of The Monsters on PS2
 ZakyPew/ReCompLauncher	ZakyPew/ReCompLauncher	false		2382	18	2026-11-16	false	GPL-3.0	main	Python	A clean, modern launcher for Nintendo recompiled & decomp-ported games — box art, auto-identify, one-click downloads, update checks, playtime tracking.
 "code: ""ee-gcc"" filename:Makefile"	ZapolyarnyDev/gsKit3d	false		84	0	2025-11-11	false	Apache-2.0	main	C	Простая библиотека для работы с 3д графикой на PS2

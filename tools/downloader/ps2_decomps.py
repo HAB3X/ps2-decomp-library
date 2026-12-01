@@ -27,6 +27,10 @@ DATA = ROOT / "data"
 SEARCHES = DATA / "searches"
 DECOMPS = ROOT / "decomps"
 MIN_FREE_GB = 30
+# verdict -> (list in data/, folder): PS2 decomps, and two side collections kept apart from them: PS1 decomps (a
+# different SDK, for a PS1 library later) and decomps for other consoles that carry CRI's ADX/Sofdec C (more versions)
+GROUPS = {"keep": ("keep.txt", DECOMPS), "keep-ps1": ("keep-ps1.txt", DECOMPS / "ps1"),
+          "keep-cri": ("keep-cri.txt", DECOMPS / "cri")}
 
 DISC_CODES = ["SLUS", "SLES", "SCUS", "SCES", "SLPM", "SLPS", "SCPS", "SLKA", "SCKA", "SLAJ"]
 FRANCHISES = ["sly cooper", "jak", "ratchet", "kingdom hearts", "final fantasy", "metal gear", "silent hill",
@@ -145,8 +149,8 @@ def code_hits():
     """(splat, compiler): repositories whose code search hit a splat config for a PS2 disc, and those whose hit was a PS2
     compiler or flag."""
     hits = [r for r in read_tsv(SEARCHES / "found.tsv") if r["query"].startswith("code: ")]
-    splat = {r["repo"] for r in hits if "platform: ps2" in r["query"] or "target_path" in r["query"]
-             or r["query"] == "code: earlier run"}
+    # only splat's ps2 platform proves PS2: PS1 discs use the same codes (SLUS, SCUS...), so a disc-code hit is weak
+    splat = {r["repo"] for r in hits if "platform: ps2" in r["query"] or r["query"] == "code: earlier run"}
     return splat, {r["repo"] for r in hits} - splat
 
 
@@ -176,22 +180,27 @@ def game_name(r):
     return desc[:80]
 
 
+def read_list(name):
+    path = DATA / name
+    return {l.split("\t")[0]: l.split("\t")[1] for l in path.read_text().splitlines() if "\t" in l} \
+        if path.exists() else {}
+
+
 def classify():
     cands = read_tsv(DATA / "candidates.tsv")
     hand = {r["repo"]: r for r in read_tsv(DATA / "classified.tsv") if not r["reason"].startswith("auto:")}
-    keep_names = {l.split("\t")[0]: l.split("\t")[1] for l in (DATA / "keep.txt").read_text().splitlines()
-                  if "\t" in l} if (DATA / "keep.txt").exists() else {}
     (splat, compiler_hits), names = code_hits(), {r["full_name"] for r in cands}
     out = []
     for r in cands:
         v, why = (hand[r["full_name"]]["verdict"], hand[r["full_name"]]["reason"]) if r["full_name"] in hand \
             else verdict(r, splat, compiler_hits, names)
         out.append({"repo": r["full_name"], "verdict": v, "reason": why})
-        if v == "keep":
-            keep_names.setdefault(r["full_name"], game_name(r))
-    keep = {n: g for n, g in keep_names.items() if any(o["repo"] == n and o["verdict"] == "keep" for o in out)}
+    for v, (listname, _) in GROUPS.items():
+        known = read_list(listname)
+        lst = {o["repo"]: known.get(o["repo"]) or game_name(next(r for r in cands if r["full_name"] == o["repo"]))
+               for o in out if o["verdict"] == v}
+        (DATA / listname).write_text("".join(f"{n}\t{g}\n" for n, g in sorted(lst.items(), key=lambda x: x[0].lower())))
     write_tsv(DATA / "classified.tsv", ["repo", "verdict", "reason"], out)
-    (DATA / "keep.txt").write_text("".join(f"{n}\t{g}\n" for n, g in sorted(keep.items(), key=lambda x: x[0].lower())))
     counts = Counter(o["verdict"] for o in out)
     print(f"classify: {dict(counts)}")
     for o in out:
@@ -235,10 +244,11 @@ def clone():
     DECOMPS.mkdir(exist_ok=True)
     status = {r["repo"]: r for r in read_tsv(DATA / "clone-status.tsv")}
     env = {"GIT_LFS_SKIP_SMUDGE": "1", "GIT_TERMINAL_PROMPT": "0", "PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin"}
-    keep = [l.split("\t")[0] for l in (DATA / "keep.txt").read_text().splitlines() if l.strip()]
+    keep = [(name, folder) for listname, folder in GROUPS.values() for name in read_list(listname)]
     done = failed = 0
-    for name in keep:
-        dest = DECOMPS / name.replace("/", "__")
+    for name, folder in keep:
+        folder.mkdir(parents=True, exist_ok=True)
+        dest = folder / name.replace("/", "__")
         if dest.exists():
             continue
         if free_gb() < MIN_FREE_GB:
@@ -301,6 +311,21 @@ def index():
            "|---|---|---|---|---|---|---|---|---|"]
     out += [f"| {g} | [{n}](https://github.com/{n}) | {lic} | {st} | {pu} | {sz / 1e6:.0f} MB | {nc} | {cc} | {lb} |"
             for g, n, lic, st, pu, sz, nc, cc, lb in rows]
+    for v, title, note in (("keep-ps1", "PS1 decomps", "Kept apart: PS1 games use Sony's PsyQ libraries, not the "
+                            "PS2's, so these seed a PS1 library later rather than this one."),
+                           ("keep-cri", "Other consoles with CRI code", "GameCube, Dreamcast, Xbox and other decomps "
+                            "whose C includes CRI's ADX/Sofdec: other versions of the same middleware.")):
+        listname, folder = GROUPS[v]
+        side = read_list(listname)
+        if not side:
+            continue
+        out += ["", f"## {title}", "", note, "", "| Game | Repository | Size |", "|---|---|---|"]
+        for name, game in sorted(side.items(), key=lambda x: x[1].lower()):
+            d = folder / name.replace("/", "__")
+            size = sum(f.stat().st_size for f in d.rglob("*") if f.is_file() and ".git" not in f.parts) \
+                if d.exists() else 0
+            out.append(f"| {game} | [{name}](https://github.com/{name}) | "
+                       f"{f'{size / 1e6:.0f} MB' if d.exists() else 'not downloaded'} |")
     if missing:
         out += ["", "## Not downloaded", "", "| Game | Repository | Why |", "|---|---|---|"]
         out += [f"| {g} | {n} | {why} |" for g, n, why in missing]

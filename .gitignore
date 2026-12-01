@@ -1,2 +1,4 @@
-decomps/
+/decomps/
 __pycache__/
+tools/compilers/
+/build/

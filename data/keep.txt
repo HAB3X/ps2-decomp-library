@@ -1,4 +1,3 @@
-2ez4gcx/ff7-ps1-decomp	Final Fantasy VII (PS1, USA) . No game data: bring your own disc
 2gifts/george-decomp	George of the Jungle and the Search for the Secret
 2Tie/mh1j	Monster Hunter (JP)
 aaaaaaaaaaway/chulip-decomp	Chulip
@@ -6,40 +5,35 @@ aap/osdbits	PS2 OSDSYS (parts)
 acklavidian/decomp_wots2	Way of the Samurai 2
 AdamKarvon/crash-tag-team-racing-us-ps2-decompilation	Crash Tag Team Racing (US)
 adanft/TekkenTagDecomp	Tekken Tag Tournament
-afsenovilla/Tombi-Decomp	Tombi! (known as Tomba! in North America and Ore! Tomba in Japan) for the origin
+Adubbz/chronicletwo	Dark Chronicle / Dark Cloud 2 (Adubbz)
 alainlacroix102/dressphere	Final Fantasy X-2
 Alaxend0l/HWVX-PS2-Decomp	Hot Wheels Velocity X
-Almamu/MotoRacerWorldTour-decomp	MotoRacerWorldTour-decomp
+andresj-sanchez/amrts-decomp	Army Men: RTS
 andrewnakas/thug-decomp	Tony Hawk's Underground
 AngheloAlf/goin_quackers	Donald Duck: Goin' Quackers
 AngheloAlf/hit_and_run	The Simpsons: Hit & Run (prototype)
 AngheloAlf/megaman_anniversary_collection	Mega Man Anniversary Collection
 arastella625/castaway-ps2-decomp	The Sims 2: Castaway
 Arch61s/Baroque-Decomp	Baroque (decomp-translated port)
+arellanoalexisgabriel25-spec/gt4-evolution	Gran Turismo 4 (engine)
 Arkada64/TMBO-Decomp	Twisted Metal: Black Online
 ArnautDaniel/OpenHuey	Haunting Ground
-Ashar2shahid/Digimon-Rumble-Arena-Decomp-USA	Digimon-Rumble-Arena-Decomp-USA
 AshfordFamily/recvx-decomp	Resident Evil Code: Veronica X
 b3dllc/burnout2	Burnout 2: Point of Impact
-bashalarmistdecomp/eternal-silver-sssc-decomp	eternal-silver-sssc-decomp
 Batenkaitos-dev/mh2-decomp	Monster Hunter 2 (Dos)
-Blizz127/Brave-Fencer-Musashi-decomp-port	Brave-Fencer-Musashi-decomp-port
 bordplate/RC1	Ratchet & Clank
-Br1skyy/lsddecomp	lsddecomp
+braheezy/vjoe-unmasked	Viewtiful Joe 2
 BrendleFly/Hyper-Street-Fighter-Zero-Gold	Hyper Street Fighter Zero (Fighter's Generation)
-brianblakely/xenogears-ex-machina	Xenogears , enhanced native client, and modding tools
+brtvvv/gt3towin	Gran Turismo 3 A-Spec
 BTTFForever/rc-revenge-pro-re-amped	RC Revenge Pro
 cakehonolulu/Bullseye	Capcom PS2 game (Resident Evil series)
 calmsacibis995/crash-ps2	Crash Bandicoot: The Wrath of Cortex
 caprado/REOF2	Resident Evil Outbreak File #2
 cblackler19/shox-rr-decomp	Shox: Rally Reinvented
-cdlewis/snowboardkidsplus-decomp	Snowboard Kids Plus (PSX)
 CelestialAmber/kf4	King's Field IV
-celophi/lom-decomp	Legend of Mana / 聖剣伝説 LEGEND OF MANA (PS1) - NTSC-U / NTSC-J
 celophi/so3-decomp	Star Ocean: Till the End of Time
-ChrisNonyminus/mml1	WIP  Megaman Legends (aka Rockman Dash) for the PlayStation 1
+chrisking1981/CrashWOC-PS2-Decomp	Crash Bandicoot: The Wrath of Cortex (second project)
 CoastRedWood/splashdown	Splashdown
-coffeeconleche/winning-eleven-3-final-ver-decomp	winning-eleven-3-final-ver-decomp
 conor-sometimes/bokura-no-kazoku-decomp	Bokura no Kazoku
 crashbashash/DW4_Decomp	Digimon World 4
 crowded-street/3s-decomp	Street Fighter III: 3rd Strike (PS2)
@@ -54,16 +48,13 @@ denzi-gh/crashwoc-decomp-ps2	Crash Bandicoot: The Wrath of Cortex
 designgears/xsg-i-decomp	Xenosaga Episode I
 devin-thomas/guilty-gear-x	Guilty Gear X
 devin-thomas/guilty-gear-x-plus	Guilty Gear X Plus
-DoctorGoat/FFTDecompPlayaround	FFTDecompPlayaround
 Dorgengoa/RGDecomp	Rogue Galaxy
-Dosalock/sled-storm-decomp	sled-storm-decomp
 dothacktranslate/dothack-decompilation	.hack//IMOQ series
 dpusceddu/blackDecomp	Black
 dranLab/khrecom	Kingdom Hearts Re:Chain of Memories
 dreamingmoths/memory-of-alessa	Silent Hill 3
 ensapra/champions-of-norrath	Champions of Norrath
 entriphy/kl2_lv_decomp	Klonoa 2: Lunatea's Veil
-Erizur/slpm86183	pop'n music CS1 PSX
 ethteck/kh1	Kingdom Hearts
 everfeel/rayman-revolution-decomp	Rayman Revolution (PAL)
 Ezmanw/PaRappa-the-decompiler	PaRappa the Rapper 2 (PAL)
@@ -71,14 +62,9 @@ Fantaskink/SOTC	Shadow of the Colossus (preview)
 FastestMolasses/Extermination	Extermination
 fmil95/dinostalkRE	Dino Stalker
 fmil95/santamonica	Fahrenheit
-forestbelton/azure	WIP  Azure Dreams
-frioux/xenogears-decomp	Xenogears
-Fuuzetsu/tenchu-decomp	Tenchu 1 (Shinobi Gaisen)
 fwugdalton/Half-Life-1-Ps2-Decomp	Half-Life
 g-guthrie/mvc2-port-and-decomp	Marvel vs. Capcom 2 (PS2 decomp + port)
-Gabriel-TwoBits/crash2-decomp	crash bandicoot 2 for the ps1, C code that compiles back to the original game by
 GalaxyNostalgia/Outbreak-decomp	Biohazard / Resident Evil Outbreak
-gascarcella/ddcb-pc_port	Fork of Digimon Digital Card Battle  by ReGame-Labs to build a PC Port
 gekoii/grandia_xtreme	Grandia Xtreme
 GinNoOokami/ffx-rearc	Final Fantasy X
 GirianSeed/globe	PS2 runtime library (Sony libs)
@@ -90,9 +76,7 @@ GovanifY/kh2	Kingdom Hearts II
 gustavocanepa/gt3-decomp	Gran Turismo 3
 gustavocanepa/gt4-decomp	Gran Turismo 4
 gustavocanepa/tt-decomp	Tourist Trophy
-HalmyLyseas/VandalHearts-PcPort	Native PC port of the PlayStation game Vandal Hearts, built on a byte-exact . Wi
 Hamzaxx370/Ogre-Decomp	Yakuza
-hansbonini/psx_tomba	This is a WIP  the Tomba! game (known as Ore! Tomba in Japan and Tombi! in Europ
 Harskov/fate-unlimited-codes-jp	Fate/Unlimited Codes (JP)
 Harskov/stretch-panic-usa	Stretch Panic
 Icey1717/Kya	Kya: Dark Lineage
@@ -100,41 +84,30 @@ ieee802dot11ac/amp	Amplitude
 itsbigcforme67/mh1-xbox	Monster Hunter (matching decomp + Xbox port)
 IWILLCRAFT-M0d/dogcomp	Dog's Life
 jacobleeharris/tmhc	Twisted Metal: Harbor City
-jake-r-r-w/crash_bash_decomp	A vibe  crash bash, disk 2 disk. also Windows, Linux and Android port
-jdperos/chrono-cross-decomp	A 100% matching Chrono Cross , based on the Radical Dreamers version
 JeanxPereira/CrystalOSD-Decomp-Legacy	PS2 OSDSYS (system menu)
-jpnodev/ff7-decomp	ff7-decomp
-jype0/dw_decomp	dw_decomp
-kaikecarlos/philemon	An attempt to decompile Persona 2: Innocent Sin for the PSX
 Ketbome/gh3-decomp	Guitar Hero III
 khasinski/final-fantasy-x-decomp	Final Fantasy X (PAL)
-khasinski/parasite-eve-decomp	Source-only Parasite Eve PS1
-khasinski/rage-racer-decomp	Rage Racer byte
-khasinski/ridge-racer-type-4-decomp	ridge-racer-type-4-decomp
+KidWizardOfTheWeb/SR2	Sonic Riders: Zero Gravity
 kira-502/dotr-decomp	Yu-Gi-Oh! The Duelists of the Roses
-kirby-letsgo/nightmare-creatures-decomp	nightmare-creatures-decomp
 KiskarFisk/shadow-tower-abyss	Shadow Tower Abyss
-kkv0n/CTR-Matching	Store WorkAround for  (PROOF OF CONCEPT)
 klNuno/pk-decomp	PK: Out of the Shadows
 Koedkilla/CGT-Decomp	Conflict: Global Terror
 Komasia/sly2-decomp	Sly 2: Band of Thieves
 krystalgamer/kelly-decomp	Kelly Slater's Pro Surfer
-krystalgamer/memories-decomp	Yu-Gi-Oh! Foribidden Memories  (all regions)
 LawlessCowboy/ray3	Rayman 3 (KR)
+LeLiamn/SW2EPC	Samurai Warriors 2: Empires
 LemonHaze420/usm	Ultimate Spider-Man
 LivewireCB/bfbb-ps2	SpongeBob: Battle for Bikini Bottom
 LivewireCB/Hero-s-Tail-Decomp	Spyro: A Hero's Tail (GC + PS2)
 LM2481/traod-decomp	Tomb Raider: The Angel of Darkness (PAL)
 lombyte-project/Lombyte	Ratchet & Clank (NTSC)
+ltzChubbz/AG-RAC-COMPILE	Ratchet & Clank (AG-RAC)
 LucasPicoli/god-hand-decomp	God Hand
+m3cinat/nfsmw_	Need for Speed: Most Wanted (GameCube, Xbox 360, PS2)
 ManoloEightBits/whirl-tour-ps2-decomp	Whirl Tour
 manumastro/Budokai3Decomp	Dragon Ball Z: Budokai 3
 MarkusMaal/FlipnicDecomp	Flipnic (partial)
-martinbean/nitro	the WCW Nitro video game on PlayStation
-martinbean/thunder	the WCW/nWo Thunder video game on PlayStation
 MatteoTurri/open-bn	PSBBN "bn" program (PS2 Linux)
-maurizi/ff9-decomp	Final Fantasy IX (PS1, NTSC-U)
-MediEvilDecompilation/medievil-decomp	MediEvil 1
 Megami-Decomps/dds-decomp	Digital Devil Saga 1 & 2
 Megami-Decomps/p3fes-decomp	Persona 3 FES
 Megami-Decomps/raidou-decomp	Devil Summoner: Raidou Kuzunoha
@@ -144,6 +117,7 @@ MiguelQueiroz010/Decomp-no-Me-UN5Decomp	Naruto Shippuden: Ultimate Ninja 5
 mikegoforth/summoner-2-decomp	Summoner 2
 Mikompilation/Himuro	Fatal Frame
 Mikompilation/Mikompilation	Fatal Frame II
+MrCheese5/project-zoo-decomp	Wallace & Gromit in Project Zoo
 NaGaa95/sly3-decomp	Sly 3
 name1esshero/Marchen-Awakens-Romance-PS2	MAR: Arm Fight Dream
 Namek025/dw4-ps2-ai	Digimon World 4
@@ -154,7 +128,7 @@ ncjokerdev/battlestadium-don-decomp	Battle Stadium D.O.N
 new-coke/rez-decomp	Rez
 Nezara/ACNB-Decomp	Armored Core: Nine Breaker
 notmanrivera/ruleofrose-decomp	Rule of Rose
-olink9/driver1-decomp	Driver: You Are the Wheelman (PS1, 1999) - 71% of functions byte-exact, link-ver
+odevpedro/ico-reconstruction	ICO (reconstruction)
 Onaga00/ProjectStonehenge	Ace Combat 04 (decomp-translated port)
 Open-Ape/ae3-decomp	Ape Escape 3
 Open-Champions/champions-return-to-arms	Champions: Return to Arms
@@ -177,55 +151,40 @@ OpokXeno/xsg-i-decomp	Xenosaga Episode I
 OpokXeno/xsg-ii-decomp	Xenosaga Episode II
 OpokXeno/xsg-iii-decomp	Xenosaga Episode III
 parappadev/parappa2	PaRappa the Rapper 2
+pcs801/IsPurePC-matching	I's Pure
 platypet2217-star/RAC2Decomp	Ratchet & Clank: Going Commando
 ProjectRYNO/ratchet-project	Ratchet & Clank games
 Promises/RC2-Going-Decompiled	Ratchet & Clank: Going Commando
 ps2re/osdsys_re	PS2 OSDSYS
 Raikaru/Persona4-Decompilation	Persona 4
-ReGame-Labs/dcb_decomp	dcb_decomp
-ReGame-Labs/dtbe_decomp	Digimon Rumble Arena (Digimon Tamers: Battle Evolution, PS1, Japan)
-ReGame-Labs/dw3_decomp	Digimon World 3 (2003)
 retro-meister/ddpdoj-decomp	DoDonPachi DaiOuJou
-rickdgray/MegaManLegendsDecomp	Mega Man Legends
-roengstrom/ff8-decomp	Work-in-progress Final Fantasy VIII  the PS1
 root670/ddrex2-decomp	Dance Dance Revolution Extreme 2 (US preview)
 RossyDoubleUnderscore/ICO-decomp	ICO (PAL)
 Rozelette/ffx	Final Fantasy X
 samuelcaldas/age-of-empires-2-decomp	Age of Empires II (PC + PS2)
 sayoridev/PS2-NANA-decomp	NANA
 sh1ftmaker/kh2	Kingdom Hearts II Final Mix
-shao113/vh	Vandal Hearts
+ShawnDarr96/Kaido-Decomp-Racer	Kaido Racer
 ShayVD/kh1-decomp	Kingdom Hearts
-shohamc1/nascar98	NASCAR 98 (PSX)
 siddharthakumar-98/Burnout3	Burnout 3: Takedown
 siddharthakumar-98/MC3DER	Midnight Club 3: DUB Edition Remix
 Silentwarior112/gt3-decomp	Gran Turismo 3
 skuza-oss/downhill-revived	Downhill Domination (decomp + port)
-SlickAmogus/silent-hill-decomp	Multiplatform and Feature-rich Port based on PSX  Silent Hill 1 made with Claude
 Smartkin/twinsanity-reversed	Crash Twinsanity
 snaku/Persona3-FES-Decompilation	Persona 3 FES
 socom-cc/reCOM	SOCOM U.S. Navy SEALs (reCOM)
-someone2639/azumanga	disasm/ Azumanga Donjara Daioh (PSX)
-sozud/mmx4	A WIP  Mega Man X4 for the PS1
 SquareMan/xenosaga	Xenosaga Episode I
 ssxdecomp/ssx	SSX
 ssxdecomp/ssx3	SSX 3
 ssxdecomp/ssxtricky	SSX Tricky
 SSXModding/ssxog	SSX (functional decomp)
-SSZero88/apes-escaped	Ape Escape PS1
 st0rm94/mafia-ps2-decompiled	Mafia (raw Ghidra C dump)
 Subarasheese/pes6decomp	Pro Evolution Soccer 6 (PAL)
 Tatsh/resonance	FreQuency
 Tatsh/wavelength	Amplitude
-thearchivalone/YabaDaba-Bowling-Decomp	WIP byte matched  Flintstones: Bedrock Bowling for the Playstation 1
-TheGh0stShip/BattleTanx-Global-Assault-PS1	100%  BattleTanx: Global Assault for PlayStation (SLUS-01044)
-theMagicalKarp/open-spyro	Spyro the Dragon (PS1, NTSC, SCUS_942.28)
-TheMobyCollective/spyro-2	Spyro 2
-TheMobyCollective/spyro-3	Spyro: Year of the Dragon
 TheMoonPeople/Chronicle	Dark Cloud
 TheMoonPeople/ChronicleTwo	Dark Chronicle / Dark Cloud 2
 TheOnlyZac/sly1	Sly Cooper and the Thievius Raccoonus
-ThePerfectVale/Resident-Evil-Directors-Cut-Dualshock-Decompilation	Resident-Evil-Directors-Cut-Dualshock-Decompilation
 TheRealestNwah/sotc-decomp	Shadow of the Colossus
 TribeWarez/ssx3	SSX 3 (second project)
 u0rhs/burnout3-retail-decomp	Burnout 3: Takedown
@@ -240,17 +199,14 @@ Voicedrew11/kfiv-decomp	King's Field: The Ancient City
 VX1D/Mulberry	Kuon
 WadeWinningWilson/dmc3-decomp	Devil May Cry 3
 wagrenier/AlyssaPan	Clock Tower 3 (reconstruction)
-waterrr1389/valkyrie-profile-decomp	Partial  Valkyrie Profile (PS1, JP Rev 1)
 WeAreTommyBruh/Legaia2-Decomp	Legaia 2: Duel Saga
 weirdbeardgame/Fatal-Frame-1	Fatal Frame
 weirdbeardgame/Mulberry	Kuon
 WistfulHopes/ggx	Guilty Gear X Plus (KR)
 Xive080/project-blade-decomp	AirBlade (PAL)
 Xive080/project-stake-decomp	Vampire Night (PAL)
-Y0oshi/lain-psx-decompiled	Serial Experiments Lain (PlayStation) and a native Windows, macOS and Linux clie
 YacaloX-Studios/cnk-decomp	Crash Nitro Kart
 Yakuru-43/dq8-decomp	Dragon Quest VIII (PAL)
-Yash-Singh1/wipeout-xl-decomp	100% byte  Wipeout 2097 / XL (US, EU, JP)
 YEperik/1945-Decomp	1945 I & II: The Arcade Games
 YEperik/ff7-doc-decomp	Dirge of Cerberus: FFVII International
 YEperik/HMSTH-Decomp	Harvest Moon: Save the Homeland
@@ -258,7 +214,6 @@ YEperik/Project-ClockUp	Kamen Rider Kabuto
 YEperik/shibito-decomp	Siren
 z3xox/BT3-Decompiled	Dragon Ball Z: Budokai Tenkaichi 3
 z3xox/Tenkaichi3Decomp	Dragon Ball Z: Budokai Tenkaichi 3 (decomp-based port)
-Zackmon/lunar2-psx-decomp	Lunar 2: Eternal Blue Complete on PSX
 zaid-ismail031/WarOfTheMonsters_Decomp	War of the Monsters (partial)
 Ziemas/ee-kernel	PS2 EE kernel
 zm2283145/syphon-filter-omega-strain-decomp	Syphon Filter: The Omega Strain

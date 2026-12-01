@@ -3,10 +3,11 @@ repo	verdict	reason
 0BAB1/cva6-hackathon-2024	drop	auto: not a PS2 game decomp
 0xbbdd/Scratch	drop	auto: not a PS2 game decomp
 0xJoeMama/riscpu	drop	auto: not a PS2 game decomp
-1OrdinaryUser/ManiaPS2	drop	port (not itself a decomp, or not PS2)
+1OrdinaryUser/ManiaPS2	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 220488/Sorting-Hat	drop	auto: not a PS2 game decomp
-2ez4gcx/ff7-ps1-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+2ez4gcx/ff7-ps1-decomp	keep-ps1	checked: PS1 game decomp (description)
 2gifts/george-decomp	keep	PS2 decomp: George of the Jungle and the Search for the Secret
+2Jet2Set/Jet2	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 2myaus/shrimp	drop	auto: not a PS2 game decomp
 2Tie/mh1j	keep	PS2 decomp: Monster Hunter (JP)
 3sx-testing/3sx-arm64	drop	auto: not a PS2 game decomp
@@ -27,16 +28,18 @@ aap/osdbits	keep	PS2 decomp: PS2 OSDSYS (parts)
 aap/xtc	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 AaronWard/game-modder	drop	static recompilation, not a decomp
 AberrantWolf/retro-junk	drop	tool, toolchain or AI skill
+abhidya/GotYaForce	drop	auto: not a PS2 game decomp
 AcidReach/The-HALO-PS2-Project	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 acklavidian/decomp_wots2	keep	PS2 decomp: Way of the Samurai 2
 AdamKarvon/crash-tag-team-racing-us-ps2-decompilation	keep	PS2 decomp: Crash Tag Team Racing (US)
 adanft/TekkenTagDecomp	keep	PS2 decomp: Tekken Tag Tournament
 Adolini1715/AVP-Extinction-Decomp	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 Adolini1715/AVP-Extinction-Port	drop	auto: not a PS2 game decomp
-adonis-singh/re4	drop	other platform
-Adubbz/chronicletwo	drop	auto: not a PS2 game decomp
+adonis-singh/re4	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
+Adubbz/chronicletwo	keep	checked by hand: PS2 game decomp
 Adubbz/splat-ps2	drop	port (not itself a decomp, or not PS2)
-afsenovilla/Tombi-Decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+AFK-surf/monoid	drop	auto: not a PS2 game decomp
+afsenovilla/Tombi-Decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 agentdavo/rpc_dram	drop	auto: not a PS2 game decomp
 AGENTSUBHRA007/PS26008_DIGITAL_TWIN	drop	tool, toolchain or AI skill
 agormley3424/Joint-Interpolation	drop	auto: not a PS2 game decomp
@@ -54,9 +57,9 @@ aki237/tide	drop	auto: not a PS2 game decomp
 akitaonrails/distrobox-gaming	drop	emulator
 akratch/n64-decomp-workbench	drop	tool, toolchain or AI skill
 akratch/ssb64-ovl8-irix4	drop	not a PS2 game decomp
-al4xdev/digimon-world-3-definitive-edition	review	auto: likely a PS2 decomp; check the README
+al4xdev/digimon-world-3-definitive-edition	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 alainlacroix102/dressphere	keep	PS2 decomp: Final Fantasy X-2
-alam0rt/breaking-the-mold	review	auto: likely a PS2 decomp; check the README
+alam0rt/breaking-the-mold	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Alaxend0l/HWVX-PS2-Decomp	keep	PS2 decomp: Hot Wheels Velocity X
 Alaxend0l/HWVX-PS2Proto-Decomp	drop	empty or near-empty (0 KB)
 Alaxend0l/HWVX-SDL	drop	port (not itself a decomp, or not PS2)
@@ -73,7 +76,7 @@ alfaiotadev/recomp.party	drop	static recompilation, not a decomp
 aliaksei-ivanou-by/Home_Accounting	drop	auto: not a PS2 game decomp
 alisw/gcc-toolchain	drop	auto: tool, toolchain or AI skill
 Almamu/gtasa-pc-matching	drop	not a PS2 game decomp
-Almamu/MotoRacerWorldTour-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+Almamu/MotoRacerWorldTour-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 almoghamdani/binutils-gdb-influx	drop	auto: not a PS2 game decomp
 alphanu1/msg-twinsnakes-recomp	drop	static recompilation, not a decomp
 Alpharid/Super_Toolbox	drop	tool, toolchain or AI skill
@@ -86,11 +89,11 @@ andersfischernielsen/ssx3-decomp	drop	rewrite in Rust, not a C decomp
 andestech/binutils	drop	auto: not a PS2 game decomp
 andreacampanella/meta-playstation2	drop	auto: not a PS2 game decomp
 andrebrumdev/gow2-recomp	drop	static recompilation, not a decomp
-andresj-sanchez/amrts-decomp	drop	not a PS2 game decomp
+andresj-sanchez/amrts-decomp	keep	checked by hand: PS2 game decomp
 AndresSanchez12323/Cubo-PS2-	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 AndresSanchez12323/Snake-MIPS-PS2	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 andressbarajas/kos-tool	drop	auto: tool, toolchain or AI skill
-andrewnakas/thrasher-skate-decomp	drop	other platform
+andrewnakas/thrasher-skate-decomp	keep-ps1	checked: PS1 game decomp (description)
 andrewnakas/thug-decomp	keep	PS2 decomp: Tony Hawk's Underground
 andrewpeck/me0sf	drop	auto: not a PS2 game decomp
 andyvand/binutils-woarm32	drop	auto: not a PS2 game decomp
@@ -99,11 +102,12 @@ AngheloAlf/dbz-bt3	drop	empty or near-empty (11 KB)
 AngheloAlf/goin_quackers	keep	PS2 decomp: Donald Duck: Goin' Quackers
 AngheloAlf/hit_and_run	keep	PS2 decomp: The Simpsons: Hit & Run (prototype)
 AngheloAlf/megaman_anniversary_collection	keep	PS2 decomp: Mega Man Anniversary Collection
-AngheloAlf/new_groove_psx	review	auto: likely a PS2 decomp; check the README
+AngheloAlf/new_groove_psx	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 annngineer/grlib	drop	auto: not a PS2 game decomp
 anon767/Otter	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 ANSSI-FR/IPECC	drop	auto: not a PS2 game decomp
-anthoo582/retrace-mcp	drop	port (not itself a decomp, or not PS2)
+anthoo582/retrace-mcp	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+antoniocastelofilho/HigFlow	drop	auto: not a PS2 game decomp
 anxiousintrovert/Chronicle-Mod-Framework	drop	auto: mod or ROM hack
 apache/incubator-toree	drop	auto: not a PS2 game decomp
 arastella625/castaway-ps2-decomp	keep	PS2 decomp: The Sims 2: Castaway
@@ -113,7 +117,7 @@ Arawn-Davies/ps2linux	drop	auto: not a PS2 game decomp
 Arch61s/Baroque-Decomp	keep	PS2 decomp: Baroque (decomp-translated port)
 ArchipelaGOAL/ArchipelaGOAL	drop	mod or ROM hack
 ArchiverXP/NeutronDecomp	drop	empty or near-empty (1 KB)
-arellanoalexisgabriel25-spec/gt4-evolution	drop	not a PS2 game decomp
+arellanoalexisgabriel25-spec/gt4-evolution	keep	checked by hand: PS2 game decomp
 arjuncr/Linux-from-scratch	drop	auto: not a PS2 game decomp
 Arkada64/TMBO-Decomp	keep	PS2 decomp: Twisted Metal: Black Online
 arnabdev1/binutils-2.37	drop	auto: not a PS2 game decomp
@@ -122,7 +126,7 @@ ArtfulRascal8/rage-wars-recompiled	drop	auto: static recompilation, not a decomp
 arxgy/Palantir	drop	auto: not a PS2 game decomp
 asakous/scummvm	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 aschi2403/RA-Projekt	drop	auto: not a PS2 game decomp
-Ashar2shahid/Digimon-Rumble-Arena-Decomp-USA	keep	auto: PS2 decomp (splat config for a PS2 disc)
+Ashar2shahid/Digimon-Rumble-Arena-Decomp-USA	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 AshfordFamily/recvx-decomp	keep	PS2 decomp: Resident Evil Code: Veronica X
 AshlingMicrosystems/binutils-gdb	drop	auto: not a PS2 game decomp
 assimilat/copilot_data	drop	auto: not a PS2 game decomp
@@ -141,7 +145,7 @@ Ayaanyx7/old-sa1-and-2-port	drop	port (not itself a decomp, or not PS2)
 ayrtondenner/ReverseApoc	drop	port (not itself a decomp, or not PS2)
 b3dllc/burnout2	keep	PS2 decomp: Burnout 2: Point of Impact
 balabit-deps/balabit-os-7-binutils	drop	auto: not a PS2 game decomp
-bashalarmistdecomp/eternal-silver-sssc-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+bashalarmistdecomp/eternal-silver-sssc-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 Batenkaitos-dev/mh2-decomp	keep	PS2 decomp: Monster Hunter 2 (Dos)
 Batenkaitos-dev/openmh2	drop	port built on mh2-decomp (kept)
 bayshier/awesome-decomp-games-zh	drop	list or catalog
@@ -151,7 +155,7 @@ benaissazaki/benaissazaki.github.io	drop	not a PS2 game decomp
 benjirer/conference-finder	drop	not a PS2 game decomp
 BerkmKuzu1/digital_design_drills	drop	auto: not a PS2 game decomp
 berkus/pedigree	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
-beruanglaut-com/backtonature-decompiled	drop	not a PS2 game decomp
+beruanglaut-com/backtonature-decompiled	keep-ps1	checked: PS1 game decomp (description)
 besm6/micro-besm	drop	auto: not a PS2 game decomp
 BeZide93/KH2FM-Bleach-Mod-MM	drop	mod or ROM hack
 BeZide93/KH2FM-Bleach-Mod-RF-Patch	drop	mod or ROM hack
@@ -166,9 +170,9 @@ blackgamma7/n64_ghidra	drop	other platform
 blackhellvelz-prog/ERA-Transcendence	drop	port (not itself a decomp, or not PS2)
 blacknand/binutils-gdb	drop	auto: not a PS2 game decomp
 blegal/ENSSAT-SNum2-VHDL-design-student	drop	auto: not a PS2 game decomp
-Blightwidow/ps2-decomp-assist	drop	tool, toolchain or AI skill
-Blizz127/Brave-Fencer-Musashi-decomp-port	keep	auto: PS2 decomp (splat config for a PS2 disc)
-Blizz127/xenogears-decomp-ai	drop	port (not itself a decomp, or not PS2)
+Blightwidow/ps2-decomp-assist	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+Blizz127/Brave-Fencer-Musashi-decomp-port	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
+Blizz127/xenogears-decomp-ai	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 bobyu89/skill-bank	drop	tool, toolchain or AI skill
 bongjunj/gcc	drop	auto: not a PS2 game decomp
 BonhomieBG/gcc-15.1.0-source	drop	auto: not a PS2 game decomp
@@ -177,16 +181,16 @@ botovq/ports-opaque-strings	drop	auto: not a PS2 game decomp
 bowoheru37-crypto/SectIdle	drop	not a PS2 game decomp
 BPI-SINOVOIP/BPI-1296-Android7	drop	auto: not a PS2 game decomp
 BPI-SINOVOIP/BPI-H3-New-Android7	drop	auto: not a PS2 game decomp
-Br1skyy/lsddecomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
-braheezy/vjoe-unmasked	drop	auto: not a PS2 game decomp
+Br1skyy/lsddecomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
+braheezy/vjoe-unmasked	keep	checked by hand: PS2 game decomp
 branung/LTCallisto	drop	auto: not a PS2 game decomp
 BrendleFly/Hyper-Street-Fighter-Zero-Gold	keep	PS2 decomp: Hyper Street Fighter Zero (Fighter's Generation)
 brian-oblivion/lsddecomp	drop	auto: emulator, SDK or homebrew
-brianblakely/xenogears-ex-machina	keep	auto: PS2 decomp (splat config for a PS2 disc)
+brianblakely/xenogears-ex-machina	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 Brook-sys/ps2dev-bridge	drop	not a PS2 game decomp
-BrothaOnAcid/SYPHON-FILTER-2-PSX-SCUS_944.51---MAD-SKILLZ-DECOMP	drop	tool, toolchain or AI skill
-BRS-PSP-Research-Initiative/BRS-Psptoolchain-Binutils	review	auto: decomp with a PS2 compiler config; check the README
-brtvvv/gt3towin	drop	auto: not a PS2 game decomp
+BrothaOnAcid/SYPHON-FILTER-2-PSX-SCUS_944.51---MAD-SKILLZ-DECOMP	keep-ps1	checked: PS1 game decomp (description)
+BRS-PSP-Research-Initiative/BRS-Psptoolchain-Binutils	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+brtvvv/gt3towin	keep	checked by hand: PS2 game decomp
 bsd-hacker/freebsd-ports	drop	auto: not a PS2 game decomp
 bsdjhb/gdb	drop	auto: not a PS2 game decomp
 btelwy/awesome-romhacking	drop	list or catalog
@@ -212,14 +216,14 @@ cblock85/GoldenEye64Recomp	drop	auto: static recompilation, not a decomp
 cc-ats/pyscf	drop	not a PS2 game decomp
 ccw-1/zosasm	drop	auto: not a PS2 game decomp
 cdlewis/snowboardkids-decomp	drop	other platform
-cdlewis/snowboardkidsplus-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+cdlewis/snowboardkidsplus-decomp	keep-ps1	checked: PS1 game decomp (description)
 CeeSafe/CeeSafe	drop	port (not itself a decomp, or not PS2)
 CelestialAmber/kf4	keep	PS2 decomp: King's Field IV
-celophi/lom-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+celophi/lom-decomp	keep-ps1	checked: PS1 game decomp (description)
 celophi/so3-decomp	keep	PS2 decomp: Star Ocean: Till the End of Time
 changhong94/cricket	drop	auto: not a PS2 game decomp
 Chaosnap/TOFU	drop	auto: not a PS2 game decomp
-chaoticgd/ghidra-emotionengine-reloaded	drop	port (not itself a decomp, or not PS2)
+chaoticgd/ghidra-emotionengine-reloaded	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 chaoticgd/racdoor	drop	auto: not a PS2 game decomp
 Charles-J97/run-linux-with-riscv-emulators	drop	auto: emulator, SDK or homebrew
 CharlotteCross1998/awesome-game-decompilations	drop	static recompilation, not a decomp
@@ -231,8 +235,8 @@ ChimeraGaming/PixelNavigator	drop	not a PS2 game decomp
 chiyanglin-AStar/qemu-org	drop	auto: not a PS2 game decomp
 chongshengB/rt-n56u-old	drop	auto: not a PS2 game decomp
 chris-romanov/os	drop	auto: not a PS2 game decomp
-chrisking1981/CrashWOC-PS2-Decomp	drop	docs and symbols only, no source
-ChrisNonyminus/mml1	keep	auto: PS2 decomp (splat config for a PS2 disc)
+chrisking1981/CrashWOC-PS2-Decomp	keep	checked by hand: PS2 game decomp
+ChrisNonyminus/mml1	keep-ps1	checked: PS1 game decomp (description)
 chrissotraidis/ottsel	drop	emulator
 ChristopherJMiller/matohero	drop	not a PS2 game decomp
 chyyuu/ucore_tool_s2e	drop	auto: not a PS2 game decomp
@@ -254,15 +258,19 @@ codacy-open-source-projects-scans/ostree	drop	auto: not a PS2 game decomp
 codepdbh/conker-bad-fur-day-pc	drop	static recompilation, not a decomp
 codetang-2417/tc_newman	drop	auto: not a PS2 game decomp
 coenig/very-fast-math	drop	auto: not a PS2 game decomp
-coffeeconleche/winning-eleven-3-final-ver-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+coffeeconleche/winning-eleven-3-final-ver-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 cojocar/bin2llvm	drop	auto: not a PS2 game decomp
 comex/vm-binutils-gdb	drop	auto: not a PS2 game decomp
 conor-sometimes/bokura-no-kazoku-decomp	keep	PS2 decomp: Bokura no Kazoku
-conor-sometimes/workbench	drop	tool, toolchain or AI skill
+conor-sometimes/workbench	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+consolesplayingconsoles/dc-decomp-kickoff	drop	auto: emulator, SDK or homebrew
+consolesplayingconsoles/sonic-adventure-decomp	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
+consolesplayingconsoles/virtua-tennis-decomp	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 Coolaid003/xqemu	drop	auto: not a PS2 game decomp
 copslock/binutils-2.24	drop	auto: not a PS2 game decomp
 copslock/gcc-4.9.3	drop	auto: not a PS2 game decomp
-CosmicScribe64/tokimemo-ps1-decomp	drop	other platform
+CosmicScribe64/tokimemo-ps1-decomp	keep-ps1	checked: PS1 game decomp (description)
+countallegrex/sa1-psp	drop	auto: static recompilation, not a decomp
 cpldcpu/PCBFlow	drop	auto: not a PS2 game decomp
 cranebeaker/coop-anything	drop	tool, toolchain or AI skill
 crashbashash/DW4_Decomp	keep	PS2 decomp: Digimon World 4
@@ -309,18 +317,18 @@ CyberGrandChallenge/binutils	drop	auto: not a PS2 game decomp
 CybersecurityUnitn/PISTIS	drop	auto: not a PS2 game decomp
 czxvan/FirmAFLNet	drop	auto: not a PS2 game decomp
 D-Programming-GDC/gcc	drop	auto: not a PS2 game decomp
-daanhenke/persona-psx	review	auto: likely a PS2 decomp; check the README
+daanhenke/persona-psx	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 DabDavis/eqoa-decomp	keep	PS2 decomp: EverQuest Online Adventures: Frontiers
 DabDavis/eqoa-rust-client-vanilla	drop	port (not itself a decomp, or not PS2)
-DabDavis/eqoa-server	drop	not a PS2 game decomp
+DabDavis/eqoa-server	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 DabDavis/socom2-decomp	keep	PS2 decomp: SOCOM II: U.S. Navy SEALs
 daemonsynryx-source/DCDecomps	keep	checked by hand: PS2 game decomp
 danibiker/Salvia	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 Daniel-McCarthy/SPPS	keep	PS2 decomp: Shaun Palmer's Pro Snowboarder
-danielfilipe41/twinsanity-native	drop	port (not itself a decomp, or not PS2)
+danielfilipe41/twinsanity-native	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 danielgomesvieira2000/beetle-adventure-racing-recomp	drop	static recompilation, not a decomp
-danielgomesvieira2000/burnout3-pc	drop	port (not itself a decomp, or not PS2)
-danielgomesvieira2000/ps2-port-engine	drop	port (not itself a decomp, or not PS2)
+danielgomesvieira2000/burnout3-pc	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+danielgomesvieira2000/ps2-port-engine	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 DanielGuoVT/symsc	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 danielnuld/smg-ps2	drop	port (not itself a decomp, or not PS2)
 DanielSant0s/AthenaEnv	drop	auto: emulator, SDK or homebrew
@@ -335,15 +343,15 @@ darlinghq/darling-gdb	drop	auto: not a PS2 game decomp
 DataPlusProgram/asm-matcher	drop	tool, toolchain or AI skill
 DavidClawson/ripcord	drop	tool, toolchain or AI skill
 dbalatoni13/nfsmw	keep	PS2 decomp: Need for Speed: Most Wanted
-dbalatoni13/nfsuc	drop	PowerPC (dtk) decomp, not PS2
+dbalatoni13/nfsuc	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 dcaruso/PES	drop	auto: not a PS2 game decomp
 deanm1278/blackfin-plus-gnu	drop	auto: not a PS2 game decomp
 deavers/re-dojo	drop	mod or ROM hack
-decomp-meadow/ee-gcc-macos	drop	tool, toolchain or AI skill
+decomp-meadow/ee-gcc-macos	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 decompals/binutils-mips-ps2-decompals	drop	tool, toolchain or AI skill
 decompme/compilers	drop	tool, toolchain or AI skill
 decompme/decomp.me	drop	not a PS2 game decomp
-Decompollaborate/rabbitizer	review	auto: decomp with a PS2 compiler config; check the README
+Decompollaborate/rabbitizer	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Decompollaborate/spimdisasm	drop	tool, toolchain or AI skill
 dee4v3/Simpsons	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 deepin-community/binutils	drop	auto: not a PS2 game decomp
@@ -358,8 +366,9 @@ denzi-gh/crashwoc-decomp-ps2	keep	PS2 decomp: Crash Bandicoot: The Wrath of Cort
 denzi-gh/crashwoc-nuworld	drop	port built on crashwoc-decomp-ps2 (kept)
 DeprivedPeasant/ape-escape-decomp-port	drop	port (not itself a decomp, or not PS2)
 designgears/xsg-i-decomp	keep	PS2 decomp: Xenosaga Episode I
+dev-camo/shadow-decomp	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 DevCaf/binutils-uber	drop	auto: not a PS2 game decomp
-DevFoxyApollyon/recvx-ptbr	drop	port (not itself a decomp, or not PS2)
+DevFoxyApollyon/recvx-ptbr	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 devin-thomas/guilty-gear-x	keep	PS2 decomp: Guilty Gear X
 devin-thomas/guilty-gear-x-plus	keep	PS2 decomp: Guilty Gear X Plus
 devin-thomas/mvc2-dc	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
@@ -376,14 +385,14 @@ dmitrodem/grlib-kconfig	drop	auto: not a PS2 game decomp
 dnllnoe/pokeemerald-ps2	drop	port (not itself a decomp, or not PS2)
 dnobori/DN-OSS-Learn	drop	auto: not a PS2 game decomp
 dobin/xrop-esp32	drop	auto: not a PS2 game decomp
-DoctorGoat/FFTDecompPlayaround	keep	auto: PS2 decomp (splat config for a PS2 disc)
+DoctorGoat/FFTDecompPlayaround	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 doldecomp/mweppc	drop	tool, toolchain or AI skill
 DomazinUS/RaceWave46	drop	auto: static recompilation, not a decomp
 Dongdongshe/K-Scheduler	drop	auto: not a PS2 game decomp
 donnaken15/Fuji-SVN	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 Dorgengoa/RGDecomp	keep	PS2 decomp: Rogue Galaxy
 dorya-studio/ttt-native	drop	auto: not a PS2 game decomp
-Dosalock/sled-storm-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+Dosalock/sled-storm-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 dothacktranslate/dothack-decompilation	keep	PS2 decomp: .hack//IMOQ series
 dpusceddu/blackDecomp	keep	PS2 decomp: Black
 DragonFlyBSD/DPorts	drop	auto: not a PS2 game decomp
@@ -392,7 +401,7 @@ draperlaboratory/hope-riscv-binutils-gdb	drop	auto: not a PS2 game decomp
 dreamingmoths/alessastruct	drop	auto: tool, toolchain or AI skill
 dreamingmoths/memory-of-alessa	keep	PS2 decomp: Silent Hill 3
 dreamingmoths/mirror-of-alessa	drop	not a PS2 game decomp
-dreikk91/persona4-psp	drop	port (not itself a decomp, or not PS2)
+dreikk91/persona4-psp	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 drhelius/Gearboy	drop	auto: emulator, SDK or homebrew
 drhelius/Geardox	drop	auto: emulator, SDK or homebrew
 drhelius/Geargrafx	drop	auto: emulator, SDK or homebrew
@@ -401,7 +410,7 @@ drhelius/Gearsystem	drop	auto: emulator, SDK or homebrew
 drhelius/Geartowns	drop	auto: emulator, SDK or homebrew
 DrItanium/binutils-i960-2.38	drop	auto: not a PS2 game decomp
 DRLEdition19/Batocera-Custom-x86-64-Builds	drop	port (not itself a decomp, or not PS2)
-Druthulu/BFM-decomp	drop	other platform
+Druthulu/BFM-decomp	keep-ps1	checked: PS1 game decomp (description)
 ds2dev/binutils	drop	auto: tool, toolchain or AI skill
 dscrawford/GamesOnTheGo	drop	not a PS2 game decomp
 dslab-epfl/cloud9	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
@@ -420,13 +429,13 @@ eddyxu/kdtree-serialization	drop	checked by hand: not a PS2 game decomp (port, r
 edgytoast/avp-ports-index	drop	list or catalog
 EdnessP/scripts	drop	not a PS2 game decomp
 EEESlab/tricore-binutils-gdb	drop	auto: not a PS2 game decomp
-ekansh28/downhill-web	drop	port (not itself a decomp, or not PS2)
+ekansh28/downhill-web	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 ElectricRCAircraftGuy/Microchip_XC32_Compiler	drop	auto: not a PS2 game decomp
 embecosm/riscv-binutils-gdb	drop	auto: not a PS2 game decomp
 embecosm/riscv-gdb	drop	auto: not a PS2 game decomp
 emblem-mod/xxx	drop	mod or ROM hack
 emcmanus/FlashNES-nesemu	drop	auto: emulator, SDK or homebrew
-emoluvjd2/thps2-demo-decomp	drop	not a PS2 game decomp
+emoluvjd2/thps2-demo-decomp	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 emrah1818/dw2-pc-port	drop	port (not itself a decomp, or not PS2)
 EmulatorArchive/pcsx2-rr	drop	auto: emulator, SDK or homebrew
 encounter/mwccwrap	drop	tool, toolchain or AI skill
@@ -439,7 +448,7 @@ entriphy/kl2_lv	drop	temporary splat config; kl2_lv_decomp kept
 entriphy/kl2_lv_decomp	keep	PS2 decomp: Klonoa 2: Lunatea's Veil
 Epic0522/REGTA-3DSPort-Complete	drop	port (not itself a decomp, or not PS2)
 erinxocon/gitaroo-man-native	drop	port (not itself a decomp, or not PS2)
-Erizur/slpm86183	keep	auto: PS2 decomp (splat config for a PS2 disc)
+Erizur/slpm86183	keep-ps1	checked: PS1 game decomp (description)
 es-ude/elastic-ai.creator	drop	auto: not a PS2 game decomp
 espressif/binutils-esp32ulp	drop	auto: not a PS2 game decomp
 ethteck/kh1	keep	PS2 decomp: Kingdom Hearts
@@ -457,30 +466,31 @@ fam-emu/OCEAN	drop	auto: emulator, SDK or homebrew
 Fantaskink/SOTC	keep	PS2 decomp: Shadow of the Colossus (preview)
 FastestMolasses/Extermination	keep	PS2 decomp: Extermination
 FastestMolasses/extermination-recomp	drop	static recompilation, not a decomp
-felipe-dos-santos81/ghidra-bundle	drop	auto: tool, toolchain or AI skill
-FFT-RE/FFT-1997-Decomp	drop	not a PS2 game decomp
+felipe-dos-santos81/ghidra-bundle	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+FFT-RE/FFT-1997-Decomp	keep-ps1	checked: PS1 game decomp (description)
 fheder/binutils-toolchain	drop	auto: not a PS2 game decomp
 fildicio/jak-project-nx	drop	port (not itself a decomp, or not PS2)
 filippgl/xena-psx-decomp	drop	port (not itself a decomp, or not PS2)
+finalbillybong/pso_ver2_dc_decomp	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 FirecatFG/lsddecomp	drop	auto: emulator, SDK or homebrew
 Fixed-Seed/game-changer	drop	tool, toolchain or AI skill
 FIZL0/openmx	drop	mod or ROM hack
 FIZL0/ps2-decomp-kit-linux	drop	tool, toolchain or AI skill
 FIZL0/ps2-decomp-kit-windows	drop	tool, toolchain or AI skill
-FIZL0/ps2-float	drop	emulator
+FIZL0/ps2-float	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 flatpak/ppa-ostree	drop	auto: not a PS2 game decomp
 flavioc/binutils-gdb	drop	auto: not a PS2 game decomp
 flexdinero/REA-Playbook	drop	not a PS2 game decomp
 FlexodMR/Simpsons	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 flitai-io/gpuworks	drop	auto: not a PS2 game decomp
-FlyPhantomFly/Function_2_C_Decompiler	drop	tool, toolchain or AI skill
+FlyPhantomFly/Function_2_C_Decompiler	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 fmil95/dinostalkRE	keep	PS2 decomp: Dino Stalker
 fmil95/recv-dc-decomp	drop	not a PS2 game decomp
-fmil95/recvx-gc-decomp	drop	not a PS2 game decomp
+fmil95/recvx-gc-decomp	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 fmil95/santamonica	keep	PS2 decomp: Fahrenheit
-fmil95/soul-re	drop	not a PS2 game decomp
+fmil95/soul-re	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 FOffline/FOnline-rev-840	drop	auto: not a PS2 game decomp
-forestbelton/azure	keep	auto: PS2 decomp (splat config for a PS2 disc)
+forestbelton/azure	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 foss-for-mips-arc-processors/gcc	drop	auto: not a PS2 game decomp
 FoxCoderGit/AstraGram	drop	auto: tool, toolchain or AI skill
 fpelliccioni/gcc	drop	auto: not a PS2 game decomp
@@ -488,7 +498,7 @@ fpetrot/qemu-riscv128	drop	auto: not a PS2 game decomp
 FPGA-Research/FABulous-demo-projects	drop	auto: not a PS2 game decomp
 fpoussin/esp-binutils	drop	auto: not a PS2 game decomp
 frankischilling/robotron64	drop	other platform
-FrankTheRagnetto/colin-mcrae-rally-2-decomp	drop	other platform
+FrankTheRagnetto/colin-mcrae-rally-2-decomp	keep-ps1	checked: PS1 game decomp (description)
 freebsd/freebsd-ports-gnome	drop	auto: not a PS2 game decomp
 freebsd/freebsd-ports-kde	drop	auto: not a PS2 game decomp
 freenas/iocage-ports	drop	auto: not a PS2 game decomp
@@ -497,43 +507,47 @@ freeqaz/rb3	drop	not a PS2 game decomp
 freeqaz/rb3-xenon	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 freewilll/wcc	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 FridiNaTor1/SafeHouse	drop	port (not itself a decomp, or not PS2)
-frioux/xenogears-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+frioux/xenogears-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 frolv/radix-binutils	drop	auto: not a PS2 game decomp
 Frostie77/Tooie-Recompiled	drop	auto: static recompilation, not a decomp
 fs-c/jku	drop	auto: not a PS2 game decomp
 fugu-helper/android_toolchain_binutils	drop	auto: not a PS2 game decomp
 FunKey-Project/picodrive-irixxxx	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 Fuuzetsu/tenchu-2-decomp	drop	mod or ROM hack
-Fuuzetsu/tenchu-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+Fuuzetsu/tenchu-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 fwugdalton/Half-Life-1-Ps2-Decomp	keep	PS2 decomp: Half-Life
 Fysh-Fyve/fysh	drop	auto: not a PS2 game decomp
 g-guthrie/mvc2-naomi-decomp	drop	arcade (NAOMI), archived; moved into mvc2-port-and-decomp
 g-guthrie/mvc2-port-and-decomp	keep	PS2 decomp: Marvel vs. Capcom 2 (PS2 decomp + port)
-GabeRealB/parasite-eve-2-decomp	drop	not a PS2 game decomp
-Gabriel-TwoBits/crash2-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+GabeRealB/parasite-eve-2-decomp	keep-ps1	checked: PS1 game decomp (description)
+Gabriel-TwoBits/crash2-decomp	keep-ps1	checked: PS1 game decomp (description)
 gabrielmoreira/agent-skills-mirror	drop	tool, toolchain or AI skill
 Gageformer/Open-Source-Pops	drop	emulator
 gajgeospatial/fltk-1.3.2	drop	auto: not a PS2 game decomp
 GalaxyNostalgia/Outbreak-decomp	keep	PS2 decomp: Biohazard / Resident Evil Outbreak
-GalaxyNostalgia/Outbreak-PC	drop	not a PS2 game decomp
+GalaxyNostalgia/Outbreak-PC	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 gamedevps2crazy/ps2devcrazy	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 gamedevps2crazys/ps2devcrazy	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 GameHackingDotOrg/artemis-ps2-archive	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
-gascarcella/ddcb-pc_port	keep	auto: PS2 decomp (splat config for a PS2 disc)
+gascarcella/ddcb-pc_port	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 gascarcella/dw2003recomp	drop	static recompilation, not a decomp
 gekoii/grandia_xtreme	keep	PS2 decomp: Grandia Xtreme
-GeneralAtrox/PhantomCrash_Xbox_NativePort	drop	port (not itself a decomp, or not PS2)
+GeneralAtrox/DecompPipeline	drop	auto: emulator, SDK or homebrew
+GeneralAtrox/PhantomCrash_Xbox_NativePort	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 gentoo/binutils-gdb	drop	auto: not a PS2 game decomp
-gerisson1996/RESIDENT-CODE-VERONICA-NX-PORT	drop	port (not itself a decomp, or not PS2)
-germanalvarez15/nfsmw-vita	drop	port (not itself a decomp, or not PS2)
+gerisson1996/RESIDENT-CODE-VERONICA-NX-PORT	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+germanalvarez15/nfsmw-vita	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 gevico/GW100	drop	auto: not a PS2 game decomp
 gff-cw/dnp3fuzz	drop	auto: not a PS2 game decomp
 ghdl/ghdl	drop	auto: not a PS2 game decomp
+gheskett/vgmstream-funkify	drop	auto: not a PS2 game decomp
 ghh1125/MCP	drop	tool, toolchain or AI skill
 ghostbsd/ghostbsd-ports	drop	auto: not a PS2 game decomp
+gibletto/cvs2-naomi-dc	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
+gibletto/mvc2-naomi-dc	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 gibletto/sfIII3-cps3-decomp	drop	not a PS2 game decomp
 GinNoOokami/ffx-rearc	keep	PS2 decomp: Final Fantasy X
-ginryuoku/gt2-reversing	review	auto: likely a PS2 decomp; check the README
+ginryuoku/gt2-reversing	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 GioPixelGH/Crash-Twinsanity-Windows	drop	port (not itself a decomp, or not PS2)
 gipson-dev/64CBFD	drop	not a PS2 game decomp
 GirianSeed/globe	keep	PS2 decomp: PS2 runtime library (Sony libs)
@@ -542,12 +556,12 @@ GirianSeed/mgs3	keep	PS2 decomp: Metal Gear Solid 3
 gitGNU/gnu_as	drop	auto: not a PS2 game decomp
 gitGNU/gnu_ld	drop	auto: not a PS2 game decomp
 github0null/binutils-mcs51	drop	auto: not a PS2 game decomp
-giveen/decomp.anything	drop	tool, toolchain or AI skill
+giveen/decomp.anything	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 gmarkall/binutils-gdb	drop	auto: not a PS2 game decomp
 gmarkall/riscv-gdb-tmp	drop	auto: not a PS2 game decomp
 gmejia11/UMK3-Vita	drop	port (not itself a decomp, or not PS2)
 gmh5225/awesome-game-security	drop	list or catalog
-gmh5225/ygofm-decomp	drop	tool, toolchain or AI skill
+gmh5225/ygofm-decomp	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 gmh5225/ygofm-decomp-	drop	static recompilation, not a decomp
 Gmon20/makethedecomp	keep	PS2 decomp: Are You Smarter Than a 5th Grader: Make the Grade
 gnoling/updateapps-definitions	drop	auto: static recompilation, not a decomp
@@ -570,14 +584,14 @@ gustavocanepa/gt4-native	drop	port (not itself a decomp, or not PS2)
 gustavocanepa/tt-decomp	keep	PS2 decomp: Tourist Trophy
 gyrovorbis/sh4zam	drop	other platform
 HAB3X/Biohazard-1-2-Decomp	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
-HAB3X/Crash-Twinsanity-Mac	drop	not a PS2 game decomp
+HAB3X/Crash-Twinsanity-Mac	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 haidangvu79/usb_host_gaisler	drop	auto: not a PS2 game decomp
 haiku/buildtools	drop	auto: not a PS2 game decomp
-HalmyLyseas/VandalHearts-decomp-SLPM-86007	drop	port (not itself a decomp, or not PS2)
-HalmyLyseas/VandalHearts-PcPort	keep	auto: PS2 decomp (splat config for a PS2 disc)
+HalmyLyseas/VandalHearts-decomp-SLPM-86007	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+HalmyLyseas/VandalHearts-PcPort	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 Hamzaxx370/Ogre-Decomp	keep	PS2 decomp: Yakuza
 HandsomeStrife/dirge-of-cerberus-pc-port	drop	port (not itself a decomp, or not PS2)
-hansbonini/psx_tomba	keep	auto: PS2 decomp (splat config for a PS2 disc)
+hansbonini/psx_tomba	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 HaozheH3/awesome-rea-games	drop	empty or near-empty (24 KB)
 HardenedBSD/ports	drop	auto: not a PS2 game decomp
 Harskov/fate-unlimited-codes-jp	keep	PS2 decomp: Fate/Unlimited Codes (JP)
@@ -586,7 +600,7 @@ Harvey-OS/binutils	drop	auto: not a PS2 game decomp
 hassanaleem/CFMSE	drop	auto: not a PS2 game decomp
 Hat-Kid/og-orange-demon	drop	not a PS2 game decomp
 HayatoG/ps2_recomp	drop	static recompilation, not a decomp
-hcbt/tbuddies-decomp	drop	not a PS2 game decomp
+hcbt/tbuddies-decomp	keep-ps1	checked: PS1 game decomp (description)
 hdeller/qemu-hppa	drop	auto: not a PS2 game decomp
 HDevices/psretrox	drop	static recompilation, not a decomp
 headshot2017/3dpinball-ps2	drop	port (not itself a decomp, or not PS2)
@@ -595,11 +609,14 @@ HenriqZimer/argocd-k8s-homelab	drop	not a PS2 game decomp
 HenryKun55/celosia	drop	static recompilation, not a decomp
 hevs-isi/SpinalLab	drop	auto: not a PS2 game decomp
 hexa0/pmw2-chaos	drop	auto: mod or ROM hack
+HighwayFrogs/frogger2-dc	drop	auto: not a PS2 game decomp
+HighwayFrogs/frogger2-vss	drop	auto: not a PS2 game decomp
 hiroshiyui/netbsd-labs	drop	auto: not a PS2 game decomp
 historicalsource/kelly-slaters-pro-surfer	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 hmofet/unodos	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 holodnak/nesemu	drop	auto: emulator, SDK or homebrew
 hopsypopsy8/OpenSource-Library	drop	auto: not a PS2 game decomp
+horsicq/xxfclib	drop	auto: not a PS2 game decomp
 hottabxp/re3	drop	not a PS2 game decomp
 houzhanwu/fltk1.4	drop	auto: not a PS2 game decomp
 howerj/bit-serial	drop	auto: not a PS2 game decomp
@@ -616,7 +633,7 @@ hyperkin-game/hyperkin-gb	drop	checked by hand: not a PS2 game decomp (port, rec
 hypersimplex/parallel	drop	auto: not a PS2 game decomp
 hyu-sslab/AIMFuzz	drop	auto: not a PS2 game decomp
 hzcqmwwk/QEMU_RISCV64	drop	auto: not a PS2 game decomp
-i12bp8/decomp.wtf	drop	tool, toolchain or AI skill
+i12bp8/decomp.wtf	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 iabdullahW/SpaceCadetPinball-Cpp-Windows	drop	auto: not a PS2 game decomp
 iaddis/SNESticle	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 iains/gcc-16-branch	drop	auto: not a PS2 game decomp
@@ -637,8 +654,8 @@ IMaxi9/NeptUno2	drop	auto: not a PS2 game decomp
 imyourhuckleberryponcho/Decomp-Toolkit	drop	tool, toolchain or AI skill
 inclavare-containers/TNG	drop	auto: tool, toolchain or AI skill
 InconspicuousCactus/SotC-XFF-Analyzer	drop	not a PS2 game decomp
-indieindie7/black-decomp	drop	function names and notes only
-indieindie7/killzone-decomp	drop	function names and notes only
+indieindie7/black-decomp	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+indieindie7/killzone-decomp	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Intelinsidecom/Simpsons-Hit-And-Run-Fixed	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 INTI-CMNB-FPGA/fpga_lib	drop	auto: not a PS2 game decomp
 INTI-CMNB/AVR_for_iCE40_IP_Core	drop	auto: not a PS2 game decomp
@@ -658,20 +675,20 @@ Jackcarzy/pyscf_cshao_pbc	drop	not a PS2 game decomp
 jacobleeharris/tmhc	keep	PS2 decomp: Twisted Metal: Harbor City
 jagger1407/Ps2ElfTool	drop	port (not itself a decomp, or not PS2)
 Jai-JAP/re-GTA	drop	mod or ROM hack
-jake-r-r-w/crash_bash_decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+jake-r-r-w/crash_bash_decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 jameelkaisar/binutils-gdb	drop	auto: not a PS2 game decomp
 jamesbraid/qemu-sgi-origami	drop	auto: emulator, SDK or homebrew
 jammyfu/reverse-engineering-atlas	drop	tool, toolchain or AI skill
 janwilmans/cpp4z80	drop	auto: not a PS2 game decomp
 jarhead888/libretro-mame2003plus	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
-JasonBreen/project-swallow	review	auto: likely a PS2 decomp; check the README
+JasonBreen/project-swallow	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 jasoncmyers/mame2003-plus-custom	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 jaysonvirissimo/psyq-wasm	drop	tool, toolchain or AI skill
 jaytheham/body-harvest-decompilation	drop	not a PS2 game decomp
 JCantu311/CykOS-x86	drop	auto: not a PS2 game decomp
 jcmvbkbc/binutils-gdb-xtensa	drop	auto: not a PS2 game decomp
 jdog252/scummvm	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
-jdperos/chrono-cross-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+jdperos/chrono-cross-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 jeandet/VHD_Lib	drop	auto: not a PS2 game decomp
 JeanxPereira/CrystalOSD	drop	not a PS2 game decomp
 JeanxPereira/CrystalOSD-Decomp-Legacy	keep	PS2 decomp: PS2 OSDSYS (system menu)
@@ -703,11 +720,11 @@ jon13doe/SEGA_ps2_disasm	drop	tool, toolchain or AI skill
 Jonhline/MoonEngine	drop	port (not itself a decomp, or not PS2)
 josepilas/LilSmokeOS	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 JoseXD2/Tenkaichi3Decomp	drop	port (not itself a decomp, or not PS2)
-Jovinull/sonicheroes	drop	other platform
+Jovinull/sonicheroes	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 jpmlima/FPGA-Single-Cycle-Datapath-and-Control	drop	auto: not a PS2 game decomp
-jpnodev/ff7-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+jpnodev/ff7-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 jrb00013/asmOS	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
-jrcalgo/halo-ps2-evolved	drop	port (not itself a decomp, or not PS2)
+jrcalgo/halo-ps2-evolved	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 JRickey/SLaDe-AGBCC	drop	not a PS2 game decomp
 jserv/rbtree	drop	auto: not a PS2 game decomp
 jsj2008/lithtech	drop	auto: not a PS2 game decomp
@@ -729,13 +746,14 @@ junxzm1990/x86-sok	drop	auto: not a PS2 game decomp
 jupyter-server/enterprise_gateway	drop	auto: not a PS2 game decomp
 jur/ps2-u-boot	drop	auto: not a PS2 game decomp
 justxor/awesome-decomp-games-ru	drop	list or catalog
-jype0/dw_decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+jype0/dw_decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 k4zmu2a/SpaceCadetPinball	drop	other platform
 k64ret/cv64	drop	not a PS2 game decomp
 Ka3baAnanas/peakguard	drop	auto: not a PS2 game decomp
-kaikecarlos/philemon	keep	auto: PS2 decomp (splat config for a PS2 disc)
+kaikecarlos/philemon	keep-ps1	checked: PS1 game decomp (description)
 kaixinbaba/awesome-rea	drop	list or catalog
 kakashisanfox-hue/Ps2decomp	drop	not a PS2 game decomp
+karamzov123/fzero-gx-decomp	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 katholt/RedDog	drop	not a PS2 game decomp
 katsuster/binutils-gdb	drop	auto: not a PS2 game decomp
 kauhat/bevy-playstation2	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
@@ -746,36 +764,36 @@ kctan0805/vdpm	drop	auto: not a PS2 game decomp
 kdrag0n/netbsd_easel	drop	auto: not a PS2 game decomp
 Ken5998/road-trip-arm64	drop	auto: emulator, SDK or homebrew
 kenanay/AykenOS	drop	auto: not a PS2 game decomp
-Ketbome/decomp-skills	drop	tool, toolchain or AI skill
+Ketbome/decomp-skills	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Ketbome/gh3-decomp	keep	PS2 decomp: Guitar Hero III
 kev-cam/smak	drop	auto: not a PS2 game decomp
 kevin-coyle/harrys-revenge	drop	auto: mod or ROM hack
 KH2FM-Mods-Num/GoA-Reverse-ROM	drop	mod or ROM hack
 KH2FM-Mods-Num/GoA-ROM-Edition	drop	mod or ROM hack
 khadas/android_toolchain_binutils	drop	auto: not a PS2 game decomp
-khajit2412/SilentVitaHill	review	auto: likely a PS2 decomp; check the README
+khajit2412/SilentVitaHill	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Khaos2022/Khaos-master	drop	auto: not a PS2 game decomp
-khasinski/crash-bandicoot-decomp	drop	not a PS2 game decomp
+khasinski/crash-bandicoot-decomp	keep-ps1	checked: PS1 game decomp (description)
 khasinski/final-fantasy-x-decomp	keep	PS2 decomp: Final Fantasy X (PAL)
-khasinski/parasite-eve-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
-khasinski/rage-racer-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
-khasinski/ridge-racer-type-4-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
-KidWizardOfTheWeb/SR2	drop	GameCube/Wii (dtk) decomp
-KieronJ/akao	review	auto: likely a PS2 decomp; check the README
+khasinski/parasite-eve-decomp	keep-ps1	checked: PS1 game decomp (description)
+khasinski/rage-racer-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
+khasinski/ridge-racer-type-4-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
+KidWizardOfTheWeb/SR2	keep	checked by hand: PS2 game decomp
+KieronJ/akao	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 KIexster/god-of-war-recomp	drop	static recompilation, not a decomp
 KilianKegel/binutils-for-Torito-C-Library	drop	auto: not a PS2 game decomp
 kimchiman52/3s-mister-arm	drop	port (not itself a decomp, or not PS2)
 kingmyth314/Summoner-Reverse-	drop	auto: not a PS2 game decomp
-kira-502/decomp-kit	drop	tool, toolchain or AI skill
+kira-502/decomp-kit	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 kira-502/dotr-decomp	keep	PS2 decomp: Yu-Gi-Oh! The Duelists of the Roses
 kira-502/dotr-pc	drop	port (not itself a decomp, or not PS2)
 kira97-fdroid/SpaceCadetPinball-upstream-snapshot	drop	auto: not a PS2 game decomp
 KiratoncitoKimo/sc52-decomp	drop	platform unclear (Visual Studio project)
-kirby-letsgo/nightmare-creatures-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+kirby-letsgo/nightmare-creatures-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 KiskarFisk/shadow-tower-abyss	keep	PS2 decomp: Shadow Tower Abyss
 KKotlicki/Uni-Excercises-JiTP2	drop	auto: not a PS2 game decomp
-kkv0n/CTR-Matching	keep	auto: PS2 decomp (splat config for a PS2 disc)
-klNuno/germs-decomp	drop	other platform
+kkv0n/CTR-Matching	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
+klNuno/germs-decomp	keep-ps1	checked: PS1 game decomp (description)
 klNuno/klNuno	drop	not a PS2 game decomp
 klNuno/lsd-decomp	drop	auto: emulator, SDK or homebrew
 klNuno/pk-decomp	keep	PS2 decomp: PK: Out of the Shadows
@@ -792,17 +810,19 @@ krimbopple/Containment-Breach-2-decompiled	drop	not a PS2 game decomp
 Krowe-moh/Unreal-Engine-Sources	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 krystalgamer/kelly-decomp	keep	PS2 decomp: Kelly Slater's Pro Surfer
 krystalgamer/krystalgamer.github.io	drop	not a PS2 game decomp
-krystalgamer/memories-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+krystalgamer/memories-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 krystalgamer/psp-fws	drop	other platform
 krystalgamer/Yu-Gi-Oh-Forbidden-Memories-Recompiled	drop	auto: static recompilation, not a decomp
 kschauwecker/gatemate_parallel_rgb	drop	auto: not a PS2 game decomp
 Kyagara/tactical-decomp	drop	auto: static recompilation, not a decomp
 kyleckroeger/moh-frontline-decomp	drop	other platform
 Kymie131/openportsgames	drop	static recompilation, not a decomp
+kzaag/project67	drop	auto: not a PS2 game decomp
 l-nic/binutils-gdb	drop	auto: not a PS2 game decomp
 lagando/MKSM	drop	static recompilation, not a decomp
 laines-it/Physic-Simulator	drop	auto: not a PS2 game decomp
 lamb2k/re4dc	drop	port (not itself a decomp, or not PS2)
+lanceman2/quickscope_old	drop	auto: not a PS2 game decomp
 LANCommander/THPS	drop	PS1 game
 larsks/ostree	drop	auto: not a PS2 game decomp
 lastweek/source-binutils	drop	auto: not a PS2 game decomp
@@ -816,12 +836,14 @@ LeCoyote/optware	drop	auto: not a PS2 game decomp
 LeeSawyer/ElmaMazeSolver	drop	auto: not a PS2 game decomp
 Leeyiiii/PathPlanningPlatform	drop	auto: not a PS2 game decomp
 leizhang9/masking_activation	drop	auto: not a PS2 game decomp
-LeLiamn/SW2EPC	drop	not a PS2 game decomp
-lemiur/alien-trilogy-decomp	drop	other platform
+LeLiamn/SW2EPC	keep	checked by hand: PS2 game decomp
+lemiur/alien-trilogy-decomp	keep-ps1	checked: PS1 game decomp (description)
 lemiur/Game-Decompilation-Skill-For-Claude	drop	tool, toolchain or AI skill
+LemonHaze420/DCMoHo	drop	auto: not a PS2 game decomp
 LemonHaze420/usm	keep	PS2 decomp: Ultimate Spider-Man
 leonardo-spy/psxrecomp-private	drop	auto: static recompilation, not a decomp
 lezzidan/spack	drop	not a PS2 game decomp
+lhsazevedo/tbg-decomp	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 lhtin/binutils-gdb	drop	auto: not a PS2 game decomp
 libertine-linux-packages/binutils	drop	auto: not a PS2 game decomp
 libretro/mame2003-libretro	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
@@ -830,7 +852,7 @@ lifewillbeokay/moh-rising-sun	drop	other platform
 lindsayad/gdb	drop	auto: not a PS2 game decomp
 Link4Electronics/Carpocalypse2	drop	port (not itself a decomp, or not PS2)
 Linkyoshi90/mhrs-pc	drop	static recompilation, not a decomp
-LinuxJessi/decomp-compat-kit	drop	tool, toolchain or AI skill
+LinuxJessi/decomp-compat-kit	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 LinuxJessi/xsg-i-decomp-detached	drop	detached fork of OpokXeno/xsg-i-decomp (kept)
 liquiddeath13/crossfire_base	drop	auto: not a PS2 game decomp
 literalynn/BurnoutDominatorReversed	drop	static recompilation, not a decomp
@@ -847,26 +869,26 @@ lnds/kaikai	drop	auto: not a PS2 game decomp
 loicreynier/awesome-modding.bak	drop	auto: list or catalog
 lombyte-project/Lombyte	keep	PS2 decomp: Ratchet & Clank (NTSC)
 lombyte-project/lombyte-project.github.io	drop	not a PS2 game decomp
-lombyte-project/toolchain-mirror	drop	tool, toolchain or AI skill
+lombyte-project/toolchain-mirror	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 loongson-community/binutils-gdb	drop	auto: not a PS2 game decomp
 loopyd/bof3-decompilation	drop	not a PS2 game decomp
 lotoohe-space/mkrtos-real	drop	auto: not a PS2 game decomp
 Loubear111/PS2FreeMCBootGuide	drop	auto: not a PS2 game decomp
 lowRISC/binutils	drop	auto: not a PS2 game decomp
 lsuhpchelp/lsuhpcspack	drop	not a PS2 game decomp
-ltzChubbz/AG-RAC-COMPILE	drop	not a PS2 game decomp
+ltzChubbz/AG-RAC-COMPILE	keep	checked by hand: PS2 game decomp
 lualiliu/libretro_opk_core_make	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 lualiliu/RG351P-mgba	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 Lucas-Tito/bt3xbx	drop	not a PS2 game decomp
 LucasPicoli/god-hand-decomp	keep	PS2 decomp: God Hand
-LuizORAS/fft-decomp	drop	port (not itself a decomp, or not PS2)
+LuizORAS/fft-decomp	keep-ps1	checked: PS1 game decomp (description)
 luke-evans-liu/ppp-cpp	drop	auto: not a PS2 game decomp
 lukechampine/melee-harness	drop	tool, toolchain or AI skill
 LuminescentSky/Speedway-Mod	drop	mod or ROM hack
 LunchFrist/recompedia	drop	auto: empty or near-empty
 luser/binutils-gdb	drop	auto: not a PS2 game decomp
 lwhsu/freebsd-ports-failsauce	drop	auto: not a PS2 game decomp
-m3cinat/nfsmw_	drop	not a PS2 game decomp
+m3cinat/nfsmw_	keep	checked by hand: PS2 game decomp
 MaChInEgUn3/ygofm-decomp	drop	static recompilation, not a decomp
 maci0/rebrew	drop	tool, toolchain or AI skill
 maci0/recompile-toolchains	drop	static recompilation, not a decomp
@@ -875,27 +897,27 @@ madnessw/thesnow	drop	checked by hand: not a PS2 game decomp (port, recompilatio
 madpai/game-decomp-compendium	drop	port (not itself a decomp, or not PS2)
 Maginnovision/Slash-RC-Car	drop	auto: not a PS2 game decomp
 makmal0962/th06-ps2	drop	port (not itself a decomp, or not PS2)
-Malckyor/MH2-Quest-Checklist	drop	auto: not a PS2 game decomp
+Malckyor/MH2-Quest-Checklist	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 malkavi/optware	drop	auto: not a PS2 game decomp
 maluramichael/awesome-reverse-engineer-anything	drop	list or catalog
 Mango77x/MHForever	drop	static recompilation, not a decomp
 MannJain1609/pintos_user_prog_sys_calls	drop	auto: not a PS2 game decomp
 ManoloEightBits/whirl-tour-ps2-decomp	keep	PS2 decomp: Whirl Tour
 manotecnologia37-a11y/PES-2014-Recomp-progress	drop	static recompilation, not a decomp
-manstie/open-rac-engine	drop	not a PS2 game decomp
+manstie/open-rac-engine	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 manumastro/Budokai3Decomp	keep	PS2 decomp: Dragon Ball Z: Budokai 3
-Manya3084/3s-decomp-ogxb	drop	other platform
+Manya3084/3s-decomp-ogxb	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 Manya3084/SF33RDSXBRecompo	drop	auto: static recompilation, not a decomp
-marcovoc/spyro2-decomp	drop	other platform
+marcovoc/spyro2-decomp	keep-ps1	checked: PS1 game decomp (description)
 MarekPikula/binutils-gdb	drop	auto: not a PS2 game decomp
 mark-a-potts/ncep-spack	drop	not a PS2 game decomp
 mark-temporary/Bunbrush	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 MarkusMaal/FlipnicDecomp	keep	PS2 decomp: Flipnic (partial)
 MarkusMaal/Ps2BiosDecompressor	drop	empty or near-empty (6 KB)
 MarkZwolinski/IPECC-Claude-Verification	drop	auto: not a PS2 game decomp
-martinbean/nitro	keep	auto: PS2 decomp (splat config for a PS2 disc)
-martinbean/smackdown2	drop	PS1 game
-martinbean/thunder	keep	auto: PS2 decomp (splat config for a PS2 disc)
+martinbean/nitro	keep-ps1	checked: PS1 game decomp (description)
+martinbean/smackdown2	keep-ps1	checked: PS1 game decomp (description)
+martinbean/thunder	keep-ps1	checked: PS1 game decomp (description)
 MartinHWolch/universal-modder	drop	tool, toolchain or AI skill
 MassimilianoPili/claude-code-config	drop	tool, toolchain or AI skill
 MasterKPG/conception_mat	drop	auto: not a PS2 game decomp
@@ -908,33 +930,36 @@ matthewperiut/night100	drop	static recompilation, not a decomp
 mattstock/bexkat1-binutils	drop	auto: not a PS2 game decomp
 MatyMeatBoy/ReKHCoM	drop	not a PS2 game decomp
 MatzeLoCal/NOLF2	drop	auto: not a PS2 game decomp
-maurizi/ff9-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+maurizi/ff9-decomp	keep-ps1	checked: PS1 game decomp (description)
 mavy/PS2_SDK	drop	auto: emulator, SDK or homebrew
 max31000/SpaceCadetPinball	drop	auto: not a PS2 game decomp
+maximqaxd/wince-dc	drop	auto: not a PS2 game decomp
 mbracali/prj-gd-engine	drop	not a PS2 game decomp
 mbriney/Homepage	drop	not a PS2 game decomp
-Mc-muffin/kain2-splatdisasm	review	auto: likely a PS2 decomp; check the README
+Mc-muffin/kain2-splatdisasm	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 MCApollo/repo	drop	auto: not a PS2 game decomp
 mcfi/MCFI	drop	auto: tool, toolchain or AI skill
 Mcsd7/OffTec-PortAI	drop	port (not itself a decomp, or not PS2)
 Mcsock/Mcsock-AI-repo	drop	not a PS2 game decomp
+MDCIrony/re4-to-android	drop	auto: not a PS2 game decomp
 mdecicco/ps2dec	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 mechaivan/gex-enter-the-gecko-rezengineered	drop	other platform
-MediEvilDecompilation/medievil-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+MedicineHatMan/EggGame	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
+MediEvilDecompilation/medievil-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 Megami-Decomps/dds-decomp	keep	PS2 decomp: Digital Devil Saga 1 & 2
 Megami-Decomps/p3fes-decomp	keep	PS2 decomp: Persona 3 FES
 Megami-Decomps/raidou-decomp	keep	PS2 decomp: Devil Summoner: Raidou Kuzunoha
 Megami-Decomps/smt3-decomp	keep	PS2 decomp: Shin Megami Tensei III: Nocturne
-MeganGrass/bio2-ds	drop	other platform
+MeganGrass/bio2-ds	keep-ps1	checked: PS1 game decomp (description)
 MeganGrass/bio2-proto	drop	not a PS2 game decomp
 Melodieshusband/MeloScript	drop	auto: emulator, SDK or homebrew
 MeltyPlayer/MeltyTool	drop	tool, toolchain or AI skill
 Melvin-Molder/bt3-rust-rewrite	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 memeboi24/Garfield-a-tail-of-two-kitties-PC-Decompilation	drop	auto: empty or near-empty
 menaman123/antonio_mena.github.io	drop	auto: not a PS2 game decomp
-menaman123/TwinsanityEvolved	drop	port (not itself a decomp, or not PS2)
+menaman123/TwinsanityEvolved	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Meos4/Sly-2-Debug-Menu	drop	auto: not a PS2 game decomp
-Meralis40/gt2-ap	review	auto: likely a PS2 decomp; check the README
+Meralis40/gt2-ap	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Metrological/stblinux-4.1	drop	auto: not a PS2 game decomp
 MFDGaming/YADE	drop	auto: not a PS2 game decomp
 mfitz21/pcsx2-rr	drop	auto: emulator, SDK or homebrew
@@ -994,7 +1019,7 @@ mpbelhorn/olcf-spack	drop	not a PS2 game decomp
 mpi-sv/mpi-sv-src	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 MPSLab-ASU/ccf	drop	auto: not a PS2 game decomp
 MPSLab-ASU/CCF-20.04	drop	auto: not a PS2 game decomp
-MrCheese5/project-zoo-decomp	drop	docs and tools only, no source yet
+MrCheese5/project-zoo-decomp	keep	checked by hand: PS2 game decomp
 MrGoodGuy2144/OpenGT4	drop	empty or near-empty (0 KB)
 MrMilenko/Theseus	drop	other platform
 MrPowerUp82/superman_returns_recomp	drop	static recompilation, not a decomp
@@ -1021,7 +1046,7 @@ Nathan-R-Og/ghs	keep	PS2 decomp: Gregory Horror Show
 nathanbowness/MSR2023_MiningProject	drop	not a PS2 game decomp
 NathanFahey23/Shadow-of-the-Colossus-Decomp	keep	PS2 decomp: Shadow of the Colossus
 nathanialf/ico	keep	PS2 decomp: ICO
-nathanialf/ico-pc	drop	port built on nathanialf/ico (kept)
+nathanialf/ico-pc	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 NauTaro/DBZ-BT4-Tag-Team-Decomp	drop	other platform
 nawaf-al-hussain/Tenkaichi3Decomp	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 NayCheno/diagcodec	drop	not a PS2 game decomp
@@ -1043,9 +1068,9 @@ New-Creta/Rex	drop	auto: not a PS2 game decomp
 nexgen999/evoX-CoreOS	drop	not a PS2 game decomp
 Nezara/ACNB-Decomp	keep	PS2 decomp: Armored Core: Nine Breaker
 Nezara/NineBreaker-PC	drop	mod or ROM hack
-nfroggy/soniccddecompilation	review	auto: decomp with a PS2 compiler config; check the README
+nfroggy/soniccddecompilation	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 nicolas-fer/AnyPS2	drop	auto: not a PS2 game decomp
-nikitastaf1996/civ2_decomp	drop	tool, toolchain or AI skill
+nikitastaf1996/civ2_decomp	keep-ps1	checked: PS1 game decomp (description)
 NikLeberg/neorv32_soc	drop	auto: not a PS2 game decomp
 Ninjacornix/reo	drop	fork of sp00nznet/reo
 Nio03/unricopie	drop	static recompilation, not a decomp
@@ -1060,6 +1085,9 @@ nolffan/lithtools	drop	auto: tool, toolchain or AI skill
 nomodev-xd/SCPSL-Decompilation	drop	mod or ROM hack
 nonoche2/the-macOS-game-workaround-repo	drop	auto: list or catalog
 noprompt/rood-boi	drop	port (not itself a decomp, or not PS2)
+NoRain211/doa2u-re	drop	auto: static recompilation, not a decomp
+NoRain211/doa3-re	drop	auto: static recompilation, not a decomp
+NoRain211/doaxvb-re	drop	auto: static recompilation, not a decomp
 notmanrivera/ruleofrose-decomp	keep	checked by hand: PS2 game decomp
 novapkgs/binutils	drop	auto: tool, toolchain or AI skill
 novapowers0/DBZ-Budokai-3-HD-Collection	drop	static recompilation, not a decomp
@@ -1081,13 +1109,13 @@ nzp-team/vril-engine	drop	port (not itself a decomp, or not PS2)
 o-o-overflow/dc2021q-pza999-public	drop	auto: not a PS2 game decomp
 obaidr1/hercules-recompiled	drop	auto: static recompilation, not a decomp
 obsidian-level-maker/Obsidian	drop	auto: not a PS2 game decomp
-odevpedro/ico-reconstruction	drop	emulator
+odevpedro/ico-reconstruction	keep	checked by hand: PS2 game decomp
 ogdanimal/HybridHeaven-Decomp	drop	tool, toolchain or AI skill
 oh-ashen-one/decompiling-games-skill	drop	tool, toolchain or AI skill
 ohdh95/Cylon	drop	auto: not a PS2 game decomp
 ohrz/fpga-mister	drop	auto: not a PS2 game decomp
 old-games/ScummVM-russian-translations-fork	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
-olink9/driver1-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+olink9/driver1-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 Olsens11/PS-to-VNC	drop	auto: emulator, SDK or homebrew
 omnibor/binutils-omnibor	drop	auto: not a PS2 game decomp
 Onaga00/ProjectStonehenge	keep	PS2 decomp: Ace Combat 04 (decomp-translated port)
@@ -1138,14 +1166,14 @@ OptiJuegos/reVC-Wii	drop	other platform
 Optware/Optware	drop	auto: not a PS2 game decomp
 Optware/Optware-ng	drop	auto: not a PS2 game decomp
 or1000b/Rayman-Revolutionized	drop	static recompilation, not a decomp
-Ordi94/bblit	drop	not a PS2 game decomp
+Ordi94/bblit	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 oreilly-japan/binary-hacks-rebooted	drop	auto: not a PS2 game decomp
 orlandodavidnina/sf64-ps2-port	drop	empty or near-empty (0 KB)
 ostreedev/ostree	drop	auto: not a PS2 game decomp
 OtherCrashOverride/mgba-libretro-go2	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 overjt/knidl	drop	not a PS2 game decomp
 Oxmose/QEMTrace	drop	auto: not a PS2 game decomp
-pablonolascoo/nfs-mw-2005-ps2-port	drop	port (not itself a decomp, or not PS2)
+pablonolascoo/nfs-mw-2005-ps2-port	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Pac-Kart/Pac-Kart	drop	not a PS2 game decomp
 PacoReinaCampo/MPSoC-DBG	drop	auto: not a PS2 game decomp
 PacoReinaCampo/MPSoC-DMA	drop	auto: not a PS2 game decomp
@@ -1174,9 +1202,11 @@ PacoReinaCampo/verilog2vhdl	drop	auto: not a PS2 game decomp
 PacoReinaCampo/vhdl2verilog	drop	auto: not a PS2 game decomp
 palves/gdb	drop	auto: not a PS2 game decomp
 parappadev/parappa2	keep	PS2 decomp: PaRappa the Rapper 2
+parkerallan/doa3-recomp	drop	auto: static recompilation, not a decomp
 patmaddox/test-subtree	drop	auto: not a PS2 game decomp
 patricklarose/awesome-game-revivals	drop	list or catalog
-pcs801/IsPurePC-matching	drop	not a PS2 game decomp
+Patt92/recvx-native	drop	checked by hand: PC port built on a decomp
+pcs801/IsPurePC-matching	keep	checked by hand: PS2 game decomp
 pearmannick-prog/sfiii3-cps3-decomp	drop	not a PS2 game decomp
 pendiego/harness	drop	tool, toolchain or AI skill
 Pernosco/binutils-gdb	drop	auto: not a PS2 game decomp
@@ -1189,7 +1219,7 @@ phil-opp/x86_64-binutils	drop	auto: not a PS2 game decomp
 PiBOH/cleanmcmod	drop	mod or ROM hack
 PikminGuts92/GHEX	drop	not a PS2 game decomp
 PLASinCNU/CrashFilter	drop	auto: not a PS2 game decomp
-platonovns/sh-3ds	review	auto: likely a PS2 decomp; check the README
+platonovns/sh-3ds	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 platypet2217-star/RAC2Decomp	keep	PS2 decomp: Ratchet & Clank: Going Commando
 playbar/readelf	drop	auto: not a PS2 game decomp
 playstation2-development/ps2dev-world	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
@@ -1201,7 +1231,7 @@ POETSII/tinsel	drop	auto: not a PS2 game decomp
 PolyArch/dsa-riscv-binutils-gdb	drop	auto: empty or near-empty
 Polyphase-Labs/com.polyphase.build.target.ps2	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 pombredanne/stblinux-3.14	drop	auto: not a PS2 game decomp
-portretrogames/yugiohps1praps2	review	auto: likely a PS2 decomp; check the README
+portretrogames/yugiohps1praps2	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 prakalya-ganesh/STL-Decomposition	drop	not a PS2 game decomp
 Pratikn03/Capstone_Projects	drop	auto: not a PS2 game decomp
 project-cabal/cabal	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
@@ -1242,7 +1272,7 @@ Rage-lab/Dragonball-Z-Infinite-World-Decomp	drop	Ghidra project file only, no so
 rageworx/fltk-custom	drop	auto: not a PS2 game decomp
 Raihwy3/Conker3DSRecomp	drop	auto: static recompilation, not a decomp
 Raikaru/Izanagi	drop	port built on Persona4-Decompilation (kept)
-Raikaru/mwccps2-debugger	drop	tool, toolchain or AI skill
+Raikaru/mwccps2-debugger	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Raikaru/Persona4-Decompilation	keep	PS2 decomp: Persona 4
 Raikaru/romwright	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 ramaaonly/nfs-most-wanted-mac	drop	empty or near-empty (0 KB)
@@ -1252,6 +1282,7 @@ Randomno/pinballcore	drop	auto: not a PS2 game decomp
 ranj063/gdb	drop	auto: not a PS2 game decomp
 Ravenslofty/biostation	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 Ravenslofty/prussia	drop	auto: emulator, SDK or homebrew
+rayanht/fzgx	drop	auto: not a PS2 game decomp
 raydelto/eelinux	drop	port (not itself a decomp, or not PS2)
 RayneDuarte/NFS-Most-Wanted--Original-JDLZ-Compressor	drop	empty or near-empty (1 KB)
 reacher-z/Awesome-REA	drop	list or catalog
@@ -1260,11 +1291,13 @@ red031000/katamaridamacy	drop	empty or near-empty (0 KB)
 Redin00/BT-TagTeam-Web	drop	mod or ROM hack
 RedTTG/gcc-reddyos	drop	auto: not a PS2 game decomp
 refractionpcsx2/pcsx2-oldcvs	drop	auto: emulator, SDK or homebrew
-ReGame-Labs/dcb_decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
-ReGame-Labs/dtbe_decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
-ReGame-Labs/dw3_decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+ReGame-Labs/dcb_decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
+ReGame-Labs/dtbe_decomp	keep-ps1	checked: PS1 game decomp (description)
+ReGame-Labs/dw3_decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 rehan-remade/universal-modder	drop	tool, toolchain or AI skill
 Renzo-MGRR/Tenkaichi3Decomp	drop	port (not itself a decomp, or not PS2)
+reshaped/sonic-adventure	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
+reshaped/sonic-adventure-2	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 residualvm/residualvm	drop	not a PS2 game decomp
 retro-meister/ddpdoj-decomp	keep	PS2 decomp: DoDonPachi DaiOuJou
 retro-vault/xyz	drop	auto: not a PS2 game decomp
@@ -1283,7 +1316,7 @@ RhanCandia/decky-sidedeck	drop	auto: not a PS2 game decomp
 RHNT-FX/THDJ-RECOMP	drop	auto: static recompilation, not a decomp
 Richard080481/csci520-assign2	drop	auto: not a PS2 game decomp
 richard1222/Manhunt-2-Native-PC	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
-rickdgray/MegaManLegendsDecomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+rickdgray/MegaManLegendsDecomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 rickgaiser/kernelloader	drop	auto: not a PS2 game decomp
 rickgaiser/ps2-rw-speed	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 rita0222/FK	drop	auto: tool, toolchain or AI skill
@@ -1299,7 +1332,7 @@ robzilla10001/SwitchPorts	drop	list or catalog
 rockenrooster/Smash64DS_Port	drop	port (not itself a decomp, or not PS2)
 rocketguedes/re3	drop	not a PS2 game decomp
 ROCm/ROCgdb	drop	auto: not a PS2 game decomp
-roengstrom/ff8-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+roengstrom/ff8-decomp	keep-ps1	checked: PS1 game decomp (description)
 RohSiHyun/PiMsimulation	drop	auto: not a PS2 game decomp
 rolandbernard/binutils	drop	auto: not a PS2 game decomp
 RolphWoggom/shr.tar	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
@@ -1311,11 +1344,12 @@ roscopeco/anos-binutils-2.42	drop	auto: not a PS2 game decomp
 RossyDoubleUnderscore/ICO-decomp	keep	PS2 decomp: ICO (PAL)
 Rozelette/ffx	keep	PS2 decomp: Final Fantasy X
 rs3lab/mage-artifact	drop	auto: not a PS2 game decomp
-RTAGlass/RTAGlass	drop	port (not itself a decomp, or not PS2)
+RTAGlass/RTAGlass	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 rudolfstepan/6502-sbc-fpga	drop	auto: emulator, SDK or homebrew
 Rust-GCC/gccrs	drop	auto: not a PS2 game decomp
 RWTH-OS/binutils	drop	auto: not a PS2 game decomp
 ryan-haver/retron-sq-cfw	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
+ryanseddon/llm-dc	drop	auto: not a PS2 game decomp
 Ryzellx/godhand-port	drop	reimplementation, ships .exe files
 saaadhu/dcpu16-as	drop	auto: not a PS2 game decomp
 saagarjha/binutils-gdb	drop	auto: not a PS2 game decomp
@@ -1341,14 +1375,14 @@ seank/FreeScale-s12x-binutils	drop	auto: not a PS2 game decomp
 seanrb93/ts-rust	drop	rewrite in Rust, not a C decomp
 SeaXen/agentskills	drop	tool, toolchain or AI skill
 sefcom/ghqemu5	drop	auto: not a PS2 game decomp
-seilc/hidwarfs	drop	auto: not a PS2 game decomp
+seilc/hidwarfs	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 SenjuWoo/Ultimate-AI-Starter-Bundle	drop	tool, toolchain or AI skill
 sepalani/uloader-sp	drop	auto: mod or ROM hack
-ser-pounce/rood-reverse	drop	not a PS2 game decomp
+ser-pounce/rood-reverse	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Sergeanur/GXT-compiler	drop	tool, toolchain or AI skill
 sergev/bk0012	drop	auto: not a PS2 game decomp
 SergioAle210/NLP-SemanticLit	drop	not a PS2 game decomp
-sergiomanzur/Ashfords-Halberd	drop	port (not itself a decomp, or not PS2)
+sergiomanzur/Ashfords-Halberd	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Sezzary/SilentEngine	drop	port (not itself a decomp, or not PS2)
 sh1ftmaker/kh2	keep	PS2 decomp: Kingdom Hearts II Final Mix
 shaderw1tch/airi-graphics-programming	drop	auto: not a PS2 game decomp
@@ -1357,18 +1391,18 @@ shananas/LionSoraCompanions	drop	not a PS2 game decomp
 shananas/LionSoraSephiroth	drop	not a PS2 game decomp
 shananas/QuickChest	drop	not a PS2 game decomp
 shanto462/cadillacs-and-dinosaurs-rust-remake	drop	port (not itself a decomp, or not PS2)
-shao113/vh	keep	auto: PS2 decomp (splat config for a PS2 disc)
+shao113/vh	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 sharedata21/HTFuzz	drop	auto: not a PS2 game decomp
-ShawnDarr96/Kaido-Decomp-Racer	drop	not a PS2 game decomp
+ShawnDarr96/Kaido-Decomp-Racer	keep	checked by hand: PS2 game decomp
 ShayVD/kh1-decomp	keep	PS2 decomp: Kingdom Hearts
 ShayVD/spyro-vita	drop	not a PS2 game decomp
-shdecompilations/silent-hill-decomp	drop	not a PS2 game decomp
+shdecompilations/silent-hill-decomp	keep-ps1	checked: PS1 game decomp (description)
 ShingekiNoRex/SCPSL-Decompiled	drop	empty or near-empty (3 KB)
 shipa-2/Xerenge	drop	static recompilation, not a decomp
 ShizCalev/recvx-decomp-ps2_sdk	drop	not a decomp: copy of Sony PS2 SDK files (usr/), proprietary
-shohamc1/nascar98	keep	auto: PS2 decomp (splat config for a PS2 disc)
+shohamc1/nascar98	keep-ps1	checked: PS1 game decomp (description)
 shreyabhaumik/CSCI520-MotionCaptureInterpolation	drop	auto: not a PS2 game decomp
-ShulkMaster/mk-deception	drop	other platform
+ShulkMaster/mk-deception	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 Shupian0510/Ludonimbus	drop	static recompilation, not a decomp
 siddharthakumar-98/Burnout3	keep	PS2 decomp: Burnout 3: Takedown
 siddharthakumar-98/MC3DER	keep	PS2 decomp: Midnight Club 3: DUB Edition Remix
@@ -1378,40 +1412,41 @@ sigmaco/rwsdk-v3.5-ps2	drop	auto: emulator, SDK or homebrew
 silentsudin/RoadTripAdventure-recomp	drop	static recompilation, not a decomp
 Silentwarior112/gt3-decomp	keep	PS2 decomp: Gran Turismo 3
 Silentwarior112/GT3-PC-ENHANCED	drop	port built on gt3-decomp (kept)
+simontime/VGMPlayerNX	drop	auto: not a PS2 game decomp
 Sisyph/embRando	drop	auto: not a PS2 game decomp
 sjudson/soid	drop	auto: not a PS2 game decomp
 skristiansson/or1k-src	drop	auto: not a PS2 game decomp
 skunkwerks/ports	drop	auto: not a PS2 game decomp
 skuza-oss/downhill-revived	keep	PS2 decomp: Downhill Domination (decomp + port)
 slfx77/neversoft-multitool	drop	auto: not a PS2 game decomp
-SlickAmogus/silent-hill-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
-Sliu772/Tenkaichi3DecompIOS	drop	port (not itself a decomp, or not PS2)
+SlickAmogus/silent-hill-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
+Sliu772/Tenkaichi3DecompIOS	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 slviewer-3p/3p-fltk	drop	auto: not a PS2 game decomp
 SlyC00per/sly1-nx	drop	port (not itself a decomp, or not PS2)
 SlyCooperReloadCoded/esgc_ps2_hostfs_db	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 Smartkin/twinsanity-reversed	keep	PS2 decomp: Crash Twinsanity
 snaku/Persona3-FES-Decompilation	keep	PS2 decomp: Persona 3 FES
-sneid1/ratchet3-pc-remaster	drop	port (not itself a decomp, or not PS2)
+sneid1/ratchet3-pc-remaster	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 sobecapaklebs-dev/project-titan-magenta-edition	drop	auto: emulator, SDK or homebrew
 socom-cc/reCOM	keep	checked by hand: PS2 game decomp
-sol-vin/cradare2	drop	auto: not a PS2 game decomp
+sol-vin/cradare2	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 solarfren69420/GameDecompLibrary	drop	not a PS2 game decomp
-soldieg/ReBlack-PS2	drop	not a PS2 game decomp
-someone2639/azumanga	keep	auto: PS2 decomp (splat config for a PS2 disc)
-SomeoneIsWorking/ctr-decomp	drop	tool, toolchain or AI skill
-SomeoneIsWorking/psx-toy-story-2	drop	port (not itself a decomp, or not PS2)
-SomeoneIsWorking/psx-vagrant-story	drop	port (not itself a decomp, or not PS2)
-SomeoneIsWorking/tomba1-decomp	drop	tool, toolchain or AI skill
-SomeoneIsWorking/tomba2-decomp	drop	tool, toolchain or AI skill
-SomeoneIsWorking/toystory2-decomp	drop	tool, toolchain or AI skill
+soldieg/ReBlack-PS2	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+someone2639/azumanga	keep-ps1	checked: PS1 game decomp (description)
+SomeoneIsWorking/ctr-decomp	keep-ps1	checked: PS1 game decomp (description)
+SomeoneIsWorking/psx-toy-story-2	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+SomeoneIsWorking/psx-vagrant-story	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+SomeoneIsWorking/tomba1-decomp	keep-ps1	checked: PS1 game decomp (description)
+SomeoneIsWorking/tomba2-decomp	keep-ps1	checked: PS1 game decomp (description)
+SomeoneIsWorking/toystory2-decomp	keep-ps1	checked: PS1 game decomp (description)
 somhi/gowin_stuff	drop	auto: not a PS2 game decomp
 somhi/xilinx_stuff	drop	auto: not a PS2 game decomp
 song2J/SMDK-QEMU	drop	auto: not a PS2 game decomp
 SonZon2896/Project	drop	auto: not a PS2 game decomp
 sormondocom/forever-text	drop	auto: not a PS2 game decomp
-Soutzzx/Downhill-Port	drop	port (not itself a decomp, or not PS2)
-sozud/mmx4	keep	auto: PS2 decomp (splat config for a PS2 disc)
-sozud/mwcc-decomp	drop	compiler decomp (toolchain), not a game/SDK
+Soutzzx/Downhill-Port	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+sozud/mmx4	keep-ps1	checked: PS1 game decomp (description)
+sozud/mwcc-decomp	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 sp00nznet/reo	drop	static recompilation, not a decomp
 spacemanspiff/uLoader	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 spack/spack-packages	drop	not a PS2 game decomp
@@ -1426,23 +1461,25 @@ ssxdecomp/ssx	keep	PS2 decomp: SSX
 ssxdecomp/ssx3	keep	PS2 decomp: SSX 3
 ssxdecomp/ssxtricky	keep	PS2 decomp: SSX Tricky
 SSXModding/ml2	drop	auto: not a PS2 game decomp
-SSXModding/ps2-ee-toolchain	drop	tool, toolchain or AI skill
+SSXModding/ps2-ee-toolchain	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 SSXModding/ssxog	keep	PS2 decomp: SSX (functional decomp)
-SSZero88/apes-escaped	keep	auto: PS2 decomp (splat config for a PS2 disc)
+SSZero88/apes-escaped	keep-ps1	checked: PS1 game decomp (description)
 st0rm94/mafia-ps2-decompiled	keep	PS2 decomp: Mafia (raw Ghidra C dump)
 st4rwhx/Resident-Evil-4-Native-Port	drop	port (not itself a decomp, or not PS2)
 stephen-cli/rac-editions	drop	not a PS2 game decomp
 StephenCao422/mpsafe	drop	auto: not a PS2 game decomp
+stevefan1999-personal/MGS2-Source	drop	auto: not a PS2 game decomp
 STMicroelectronics/gnu-tools-for-stm32	drop	auto: tool, toolchain or AI skill
-StreamResearch/CrownDepths-ForsakenIsle-SlateOne-02-Decomp	drop	PS1 game (SLUS-00158)
-StreamResearch/MeadowValley-BackToEarth-SlateOne-04-Decomp	drop	PS1 game
+StreamResearch/CrownDepths-ForsakenIsle-SlateOne-02-Decomp	keep-ps1	checked: PS1 game decomp (description)
+StreamResearch/MeadowValley-BackToEarth-SlateOne-04-Decomp	keep-ps1	checked: PS1 game decomp (description)
 strijar/flowdsp-wip	drop	auto: not a PS2 game decomp
 strongcourage/uafbench	drop	auto: not a PS2 game decomp
 strongyloides-stercoralis/DBT4-decompiler	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 Subarasheese/pes6decomp	keep	PS2 decomp: Pro Evolution Soccer 6 (PAL)
+Subarasheese/powerstone-decomp	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 SubhanHabib/OpenRAC-iOS	drop	not a PS2 game decomp
 SubmitGame/awesome-decomp-games	drop	static recompilation, not a decomp
-Sumaiter/PS2DECOMP	drop	not a PS2 game decomp
+Sumaiter/PS2DECOMP	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 SuperChange001/HWLib	drop	auto: not a PS2 game decomp
 SvenGDK/PSX-XMB-Manager	drop	other platform
 swigger/gdb-ios	drop	auto: not a PS2 game decomp
@@ -1457,7 +1494,7 @@ tactcomplabs/xbgas-tools	drop	auto: tool, toolchain or AI skill
 TaehyunKimLL/scummvm-i18n	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 Taeung/binutils-gdb	drop	auto: not a PS2 game decomp
 tahafkh/tahafkh.github.io	drop	not a PS2 game decomp
-tahasoomra9/OpenFD	drop	not a PS2 game decomp
+tahasoomra9/OpenFD	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 takagisangmie/binutils_for_android	drop	auto: not a PS2 game decomp
 tamaroning/wasm-gcc	drop	auto: not a PS2 game decomp
 tanakornsss/HitNRunSRC	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
@@ -1481,15 +1518,15 @@ tenstorrent/sfpi	drop	auto: not a PS2 game decomp
 terryg/fulltick	drop	auto: not a PS2 game decomp
 tge-was-taken/psp-gcc-4.0.4a	drop	tool, toolchain or AI skill
 tgeorgiadis/quiver-community-app-catalog	drop	list or catalog
-tgg12321/ReBushido	drop	other platform
+tgg12321/ReBushido	keep-ps1	checked: PS1 game decomp (description)
 tgsm/pbg	drop	not a PS2 game decomp
 th-otto/binutils	drop	auto: not a PS2 game decomp
 th-otto/rpmint	drop	auto: not a PS2 game decomp
 TharakaUJ/PintOS--Operating-Systems	drop	auto: not a PS2 game decomp
 ThareeqZiadRamadhan/PBO---Virtual-Pet-Managemant-	drop	auto: not a PS2 game decomp
-the-recreationist/re1-decomp	drop	other platform
-thearchivalone/YabaDaba-Bowling-Decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
-thebabyhippo303/kintoun	drop	tool, toolchain or AI skill
+the-recreationist/re1-decomp	keep-ps1	checked: PS1 game decomp (description)
+thearchivalone/YabaDaba-Bowling-Decomp	keep-ps1	checked: PS1 game decomp (description)
+thebabyhippo303/kintoun	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 thebabyhippo303/nimbus-recompilation-project	drop	static recompilation, not a decomp
 thebardockgames/Precursor	drop	port (not itself a decomp, or not PS2)
 TheBozos/Amplitude_Recomp	drop	static recompilation, not a decomp
@@ -1499,27 +1536,27 @@ TheBozos/Shinobido_WOTN_Recomp	drop	static recompilation, not a decomp
 TheBozos/Steambot_Chronicles_Recomp	drop	static recompilation, not a decomp
 TheBozos/VP2S_Recomp	drop	static recompilation, not a decomp
 theclub654/ProjectCane	drop	port built on sly1 decomp (kept)
-TheGh0stShip/BattleTanx-Global-Assault-PS1	keep	auto: PS2 decomp (splat config for a PS2 disc)
+TheGh0stShip/BattleTanx-Global-Assault-PS1	keep-ps1	checked: PS1 game decomp (description)
 TheGh0stShip/N64-Decomp-Kit	drop	tool, toolchain or AI skill
 thelamer/retrostash	drop	auto: emulator, SDK or homebrew
-theMagicalKarp/open-spyro	keep	auto: PS2 decomp (splat config for a PS2 disc)
+theMagicalKarp/open-spyro	keep-ps1	checked: PS1 game decomp (description)
 ThemeParkWorldDecomp/tpw-mods	drop	mod or ROM hack
-TheMobyCollective/spyro-2	keep	auto: PS2 decomp (splat config for a PS2 disc)
-TheMobyCollective/spyro-3	keep	auto: PS2 decomp (splat config for a PS2 disc)
+TheMobyCollective/spyro-2	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
+TheMobyCollective/spyro-3	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 TheMoonPeople/Chronicle	keep	PS2 decomp: Dark Cloud
 TheMoonPeople/ChronicleTwo	keep	PS2 decomp: Dark Chronicle / Dark Cloud 2
-TheMoonPeople/Kazarov	drop	shared build system (tool)
+TheMoonPeople/Kazarov	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 themoretheless/space-scanner	drop	auto: not a PS2 game decomp
 TheochemUI/gpr_sella_repro	drop	not a PS2 game decomp
 TheOnlyZac/sly1	keep	PS2 decomp: Sly Cooper and the Thievius Raccoonus
-ThePerfectVale/Resident-Evil-Directors-Cut-Dualshock-Decompilation	keep	auto: PS2 decomp (splat config for a PS2 disc)
+ThePerfectVale/Resident-Evil-Directors-Cut-Dualshock-Decompilation	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
 TheRealestNwah/sotc-decomp	keep	PS2 decomp: Shadow of the Colossus
 TheSaltyLiquorice/MasterThesisNoelV	drop	auto: not a PS2 game decomp
 thesmokesession-bit/frequency-remaster	drop	mod or ROM hack
 TheSoraHD/DrivePlando	drop	tool, toolchain or AI skill
 theswordemperorleonhardtz-star/DBZT4-PC	drop	auto: not a PS2 game decomp
 theunknownyt-real/Cuphead-Decomp	drop	not a PS2 game decomp
-thingstuffs/azure-dreams-decomp	drop	not a PS2 game decomp
+thingstuffs/azure-dreams-decomp	keep-ps1	checked: PS1 game decomp (description)
 ThorbenMoos/Cloneless1	drop	auto: not a PS2 game decomp
 ThroatyMumbo/Dreamcart	drop	auto: not a PS2 game decomp
 tiamson02/PainEngine-Source	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
@@ -1535,7 +1572,7 @@ tmcleroy/sf3comp	drop	auto: static recompilation, not a decomp
 tmeissner/gatemate_experiments	drop	auto: not a PS2 game decomp
 Tokatta007/OpenTM2	drop	port (not itself a decomp, or not PS2)
 Tomba247/psxrecomp-ios	drop	auto: static recompilation, not a decomp
-tonykastaneda/dmc3psp	drop	port (not itself a decomp, or not PS2)
+tonykastaneda/dmc3psp	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Tororoi/Chronicle-Expanded	drop	not a PS2 game decomp
 totalspectrum/binutils-propeller	drop	auto: not a PS2 game decomp
 TribeWarez/ssx3	keep	checked by hand: PS2 game decomp
@@ -1547,13 +1584,13 @@ tsaveski/ps2dev-dreamgl	drop	checked by hand: not a PS2 game decomp (port, recom
 tutsdev2507/mm-ps2	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 u0rhs/burnout3-native	drop	not a PS2 game decomp
 u0rhs/burnout3-retail-decomp	keep	PS2 decomp: Burnout 3: Takedown
-u0rhs/burnout3-symbols	drop	symbols and docs only
+u0rhs/burnout3-symbols	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 UBERTC/binutils	drop	auto: not a PS2 game decomp
 uclcrypto/small-pSquare	drop	auto: not a PS2 game decomp
 uhub/awesome-c	drop	auto: list or catalog
 uhub/awesome-cpp	drop	auto: list or catalog
 UnaiFernandez/Ranger-Decision-Tree-Accelerator	drop	auto: not a PS2 game decomp
-unclejahjah/sf3-vita	drop	port (not itself a decomp, or not PS2)
+unclejahjah/sf3-vita	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 UnsignedChad/ghdl-wasm	drop	auto: not a PS2 game decomp
 uppercut-labs/game-kit	drop	auto: not a PS2 game decomp
 USED255/artonelico2-decomp	keep	PS2 decomp: Ar tonelico II
@@ -1570,7 +1607,7 @@ VELD-Dev/Pyrocitor	keep	PS2 decomp: Ratchet & Clank quadrilogy
 VelocityRa/awesome-game-file-format-reversing	drop	list or catalog
 Veradictus/Thief3-Decomp	drop	mod or ROM hack
 verdite-project/eternal-ring-decomp	keep	PS2 decomp: Eternal Ring
-verdite-project/shadow-tower-decomp	drop	not a PS2 game decomp
+verdite-project/shadow-tower-decomp	keep-ps1	checked: PS1 game decomp (description)
 verdite-project/sta-decomp	keep	checked by hand: PS2 game decomp
 vetusmagnus/project-solana	drop	not a PS2 game decomp
 vetusmagnus/rac3-uya-decomp	keep	PS2 decomp: Ratchet & Clank: Up Your Arsenal
@@ -1582,12 +1619,13 @@ Vincenzo-Petrolo/xarcane_xcarus_binutils_gdb	drop	auto: not a PS2 game decomp
 ViolentlyVia/recvx-pc	drop	port (not itself a decomp, or not PS2)
 Virtual-AK/fes-pc-recomp	drop	auto: static recompilation, not a decomp
 vmallet/ida-plugins	drop	auto: tool, toolchain or AI skill
-Voicedrew11/holyland	drop	port (not itself a decomp, or not PS2)
+Voicedrew11/holyland	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Voicedrew11/kfiv-decomp	keep	PS2 decomp: King's Field: The Ancient City
-Voicedrew11/kings-field-2-decomp	drop	not a PS2 game decomp
-Voicedrew11/kings-field-3-decomp	drop	not a PS2 game decomp
+Voicedrew11/kings-field-2-decomp	keep-ps1	checked: PS1 game decomp (description)
+Voicedrew11/kings-field-3-decomp	keep-ps1	checked: PS1 game decomp (description)
 VortexHyperBeast/Area-51-Clean-Game	drop	auto: not a PS2 game decomp
 vs-sr-dev/pc-rpgmaker3	drop	tool, toolchain or AI skill
+Vtgamer998/DragonRage360	drop	auto: not a PS2 game decomp
 VX1D/Mulberry	keep	PS2 decomp: Kuon
 vyanhursky/DefJamFFNY-recomp	drop	static recompilation, not a decomp
 WadeWinningWilson/dmc3-decomp	keep	PS2 decomp: Devil May Cry 3
@@ -1596,8 +1634,8 @@ wagrenier/RosePan	drop	port (not itself a decomp, or not PS2)
 wagrenier/YamiPan	drop	port (not itself a decomp, or not PS2)
 Wallz/UnrealEngineSRC	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 wangxiaoxiang5599/recompiled-games-list	drop	static recompilation, not a decomp
-wardboumans/dd2-psx-decomp	drop	other platform
-waterrr1389/valkyrie-profile-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+wardboumans/dd2-psx-decomp	keep-ps1	checked: PS1 game decomp (description)
+waterrr1389/valkyrie-profile-decomp	keep-ps1	checked: PS1 game decomp (description)
 wcventure/UAF-Fuzzer-TestSuite	drop	auto: not a PS2 game decomp
 WeAreTommyBruh/Legaia2-Decomp	keep	PS2 decomp: Legaia 2: Duel Saga
 WeaveITMeta/Voltec-Operating-System	drop	auto: not a PS2 game decomp
@@ -1615,31 +1653,33 @@ wnsah814/HyZNS-public	drop	auto: not a PS2 game decomp
 WojciechMigda/binutils	drop	auto: not a PS2 game decomp
 WOOSEOK99/mame-2003-plus-kaze	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 wshyao/fltk	drop	auto: not a PS2 game decomp
-Wyrelade/Armored-Core-Decomp	drop	other platform
-Wyrelade/Digimon-World-2-Decomp	drop	other platform
-Wyrelade/DW2-PC	drop	port (not itself a decomp, or not PS2)
+Wyrelade/Armored-Core-Decomp	keep-ps1	checked: PS1 game decomp (description)
+Wyrelade/Digimon-World-2-Decomp	keep-ps1	checked: PS1 game decomp (description)
+Wyrelade/DW2-PC	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 wyvernSemi/pcievhost	drop	auto: not a PS2 game decomp
 x87/gta-extended	drop	not a PS2 game decomp
 xaskasdf/biw_engine	drop	mod or ROM hack
-xcasadio/dbz-legends-decomp	drop	PS1 game
-xCENTx/reCOM	drop	auto: not a PS2 game decomp
-Xeeynamo/sotn-decomp	drop	other platform
+xbmc/audiodecoder.vgmstream	drop	auto: not a PS2 game decomp
+xcasadio/dbz-legends-decomp	keep-ps1	checked: PS1 game decomp (description)
+xCENTx/reCOM	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
+Xeeynamo/sotn-decomp	keep-ps1	checked: PS1 game decomp (description)
 xenosagaport/xenosaga-ep1-port	drop	port (not itself a decomp, or not PS2)
-xenosagaport/xenosaga-trilogy-port	drop	port (not itself a decomp, or not PS2)
+xenosagaport/xenosaga-trilogy-port	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 Xiaoyin-L/QuardAMP	drop	auto: not a PS2 game decomp
 Xive080/project-blade-decomp	keep	PS2 decomp: AirBlade (PAL)
 Xive080/project-stake-decomp	keep	PS2 decomp: Vampire Night (PAL)
 xmoezzz/rfvp	drop	not a PS2 game decomp
+xntrz/tmnt2	drop	auto: not a PS2 game decomp
 xsyetopz/skills	drop	tool, toolchain or AI skill
-Y0oshi/lain-psx-decompiled	keep	auto: PS2 decomp (splat config for a PS2 disc)
+Y0oshi/lain-psx-decompiled	keep-ps1	checked: PS1 game decomp (description)
 YacaloX-Studios/cnk-decomp	keep	PS2 decomp: Crash Nitro Kart
 Yakuru-43/dq8-decomp	keep	PS2 decomp: Dragon Quest VIII (PAL)
 yamahuser/mhfz-decomp	drop	tool, toolchain or AI skill
-yan00png/Fire-Emblem-8-DX	drop	not a PS2 game decomp
+yan00png/Fire-Emblem-8-DX	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 yan00png/Metroid-zero-mission-DX	drop	port (not itself a decomp, or not PS2)
 yanm1103/War_of_the_Monsters_recomp	drop	static recompilation, not a decomp
-Yash-Singh1/wipeout-xl-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
-yash0530/nfsmw-ps2-remaster	drop	auto: emulator, SDK or homebrew
+Yash-Singh1/wipeout-xl-decomp	drop	checked by hand: PS1 decomp (same disc codes; splat platform psx)
+yash0530/nfsmw-ps2-remaster	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 yath/optware	drop	auto: not a PS2 game decomp
 YEperik/1945-Decomp	keep	PS2 decomp: 1945 I & II: The Arcade Games
 YEperik/ff7-doc-decomp	keep	PS2 decomp: Dirge of Cerberus: FFVII International
@@ -1652,6 +1692,7 @@ Yiruma96/Binuitls-Orig	drop	auto: not a PS2 game decomp
 Yiruma96/MLARandom-repo	drop	auto: not a PS2 game decomp
 YodaMMM/NightfirePort	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 yol/ethernet_mac	drop	auto: not a PS2 game decomp
+Yotona/twewy	keep-cri	checked by hand: other-console decomp with CRI ADX/Sofdec C
 YousefAshraf4/ps2xdecompile	drop	static recompilation, not a decomp
 yukamurata27/CSCI520-MocapInterpolation	drop	auto: not a PS2 game decomp
 YukunEthanZhou/PhysicalSimulationProjects	drop	auto: not a PS2 game decomp
@@ -1659,12 +1700,13 @@ YYOzcan/Tobiichi-Port	drop	static recompilation, not a decomp
 yzgyyang/freebsd-ports	drop	auto: not a PS2 game decomp
 z3xox/BT3-Decompiled	keep	PS2 decomp: Dragon Ball Z: Budokai Tenkaichi 3
 z3xox/Tenkaichi3Decomp	keep	PS2 decomp: Dragon Ball Z: Budokai Tenkaichi 3 (decomp-based port)
-Zackmon/lunar2-psx-decomp	keep	auto: PS2 decomp (splat config for a PS2 disc)
+Zackmon/lunar2-psx-decomp	keep-ps1	checked: PS1 game decomp (description)
+Zagrios/voile-lkd	drop	auto: not a PS2 game decomp
 zaid-ismail031/WarOfTheMonsters_Decomp	keep	PS2 decomp: War of the Monsters (partial)
 ZakyPew/ReCompLauncher	drop	static recompilation, not a decomp
 ZapolyarnyDev/gsKit3d	drop	checked by hand: not a PS2 game decomp (port, recompilation, homebrew, tool, other platform or unrelated)
 zeha/xc32	drop	auto: not a PS2 game decomp
-ZenkaiPower/ZenkaiPower-Project	drop	not a PS2 game decomp
+ZenkaiPower/ZenkaiPower-Project	drop	checked by hand: PS1 or other platform, port, tool, notes only or duplicate
 zguoch/conti2d	drop	auto: not a PS2 game decomp
 ZhengYuTiiing/csd-sync	drop	auto: not a PS2 game decomp
 Ziemas/ee-kernel	keep	PS2 decomp: PS2 EE kernel
