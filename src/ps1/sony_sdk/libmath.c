@@ -397,6 +397,24 @@ double __muldf3(double x, double y)
     return result.value;
 }
 
+// cc: MASPSX
+u64 __negdf2(u64 value) {
+    u64 result=value;
+    /* ASM_BARRIER: Retain the working words separately from the return pair. */
+    register u64 bits __asm__("$6");
+    union { u64 bits; Wide64 words; } work;
+    bits=result;
+    /* ASM_BARRIER: Keep the working pair before testing either word. */
+    __asm__("" : "+r"(bits));
+    work.bits=bits;
+    if(work.words.hi || work.words.lo) {
+        work.words.hi=work.words.hi ^ 0x80000000U;
+        bits=work.bits;
+        result=bits;
+    }
+    return result;
+}
+
 // cc: maspsx
 MathU64 *_add_mant_d(MathU64 *result, MathU64 left, MathU64 right)
 {
@@ -420,25 +438,14 @@ MathU64 *_add_mant_d(MathU64 *result, MathU64 left, MathU64 right)
         return result;
 }
 
-// cc: maspsx
-int _comp_mant(MathU64 left, MathU64 right)
+// cc: GCC 2.7.
+int _comp_mant(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4)
 {
-    if (left.hi <= right.hi) {
-    if (left.hi < right.hi) return -1;
-    if (left.lo > right.lo) return 1;
-    {
-        register int less asm("$3") = left.lo < right.lo;
-        if (less) return -1;
-    }
-    asm("");
+    if (a4 < a2) return 1;
+    if (a2 < a4) return -1;
+    if (a3 < a1) return 1;
+    if (a1 < a3) return -1;
     return 0;
-    }
-greater:
-    {
-        register int result asm("$2") = 1;
-        asm("" : : "r"(result));
-        return result;
-    }
 }
 
 // cc: maspsx
@@ -548,47 +555,33 @@ MathU64 *_mainasu(MathU64 *out, MathU64 value)
     return out;
 }
 
-// cc: maspsx
-MathU64 *_mul_mant_d(MathU64 *out, unsigned int left, unsigned int right) {
-    volatile MathU64 result;
-    MathU64 part;
-    register unsigned int low asm("$18") = left & 0xFFFF;
-    register unsigned int firstProduct;
-    register unsigned int product asm("$2");
-    register MathU64 *resultPtr;
+// cc: GCC 2.7.
+int *_mul_mant_d(int *out, unsigned int x, unsigned int y)
+{
+    mant_pair sh;
+    mant_pair add;
+    unsigned int xlo, ylo, p;
 
-    asm("" : "=r"(low), "=r"(right) : "0"(low), "1"(right));
-    product = right & 0xFFFF;
-    firstProduct = low * product;
-    left >>= 16;
-    product = left * product;
-    resultPtr = (MathU64 *)&result;
-    asm("" : "=r"(resultPtr) : "0"(resultPtr));
-    result.hi = 0;
-    result.lo = firstProduct;
-    part.hi = product >> 16;
-    part.lo = product << 16;
-    right >>= 16;
-    _add_mant_d(resultPtr, result, part);
-
-    product = low * right;
-    part.hi = product >> 16;
-    part.lo = product << 16;
-    _add_mant_d(&result, result, part);
-    {
-        unsigned int last = left * right;
-        register unsigned int hi = result.hi;
-        hi += last;
-        result.hi = hi;
+    xlo = x & 0xFFFF;
+    ylo = y & 0xFFFF;
+    sh.hi = 0;
+    sh.lo = xlo * ylo;
+    x >>= 16;
+    p = x * ylo;
+    add.hi = p >> 16;
+    add.lo = p << 16;
+    _add_mant_pair(&sh.lo, sh.lo, sh.hi, add);
+    y >>= 16;
+    p = xlo * y;
+    add.hi = p >> 16;
+    add.lo = p << 16;
+    _add_mant_pair(&sh.lo, sh.lo, sh.hi, add);
+    sh.hi += x * y;
+    if (sh.hi != 0) {
+        *(mant_pair *)out = sh;
+        return out;
+    } else {
+        *(mant_pair *)out = sh;
+        return out;
     }
-    {
-        register unsigned int lo;
-        register unsigned int hi;
-        lo = result.lo;
-        hi = result.hi;
-        out->lo = lo;
-        out->hi = hi;
-    }
-    asm volatile("" : : "m"(*out));
-    return out;
 }

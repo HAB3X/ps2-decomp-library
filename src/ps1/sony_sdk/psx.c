@@ -1,39 +1,10 @@
 /* psx: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 u_long* BreakDraw(void)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
-}
-
-// cc: ASPSX
-int CdDiskReady(int mode)
-{
-	//PSYX_UNIMPLEMENTED();
-	return CdlComplete;
-}
-
-// cc: ASPSX
-int CdReadFile(char* file, u_long* addr, int nbyte)
-{
-	CdlFILE fp;
-
-	if (CdSearchFile(&fp, file) != NULL)
-	{
-		int nSectors;
-		nSectors = (fp.size / (SECTOR_SIZE * 4)) + 1;
-		
-		CdControlB(CdlSetloc, (u_char*)&fp.pos, NULL);
-		CdRead(nSectors, (u_long*)addr, 0);
-
-		if (nbyte == 0)
-			nbyte = fp.size;
-
-		return nbyte;
-	}
-
-	return -1;
 }
 
 // cc: ASPSX
@@ -44,19 +15,7 @@ static int ClearTouchesDisplay(const RECT16* rect)
 		rect->y < d->y + d->h && d->y < rect->y + rect->h;
 }
 
-// cc: ASPSX
-void ColorCol(VECTOR* v0, CVECTOR* v1, CVECTOR* v2)
-{
-	gte_ColorCol(v0, v1, v2);
-}
-
-// cc: ASPSX
-void ColorDpq(VECTOR* v0, CVECTOR* v1, int p, CVECTOR* v2)
-{
-	gte_ColorDpq(v0, v1, p, v2);
-}
-
-// cc: ASPSX
+// cc: gcc-2.7.2
 MATRIX* CompMatrixLV(MATRIX* m0, MATRIX* m1, MATRIX* m2)
 {
 	// UNTESTED
@@ -135,39 +94,33 @@ MATRIX* CompMatrixLV(MATRIX* m0, MATRIX* m1, MATRIX* m2)
 	return m2;
 }
 
-// cc: ASPSX
-void DpqColor(CVECTOR* v0, int p, CVECTOR* v1)
-{
-	gte_DpqColor(v0, &p, v1);
-}
-
-// cc: ASPSX
+// cc: gcc-2.7.2
 void Exception()
 {
 	PSYX_UNIMPLEMENTED();
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int Exec(struct EXEC * unk00, int unk01, char** unk02)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 void GetConf(unsigned int* unk00, unsigned int* unk01, unsigned int* unk02)
 {
 	PSYX_UNIMPLEMENTED();
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 unsigned long GetCr()
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int GetCurrentDirName(char* dest, char* src)
 {
 	char* str;
@@ -190,89 +143,77 @@ int GetCurrentDirName(char* dest, char* src)
 	return str - dest;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 unsigned long GetSp()
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 unsigned long GetSr()
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 unsigned long GetSysSp()
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 u_long* KanjiFntFlush(int id)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int KanjiFntOpen(int x, int y, int w, int h, int dx, int dy, int cx, int cy, int isbg, int n)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int Krom2RawAdd(unsigned int unk00)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int Krom2RawAdd2(unsigned short unk00)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int Load(char * unk00, struct EXEC* unk01)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int LoadExec(char * unk00, unsigned int unk01, unsigned int unk02)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int LoadTest(char*  unk00, struct EXEC* unk01)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
-void LocalLight(SVECTOR* v0, VECTOR* v1)
-{
-	gte_LocalLight(v0, v1);
-}
-
-// cc: ASPSX
-void NormalColorDpq(SVECTOR* v0, CVECTOR* v1, int p, CVECTOR* v2)
-{
-	gte_NormalColorDpq(v0, v1, p, v2);
-}
-
-// cc: ASPSX
+// cc: gcc-2.7.2
 int OpenBinaryImageFile()
 {
 	// already open?
@@ -314,19 +255,19 @@ int OpenBinaryImageFile()
 	return 1;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 void PadEnableGun(unsigned char unk00)
 {
 	PSYX_UNIMPLEMENTED();
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 void PadInitGun(unsigned char* unk00, int unk01)
 {
 	PSYX_UNIMPLEMENTED();
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 void PadInitMtap(unsigned char* slot1, unsigned char* slot2)
 {
 	PSYX_UNIMPLEMENTED();
@@ -334,13 +275,13 @@ void PadInitMtap(unsigned char* slot1, unsigned char* slot2)
 	PsyX_Pad_InitPad(1, slot2);
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 void PadRemoveGun()
 {
 	PSYX_UNIMPLEMENTED();
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int ParseCueSheet()
 {
 	if(g_imageFile.basePtr || strlen(g_cdImageBinaryFileName))
@@ -449,7 +390,7 @@ int ParseCueSheet()
 	return 1;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 void PsyX_CDFS_Init(const char* imageFileName, int track /*= 0*/, int sectorSize /*= 0*/)
 {
 	g_UseCDImage = 1;
@@ -463,7 +404,7 @@ void PsyX_CDFS_Init(const char* imageFileName, int track /*= 0*/, int sectorSize
 		g_cdSectorSize = sectorSize;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 void PsyX_CDFS_Init_Mem(const u_int* data, int size, int track /*= 0*/, int sectorSize /*= 0*/)
 {
 	g_UseCDImage = 1;
@@ -491,7 +432,7 @@ void PsyX_CDFS_SwapImage(const char* imageFileName)
 	OpenBinaryImageFile();
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int PsyX_CD_CheckImageAvailable()
 {
 	if (g_UseCDImage)
@@ -517,13 +458,19 @@ int PsyX_CD_GetImageInfo(const char** fileName, const u_char** mem, int* memSize
 	return 1;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int PsyX_IsCDImageInit()
 {
 	return g_imageFile.fp != NULL || g_imageFile.basePtr != NULL;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
+void ReturnFromException()
+{
+	PSYX_UNIMPLEMENTED();
+}
+
+// cc: gcc-2.7.2
 MATRIX* RotMatrixZYX_gte(SVECTOR* r, MATRIX* m)
 {
 #if 0
@@ -548,14 +495,20 @@ MATRIX* RotMatrixZYX_gte(SVECTOR* r, MATRIX* m)
 	return m;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int SetConf(unsigned int unk00, unsigned int unk01, unsigned int unk02)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
+void SetMem(int unk00)
+{
+	PSYX_UNIMPLEMENTED();
+}
+
+// cc: gcc-2.7.2
 void SetPsyXDebugMarker(DR_PSYX_DBGMARKER* p, const char* str)
 {
 	setlen(p, sizeof(DR_PSYX_DBGMARKER) / 4 - P_LEN);
@@ -563,7 +516,7 @@ void SetPsyXDebugMarker(DR_PSYX_DBGMARKER* p, const char* str)
 	p->text = str;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 void SetPsyXTexture(DR_PSYX_TEX* p, uint grTextureId, int width, int height)
 {
 	setlen(p, 2);
@@ -571,15 +524,88 @@ void SetPsyXTexture(DR_PSYX_TEX* p, uint grTextureId, int width, int height)
 	p->code[1] = width | (height << 16);
 }
 
-// cc: unknown
-long SetSp(long sp)
+// cc: gcc-2.7.2
+int SpuGetReverb(void)
 {
-    (void)sp;
-    return 0;
+	return PsyX_SPUAL_GetReverbState();
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
+unsigned int SpuGetReverbVoice(void)
+{
+	return PsyX_SPUAL_GetReverbVoice();
+}
+
+// cc: gcc-2.7.2
+void SpuGetVoicePitch(int vNum, unsigned short* pitch)
+{
+	PsyX_SPUAL_GetVoicePitch(vNum, pitch);
+}
+
+// cc: gcc-2.7.2
+int SpuIsReverbWorkAreaReserved(int on_off)
+{
+	PSYX_UNIMPLEMENTED();
+	return 0;
+}
+
+// cc: gcc-2.7.2
+void SpuSetCommonCDReverb(int cd_reverb)
+{
+	PSYX_UNIMPLEMENTED();
+}
+
+// cc: gcc-2.7.2
+void SpuSetKeyOnWithAttr(SpuVoiceAttr* attr)
+{
+	SpuSetVoiceAttr(attr);
+	SpuSetKey(SPU_ON, attr->voice);
+}
+
+// cc: gcc-2.7.2
+int SpuSetMute(int on_off)
+{
+	return PsyX_SPUAL_SetMute(on_off);
+}
+
+// cc: gcc-2.7.2
+void SpuSetVoiceAR(int vNum, unsigned short AR)
+{
+	VOICE_ATTRIB_SETTER_SHORTCUT(SPU_VOICE_ADSR_AR, ar, AR);
+}
+
+// cc: gcc-2.7.2
+extern void SpuSetVoiceDR(int vNum, unsigned short DR)
+{
+	VOICE_ATTRIB_SETTER_SHORTCUT(SPU_VOICE_ADSR_DR, dr, DR);
+}
+
+// cc: gcc-2.7.2
+void SpuSetVoiceRR(int vNum, unsigned short RR)
+{
+	VOICE_ATTRIB_SETTER_SHORTCUT(SPU_VOICE_ADSR_RR, rr, RR);
+}
+
+// cc: gcc-2.7.2
+extern void SpuSetVoiceSL(int vNum, unsigned short SL)
+{
+	VOICE_ATTRIB_SETTER_SHORTCUT(SPU_VOICE_ADSR_SL, sl, SL);
+}
+
+// cc: gcc-2.7.2
+extern void SpuSetVoiceSR(int vNum, unsigned short SR)
+{
+	VOICE_ATTRIB_SETTER_SHORTCUT(SPU_VOICE_ADSR_SR, sr, SR);
+}
+
+// cc: gcc-2.7.2
 void SystemError(char unk00, int unk01)
+{
+	PSYX_UNIMPLEMENTED();
+}
+
+// cc: gcc-2.7.2
+void UnDeliverEvent(unsigned int ev1, int ev2)
 {
 	PSYX_UNIMPLEMENTED();
 }
@@ -596,40 +622,46 @@ static int VSync_HCount(void)
 	return (int)((double)(now - last) / (double)freq * PsyX_Sys_VBlankRate() * lines) & 0xFFFF;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
+void _96_init(void)
+{
+	PSYX_UNIMPLEMENTED();
+}
+
+// cc: gcc-2.7.2
 void _boot(void)
 {
 	PSYX_UNIMPLEMENTED();
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 unsigned int _card_chan(void)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
-int _card_format(int chan)
+// cc: gcc-2.7.2
+int _card_status(int drv)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int _card_wait(int drv)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 void _eCdControlF_Pause()
 {
 	g_cdSpoolerSeekCmd = -1;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 void _eCdControlF_ReadS(int sector)
 {
 #ifdef __EMSCRIPTEN__
@@ -682,7 +714,7 @@ void _eCdControlF_ReadS(int sector)
 #endif // EMSCRIPTEN
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 CdlDataCB _eCdDataCallback(CdlDataCB cb)
 {
 	CdlDataCB old = g_dataCallback;
@@ -692,7 +724,7 @@ CdlDataCB _eCdDataCallback(CdlDataCB cb)
 	return old;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 void _eCdGetSector(char* dest, int count)
 {
 	count *= 4;
@@ -704,7 +736,7 @@ void _eCdGetSector(char* dest, int count)
 	g_isCdSectorDataRead = 1;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 CdlCB _eCdReadyCallback(CdlCB cb)
 {
 	CdlCB old = g_readyCallback;
@@ -716,7 +748,7 @@ CdlCB _eCdReadyCallback(CdlCB cb)
 	return old;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int _eCdSpoolerFunc()
 {
 	static u_char zero_bytes[] = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
@@ -771,7 +803,7 @@ int _eCdSpoolerFunc()
 	return 1;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int _eCdSpoolerThreadFunc(void* data)
 {
 	//Print incoming data
@@ -791,8 +823,15 @@ int _eCdSpoolerThreadFunc(void* data)
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int _get_errno(void)
+{
+	PSYX_UNIMPLEMENTED();
+	return 0;
+}
+
+// cc: gcc-2.7.2
+int _get_error(int unk00)
 {
 	PSYX_UNIMPLEMENTED();
 	return 0;
@@ -905,7 +944,7 @@ void card_set_image_paths(const char *slot1, const char *slot2)
     opened = 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int cd(char* unk00)
 {
 	PSYX_UNIMPLEMENTED();
@@ -1125,7 +1164,7 @@ static u_int draw_mode(int dfe, int dtd, int tpage)
     return 0xe1000000 | (dtd ? 0x200u : 0) | (dfe ? 0x400u : 0) | ((u_int)tpage & 0x9ff);
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 EM_BOOL emCDSpoolerCallback(double time, void* userData)
 {
 	int result;
@@ -1204,6 +1243,13 @@ static void envelope_tick(Voice *v, bool exponential, bool decrease, int shift, 
         v->level = v->level > 0x7fff ? 0x7fff : v->level;
     else if (v->level < 0)
         v->level = 0;
+}
+
+// cc: gcc-2.7.2
+int erase(char* unk00)
+{
+	PSYX_UNIMPLEMENTED();
+	return 0;
 }
 
 // cc: unknown
@@ -1327,6 +1373,22 @@ static void free_frame(StreamFrame *f)
     memset(f, 0, sizeof(*f));
 }
 
+// cc: gcc-2.7.2
+inline int fst_max(int a, int b)
+{
+	int diff = a - b;
+	int dsgn = diff >> 31;
+	return a - (diff & dsgn);
+}
+
+// cc: gcc-2.7.2
+inline int fst_min(int a, int b)
+{
+	int diff = a - b;
+	int dsgn = diff >> 31;
+	return b + (diff & dsgn);
+}
+
 // cc: unknown
 static uint32_t get32(const uint8_t *p)
 {
@@ -1375,16 +1437,6 @@ u_short *gpu_vram(void)
 }
 
 // cc: unknown
-void gteMIMefunc(SVECTOR *otp, const SVECTOR *dfp, int32_t n, int32_t p)
-{
-    for (int32_t i = 0; i < n; i++) {
-        otp[i].vx = (int16_t)(otp[i].vx + ((dfp[i].vx * p) >> 12));
-        otp[i].vy = (int16_t)(otp[i].vy + ((dfp[i].vy * p) >> 12));
-        otp[i].vz = (int16_t)(otp[i].vz + ((dfp[i].vz * p) >> 12));
-    }
-}
-
-// cc: unknown
 static bool has_suffix(const char *s, const char *suffix)
 {
     size_t n = strlen(s), m = strlen(suffix);
@@ -1413,7 +1465,7 @@ static void idct_block(int32_t blk[64])
     }
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int ioctl(int unk00, int unk01, int unk02)
 {
 	PSYX_UNIMPLEMENTED();
@@ -1450,6 +1502,13 @@ static struct DIRENTRY *list_from(struct DIRENTRY *dir)
 static void load_rotation(const MATRIX *m)
 {
     memcpy(gte.rt, m->m, sizeof(gte.rt));
+}
+
+// cc: gcc-2.7.2
+int lseek(int unk00, int unk01, int unk02)
+{
+	PSYX_UNIMPLEMENTED();
+	return 0;
 }
 
 // cc: unknown
@@ -1563,13 +1622,14 @@ static void put32(uint8_t *p, uint32_t v)
     p[3] = (uint8_t)(v >> 24);
 }
 
-// cc: unknown
-int read(int fd, void *buf, int n)
+// cc: gcc-2.7.2
+int read(int unk00, void* unk01, int unk02)
 {
-    return transfer(fd, buf, NULL, n);
+	PSYX_UNIMPLEMENTED();
+	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int rename(char* unk00, char* unk01)
 {
 	PSYX_UNIMPLEMENTED();
@@ -1826,7 +1886,7 @@ static int transfer(int fd, uint8_t *in, const uint8_t *out, int n)
 // cc: unknown
 static int unbcd(int v) { return (v >> 4) * 10 + (v & 15); }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int undelete(char* unk00)
 {
 	PSYX_UNIMPLEMENTED();
@@ -1847,7 +1907,7 @@ static uint64_t vblank_time_ns(int64_t vblank)
     return clock_start + (uint64_t)vblank * 50050000 / 3;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 size_t vfread(void* _Buffer, size_t _ElementSize, size_t _ElementCount, VFILE* _Stream)
 {
 	if (_Stream->fp)
@@ -1869,7 +1929,7 @@ size_t vfread(void* _Buffer, size_t _ElementSize, size_t _ElementCount, VFILE* _
 	return _ElementCount;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int vfseek(VFILE* _Stream, int  _Offset, int   _Origin)
 {
 	if (_Stream->fp)
@@ -1885,7 +1945,7 @@ int vfseek(VFILE* _Stream, int  _Offset, int   _Origin)
 	return 0;
 }
 
-// cc: ASPSX
+// cc: gcc-2.7.2
 int vftell(VFILE* _Stream)
 {
 	if (_Stream->fp)
@@ -1970,10 +2030,11 @@ static void wait_for_vblank(int64_t target)
     etc_service();
 }
 
-// cc: unknown
-int write(int fd, const void *buf, int n)
+// cc: gcc-2.7.2
+int write(int unk00, void* unk01, int unk02)
 {
-    return transfer(fd, NULL, buf, n);
+	PSYX_UNIMPLEMENTED();
+	return 0;
 }
 
 // cc: unknown

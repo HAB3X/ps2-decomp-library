@@ -194,3 +194,57 @@ void *_expand(void *ptr,s32 requested) {
 returned:
     return ptr;
 }
+
+// cc: GCC 2.7.
+extern void _swap(char *p, char *q, int size)
+{
+    unsigned i = 0;
+    if (size == 0)
+        return;
+    do {
+        char tmp = p[i];
+        p[i] = q[i];
+        q[i] = tmp;
+        i++;
+    } while (i < (unsigned)size);
+}
+
+// cc: GCC 2.7.
+extern void qsort(void *base, unsigned nmemb, int size,
+                      int (*cmp)(const void *, const void *))
+{
+    unsigned i;
+    char * boundary;
+    char *b     = (char *)base;
+    char *elem  = b + size;                 /* hoisted: oracle materializes base+size in the prologue */
+    int   count = 0;                        /* hoisted: oracle zeroes count in the prologue */
+
+    if (nmemb < 2)
+        return;
+
+    if (nmemb == 2) {                       /* trivial 2-element case */
+        if (cmp(b, b + size) > 0)
+            _swap(b, b + size, size);
+        return;
+    }
+
+    _swap(b, b + (nmemb >> 1) * size, size);   /* middle element -> pivot at b[0] */
+
+    boundary = b;
+
+    for (i = 1; i < nmemb; i++) {
+        if (cmp(elem, b) < 0) {             /* elem < pivot */
+            boundary += size;
+            count++;                        /* delay slot: always on this branch */
+            if (elem != boundary)
+                _swap(elem, boundary, size);
+        }
+        elem += size;
+    }
+
+    if (boundary != b)
+        _swap(b, boundary, size);           /* pivot -> its sorted position */
+
+    qsort(b, count, size, cmp);                            /* left  partition */
+    qsort(boundary + size, nmemb - count - 1, size, cmp);  /* right partition */
+}

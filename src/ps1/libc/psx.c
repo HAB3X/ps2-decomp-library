@@ -12,11 +12,3 @@ void psx_srand(unsigned int seed)
 {
     rand_next = seed;
 }
-
-// cc: ASPSX
-int strcasecmp(const char* _l, const char* _r)
-{
-	const u_char* l = (u_char*)_l, * r = (u_char*)_r;
-	for (; *l && *r && (*l == *r || tolower(*l) == tolower(*r)); l++, r++);
-	return tolower(*l) - tolower(*r);
-}

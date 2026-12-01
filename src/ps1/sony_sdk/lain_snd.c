@@ -1,13 +1,6 @@
 /* lain_snd: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
 // cc: ASPSX
-unsigned int SpuFlush(unsigned int ev)
-{
-    (void)ev;
-    return 0;
-}
-
-// cc: ASPSX
 void SpuGetCommonAttr(SpuCommonAttr *attr)
 {
     LSpu_Lock();
@@ -30,12 +23,6 @@ void SpuGetCommonCDMix(int *cd_mix) { *cd_mix = g_lspu.cd_mix ? SPU_ON : SPU_OFF
 
 // cc: ASPSX
 void SpuGetCommonCDReverb(int *cd_reverb) { *cd_reverb = g_lspu.cd_reverb ? SPU_ON : SPU_OFF; }
-
-// cc: ASPSX
-void SpuGetCommonCDVolume(short *l, short *r) { *l = g_lspu.cd_vol_l; *r = g_lspu.cd_vol_r; }
-
-// cc: ASPSX
-void SpuGetCommonMasterVolume(short *l, short *r) { *l = (short)(g_lspu.mvol_l & 0x7FFF); *r = (short)(g_lspu.mvol_r & 0x7FFF); }
 
 // cc: ASPSX
 void SpuGetCommonMasterVolumeAttr(short *l, short *r, short *ml, short *mr) { SpuGetCommonMasterVolume(l, r); *ml = *mr = 0; }
@@ -66,12 +53,6 @@ int SpuGetNoiseClock(void) { return s_noise_clock; }
 
 // cc: ASPSX
 unsigned int SpuGetPitchLFOVoice(void) { return s_lfo_voices; }
-
-// cc: ASPSX
-int SpuGetReverb(void)
-{
-    return g_lspu.reverb_on ? SPU_ON : SPU_OFF;
-}
 
 // cc: ASPSX
 void SpuGetReverbModeDelayTime(int *delay) { *delay = g_lspu.reverb_delay; }
@@ -130,22 +111,10 @@ void SpuGetVoiceARAttr(int vNum, unsigned short *AR, int *ARmode)
 void SpuGetVoiceDR(int vNum, unsigned short *DR) { *DR = (g_lspu.v[vNum].adsr1 >> 4) & 0x0F; }
 
 // cc: ASPSX
-void SpuGetVoiceEnvelopeAttr(int vNum, int *keyStat, short *envx)
-{
-    LSpu_Lock();
-    *keyStat = key_status(vNum);
-    *envx = (short)g_lspu.v[vNum].env_level;
-    LSpu_Unlock();
-}
-
-// cc: ASPSX
 void SpuGetVoiceLoopStartAddr(int vNum, unsigned int *lsa) { *lsa = g_lspu.v[vNum].repeat; }
 
 // cc: ASPSX
 void SpuGetVoiceNote(int vNum, unsigned short *note) { *note = s_note[vNum]; }
-
-// cc: ASPSX
-void SpuGetVoicePitch(int vNum, unsigned short *pitch) { *pitch = g_lspu.v[vNum].pitch; }
 
 // cc: ASPSX
 void SpuGetVoiceRR(int vNum, unsigned short *RR) { *RR = g_lspu.v[vNum].adsr2 & 0x1F; }
@@ -204,13 +173,6 @@ void SpuInitHot(void)
 }
 
 // cc: ASPSX
-int SpuIsReverbWorkAreaReserved(int on_off)
-{
-    (void)on_off;
-    return g_lspu.reverb_reserved ? SPU_ON : SPU_OFF;
-}
-
-// cc: ASPSX
 void SpuLSetVoiceAttr(int num, SpuLVoiceAttr *argList)
 {
     int i;
@@ -258,24 +220,6 @@ void SpuSetEnv(SpuEnv *env)
 }
 
 // cc: ASPSX
-void SpuSetReverbModeDelayTime(int delay)
-{
-    LSpu_Lock();
-    g_lspu.reverb_delay = delay;
-    LSpu_ReverbConfigure();
-    LSpu_Unlock();
-}
-
-// cc: ASPSX
-void SpuSetReverbModeFeedback(int feedback)
-{
-    LSpu_Lock();
-    g_lspu.reverb_feedback = feedback;
-    LSpu_ReverbConfigure();
-    LSpu_Unlock();
-}
-
-// cc: ASPSX
 void SpuSetVoiceADSR(int vNum, unsigned short AR, unsigned short DR,
                      unsigned short SR, unsigned short RR, unsigned short SL)
 {
@@ -287,25 +231,6 @@ void SpuSetVoiceADSR(int vNum, unsigned short AR, unsigned short DR,
     attr.ar = AR; attr.dr = DR; attr.sr = SR; attr.rr = RR; attr.sl = SL;
     SpuSetVoiceAttr(&attr);
 }
-
-// cc: ASPSX
-void SpuSetVoiceADSRAttr(int vNum, unsigned short AR, unsigned short DR,
-                         unsigned short SR, unsigned short RR, unsigned short SL,
-                         int ARmode, int SRmode, int RRmode)
-{
-    SpuVoiceAttr attr;
-    memset(&attr, 0, sizeof(attr));
-    attr.voice = SPU_VOICECH(vNum);
-    attr.mask = SPU_VOICE_ADSR_AR | SPU_VOICE_ADSR_DR | SPU_VOICE_ADSR_SR |
-                SPU_VOICE_ADSR_RR | SPU_VOICE_ADSR_SL |
-                SPU_VOICE_ADSR_AMODE | SPU_VOICE_ADSR_SMODE | SPU_VOICE_ADSR_RMODE;
-    attr.ar = AR; attr.dr = DR; attr.sr = SR; attr.rr = RR; attr.sl = SL;
-    attr.a_mode = ARmode; attr.s_mode = SRmode; attr.r_mode = RRmode;
-    SpuSetVoiceAttr(&attr);
-}
-
-// cc: ASPSX
-void SpuSetVoiceAR(int vNum, unsigned short AR) { VOICE_SETTER(SPU_VOICE_ADSR_AR, ar, AR); }
 
 // cc: ASPSX
 void SpuSetVoiceARAttr(int vNum, unsigned short AR, int ARmode)
@@ -320,19 +245,10 @@ void SpuSetVoiceARAttr(int vNum, unsigned short AR, int ARmode)
 }
 
 // cc: ASPSX
-void SpuSetVoiceDR(int vNum, unsigned short DR) { VOICE_SETTER(SPU_VOICE_ADSR_DR, dr, DR); }
-
-// cc: ASPSX
 void SpuSetVoiceLoopStartAddr(int vNum, unsigned int lsa) { VOICE_SETTER(SPU_VOICE_LSAX, loop_addr, lsa); }
 
 // cc: ASPSX
 void SpuSetVoiceNote(int vNum, unsigned short note) { VOICE_SETTER(SPU_VOICE_NOTE, note, note); }
-
-// cc: ASPSX
-void SpuSetVoicePitch(int vNum, unsigned short pitch) { VOICE_SETTER(SPU_VOICE_PITCH, pitch, pitch); }
-
-// cc: ASPSX
-void SpuSetVoiceRR(int vNum, unsigned short RR) { VOICE_SETTER(SPU_VOICE_ADSR_RR, rr, RR); }
 
 // cc: ASPSX
 void SpuSetVoiceRRAttr(int vNum, unsigned short RR, int RRmode)
@@ -345,12 +261,6 @@ void SpuSetVoiceRRAttr(int vNum, unsigned short RR, int RRmode)
     attr.r_mode = RRmode;
     SpuSetVoiceAttr(&attr);
 }
-
-// cc: ASPSX
-void SpuSetVoiceSL(int vNum, unsigned short SL) { VOICE_SETTER(SPU_VOICE_ADSR_SL, sl, SL); }
-
-// cc: ASPSX
-void SpuSetVoiceSR(int vNum, unsigned short SR) { VOICE_SETTER(SPU_VOICE_ADSR_SR, sr, SR); }
 
 // cc: ASPSX
 void SpuSetVoiceSRAttr(int vNum, unsigned short SR, int SRmode)
@@ -366,27 +276,6 @@ void SpuSetVoiceSRAttr(int vNum, unsigned short SR, int SRmode)
 
 // cc: ASPSX
 void SpuSetVoiceSampleNote(int vNum, unsigned short sampleNote) { VOICE_SETTER(SPU_VOICE_SAMPLE_NOTE, sample_note, sampleNote); }
-
-// cc: ASPSX
-void SpuSetVoiceStartAddr(int vNum, unsigned int startAddr) { VOICE_SETTER(SPU_VOICE_WDSA, addr, startAddr); }
-
-// cc: ASPSX
-void SpuSetVoiceVolume(int vNum, short volL, short volR)
-{
-    SpuVoiceAttr attr;
-    memset(&attr, 0, sizeof(attr));
-    attr.voice = SPU_VOICECH(vNum);
-    attr.mask = SPU_VOICE_VOLL | SPU_VOICE_VOLR;
-    attr.volume.left = volL;
-    attr.volume.right = volR;
-    SpuSetVoiceAttr(&attr);
-}
-
-// cc: ASPSX
-unsigned int SpuWrite0(unsigned int size)
-{
-    return do_write(NULL, size, 0);
-}
 
 // cc: ASPSX
 void SsGetMVol(short *voll, short *volr)

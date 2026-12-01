@@ -7,20 +7,6 @@ static int Bcd(int value)
 }
 
 // cc: psyq-3.6
-s32 CdGetToc(void *arg0)
-{
-    CdlLOC *loc = (CdlLOC *)arg0;
-    int k;
-
-    PORT_TRACE(CdGetToc);
-    LoadToc();
-    for (k = 1; k <= sTracks; k++) {
-        CdIntToPos(k == 1 ? sTrackStart[k] : sTrackStart[k] + 150, &loc[k]);
-    }
-    return sTracks;
-}
-
-// cc: psyq-3.6
 static int Clamp(int v, int lo, int hi)
 {
     return v < lo ? lo : v > hi ? hi : v;
@@ -330,39 +316,6 @@ static int NameEquals(const char *a, const char *b)
     return i == 20;
 }
 
-// cc: unknown
-void NormalColor(SVECTOR *v0, CVECTOR *v1) {
-    lwc2(0, v0, 0);
-    lwc2(1, v0, 4);
-    cop2(NCS);
-    swc2(22, v1, 0);
-}
-
-// cc: unknown
-void NormalColor3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, CVECTOR *v3, CVECTOR *v4, CVECTOR *v5) {
-    load_v0_v1_v2(v0, v1, v2);
-    cop2(NCT);
-    store_rgb_fifo(v3, v4, v5);
-}
-
-// cc: unknown
-void NormalColorCol(SVECTOR *v0, CVECTOR *v1, CVECTOR *v2) {
-    lwc2(0, v0, 0);
-    lwc2(1, v0, 4);
-    lwc2(6, v1, 0);
-    cop2(NCCS);
-    swc2(22, v2, 0);
-}
-
-// cc: unknown
-void NormalColorCol3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, CVECTOR *v3, CVECTOR *v4, CVECTOR *v5,
-                     CVECTOR *v6) {
-    load_v0_v1_v2(v0, v1, v2);
-    lwc2(6, v3, 0);
-    cop2(NCCT);
-    store_rgb_fifo(v4, v5, v6);
-}
-
 // cc: psyq-3.6
 static void Normalise(s32 v[3])
 {
@@ -410,23 +363,6 @@ static int ParsePath(const char *path, const char **name)
     }
     *name = path + 5;
     return path[2] - '0';
-}
-
-// cc: psyq-3.6
-void PopMatrix(void)
-{
-    u32 *entry;
-    int i;
-
-    if (D_8009DD6C <= 0) {
-        HostLog("libgte: PopMatrix underflow");
-        return;
-    }
-    D_8009DD6C -= 0x20;
-    entry = D_8009DD70 + D_8009DD6C / 4;
-    for (i = 0; i < 8; i++) {
-        PortGteWriteControl(i, entry[i]);
-    }
 }
 
 // cc: psyq-3.6
@@ -609,22 +545,6 @@ void PortVBlank(void)
 }
 
 // cc: psyq-3.6
-void PushMatrix(void)
-{
-    u32 *entry = D_8009DD70 + D_8009DD6C / 4;
-    int i;
-
-    if (D_8009DD6C >= MATRIX_STACK * 0x20) {
-        HostLog("libgte: PushMatrix overflow");
-        return;
-    }
-    for (i = 0; i < 8; i++) {
-        entry[i] = PortGteReadControl(i);
-    }
-    D_8009DD6C += 0x20;
-}
-
-// cc: psyq-3.6
 static u16 Read16(const u8 *p)
 {
     return (u16)(p[0] | p[1] << 8);
@@ -634,23 +554,6 @@ static u16 Read16(const u8 *p)
 static u32 Read32(const u8 *p)
 {
     return (u32)p[0] | (u32)p[1] << 8 | (u32)p[2] << 16 | (u32)p[3] << 24;
-}
-
-// cc: unknown
-void ReadGeomOffset(long *ofx, long *ofy) {
-    int x = (int)cfc2(24) >> 16;
-    int y = (int)cfc2(25) >> 16;
-
-    *ofx = x;
-    *ofy = y;
-}
-
-// cc: unknown
-long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1,
-                 long *sxy2, long *sxy3, long *p, long *flag) {
-    *flag = (long)project_quad(v0, v1, v2, v3, sxy0, sxy1, sxy2, sxy3, p);
-    cop2(AVSZ4);
-    return (long)mfc2(7);
 }
 
 // cc: psyq-3.6
@@ -723,14 +626,6 @@ static struct DIRENTRY *Scan(int from, struct DIRENTRY *entry)
 }
 
 // cc: psyq-3.6
-s32 SetFogFar(s32 a, s32 h)
-{
-    PortGteWriteControl(27, (u32)((-a << 6) / h));
-    PortGteWriteControl(28, 0x01400000);
-    return 0;
-}
-
-// cc: psyq-3.6
 static void SetLenCode(void *p, int len, int code)
 {
     ((u8 *)p)[3] = len;
@@ -762,20 +657,6 @@ static void SinCos(int angle, s32 *s, s32 *c)
 static int Slot(s32 channel)
 {
     return (channel & 0x10) != 0;
-}
-
-// cc: psyq-3.6
-void SpuSetIRQAddr(s32 addr)
-{
-    PORT_TRACE(SpuSetIRQAddr);
-    sIrqAddr = (u32)addr;
-    UpdateIrq();
-}
-
-// cc: psyq-3.6
-void SsSetLoop(s32 arg0, s32 arg1, s32 arg2)
-{
-    PORT_STUB(SsSetLoop);
 }
 
 // cc: psyq-3.6
@@ -821,35 +702,10 @@ static int TrackOf(int sector)
     return k;
 }
 
-// cc: unknown
-void UnDeliverEvent(unsigned long class, unsigned long spec) {
-    s32 i;
-
-    for (i = 0; i < XEM_EVENT_COUNT; i++) {
-        if (xem_events[i].open && xem_events[i].class == class && (xem_events[i].spec & spec)) {
-            xem_events[i].ready = 0;
-        }
-    }
-}
-
 // cc: psyq-3.6
 static void UpdateIrq(void)
 {
     PortSpuSetIrq(sIrqOn, sIrqAddr, sIrqCallback);
-}
-
-// cc: psyq-3.6
-void VectorNormal(VECTOR *v0, VECTOR *v1, s32 unused)
-{
-    s32 v[3];
-
-    v[0] = v0->vx;
-    v[1] = v0->vy;
-    v[2] = v0->vz;
-    Normalise(v);
-    v1->vx = v[0];
-    v1->vy = v[1];
-    v1->vz = v[2];
 }
 
 // cc: psyq-3.6
@@ -1073,28 +929,6 @@ void func_80082B50(void)
 void func_80082B70(void)
 {
     PORT_STUB(func_80082B70);
-}
-
-// cc: unknown
-int get_tim_addr(u_long *tim, TIM_IMAGE *image) {
-    s32 clut_words = 0;
-
-    if (*tim++ != 0x10) {
-        return -1;
-    }
-    image->mode = *tim++;
-    if (image->mode & 8) {
-        image->crect = (RECT *)(tim + 1);
-        image->caddr = tim + 3;
-        clut_words = *tim >> 2;
-        tim += clut_words;
-    } else {
-        image->crect = NULL;
-        image->caddr = NULL;
-    }
-    image->prect = (RECT *)(tim + 1);
-    image->paddr = tim + 3;
-    return clut_words + (*tim >> 2) + 2;
 }
 
 // cc: unknown

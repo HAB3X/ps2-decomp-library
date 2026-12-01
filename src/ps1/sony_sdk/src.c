@@ -56,6 +56,12 @@ void CardCloseFile(s32 handle) {
         close(handle);
 }
 
+// cc: PsyQ 3.6
+int CardContentStatus(void)
+{
+    return CheckCardEvents();
+}
+
 // cc: psyq-3.6
 s32 CardCountOtherFileBlocks(s32 slot, char *excludedName) {
     s32 zero;
@@ -1651,6 +1657,54 @@ short Card_BlockChecksums( const void *source, int length, unsigned char *out )
     return (short)count;
 }
 
+// cc: MASPSX
+s32 Card_CheckState(void) {
+   s32 eventType;
+   Card_ClearSwCardEvents();
+   _card_info(0);
+   eventType = Card_WaitForSwCardEvent();
+   if ((gCardEventState == 2 && eventType == CARD_EVENT_TYPE_IOE) ||
+       eventType == CARD_EVENT_TYPE_NEW) {
+      /* successful retry or new card; confirm via _card_clear */
+      Card_ClearHwCardEvents();
+      _card_clear(0);
+      Card_WaitForHwCardEvent();
+   }
+   if (gCardState == 0 || gCardEventState != eventType) {
+      if (eventType == CARD_EVENT_TYPE_IOE || eventType == CARD_EVENT_TYPE_NEW) {
+         Card_ClearSwCardEvents();
+         _card_async_load_directory(0);
+         eventType = Card_WaitForSwCardEvent();
+         switch (eventType) {
+         case CARD_EVENT_TYPE_IOE:
+            gCardEventState = 0;
+            gCardState = -1;
+            break;
+         case CARD_EVENT_TYPE_ERROR:
+            gCardEventState = 1;
+            gCardState = -2;
+            break;
+         case CARD_EVENT_TYPE_TIMEOUT:
+            gCardEventState = 2;
+            gCardState = -3;
+            break;
+         case CARD_EVENT_TYPE_NEW:
+            gCardEventState = 0;
+            gCardState = -4;
+            break;
+         }
+      } else {
+         gCardEventState = eventType;
+         if (eventType == CARD_EVENT_TYPE_ERROR) {
+            gCardState = -2;
+         } else {
+            gCardState = -3;
+         }
+      }
+   }
+   return gCardState;
+}
+
 // cc: ASPSX
 unsigned char Card_ChecksumBytes( const unsigned char *bytes, int length )
 {
@@ -1662,6 +1716,88 @@ unsigned char Card_ChecksumBytes( const unsigned char *bytes, int length )
     return result;
 }
 
+// cc: MASPSX
+void Card_ClearHwCardEvents(void) {
+   TestEvent(gEventHwCardIOE);
+   TestEvent(gEventHwCardError);
+   TestEvent(gEventHwCardTimeout);
+   TestEvent(gEventHwCardNew);
+}
+
+// cc: MASPSX
+void Card_ClearSwCardEvents(void) {
+   TestEvent(gEventSwCardIOE);
+   TestEvent(gEventSwCardError);
+   TestEvent(gEventSwCardTimeout);
+   TestEvent(gEventSwCardNew);
+}
+
+// cc: MASPSX
+s32 Card_CountFreeBlocks(void) {
+   extern struct DIRENTRY s_dirEntry;
+   struct DIRENTRY *dir;
+   s32 usedBlocks;
+   s32 res;
+
+   res = Card_CheckState();
+   if (res != -1) {
+      return res;
+   }
+   usedBlocks = 0;
+   strcpy(gCardFilenameBufferPtr, "bu00:");
+   strcat(gCardFilenameBufferPtr, "*");
+   dir = firstfile(gCardFilenameBufferPtr, &s_dirEntry);
+   while (dir == &s_dirEntry) {
+      usedBlocks += s_dirEntry.size / BYTES_PER_BLOCK;
+      dir = nextfile(&s_dirEntry);
+   }
+   return TOTAL_BLOCKS - usedBlocks;
+}
+
+// cc: MASPSX
+s32 Card_CreateFile(u8 *filename, CardFileData_Header *hdr) {
+   s32 res, blocks, fd, n;
+
+   res = Card_CheckState();
+   if (res != -1) {
+      return res;
+   }
+   blocks = Card_CountFreeBlocks();
+   if (blocks < REQUIRED_BLOCKS) {
+      return -5;
+   }
+   fd = FileOpen(filename, O_CREAT | (REQUIRED_BLOCKS << 16));
+   if (fd == -1) {
+      return -2;
+   }
+   FileClose(fd);
+   fd = FileOpen(filename, O_WRONLY);
+   if (fd == -1) {
+      return -2;
+   }
+   n = FileWrite(fd, hdr, sizeof(CardFileData_Header));
+   if (n != sizeof(CardFileData_Header)) {
+      FileClose(fd);
+      return -2;
+   }
+   FileClose(fd);
+   fd = FileOpen(filename, O_RDONLY);
+   if (fd == -1) {
+      return -2;
+   }
+   n = FileRead(fd, gCardFileVerifyBufferPtr, sizeof(CardFileData_Header));
+   if (n != sizeof(CardFileData_Header)) {
+      FileClose(fd);
+      return -2;
+   }
+   FileClose(fd);
+   res = memcmp(hdr, gCardFileVerifyBufferPtr, sizeof(CardFileData_Header));
+   if (res != 0) {
+      return -2;
+   }
+   return 0;
+}
+
 // cc: ASPSX
 void Card_DeleteFile( const char *name, int port )
 {
@@ -1669,6 +1805,59 @@ void Card_DeleteFile( const char *name, int port )
     strcpy( path, g_cardDevices[(short)port].prefix );
     strcat( path, name );
     delete ( path );
+}
+
+// cc: MASPSX
+s32 Card_EmbedIntIntoCaption(s32 n, u8 *dest) {
+   s32 i, ct;
+   u8 *p;
+   u8 buffer[64] = "";
+
+   sprintf(buffer, "%d", n);
+   p = &buffer[0];
+   ct = 0;
+   for (i = 0; i < 8; i++) {
+      if (*p == ' ') {
+         p++;
+         continue;
+      }
+      if (*p == '\0') {
+         break;
+      }
+      *(dest++) = *(p++);
+      ct++;
+   }
+   return ct;
+}
+
+// cc: MASPSX
+s32 Card_EmbedIntIntoSjisCaption(s32 n, u8 *dest) {
+   s32 i, ct;
+   u8 *p;
+   u8 buffer[64] = "";
+
+   sprintf(buffer, "%d", n);
+   p = &buffer[0];
+   ct = 0;
+   if (*p == '-') {
+      *(dest++) = 0x81;
+      *(dest++) = 0x7c;
+      p++;
+      ct++;
+   }
+   for (i = 0; i < 8; i++) {
+      if (*p == ' ') {
+         p++;
+         continue;
+      }
+      if (*p == '\0') {
+         break;
+      }
+      *(dest++) = 0x82;
+      *(dest++) = *(p++) + 0x1f;
+      ct++;
+   }
+   return ct;
 }
 
 // cc: ASPSX
@@ -1681,6 +1870,22 @@ char *Card_ErrorMessage( int error )
 char *Card_EventMessage( int event )
 {
     return g_cardEventMessages[event];
+}
+
+// cc: MASPSX
+s32 Card_FileExists(u8 *filename) {
+   s32 res, fd;
+
+   res = Card_CheckState();
+   if (res != -1) {
+      return res;
+   }
+   fd = FileOpen(filename, O_RDONLY);
+   if (fd == -1) {
+      return 0;
+   }
+   FileClose(fd);
+   return 1;
 }
 
 // cc: ASPSX
@@ -1725,6 +1930,275 @@ short Card_FindFiles( struct DIRENTRY *entries, const char *pattern, short port,
         } while ( nextfile( &item ) != 0 );
     }
     return count;
+}
+
+// cc: MASPSX
+s32 Card_LoadInBattleSave(void) {
+   s32 res;
+
+   /* TBD: is this redundant? need to check if it's ever actually used;
+      Maybe for preparing gRegularSave in lieu of Card_PopulateRegularSave (for reloading from
+      battle start) */
+   res = Card_ReadRegularSaveIntoBuf(3);
+   if (res != 0) {
+      return res;
+   }
+   res = Card_ReadInBattleSaveIntoBuf();
+   if (res != 0) {
+      return res;
+   }
+   Card_LoadInBattleSaveFromBuf();
+   gState.primary = STATE_LOAD_IN_BATTLE_SAVE;
+   gState.secondary = 0;
+   gState.state3 = 0;
+   gState.state4 = 0;
+   return 0;
+}
+
+// cc: MASPSX
+void Card_LoadInBattleSaveFromBuf(void) {
+   // Loads some data immediately (gPartyMembers, gUnits) and saves rest into
+   // gDeferredInBattleSaveData for deferred loading (80040bf8, 800183e0, 80051a84, ...)
+   s32 i;
+
+   for (i = 0; i < PARTY_CT; i++) {
+      gPartyMembers[i] = gInBattleSaveDataPtr->party[i];
+   }
+
+   for (i = 0; i < UNIT_CT; i++) {
+      gUnits[i] = gInBattleSaveDataPtr->units[i];
+   }
+
+   for (i = 0; i < 20; i++) {
+      gDeferredInBattleSaveData.chests[i].z = gInBattleSaveDataPtr->chests[i].z;
+      gDeferredInBattleSaveData.chests[i].x = gInBattleSaveDataPtr->chests[i].x;
+      gDeferredInBattleSaveData.chests[i].item = gInBattleSaveDataPtr->chests[i].item;
+   }
+   for (i = 0; i < 10; i++) {
+      gDeferredInBattleSaveData.crates[i].z = gInBattleSaveDataPtr->crates[i].z;
+      gDeferredInBattleSaveData.crates[i].x = gInBattleSaveDataPtr->crates[i].x;
+      gDeferredInBattleSaveData.boulders[i].z = gInBattleSaveDataPtr->boulders[i].z;
+      gDeferredInBattleSaveData.boulders[i].x = gInBattleSaveDataPtr->boulders[i].x;
+   }
+
+   gDeferredInBattleSaveData.worldMapState = gInBattleSaveDataPtr->worldMapState;
+   gDeferredInBattleSaveData.townState = gInBattleSaveDataPtr->townState;
+   gDeferredInBattleSaveData.worldMapDestination = gInBattleSaveDataPtr->worldMapDestination;
+   gDeferredInBattleSaveData.frameCounter = gInBattleSaveDataPtr->frameCounter;
+   gDeferredInBattleSaveData.chapter = gInBattleSaveDataPtr->chapter;
+   gDeferredInBattleSaveData.section = gInBattleSaveDataPtr->section;
+
+   for (i = 0; i < 20; i++) {
+      gDeferredInBattleSaveData.mapState[i] = gInBattleSaveDataPtr->mapState[i];
+   }
+
+   gDeferredInBattleSaveData.turn = gInBattleSaveDataPtr->turn;
+   gDeferredInBattleSaveData.battle = gInBattleSaveDataPtr->battle;
+
+   for (i = 0; i < DEPOT_CT; i++) {
+      gDeferredInBattleSaveData.depot[i] = gInBattleSaveDataPtr->depot[i];
+   }
+
+   gDeferredInBattleSaveData.gold = gInBattleSaveDataPtr->gold;
+   gDeferredInBattleSaveData.zoom = gInBattleSaveDataPtr->zoom;
+   gDeferredInBattleSaveData.lastSelectedUnit = gInBattleSaveDataPtr->lastSelectedUnit;
+   gDeferredInBattleSaveData.mono = gInBattleSaveDataPtr->mono;
+   gDeferredInBattleSaveData.cameraMode = gInBattleSaveDataPtr->cameraMode;
+   gDeferredInBattleSaveData.textSpeed = gInBattleSaveDataPtr->textSpeed;
+
+   for (i = 0; i < 20; i++) {
+      gDeferredInBattleSaveData.slainUnits[i].unitId = gInBattleSaveDataPtr->slainUnits[i].unitId;
+      gDeferredInBattleSaveData.slainUnits[i].count = gInBattleSaveDataPtr->slainUnits[i].count;
+      gDeferredInBattleSaveData.slainUnits[i].reward = gInBattleSaveDataPtr->slainUnits[i].reward;
+   }
+
+   for (i = 0; i < 12; i++) {
+      gDeferredInBattleSaveData.partyMemberSlain[i] = gInBattleSaveDataPtr->partyMemberSlain[i];
+   }
+
+   gDeferredInBattleSaveData.mapCursorX = gInBattleSaveDataPtr->mapCursorX;
+   gDeferredInBattleSaveData.mapCursorZ = gInBattleSaveDataPtr->mapCursorZ;
+   gDeferredInBattleSaveData.cameraRotationX = gInBattleSaveDataPtr->cameraRotationX;
+   gDeferredInBattleSaveData.cameraRotationY = gInBattleSaveDataPtr->cameraRotationY;
+   gDeferredInBattleSaveData.debug = gInBattleSaveDataPtr->debug;
+}
+
+// cc: MASPSX
+s32 Card_LoadRegularSave(u8 fileIdx) {
+   s32 res = Card_ReadRegularSaveIntoBuf(fileIdx);
+   if (res == 0) {
+      SwapOutCodeToVram();
+      Card_LoadRegularSave_Internal();
+   }
+   return res;
+}
+
+// cc: MASPSX
+void Card_LoadRegularSaveFromBuf(void) {
+   s32 i;
+
+   for (i = 0; i < PARTY_CT; i++) {
+      gPartyMembers[i] = gRegularSave.party[i];
+   }
+   for (i = 0; i < DEPOT_CT; i++) {
+      gState.depot[i] = gRegularSave.depot[i];
+   }
+
+   gState.frameCounter = gRegularSave.frameCounter;
+   gState.gold = gRegularSave.gold;
+   gState.textSpeed = gRegularSave.textSpeed;
+   gState.cameraMode = gRegularSave.cameraMode;
+   gState.mono = gRegularSave.mono;
+   gState.worldMapState = gRegularSave.worldMapState;
+   gState.townState = gRegularSave.townState;
+   gState.worldMapDestination = gRegularSave.worldMapDestination;
+   gState.saveLocation = gRegularSave.saveLocation;
+   gState.chapter = gRegularSave.chapter;
+   gState.section = gRegularSave.section;
+   gState.debug = gRegularSave.debug;
+}
+
+// cc: MASPSX
+void Card_LoadRegularSave_Internal(void) {
+   Card_LoadRegularSaveFromBuf();
+   PerformAudioCommand(!gState.mono ? AUDIO_CMD_STEREO : AUDIO_CMD_MONO);
+
+   switch (gState.saveLocation) {
+   case SAVE_LOC_UNK:
+      gState.primary = STATE_MOVIE;
+      break;
+   case SAVE_LOC_BATTLE:
+      gState.primary = STATE_31;
+      break;
+   case SAVE_LOC_WORLD_MAP:
+      gState.primary = STATE_6;
+      ClearPortraitSet();
+      LoadPortraits();
+      break;
+   case SAVE_LOC_TOWN:
+      gState.primary = STATE_7;
+      break;
+   }
+
+   gState.secondary = 0;
+   gState.state3 = 0;
+   gState.state4 = 0;
+}
+
+// cc: MASPSX
+void Card_PopulateInBattleSave(void) {
+   s32 i;
+   Object *obj;
+   u8 numChests, numCrates, numBoulders;
+
+   for (i = 0; i < PARTY_CT; i++) {
+      gInBattleSaveDataPtr->party[i] = gPartyMembers[i];
+   }
+
+   for (i = 0; i < UNIT_CT; i++) {
+      if (gUnits[i].idx) {
+         obj = gUnits[i].sprite;
+         gUnits[i].tileX = obj->x1.s.hi;
+         gUnits[i].tileZ = obj->z1.s.hi;
+      }
+      gInBattleSaveDataPtr->units[i] = gUnits[i];
+   }
+
+   gInBattleSaveDataPtr->worldMapState = gState.worldMapState;
+   gInBattleSaveDataPtr->worldMapDestination = gState.worldMapDestination;
+   gInBattleSaveDataPtr->townState = gState.townState;
+   gInBattleSaveDataPtr->frameCounter = gState.frameCounter;
+   gInBattleSaveDataPtr->chapter = gState.chapter;
+   gInBattleSaveDataPtr->section = gState.section;
+
+   for (i = 0; i < 20; i++) {
+      gInBattleSaveDataPtr->mapState[i] = gState.mapState.bytes[i];
+   }
+
+   gInBattleSaveDataPtr->turn = gState.turn;
+   gInBattleSaveDataPtr->battle = gState.mapNum;
+
+   for (i = 0; i < DEPOT_CT; i++) {
+      gInBattleSaveDataPtr->depot[i] = gState.depot[i];
+   }
+
+   gInBattleSaveDataPtr->gold = gState.gold;
+   gInBattleSaveDataPtr->zoom = gState.zoom;
+   gInBattleSaveDataPtr->lastSelectedUnit = gState.lastSelectedUnit;
+   gInBattleSaveDataPtr->mono = gState.mono;
+   gInBattleSaveDataPtr->cameraMode = gState.cameraMode;
+   gInBattleSaveDataPtr->textSpeed = gState.textSpeed;
+
+   for (i = 0; i < 20; i++) {
+      gInBattleSaveDataPtr->slainUnits[i].unitId = gSlainUnits[i].unitId;
+      gInBattleSaveDataPtr->slainUnits[i].count = gSlainUnits[i].count;
+      gInBattleSaveDataPtr->slainUnits[i].reward = gSlainUnits[i].reward;
+   }
+
+   for (i = 0; i < 12; i++) {
+      gInBattleSaveDataPtr->partyMemberSlain[i] = gPartyMemberSlain[i];
+   }
+
+   gInBattleSaveDataPtr->mapCursorX = gMapCursorX;
+   gInBattleSaveDataPtr->mapCursorZ = gMapCursorZ;
+   gInBattleSaveDataPtr->cameraRotationX = gCameraRotation.vx;
+   gInBattleSaveDataPtr->cameraRotationY = gCameraRotation.vy;
+   gInBattleSaveDataPtr->debug = gState.debug;
+
+   for (i = 0; i < 20; i++) {
+      gInBattleSaveDataPtr->chests[i].z = 99;
+   }
+   for (i = 0; i < 10; i++) {
+      gInBattleSaveDataPtr->crates[i].z = 99;
+      gInBattleSaveDataPtr->boulders[i].z = 99;
+   }
+
+   numChests = 0;
+   numCrates = 0;
+   numBoulders = 0;
+   obj = gObjectArray;
+
+   for (i = 0; i < OBJ_DATA_CT; i++) {
+      if (obj->functionIndex == OBJF_MAP_OBJECT_CHEST) {
+         gInBattleSaveDataPtr->chests[numChests].z = obj->z1.s.hi;
+         gInBattleSaveDataPtr->chests[numChests].x = obj->x1.s.hi;
+         gInBattleSaveDataPtr->chests[numChests++].item = obj->d.mapObj.param;
+      }
+      if (obj->functionIndex == OBJF_MAP_OBJECT_CRATE) {
+         gInBattleSaveDataPtr->crates[numCrates].z = obj->z1.s.hi;
+         gInBattleSaveDataPtr->crates[numCrates++].x = obj->x1.s.hi;
+      }
+      if (obj->functionIndex == OBJF_MAP_OBJECT_BOULDER) {
+         gInBattleSaveDataPtr->boulders[numBoulders].z = obj->z1.s.hi;
+         gInBattleSaveDataPtr->boulders[numBoulders++].x = obj->x1.s.hi;
+      }
+      obj++;
+   }
+}
+
+// cc: MASPSX
+void Card_PopulateRegularSave(void) {
+   s32 i;
+
+   for (i = 0; i < PARTY_CT; i++) {
+      gRegularSave.party[i] = gPartyMembers[i];
+   }
+   for (i = 0; i < DEPOT_CT; i++) {
+      gRegularSave.depot[i] = gState.depot[i];
+   }
+
+   gRegularSave.frameCounter = gState.frameCounter;
+   gRegularSave.gold = gState.gold;
+   gRegularSave.textSpeed = gState.textSpeed;
+   gRegularSave.cameraMode = gState.cameraMode;
+   gRegularSave.mono = gState.mono;
+   gRegularSave.worldMapState = gState.worldMapState;
+   gRegularSave.townState = gState.townState;
+   gRegularSave.worldMapDestination = gState.worldMapDestination;
+   gRegularSave.saveLocation = gState.saveLocation;
+   gRegularSave.chapter = gState.chapter;
+   gRegularSave.section = gState.section;
+   gRegularSave.debug = gState.debug;
 }
 
 // cc: ASPSX
@@ -1806,6 +2280,59 @@ int Card_ReadFile( const char *name, void *destination, short port )
     return CARD_NO_ERROR;
 }
 
+// cc: MASPSX
+s32 Card_ReadFileListing(void) { return Card_ReadFileListingIntoBuf(); }
+
+// cc: MASPSX
+s32 Card_ReadFileListingInto(CardFileData_Listing *buf) {
+   CardFileData_Listing *listing;
+   u32 checksum;
+   s32 res, size = 0x100;
+   if (!Card_FileExists(gCardFilePath)) {
+      return 1;
+   }
+   memset(gCardFileBufferPtr, '\0', size);
+   listing = (CardFileData_Listing *)gCardFileBufferPtr;
+   res = Card_ReadFile(gCardFilePath, gCardFileBufferPtr, size, 0);
+   if (res != 0) {
+      return res;
+   }
+   checksum = CalculateChecksum(sizeof(CardFileData_Listing) - 4, gCardFileBufferPtr + 4);
+   if (listing->checksum != checksum) {
+      return 2;
+   } else {
+      *(RawListingData *)buf = *(RawListingData *)gCardFileBufferPtr;
+      return 0;
+   }
+}
+
+// cc: MASPSX
+s32 Card_ReadFileListingIntoBuf(void) { return Card_ReadFileListingInto(gCardFileListingPtr); }
+
+// cc: MASPSX
+s32 Card_ReadHeadOfArbitraryFile(u8 *filename, void *buf) {
+   /* Reads first 128 bytes of a file; unused? */
+   s32 res, fd, n;
+
+   res = Card_CheckState();
+   if (res != -1) {
+      return res;
+   }
+   strcpy(gCardFilenameBufferPtr, "bu00:");
+   strcat(gCardFilenameBufferPtr, filename);
+   fd = FileOpen(gCardFilenameBufferPtr, O_RDONLY);
+   if (fd == -1) {
+      return -2;
+   }
+   n = FileRead(fd, buf, 128);
+   if (n == -1) {
+      FileClose(fd);
+      return -2;
+   }
+   FileClose(fd);
+   return 0;
+}
+
 // cc: ASPSX
 int Card_ReadHeader( const char *name, cardHeader_t *header, short port )
 {
@@ -1833,6 +2360,67 @@ int Card_ReadHeader( const char *name, cardHeader_t *header, short port )
     return CARD_NO_ERROR;
 }
 
+// cc: MASPSX
+s32 Card_ReadInBattleSaveInto(CardFileData_InBattleSave *buf) {
+   CardFileData_InBattleSave *save;
+   u32 checksum;
+   s32 res, size = 0x1700;
+   if (!Card_FileExists(gCardFilePath)) {
+      return 1;
+   }
+   memset(gCardFileBufferPtr, '\0', size);
+   save = (CardFileData_InBattleSave *)gCardFileBufferPtr;
+   res = Card_ReadFile(gCardFilePath, gCardFileBufferPtr, size, 0x2000);
+   if (res != 0) {
+      return res;
+   }
+   checksum = CalculateChecksum(sizeof(CardFileData_InBattleSave) - 4, gCardFileBufferPtr + 4);
+   if (save->checksum != checksum) {
+      return 2;
+   } else {
+      *(RawInBattleSaveData *)buf = *(RawInBattleSaveData *)gCardFileBufferPtr;
+      return 0;
+   }
+}
+
+// cc: MASPSX
+s32 Card_ReadInBattleSaveIntoBuf(void) { return Card_ReadInBattleSaveInto(gInBattleSaveDataPtr); }
+
+// cc: MASPSX
+s32 Card_ReadRegularSaveInto(s32 fileIdx, CardFileData_RegularSave *buf) {
+   CardFileData_RegularSave *save;
+   u32 checksum;
+   s32 res, size = 0x380;
+   if (!Card_FileExists(gCardFilePath)) {
+      return 1;
+   }
+   memset(gCardFileBufferPtr, '\0', size);
+   save = (CardFileData_RegularSave *)gCardFileBufferPtr;
+   res = Card_ReadFile(gCardFilePath, gCardFileBufferPtr, size, (fileIdx + 1) * 0x400);
+   if (res != 0) {
+      return res;
+   }
+   checksum = CalculateChecksum(sizeof(CardFileData_RegularSave) - 4, gCardFileBufferPtr + 4);
+   if (save->checksum != checksum) {
+      return 2;
+   } else {
+      *(RawSaveData *)buf = *(RawSaveData *)gCardFileBufferPtr;
+      return 0;
+   }
+}
+
+// cc: MASPSX
+s32 Card_ReadRegularSaveIntoBuf(u8 fileIdx) {
+   s32 res;
+
+   res = Card_ReadRegularSaveInto(fileIdx, gRegularSaveDataPtr);
+   if (res != 0) {
+      return res;
+   }
+   gRegularSave = *gRegularSaveDataPtr;
+   return res;
+}
+
 // cc: ASPSX
 int Card_Status( short channel )
 {
@@ -1840,6 +2428,57 @@ int Card_Status( short channel )
     if ( result == 0 )
         return CARD_EVENT_NO_CARD;
     return Card_WaitEvent();
+}
+
+// cc: MASPSX
+void Card_UpdateCaption(u8 fileIdx) {
+   s32 level, hours, minutes, totalSeconds, totalMinutes;
+   u8 *p;
+   u8 chapter, section;
+   u8 unused[48];
+   u8 buffer[40] = "Chap.   Sct.    L      :  ";
+
+   // e.g. Chap. 1 Sct. 1  L5    0:06
+   //      01234567890123456789012345
+
+   level = 0;
+   while (BigIntCompare(gPartyMembers[UNIT_ASH].experience, gExperienceLevels[level]) < 2) {
+      level++;
+   }
+   if (level > 50) {
+      level = 50;
+   }
+
+   chapter = gState.chapter;
+   section = gState.section;
+   buffer[6] = (chapter & 0xf) + ASCII_DIGIT;
+   buffer[13] = (section & 0xf) + ASCII_DIGIT;
+   Card_EmbedIntIntoCaption(level, &buffer[17]);
+
+   totalSeconds = gState.frameCounter / 60;
+   totalMinutes = totalSeconds / 60;
+   hours = totalMinutes / 60;
+   minutes = totalMinutes % 60;
+
+   p = &buffer[20];
+   if (hours > 999) {
+      hours = 999;
+   }
+   if (hours < 10) {
+      p += 2;
+   } else if (hours < 100) {
+      p++;
+   }
+   Card_EmbedIntIntoCaption(hours, p);
+
+   p = &buffer[24];
+   if (minutes < 10) {
+      Card_EmbedIntIntoCaption(0, p);
+      p++;
+   }
+   Card_EmbedIntIntoCaption(minutes, p);
+
+   strcpy(gCardFileListingPtr->captions[fileIdx], buffer);
 }
 
 // cc: ASPSX
@@ -1855,6 +2494,42 @@ int Card_WaitEvent( void )
         if ( TestEvent( g_cardEventNewDevice ) == 1 )
             return CARD_EVENT_NEW_CARD;
     }
+}
+
+// cc: MASPSX
+s32 Card_WaitForHwCardEvent(void) {
+   while (1) {
+      if (TestEvent(gEventHwCardIOE) == 1) {
+         return CARD_EVENT_TYPE_IOE;
+      }
+      if (TestEvent(gEventHwCardError) == 1) {
+         return CARD_EVENT_TYPE_ERROR;
+      }
+      if (TestEvent(gEventHwCardTimeout) == 1) {
+         return CARD_EVENT_TYPE_TIMEOUT;
+      }
+      if (TestEvent(gEventHwCardNew) == 1) {
+         return CARD_EVENT_TYPE_NEW;
+      }
+   }
+}
+
+// cc: MASPSX
+s32 Card_WaitForSwCardEvent(void) {
+   while (1) {
+      if (TestEvent(gEventSwCardIOE) == 1) {
+         return CARD_EVENT_TYPE_IOE;
+      }
+      if (TestEvent(gEventSwCardError) == 1) {
+         return CARD_EVENT_TYPE_ERROR;
+      }
+      if (TestEvent(gEventSwCardTimeout) == 1) {
+         return CARD_EVENT_TYPE_TIMEOUT;
+      }
+      if (TestEvent(gEventSwCardNew) == 1) {
+         return CARD_EVENT_TYPE_NEW;
+      }
+   }
 }
 
 // cc: ASPSX
@@ -1927,6 +2602,97 @@ int Card_WriteFile( const char *name, void *data, int length, short port )
     }
     close( fd );
     return CARD_NO_ERROR;
+}
+
+// cc: MASPSX
+s32 Card_WriteFileListing(void) { return Card_WriteFileListingFromBuf(); }
+
+// cc: MASPSX
+s32 Card_WriteFileListingFrom(CardFileData_Listing *buf) {
+   CardFileData_Listing *listing;
+   s32 res, size = 0x100;
+   res = Card_FileExists(gCardFilePath);
+   if (res == 0) {
+      res = Card_CreateFile(gCardFilePath, &gCardFileHeader);
+      if (res != 0) {
+         return res;
+      }
+   }
+   memset(gCardFileBufferPtr, '\0', size);
+   *(RawListingData *)gCardFileBufferPtr = *(RawListingData *)buf;
+   listing = (CardFileData_Listing *)gCardFileBufferPtr;
+   listing->checksum = CalculateChecksum(sizeof(CardFileData_Listing) - 4, gCardFileBufferPtr + 4);
+   return Card_WriteFile(gCardFilePath, gCardFileBufferPtr, size, 0);
+}
+
+// cc: MASPSX
+s32 Card_WriteFileListingFromBuf(void) { return Card_WriteFileListingFrom(gCardFileListingPtr); }
+
+// cc: MASPSX
+s32 Card_WriteInBattleSave(void) {
+   s32 res;
+
+   gState.saveLocation = SAVE_LOC_BATTLE;
+
+   res = Card_WriteRegularSaveFromBuf(3);
+   if (res != 0) {
+      return res;
+   }
+   Card_PopulateInBattleSave();
+   return Card_WriteInBattleSaveFromBuf();
+}
+
+// cc: MASPSX
+s32 Card_WriteInBattleSaveFrom(CardFileData_InBattleSave *buf) {
+   CardFileData_InBattleSave *save;
+   s32 res, size = 0x1700;
+   res = Card_FileExists(gCardFilePath);
+   if (res == 0) {
+      res = Card_CreateFile(gCardFilePath, &gCardFileHeader);
+      if (res != 0) {
+         return res;
+      }
+   }
+   memset(gCardFileBufferPtr, '\0', size);
+   *(RawInBattleSaveData *)gCardFileBufferPtr = *(RawInBattleSaveData *)buf;
+   save = (CardFileData_InBattleSave *)gCardFileBufferPtr;
+   save->checksum =
+       CalculateChecksum(sizeof(CardFileData_InBattleSave) - 4, gCardFileBufferPtr + 4);
+   return Card_WriteFile(gCardFilePath, gCardFileBufferPtr, size, 0x2000);
+}
+
+// cc: MASPSX
+s32 Card_WriteInBattleSaveFromBuf(void) { return Card_WriteInBattleSaveFrom(gInBattleSaveDataPtr); }
+
+// cc: MASPSX
+s32 Card_WriteRegularSave(u8 fileIdx) {
+   Card_PopulateRegularSave();
+   return Card_WriteRegularSaveFromBuf(fileIdx);
+}
+
+// cc: MASPSX
+s32 Card_WriteRegularSaveFrom(s32 fileIdx, CardFileData_RegularSave *buf) {
+   CardFileData_RegularSave *save;
+   s32 res, size = 0x380;
+   res = Card_FileExists(gCardFilePath);
+   if (res == 0) {
+      res = Card_CreateFile(gCardFilePath, &gCardFileHeader);
+      if (res != 0) {
+         return res;
+      }
+   }
+   memset(gCardFileBufferPtr, '\0', size);
+   *(RawSaveData *)gCardFileBufferPtr = *(RawSaveData *)buf;
+   save = (CardFileData_RegularSave *)gCardFileBufferPtr;
+   // Size/location are adjusted by 4 bytes to exclude previous checksum from calculation
+   save->checksum = CalculateChecksum(sizeof(CardFileData_RegularSave) - 4, gCardFileBufferPtr + 4);
+   // 1 is added to fileIdx since first 0x400 bytes are reserved for listing data
+   return Card_WriteFile(gCardFilePath, gCardFileBufferPtr, size, (fileIdx + 1) * 0x400);
+}
+
+// cc: MASPSX
+s32 Card_WriteRegularSaveFromBuf(u8 fileIdx) {
+   return Card_WriteRegularSaveFrom(fileIdx, &gRegularSave);
 }
 
 // cc: psyq-3.6
@@ -2106,11 +2872,6 @@ void CdSetMixVolume(s32 arg) {
 unsigned char CdStatus_slps01144(void)
 {
     return D_8009BBE0;
-}
-
-// cc: psyq-3.6
-void CdStop(void) {
-    CdControl(8, 0, 0);
 }
 
 // cc: psyq-3.6
@@ -4319,6 +5080,32 @@ s32 PadTypeNeedsCalibration(s32 padType) {
     return var_v0;
 }
 
+// cc: MASPSX
+void RotTransMapTile(MapTileModel *src, SVECTOR *rot, SVECTOR *tr, MapTileModel *dst) {
+   s32 i;
+   MATRIX mtx;
+   VECTOR vec;
+   s32 flag;
+
+   PushMatrix();
+   RotMatrix(rot, &mtx);
+   vec.vx = tr->vx >> 3;
+   vec.vz = tr->vz >> 3;
+   vec.vy = -(tr->vy >> 3);
+   TransMatrix(&mtx, &vec);
+   SetTransMatrix(&mtx);
+   SetRotMatrix(&mtx);
+
+   for (i = 0; i < ARRAY_COUNT(src->vertices); i++) {
+      RotTrans(&src->vertices[i], &vec, &flag);
+      dst->vertices[i].vx = vec.vx;
+      dst->vertices[i].vz = vec.vz;
+      dst->vertices[i].vy = vec.vy;
+   }
+
+   PopMatrix();
+}
+
 // cc: gcc-2.7.2-psx
 void STRCMP_OBJ_5C(void) {
 }
@@ -4359,28 +5146,6 @@ short SsUtGetReverbType_slps01144(void)
 void _SsVmDamperOff_slps01144(void)
 {
     D_8009F13C = 0;
-}
-
-// cc: psyq.
-static inline s32 hook_find(void)
-{
-    DevEntry* dev;
-    DevEntry* end;
-    DevEntry* tmp;
-
-    dev = DEV_TABLE;
-    tmp = dev + DEV_SIZE / sizeof(DevEntry);
-    if (dev < tmp) {
-        end = tmp;
-        do {
-            if (dev->name != NULL && strcmp(dev->name, D_8009BDA8) == 0) {
-                D_8009BDA0 = dev->firstfile;
-                return 1;
-            }
-            dev++;
-        } while (dev < end);
-    }
-    return 0;
 }
 
 // cc: psyq.

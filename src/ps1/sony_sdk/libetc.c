@@ -1,10 +1,39 @@
 /* libetc: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
-// cc: cc1-psx-26
-void DMA_memclr(int* ptr, int size) {
-    while (size--) {
-        *ptr++ = 0;
-    }
+// cc: unknown
+long GetKernelStatus(void) {
+    return g_IntrInDispatch;
+}
+
+// cc: unknown
+long KernelCallbackSlot2(void) {
+    return ((long (*)())g_IntrRpNode[2])();
+}
+
+// cc: unknown
+void KernelCallbackSlot3(void) {
+    ((CallbackTable *)g_IntrRpNode)->callback();
+}
+
+// cc: unknown
+void KernelCallbackSlot4(void) {
+    g_IntrRpNode[4]();
+}
+
+// cc: unknown
+void KernelCallbackSlot5(void) {
+    g_IntrRpNode[5]();
+}
+
+// cc: unknown
+void KernelCallbackSlot6(void) {
+    g_IntrRpNode[6]();
+}
+
+// cc: unknown
+char *PadIdentifier()
+{
+    return "MW305";
 }
 
 // cc: maspsx
@@ -229,6 +258,157 @@ void VSync_memclr(int* ptr, int size) {
     }
 }
 
+// cc: unknown
+int Vsync(int mode) {
+    int nGpuStatusReg;
+    int nResult;
+    int nMax;
+    int nWaitCount;
+
+    nGpuStatusReg = *g_pGPUSTAT;
+    nResult = (*g_pTMR_HRETRACE_VAL - g_HsyncInterruptCount) & 0xFFFF;
+    
+    if (mode < 0)
+        return g_VsyncInterruptCount;
+    
+    if (mode == 1)
+        return nResult;
+    
+    if (mode > 0) {
+        nWaitCount = 1;
+        nWaitCount = (g_VsyncPrevInterruptCount - nWaitCount) + mode;
+    } else {
+        nWaitCount = g_VsyncPrevInterruptCount;
+    }
+    
+    nMax = 0;
+    if (mode > 0)
+        nMax = mode - 1;
+    
+    v_wait(nWaitCount, nMax);
+    nGpuStatusReg = *g_pGPUSTAT;
+    v_wait(g_VsyncInterruptCount + 1, 1);
+    if ((nGpuStatusReg & 0x400000) && ((nGpuStatusReg ^ *g_pGPUSTAT) >= 0)) {
+        do {} while (!((nGpuStatusReg ^ *g_pGPUSTAT) & 0x80000000));
+    }
+    g_VsyncPrevInterruptCount = g_VsyncInterruptCount;
+    g_HsyncInterruptCount = *g_pTMR_HRETRACE_VAL;
+    return nResult;
+}
+
+// cc: unknown
+void dma_bus_error_cb()
+{
+    printf("DMA Bus Error: code=%08x\n", *dma_dicr_reg);
+}
+
+// cc: unknown
+void *dma_cb_init()
+{
+    int i;
+
+    if (InterruptCallback(3, dma_irq_handler) != (void *)dma_irq_handler) {
+        *dma_dicr_reg = 0;
+        for (i = 0; i < 7; i++) {
+            dma_callbacks[i] = 0;
+        }
+        dma_error_callback = dma_bus_error_cb;
+    }
+    return dma_set_callback;
+}
+
+// cc: unknown
+void dma_irq_handler()
+{
+    int unused;
+    int i;
+    unsigned bit;
+    void (*cb)();
+
+    if (*dma_dicr_reg & 0x7F000000) {
+        do {
+            for (i = 0, bit = 0x01000000; i != 7; i++, bit *= 2) {
+                if (*dma_dicr_reg & bit) {
+                    *dma_dicr_reg &= bit | 0xFFFFFF;
+                    cb = dma_callbacks[i];
+                    *dma_dicr_reg;
+                    if (cb != 0) {
+                        cb();
+                    }
+                }
+            }
+        } while (*dma_dicr_reg & 0x7F000000);
+    }
+    if ((*dma_dicr_reg & 0xFF000000) == 0x80000000 || (*dma_dicr_reg & 0x8000)) {
+        printf("DMA bus error: code=%08x\n", *dma_dicr_reg);
+    }
+}
+
+// cc: MASPSX
+void func_80027A5C(s32 n, s32 t) {
+    volatile s32 cnt = t << 15;
+    while (D_8006AD38_w < n) {
+        if (--cnt == -1) {
+            puts(D_8006278C);
+            ChangeClearPAD_w(0);
+            ChangeClearRCnt_w(3, 0);
+            return;
+        }
+    }
+}
+
+// cc: MASPSX
+s32 func_80027BE8(void) {
+    return D_8006ACF8_d[4]();
+}
+
+// cc: MASPSX
+void func_80028190(s32 *p, s32 n) {
+    while (--n != -1) {
+        *p++ = 0;
+    }
+}
+
+// cc: MASPSX
+void func_8002825C(void) {
+    s32 i;
+    D_8006AD38_c++;
+    for (i = 0; i < 8; i++) {
+        if (D_8006AD18_c[i] != 0) {
+            D_8006AD18_c[i]();
+        }
+    }
+}
+
+// cc: MASPSX
+void func_800282C8(s32 i, s32 f) {
+    if (f != D_8006AD18[i]) {
+        D_8006AD18[i] = f;
+    }
+}
+
+// cc: MASPSX
+void *func_80028324(void) {
+    func_8002859C_r(D_8006AD4C, 8);
+    *D_8006AD48_r = 0;
+    InterruptCallback_r(3, func_80028370);
+    return func_800284F0;
+}
+
+// cc: MASPSX
+void func_8002859C(s32 *p, s32 n) {
+    while (--n != -1) {
+        *p++ = 0;
+    }
+}
+
+// cc: MASPSX
+s32 func_800285C4(s32 mode) {
+    s32 old = D_8006AD78;
+    D_8006AD78 = mode;
+    return old;
+}
+
 // cc: gcc-2.8.1-psx
 void func_800B5730(int target, int timeout) {
     volatile int count = timeout << 15;
@@ -242,6 +422,145 @@ void func_800B5730(int target, int timeout) {
     }
 }
 
+// cc: unknown
+void intr_gpu_reset_check()
+{
+    *(volatile int *)0x1F801810 = (*(volatile int *)0x1F801814 & 0x3FFF) | 0xE1001000;
+    *(volatile int *)0x1F801810 = (*(volatile int *)0x1F801814 & 0x3FFF) | 0xE1001000;
+    *(volatile int *)0x1F801810 = (*(volatile int *)0x1F801814 & 0x3FFF) | 0xE1001000;
+    if (!(*(volatile int *)0x1F801814 & 0x1000)) {
+        printf("ResetCallback: _96_remove ..\n");
+        _96_remove(intr_module_ptr);
+    }
+}
+
+// cc: unknown
+void intr_reset_callback()
+{
+    int i;
+    int n;
+    int bit;
+    void (*cb)();
+
+    if (intr_initialized == 0) {
+        SYS_EnterCriticalSection();
+        intr_gpu_reset_check();
+        intr_enabled_mask = 0;
+        for (i = 0; i < 11; i++) {
+            intr_callbacks[i] = 0;
+        }
+        if (setjmp(intr_jmpbuf) != 0) {
+            intr_in_handler = 1;
+            n = 0x100;
+            while (intr_enabled_mask & *intr_stat_reg & *intr_mask_reg) {
+                if (n-- == 0) {
+                    printf("Too many interrupts\n");
+                    break;
+                }
+                for (i = 0, bit = 1; i != 11; i++, bit *= 2) {
+                    if (bit & intr_enabled_mask & *intr_stat_reg & *intr_mask_reg) {
+                        *intr_stat_reg = ~bit;
+                        cb = intr_callbacks[i];
+                        *intr_stat_reg;
+                        if (cb != 0) {
+                            cb(intr_mask_reg);
+                        }
+                    }
+                }
+            }
+            intr_in_handler = 0;
+            B_ReturnFromException();
+        }
+        intr_jmpbuf_sp = (int)intr_stack_top;
+        HookEntryInt(intr_jmpbuf);
+        intr_initialized = 1;
+        intr_module_ptr->f14 = vsync_cb_init();
+        intr_module_ptr->f4 = dma_cb_init();
+        SYS_ExitCriticalSection();
+    }
+}
+
+// cc: unknown
+void intr_start()
+{
+    int unused[5];
+    int i;
+    int bit;
+    unsigned long icr;
+
+    intr_set_critical(1);
+    *intr_dicr_reg = 0;
+    *intr_mask_reg |= 8;
+    for (i = 0; i < 7; i++)
+        intr_dma_callbacks[i] = 0;
+    for (i = 0; i < 11; i++)
+        intr_irq_callbacks[i] = 0;
+    if (setjmp(intr_jmpbuf) != 0) {
+        if (*intr_stat_reg & *intr_mask_reg & 8) {
+            while (*intr_dicr_reg & 0x7F000000) {
+                for (i = 0; i < 7; i++) {
+                    bit = 1 << (i + 24);
+                    if (*intr_dicr_reg & bit) {
+                        if (intr_dma_callbacks[i] != 0)
+                            intr_dma_callbacks[i]();
+                        icr = *intr_dicr_reg;
+                        icr &= 0xFFFFFF;
+                        icr |= bit;
+                        *intr_dicr_reg = icr;
+                        *intr_dicr_reg;
+                    }
+                }
+                *intr_stat_reg = ~8;
+                *intr_stat_reg;
+            }
+            if ((*intr_dicr_reg & 0xFF000000) == 0x80000000)
+                printf("icr error = %08x\n", *intr_dicr_reg);
+        }
+        for (i = 0; i < 11; i++) {
+            bit = 1 << i;
+            if (*intr_stat_reg & *intr_mask_reg & bit) {
+                if (intr_irq_callbacks[i] != 0) {
+                    intr_irq_callbacks[i]();
+                    *intr_stat_reg = ~bit;
+                    *intr_stat_reg;
+                }
+            }
+        }
+        B_ReturnFromException();
+    }
+    intr_jmpbuf[1] = (int)&intr_stack[1004];
+    HookEntryInt(intr_jmpbuf);
+    intr_set_critical(0);
+}
+
+// cc: unknown
+void intr_stop()
+{
+    int i;
+
+    *intr_mask_reg = 0;
+    *intr_dicr_reg = 0;
+    for (i = 0; i < 7; i++)
+        intr_dma_callbacks[i] = 0;
+    for (i = 0; i < 11; i++)
+        intr_irq_callbacks[i] = 0;
+}
+
+// cc: unknown
+void intr_stop_callback()
+{
+    int i;
+
+    SYS_EnterCriticalSection();
+    *intr_stat_reg = 0;
+    *intr_mask_reg = 0;
+    for (i = 0; i < 11; i++) {
+        intr_callbacks[i] = 0;
+    }
+    intr_initialized = 0;
+    SYS_ExitCriticalSection();
+}
+
 // cc: cc1-psx-26
 void memclr(void* ptr, size_t size) {
     int* e = (int*)ptr;
@@ -251,30 +570,24 @@ void memclr(void* ptr, size_t size) {
     }
 }
 
-// cc: maspsx
-void memclrIntrDMA(int *ptr, int count) {
-    int i = count - 1;
-
-    if (count != 0) {
-        do {
-            *ptr = 0;
-            i--;
-            ptr++;
-        } while (i != -1);
+// cc: unknown
+static void memclrIntr(void(**callbacks)(void), unsigned int numCallbacks) {
+    while (numCallbacks--) {
+        *callbacks++ = NULL;
     }
 }
 
-// cc: maspsx
-void memclrIntrVSync(void *ptr, int count) {
-    int *words = ptr;
-    int i = count - 1;
+// cc: unknown
+static void memclrIntrDMA(void(**callbacks)(void), unsigned int numCallbacks) {
+    while (numCallbacks--) {
+        *callbacks++ = NULL;
+    }
+}
 
-    if (count != 0) {
-        do {
-            *words = 0;
-            i--;
-            words++;
-        } while (i != -1);
+// cc: unknown
+static void memclrIntrVSync(void(**callbacks)(void), unsigned int numCallbacks) {
+    while (numCallbacks--) {
+        *callbacks++ = NULL;
     }
 }
 
@@ -310,23 +623,41 @@ void psyq_etc_clear_vblank_callbacks(psyq_interrupt_callback_t* callbacks, s32 c
     }
 }
 
-// cc: cc1-psx-26
-intrEnv_t* startIntr() {
-    if (intrEnv.interruptsInitialized) {
-        return NULL;
+// cc: unknown
+void *vsync_cb_init()
+{
+    if (InterruptCallback(0, vsync_irq_handler) != (void *)vsync_irq_handler) {
+        *vsync_rcnt1_target_reg = -1;
+        *vsync_rcnt1_mode_reg = 0x148;
+        ChangeClearPAD(0, vsync_irq_handler);
+        ChangeClearRCnt(3, 0);
+        vsync_callback = 0;
     }
-    *i_stat = *g_InterruptMask = 0;
-    *d_pcr = 0x33333333;
-    memclr(&intrEnv, sizeof(intrEnv) / sizeof(s32));
-    if (setjmp(intrEnv.buf) != 0) {
-        trapIntr();
+    return vsync_set_callback;
+}
+
+// cc: unknown
+void vsync_irq_handler()
+{
+    vsync_count++;
+    if (vsync_callback != 0) {
+        vsync_callback();
     }
-    intrEnv.buf[JB_SP] = (s32)&intrEnv.stack[1004];
-    HookEntryInt(intrEnv.buf);
-    intrEnv.interruptsInitialized = true;
-    pCallbacks->VSyncCallbacks = startIntrVSync();
-    pCallbacks->DMACallback = startIntrDMA();
-    _96_remove();
-    ExitCriticalSection();
-    return &intrEnv;
+}
+
+// cc: unknown
+void waitVSync(long target, long timeoutFrames) {
+    volatile long timeout;
+
+    timeout = timeoutFrames << 15;
+    if (g_VSyncCount < target) {
+        do {
+            if (--timeout == -1) {
+                puts(g_MsgVSyncTimeout);
+                ChangeClearRCnt(0);
+                ChangeClearInterruptMask(3, 0);
+                break;
+            }
+        } while (g_VSyncCount < target);
+    }
 }

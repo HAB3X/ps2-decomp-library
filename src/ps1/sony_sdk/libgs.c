@@ -138,11 +138,6 @@ void GsSetLsMatrix(MATRIX *m) {
 }
 
 // cc: gcc-2.8.1-psx
-void GsSetWorkBase(PACKET *value) {
-    GsOUT_PACKET_P = value;
-}
-
-// cc: gcc-2.8.1-psx
 void gte_init(void) {
     InitGeom();
     SetFarColor(0, 0, 0);

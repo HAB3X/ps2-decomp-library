@@ -1,5 +1,10 @@
 /* engine: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
+// cc: MASPSX
+s32 CardSlotEmpty(s32 *arg0) {
+    return *arg0 == 0;
+}
+
 // cc: gcc-2.5.7
 s32 Card_Alloc(void)
 {
@@ -1285,4 +1290,10 @@ void Card_WaitTicks(u32 ticks) {
     /* Preserve the retail unsigned subtraction order. */
     do {
     } while ((u32)(start - g_rcnt_ticks) < ticks);
+}
+
+// cc: MASPSX
+static inline void InitHeapToRamTop(_mal_area *heap) {
+    mal_init(heap, HEAP_START, HEAP_END - HEAP_START);
+    smallnode_init();
 }

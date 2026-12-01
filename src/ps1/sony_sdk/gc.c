@@ -19,23 +19,6 @@ int CloseTh(long a)
 }
 
 // cc: gcc-2.8.1
-int LoadImage(RECT* rect, unsigned long* p)
-{
-    RECT parts[NUM_VRAM_PAGES];
-    unsigned short pages[NUM_VRAM_PAGES];
-    unsigned short page;
-    int n = split_by_page(rect, parts, pages);
-    int i;
-
-    for (i = 0; i < n; i++) {
-        page = pages[i];
-        gc_load_page_rect(page, &parts[i], p, rect, parts[i].x + (page % 16) * 64 - rect->x,
-            parts[i].y + (page / 16) * 256 - rect->y);
-    }
-    return 0;
-}
-
-// cc: gcc-2.8.1
 long OpenTh(long (*func)(void), unsigned long sp, unsigned long gp)
 {
     long i;

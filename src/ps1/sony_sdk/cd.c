@@ -26,16 +26,6 @@ int CdGetPos(CdlLOC* p) {
 }
 
 // cc: aspsx
-int CdGetStatus(u_char* status) {
-    u_char result[8];
-    int ret;
-
-    ret = CdControlB(CdlNop, NULL, result);
-    *status = result[0];
-    return ret;
-}
-
-// cc: aspsx
 void CdInitFileSystem(void) {
     _96_vec();
     VSync(0);

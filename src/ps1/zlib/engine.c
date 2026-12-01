@@ -122,17 +122,17 @@ s32 inflateEnd(ZStream *z) {
     return inflateEndInline(z);
 }
 
-// cc: GCC 2.95.2
-static inline s32 inflateEndInline(ZStream *z) {
+// cc: PsyQ 4.6
+static inline s32 inflateEndInline(ZlibStream *z) {
     if (z == NULL || z->state == NULL || z->zfree == NULL) {
-        return Z_STREAM_ERROR;
+        return (-2);
     }
     if (z->state->blocks != NULL) {
-        inflate_blocks_free(z->state->blocks, z);
+        func_8003C378(z->state->blocks, z);
     }
-    ZFREE(z, z->state);
+    z->zfree(z->opaque, z->state);
     z->state = NULL;
-    return Z_OK;
+    return 0;
 }
 
 // cc: GCC 2.95.2
@@ -184,16 +184,16 @@ s32 inflateReset(ZStream *z) {
     return inflateResetInline(z);
 }
 
-// cc: GCC 2.95.2
-static inline s32 inflateResetInline(ZStream *z) {
+// cc: PsyQ 4.6
+static inline s32 inflateResetInline(ZlibStream *z) {
     if (z == NULL || z->state == NULL) {
-        return Z_STREAM_ERROR;
+        return (-2);
     }
-    z->totalIn = z->totalOut = 0;
+    z->total_in = z->total_out = 0;
     z->msg = NULL;
-    z->state->mode = z->state->nowrap ? INFLATE_BLOCKS : INFLATE_METHOD;
-    inflate_blocks_reset(z->state->blocks, z, NULL);
-    return Z_OK;
+    z->state->mode = z->state->nowrap ? 7 : 0;
+    func_8003C2B8(z->state->blocks, z, NULL);
+    return 0;
 }
 
 // cc: GCC 2.95.2
@@ -831,4 +831,24 @@ void zcfree(void *opaque, void *ptr) {
 // cc: GCC 2.95.2
 const char *zlibVersion(void) {
     return ZLIB_VERSION;
+}
+
+// cc: PsyQ 4.6
+static inline void zlib_blocks_reset_local(ZlibBlockState *blocks, ZlibStream *stream, u32 *check) {
+    if (check != 0) {
+        *check = blocks->check;
+    }
+    if (blocks->mode == 4 || blocks->mode == 5) {
+        stream->zfree(stream->opaque, blocks->sub.trees.blens);
+    }
+    if (blocks->mode == 6) {
+        func_8003CD7C(blocks->sub.decode.codes, stream);
+    }
+    blocks->mode = 0;
+    blocks->bitk = 0;
+    blocks->bitb = 0;
+    blocks->read = blocks->write = blocks->window;
+    if (blocks->checkfn != 0) {
+        stream->adler = blocks->check = blocks->checkfn(0, 0, 0);
+    }
 }

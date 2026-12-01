@@ -27,21 +27,3 @@ static void psx_bcopy(const void *s, void *d, unsigned int n) {
     unsigned char *dst = d;
     while (n--) *dst++ = *src++;
 }
-
-// cc: psyq.
-int putchar(int c) { char b[2] = { (char)c, 0 }; if (port_verbose) port_puts(b); return c; }
-
-// cc: psyq.
-char *strncat(char *d, const char *s, size_t_ n) {
-    char *e = d + strlen(d);
-    while (n-- && *s) *e++ = *s++;
-    *e = 0;
-    return d;
-}
-
-// cc: psyq.
-char *strstr(const char *h, const char *n) {
-    size_t_ l = strlen(n);
-    for (; *h; h++) if (!strncmp(h, n, l)) return (char *)h;
-    return l ? 0 : (char *)h;
-}

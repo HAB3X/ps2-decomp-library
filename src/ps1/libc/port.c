@@ -30,12 +30,6 @@ int abs(int x)
     return x < 0 ? -x : x;
 }
 
-// cc: psyq-3.6
-void exit(void)
-{
-    HostExit(0);
-}
-
 // cc: PsyQ 4.0
 s32 memcmp(const void *first, const void *second, u32 count) {
     const u8 *left = first;
@@ -47,14 +41,6 @@ s32 memcmp(const void *first, const void *second, u32 count) {
         }
     }
     return 0;
-}
-
-// cc: unknown
-long rename(char *from, char *to) {
-    if (!XEM_CARD_DEVICE(from) || !XEM_CARD_DEVICE(to)) {
-        return 0;
-    }
-    return xem_card_result(xem_host_card_rename(from, to));
 }
 
 // cc: psyq-3.6
@@ -83,16 +69,6 @@ char *strtok(char *s, char *delims)
     next = *s ? s + 1 : 0;
     *s = 0;
     return start;
-}
-
-// cc: unknown
-int tolower(int c) {
-    return c >= 'A' && c <= 'Z' ? c - 'A' + 'a' : c;
-}
-
-// cc: unknown
-int toupper(int c) {
-    return c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c;
 }
 
 // cc: unknown

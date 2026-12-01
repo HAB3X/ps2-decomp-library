@@ -1,41 +1,60 @@
 /* psyq: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
-// cc: MASPSX
-void DecDCTvlcBuild(u_short *table) {
-    long back;
-    u_char *src;
-    u_char *dst;
-    u_char c;
-    long n;
-    long i;
+// cc: unknown
+long AverageSZ3(void) {
+    long otz;
 
-    back = 0;
-    src = D_80076A28;
-    dst = (u_char *)table;
-    do {
-        c = *src++;
-        n = c;
-        if (c < 0xF0) {
-            if (back != 0) {
-                for (; n >= 0; n--) {
-                    *dst = *(dst - back);
-                    dst++;
-                }
-            } else {
-                for (; n >= 0; n--) {
-                    *dst++ = *src++;
-                }
-            }
-        } else {
-            back = 0;
-            if (c != 0xF0) {
-                back = ((c << 8) | *src++) - 0xF0FF;
-            }
-        }
-    } while (back != 0xF00);
-    for (i = 4; i < 0x8800; i++) {
-        table[i] ^= table[i - 4];
+    gte_avsz3_b();
+    gte_stotz_val(otz);
+    return otz;
+}
+
+// cc: unknown
+long AverageSZ4(void) {
+    long otz;
+
+    gte_avsz4_b();
+    gte_stotz_val(otz);
+    return otz;
+}
+
+// cc: unknown
+void CLIPEvbf(void) {
+}
+
+// cc: unknown
+u_long DrawMode(int dfe, int dtd, u_short tpage) {
+    u_long mode;
+    u_long tp;
+
+    /* retail keeps the 320-wide test and the tpage word in one register: reuse tp */
+    tp = g_GraphType == 1 || g_GraphType == 2;
+    if (tp) {
+        mode = 0xE1000000;
+        if (dtd)
+            mode |= 0x800;
+        tp = tpage & 0x27FF;
+        if (dfe)
+            tp |= 0x1000;
+    } else {
+        mode = 0xE1000000;
+        if (dtd)
+            mode |= 0x200;
+        tp = tpage & 0x9FF;
+        if (dfe)
+            tp |= 0x400;
     }
+    return mode | tp;
+}
+
+// cc: unknown
+int GpuSendWordsByCpu(u_long *src, int n) {
+    int i;
+
+    *g_GpuGp1Port = 0x04000000;
+    for (i = n - 1; i != -1; i--)
+        *g_GpuGp0Port = *src++;
+    return 0;
 }
 
 // cc: MASPSX
@@ -476,6 +495,570 @@ u_long *GsTMDdivTNG4(TMD_P_TNG4 *op, SVECTOR *vp, POLY_GT4 *pk, u_long n, u_long
     return (u_long *)pk;
 }
 
+// cc: unknown
+void MatrixNormal(MATRIX *m, MATRIX *n) {
+    register long t0 __asm__("$8");
+    register long t1 __asm__("$9");
+    register long t2 __asm__("$10");
+
+    __asm__ volatile (".set\tnoreorder\n\t"
+                      "lh\t$8, 0( $4 )\n\t"
+                      "lh\t$9, 2( $4 )\n\t"
+                      "lh\t$10, 4( $4 )\n\t"
+                      "lh\t$11, 6( $4 )\n\t"
+                      "lh\t$12, 8( $4 )\n\t"
+                      "lh\t$13, 10( $4 )\n\t"
+                      "cfc2\t$2, $0\n\t"
+                      "cfc2\t$3, $2\n\t"
+                      "cfc2\t$6, $4\n\t"
+                      "ctc2\t$8, $0\n\t"
+                      "ctc2\t$9, $2\n\t"
+                      "ctc2\t$10, $4\n\t"
+                      "mtc2\t$13, $11\n\t"
+                      "mtc2\t$11, $9\n\t"
+                      "mtc2\t$12, $10\n\t"
+                      "nop\n\t"
+                      ".word\t0x4b78000c\n\t"
+                      "mfc2\t$15, $25\n\t"
+                      "mfc2\t$24, $26\n\t"
+                      "mfc2\t$25, $27\n\t"
+                      "ctc2\t$11, $0\n\t"
+                      "ctc2\t$12, $2\n\t"
+                      "ctc2\t$13, $4\n\t"
+                      "nop\n\t"
+                      ".word\t0x4b78000c\n\t"
+                      "mtc2\t$11, $0\n\t"
+                      "mtc2\t$12, $1\n\t"
+                      "mtc2\t$13, $2\n\t"
+                      "mfc2\t$8, $25\n\t"
+                      "mfc2\t$9, $26\n\t"
+                      "mfc2\t$10, $27\n\t"
+                      "ctc2\t$2, $0\n\t"
+                      "ctc2\t$3, $2\n\t"
+                      "ctc2\t$6, $4\n\t"
+                      "addu\t$7, $31, $zero\n\t"
+                      "jal\tfunc_80048DD8\n\t"
+                      "nop\n\t"
+                      "sh\t$8, 0( $5 )\n\t"
+                      "sh\t$9, 2( $5 )\n\t"
+                      "sh\t$10, 4( $5 )\n\t"
+                      "mfc2\t$8, $0\n\t"
+                      "mfc2\t$9, $1\n\t"
+                      "mfc2\t$10, $2\n\t"
+                      "jal\tfunc_80048DD8\n\t"
+                      "nop\n\t"
+                      "sh\t$8, 6( $5 )\n\t"
+                      "sh\t$9, 8( $5 )\n\t"
+                      "sh\t$10, 10( $5 )\n\t"
+                      "addu\t$8, $15, $zero\n\t"
+                      "addu\t$9, $24, $zero\n\t"
+                      "jal\tfunc_80048DD8\n\t"
+                      "addu\t$10, $25, $zero\n\t"
+                      "addu\t$31, $7, $zero\n\t"
+                      ".set\treorder"
+                      : "=r"(t0), "=r"(t1), "=r"(t2)
+                      :
+                      : "$2", "$3", "$6", "$7", "$11", "$12", "$13", "$15",
+                        "$24", "$25", "memory");
+    n->m[2][0] = t0;
+    n->m[2][1] = t1;
+    n->m[2][2] = t2;
+}
+
+// cc: unknown
+void NormalLightCol(SVECTOR *v0, CVECTOR *v1, CVECTOR *v2) {
+    gte_ldv0(v0);
+    gte_ldrgb(v1);
+    gte_nop();
+    gte_nccs_b();
+    gte_strgb(v2);
+}
+
+// cc: unknown
+void PCclose(int fd) {
+    __asm__ volatile("move $5, %0\n\tbreak 260" : : "r"(fd));
+}
+
+// cc: unknown
+int PCcreate(char *pathname, int mode) {
+    register int status asm("$2");
+    int value;
+    int noError;
+
+    __asm__ volatile("move $5, %2\n\tmove $6, $zero\n\tbreak 258"
+                     : "=r"(status), "=r"(value) : "r"(pathname));
+    noError = 0;
+    if (status != noError) {
+        return -1;
+        do {
+        } while (noError); /* dead: keeps the -1 arm as the fall-through */
+    } else {
+        return value;
+    }
+}
+
+// cc: unknown
+int PCinit(void) {
+    __asm__ volatile("break 257");
+}
+
+// cc: unknown
+int PClseek(int fd, int offset, int mode) {
+    register int status asm("$2");
+    int value;
+    int noError;
+
+    __asm__ volatile("move $7, %4\n\tmove $6, %3\n\tmove $5, %2\n\tbreak 263"
+                     : "=r"(status), "=r"(value) : "r"(fd), "r"(offset), "r"(mode));
+    noError = 0;
+    if (status != noError) {
+        return -1;
+        do {
+        } while (noError); /* dead: keeps the -1 arm as the fall-through */
+    } else {
+        return value;
+    }
+}
+
+// cc: unknown
+int PCopen(char *name, int flags, int perms) {
+    register int status asm("$2");
+    int value;
+    int noError;
+
+    __asm__ volatile("move $6, %3\n\tmove $5, %2\n\tbreak 259"
+                     : "=r"(status), "=r"(value) : "r"(name), "r"(flags));
+    noError = 0;
+    if (status != noError) {
+        return -1;
+        do {
+        } while (noError); /* dead: keeps the -1 arm as the fall-through */
+    } else {
+        return value;
+    }
+}
+
+// cc: unknown
+int PCread(int fd, char *buff, int len) {
+    register char *pBuff asm("$19");
+    int nLeft;
+    int nTotal;
+    int nChunk;
+    int nWritten;
+
+    pBuff = buff;
+    nLeft = len;
+    nTotal = 0;
+    if (nLeft != 0) {
+        do {
+            nChunk = nLeft;
+            if ((u_int)nLeft > 0x8000)
+                nChunk = 0x8000;
+            nWritten = _SN_read(0, fd, nChunk, pBuff);
+            nTotal += nWritten;
+            if (nWritten == -1)
+                return -1;
+            pBuff += nWritten;
+            nLeft -= nWritten;
+            if (nWritten < nChunk)
+                break;
+        } while (nLeft != 0);
+    }
+    return nTotal;
+}
+
+// cc: unknown
+int PCwrite(int fd, char *buff, int len) {
+    register char *pBuff asm("$19");
+    int nLeft;
+    int nTotal;
+    int nChunk;
+    int nWritten;
+
+    pBuff = buff;
+    nLeft = len;
+    nTotal = 0;
+    if (nLeft != 0) {
+        do {
+            nChunk = nLeft;
+            if ((u_int)nLeft > 0x8000)
+                nChunk = 0x8000;
+            nWritten = func_8004C530(0, fd, nChunk, pBuff);
+            nTotal += nWritten;
+            if (nWritten == -1)
+                return -1;
+            pBuff += nWritten;
+            nLeft -= nWritten;
+            if (nWritten < nChunk)
+                break;
+        } while (nLeft != 0);
+    }
+    return nTotal;
+}
+
+// cc: unknown
+void ReadGeomOffset(long *pOfsX, long *pOfsY) {
+    gte_ReadGeomOffset_gpr(pOfsX, pOfsY);
+}
+
+// cc: unknown
+void SendPAD(void) {
+    _SendPAD();
+}
+
+// cc: unknown
+int SetGraphQue(int que) {
+    u_char *pQue = &g_GraphQue;
+    int nPrev = *pQue;
+
+    if (g_GraphDebugLevel >= 2)
+        g_GpuPrintf(&D_80019104, que);
+
+    if (que != *pQue) {
+        g_GpuSysFuncs->unk34(1);
+        *pQue = que;
+        DMACallback(2, 0);
+    }
+    return nPrev;
+}
+
+// cc: unknown
+int Sprintf(char* pDst, char* pFormat, ...) {
+    char work[SPRINTF_WORK_SIZE];
+    SprintfFormat fmt;
+    va_list ap;
+    char* p;
+    const char* pDigit;
+    s32 c;
+    s32 count;
+    s32 len;
+    u32 value;
+
+    count = 0;
+    va_start(ap, pFormat);
+    c = *pFormat;
+    while (c != 0) {
+        if (c != '%') {
+            pDst[count++] = c;
+            goto next;
+        }
+        fmt = g_SprintfFormatDefault;
+        for (;;) {
+            c = *++pFormat;
+            if (c == '-') {
+                fmt.u.flags |= SPRINTF_FLAG_LEFT;
+                continue;
+            }
+            if (c == '+') {
+                fmt.u.flags |= SPRINTF_FLAG_PLUS;
+                continue;
+            }
+            if (c == ' ') {
+                fmt.u.byte.sign = ' ';
+                continue;
+            }
+            if (c == '#') {
+                fmt.u.flags |= SPRINTF_FLAG_ALT;
+                continue;
+            }
+            if (c == '0') {
+                fmt.u.flags |= SPRINTF_FLAG_ZERO;
+                continue;
+            }
+            break;
+        }
+        if (c == '*') {
+            fmt.width = va_arg(*((va_list*)&ap), s32);
+            if (fmt.width < 0) {
+                fmt.width = -fmt.width;
+                fmt.u.flags |= SPRINTF_FLAG_LEFT;
+            }
+            c = *++pFormat;
+        } else {
+            while ((u32) (c - '0') < 10) {
+                fmt.width = fmt.width * 10 + (c - '0');
+                c = *++pFormat;
+            }
+        }
+        if (c == '.') {
+            c = *++pFormat;
+            if (c == '*') {
+                fmt.prec = va_arg(*((va_list*)&ap), s32);
+                c = *++pFormat;
+            } else {
+                while ((u32) (c - '0') < 10) {
+                    fmt.prec = fmt.prec * 10 + (c - '0');
+                    c = *++pFormat;
+                }
+            }
+            if (fmt.prec >= 0)
+                fmt.u.flags |= SPRINTF_FLAG_PRECSET;
+        }
+        p = &work[SPRINTF_WORK_SIZE];
+        if (fmt.u.flags & SPRINTF_FLAG_LEFT)
+            fmt.u.flags &= ~SPRINTF_FLAG_ZERO;
+
+    again:
+        switch (c) {
+            case 'h':
+                fmt.u.flags |= SPRINTF_FLAG_SHORT;
+                c = *++pFormat;
+                goto again;
+
+            case 'l':
+                fmt.u.flags |= SPRINTF_FLAG_LONG;
+                c = *++pFormat;
+                goto again;
+
+            case 'L':
+                fmt.u.flags |= SPRINTF_FLAG_LONGDBL;
+                c = *++pFormat;
+                goto again;
+
+            case 'd':
+            case 'i':
+                do {
+                    value = va_arg(*((va_list*)&ap), s32);
+                } while (0);
+                if (fmt.u.flags & SPRINTF_FLAG_SHORT)
+                    value = (s16) value;
+                if ((s32) value < 0) {
+                    value = -value;
+                    fmt.u.byte.sign = '-';
+                } else if (fmt.u.flags & SPRINTF_FLAG_PLUS) {
+                    fmt.u.byte.sign = '+';
+                }
+                goto decimal;
+
+            case 'u':
+                do {
+                    value = va_arg(*((va_list*)&ap), s32);
+                } while (0);
+                if (fmt.u.flags & SPRINTF_FLAG_SHORT)
+                    value &= 0xFFFF;
+                fmt.u.byte.sign = 0;
+
+            decimal:
+                if (!(fmt.u.flags & SPRINTF_FLAG_PRECSET)) {
+                    if (fmt.u.flags & SPRINTF_FLAG_ZERO) {
+                        fmt.prec = fmt.width;
+                        if (fmt.u.byte.sign != 0)
+                            fmt.prec--;
+                    }
+                    if (fmt.prec <= 0)
+                        fmt.prec = 1;
+                }
+                len = 0;
+                while (value != 0) {
+                    *--p = value % 10 + '0';
+                    value /= 10;
+                    len++;
+                }
+                while (len < fmt.prec) {
+                    *--p = '0';
+                    len++;
+                }
+                if (fmt.u.byte.sign != 0) {
+                    *--p = fmt.u.byte.sign;
+                    len++;
+                }
+                goto copyOut;
+
+            case 'o':
+                do {
+                    value = va_arg(*((va_list*)&ap), s32);
+                } while (0);
+                if (fmt.u.flags & SPRINTF_FLAG_SHORT)
+                    value &= 0xFFFF;
+                if (!(fmt.u.flags & SPRINTF_FLAG_PRECSET)) {
+                    if (fmt.u.flags & SPRINTF_FLAG_ZERO)
+                        fmt.prec = fmt.width;
+                    if (fmt.prec <= 0)
+                        fmt.prec = 1;
+                }
+                len = 0;
+                while (value != 0) {
+                    *--p = (value & 7) + '0';
+                    value >>= 3;
+                    len++;
+                }
+                if ((fmt.u.flags & SPRINTF_FLAG_ALT) && len != 0 && *p != '0') {
+                    *--p = '0';
+                    len++;
+                }
+                while (len < fmt.prec) {
+                    *--p = '0';
+                    len++;
+                }
+                goto copyOut;
+
+            case 'p':
+                fmt.prec = 8;
+                fmt.u.flags |= SPRINTF_FLAG_PRECSET | SPRINTF_FLAG_LONG;
+                // fall through
+
+            case 'X':
+                pDigit = D_80018BF0;
+                goto hex;
+
+            case 'x':
+                pDigit = D_80018C04;
+
+            hex:
+                do {
+                    value = va_arg(*((va_list*)&ap), s32);
+                } while (0);
+                if (fmt.u.flags & SPRINTF_FLAG_SHORT)
+                    value &= 0xFFFF;
+                if (!(fmt.u.flags & SPRINTF_FLAG_PRECSET)) {
+                    if (fmt.u.flags & SPRINTF_FLAG_ZERO) {
+                        fmt.prec = fmt.width;
+                        if (fmt.u.flags & SPRINTF_FLAG_ALT)
+                            fmt.prec -= 2;
+                    }
+                    if (fmt.prec <= 0)
+                        fmt.prec = 1;
+                }
+                len = 0;
+                while (value != 0) {
+                    *--p = pDigit[value & 0xF];
+                    value >>= 4;
+                    len++;
+                }
+                while (len < fmt.prec) {
+                    *--p = '0';
+                    len++;
+                }
+                if (fmt.u.flags & SPRINTF_FLAG_ALT) {
+                    *--p = c;
+                    *--p = '0';
+                    len += 2;
+                }
+                goto copyOut;
+
+            case 'c':
+                *--p = (char) va_arg(*((va_list*)&ap), s32);
+                len = 1;
+                goto copyOut;
+
+            case 's':
+                p = va_arg(*((va_list*)&ap), char*);
+                if (fmt.u.flags & SPRINTF_FLAG_ALT) {
+                    len = *(u8*) p;
+                    p++;
+                    if ((fmt.u.flags & SPRINTF_FLAG_PRECSET) && fmt.prec < len)
+                        len = fmt.prec;
+                } else if (!(fmt.u.flags & SPRINTF_FLAG_PRECSET)) {
+                    len = strlen(p);
+                } else {
+                    char* pEnd;
+
+                    pEnd = memchr(p, 0, fmt.prec);
+                    if (pEnd != NULL)
+                        len = pEnd - p;
+                    else
+                        len = fmt.prec;
+                }
+                goto copyOut;
+
+            case 'n':
+                p = va_arg(*((va_list*)&ap), char*);
+                if (fmt.u.flags & SPRINTF_FLAG_SHORT)
+                    *(s16*) p = count;
+                else
+                    *(s32*) p = count;
+                goto next;
+
+            default:
+                if (c != '%')
+                    goto done;
+                pDst[count++] = c;
+                goto next;
+        }
+
+    copyOut:
+        if (len < fmt.width) {
+            if (!(fmt.u.flags & SPRINTF_FLAG_LEFT)) {
+                do {
+                    pDst[count++] = ' ';
+                } while (len < --fmt.width);
+            }
+        }
+        memmove(pDst + count, p, len);
+        count += len;
+        if (len < fmt.width) {
+            do {
+                pDst[count++] = ' ';
+            } while (++len < fmt.width);
+        }
+
+    next:
+        c = *++pFormat;
+    }
+
+done:
+    pDst[count] = 0;
+    return count;
+}
+
+// cc: unknown
+VECTOR *SquareSL0(SVECTOR *v0, VECTOR *v1) {
+    gte_ldsv(v0);
+    gte_nop();
+    gte_sqr0_b();
+    gte_stlvl(v1);
+    return v1;
+}
+
+// cc: unknown
+VECTOR *SquareSL12(SVECTOR *v0, VECTOR *v1) {
+    gte_ldsv(v0);
+    gte_nop();
+    gte_sqr12_b();
+    gte_stlvl(v1);
+    return v1;
+}
+
+// cc: unknown
+SVECTOR *SquareSS0(SVECTOR *v0, SVECTOR *v1) {
+    gte_ldsv(v0);
+    gte_nop();
+    gte_sqr0_b();
+    gte_stsv(v1);
+    return v1;
+}
+
+// cc: unknown
+SVECTOR *SquareSS12(SVECTOR *v0, SVECTOR *v1) {
+    gte_ldsv(v0);
+    gte_nop();
+    gte_sqr12_b();
+    gte_stsv(v1);
+    return v1;
+}
+
+// cc: unknown
+int _SN_read(int fd, int cmd, int nbytes, char *buff) {
+    register int status asm("$2");
+    int value;
+    int noError;
+
+    __asm__ volatile("break 261" : "=r"(status), "=r"(value));
+    noError = 0;
+    if (status != noError) {
+        return -1;
+        do {
+        } while (noError); /* dead: keeps the -1 arm as the fall-through */
+    } else {
+        return value;
+    }
+}
+
+// cc: unknown
+void _SendPAD(void) {
+    (*g_PadSendHook)();
+}
+
 // cc: MASPSX
 void __sn_cpp_structors(long start, long end) {
     void (*fn)(void);
@@ -564,6 +1147,1214 @@ static __inline__ int find_device(void) {
         }
     }
     return 0;
+}
+
+// cc: unknown
+int func_8004092C(void) {
+    u_long *pEntry;
+
+    EnterCriticalSection();
+    // the entry handed to the interrupt handler starts 4 bytes before the handlers
+    pEntry = &D_8005A204;
+    pEntry[0] = (u_long)func_800409E4;
+    D_8005A208 = (u_long)func_80040A4C;
+    D_8005A200 = 0;
+    D_8005A20C = 0;
+    SysDeqIntRP(1, pEntry - 1);
+    SysEnqIntRP(1, pEntry - 1);
+    ExitCriticalSection();
+    return 1;
+}
+
+// cc: unknown
+int func_800409AC(void) {
+    EnterCriticalSection();
+    SysDeqIntRP(1, &D_8005A200);
+    ExitCriticalSection();
+    return 1;
+}
+
+// cc: unknown
+int func_800409E4(void) {
+    volatile int nDelay;
+    s32 pad[2]; // unused: reproduces the original's 0x8-byte frame
+
+    *(u_short*)(D_80056418 + 0xA) = 0;
+    for (nDelay = 10; --nDelay != -1;)
+        ;
+    return 0;
+}
+
+// cc: unknown
+int func_80040A4C(void) {
+    u_long *pEntry = D_8005641C;
+
+    if ((pEntry[1] & 1) == 0)
+        return 0;
+    if (pEntry[0] & 1)
+        return 1;
+    return 0;
+}
+
+// cc: unknown
+long func_80040CBC(long value) {
+    long* pHook = &D_80062640;
+    long old = *pHook;
+
+    *pHook = value;
+    return old;
+}
+
+// cc: unknown
+long func_80040CD0(long value) {
+    long* pHook = &D_80062644;
+    long old = *pHook;
+
+    *pHook = value;
+    return old;
+}
+
+// cc: unknown
+void* func_80040CE4(void (*pCallbackFn)()) {
+    DMACallback(3, pCallbackFn);
+}
+
+// cc: unknown
+void func_8004546C(DR_MODE *p, RECT *pt) {
+    setlen(p, 2);
+    *(u_long*)&p->code[0] = func_80045BCC(pt->x, pt->y);
+    *(u_long*)&p->code[1] = 0;
+}
+
+// cc: unknown
+void func_80045534(DR_ENV *drEnv, DRAWENV *env) {
+    DR_ENV *p = drEnv;
+    RECT rect;
+    int n;
+
+    p->code[0] = func_80045A34(env->clip.x, env->clip.y);
+    p->code[1] = func_80045B00((s16)(env->clip.w + env->clip.x - 1), (s16)(env->clip.y + env->clip.h - 1));
+    p->code[2] = func_80045BCC(env->ofs[0], env->ofs[1]);
+    p->code[3] = DrawMode(env->dfe, env->dtd, env->tpage);
+    p->code[4] = func_80045C10(&env->tw);
+    p->code[5] = 0xE6000000;
+    n = 7;
+    if (env->isbg) {
+        rect.x = env->clip.x;
+        rect.y = env->clip.y;
+        rect.w = env->clip.w;
+        rect.h = env->clip.h;
+        rect.w = rect.w < 0 ? 0 : (rect.w > g_GpuScreenWidth - 1 ? g_GpuScreenWidth - 1 : rect.w);
+        rect.h = rect.h < 0 ? 0 : (rect.h > g_GpuScreenHeight - 1 ? g_GpuScreenHeight - 1 : rect.h);
+        rect.x -= env->ofs[0];
+        rect.y -= env->ofs[1];
+        ((u_long *)p)[n++] = 0x60000000 | (env->b0 << 16) | (env->g0 << 8) | env->r0;
+        ((u_long *)p)[n++] = *(u_long *)&rect.x;
+        ((u_long *)p)[n++] = *(u_long *)&rect.w;
+        rect.x += env->ofs[0];
+        rect.y += env->ofs[1];
+    }
+    setlen(p, n - 1);
+}
+
+// cc: unknown
+void func_8004574C(DR_ENV *drEnv, DRAWENV *env) {
+    DR_ENV *p = drEnv;
+    RECT rect;
+    int n;
+
+    p->code[0] = func_80045A34(env->clip.x, env->clip.y);
+    p->code[1] = func_80045B00((s16)(env->clip.w + env->clip.x - 1), (s16)(env->clip.y + env->clip.h - 1));
+    p->code[2] = func_80045BCC(env->ofs[0], env->ofs[1]);
+    p->code[3] = DrawMode(env->dfe, env->dtd, env->tpage);
+    p->code[4] = func_80045C10(&env->tw);
+    p->code[5] = 0xE6000000;
+    n = 7;
+    if (env->isbg) {
+        rect.x = env->clip.x;
+        rect.y = env->clip.y;
+        rect.w = env->clip.w;
+        rect.h = env->clip.h;
+        rect.w = rect.w < 0 ? 0 : (rect.w > g_GpuScreenWidth - 1 ? g_GpuScreenWidth - 1 : rect.w);
+        rect.h = rect.h < 0 ? 0 : (rect.h > g_GpuScreenHeight - 1 ? g_GpuScreenHeight - 1 : rect.h);
+        if ((rect.x & 0x3F) != 0 || (rect.w & 0x3F) != 0) {
+            rect.x -= env->ofs[0];
+            rect.y -= env->ofs[1];
+            ((u_long *)p)[n++] = 0x60000000 | (env->b0 << 16) | (env->g0 << 8) | env->r0;
+            ((u_long *)p)[n++] = *(u_long *)&rect.x;
+            ((u_long *)p)[n++] = *(u_long *)&rect.w;
+            rect.x += env->ofs[0];
+            rect.y += env->ofs[1];
+        } else {
+            ((u_long *)p)[n++] = 0x02000000 | (env->b0 << 16) | (env->g0 << 8) | env->r0;
+            ((u_long *)p)[n++] = *(u_long *)&rect.x;
+            ((u_long *)p)[n++] = *(u_long *)&rect.w;
+        }
+    }
+    setlen(p, n - 1);
+}
+
+// cc: unknown
+u_long func_80045A34(s16 x, s16 y) {
+    u_long ret;
+    u_long code;
+    u_long fld;
+
+    limitRange(x, 0, g_GpuScreenWidth - 1);
+    limitRange(y, 0, g_GpuScreenHeight - 1);
+    if (g_GraphType != 1 && g_GraphType != 2) {
+        fld = y & 0x3FF;
+        fld = fld << 10;
+        code = x & 0x3FF;
+    } else if (fld || x) {
+        fld = y & 0xFFF;
+        fld = fld << 12;
+        code = x & 0xFFF;
+    } else {
+        fld = y & 0xFFF;
+        fld = fld << 12;
+        code = x & 0xFFF;
+    }
+    ret = code | 0xE3000000;
+    return fld | ret;
+}
+
+// cc: unknown
+u_long func_80045B00(s16 x, s16 y) {
+    u_long ret;
+    u_long code;
+    u_long fld;
+
+    limitRange(x, 0, g_GpuScreenWidth - 1);
+    limitRange(y, 0, g_GpuScreenHeight - 1);
+    if (g_GraphType != 1 && g_GraphType != 2) {
+        fld = y & 0x3FF;
+        fld = fld << 10;
+        code = x & 0x3FF;
+    } else if (fld || x) {
+        fld = y & 0xFFF;
+        fld = fld << 12;
+        code = x & 0xFFF;
+    } else {
+        fld = y & 0xFFF;
+        fld = fld << 12;
+        code = x & 0xFFF;
+    }
+    ret = code | 0xE4000000;
+    return fld | ret;
+}
+
+// cc: unknown
+u_long func_80045BCC(int x, int y) {
+    u_short code;
+    u_long fld;
+    u_long ret;
+
+    if (g_GraphType != 1 && g_GraphType != 2) {
+        fld = y & 0x7FF;
+        fld = fld << 11;
+        code = x & 0x7FF;
+    } else {
+        fld = y & 0xFFF;
+        fld = fld << 12;
+        code = x & 0xFFF;
+    }
+    if (g_GraphType || y) {
+        ret = code | 0xE5000000;
+        return fld | ret;
+    } else {
+        ret = code | 0xE5000000;
+        return fld | ret;
+    }
+}
+
+// cc: unknown
+u_long func_80045C10(RECT *tw) {
+    u_long t[4]; /* load-bearing: the four dead stack stores of retail's frame */
+    u_long ret;
+
+    if (tw == 0) {
+        ret = 0;
+        goto done;
+    }
+    t[0] = (tw->x & 0xFF) >> 3;
+    t[2] = (~(tw->w - 1) & 0xFF) >> 3;
+    t[1] = (tw->y & 0xFF) >> 3;
+    t[3] = (~(tw->h - 1) & 0xFF) >> 3;
+    ret = 0xE2000000 | (t[1] << 15) | (t[0] << 10) | (t[3] << 5) | t[2];
+done:
+    return ret;
+}
+
+// cc: unknown
+u_long func_80045C94(RECT *p) {
+    int v;
+    int x;
+    int t;
+
+    switch (g_GraphType) {
+    case 1:
+        if (g_GraphReverse) {
+            v = p->w;
+            x = p->x;
+            t = 0x400;
+            goto tw;
+        }
+        break;
+    tw:
+        t = t - v;
+        return t - x;
+    case 2:
+        if (g_GraphReverse) {
+            v = p->w / 2;
+            x = p->x;
+            do {
+            } while (0);
+            t = 0x400;
+            goto tw;
+        }
+        v = p->x;
+        return v / 2;
+    }
+    return p->x;
+}
+
+// cc: unknown
+u_long func_80045D44(void) {
+    return *g_GpuGp1Port;
+}
+
+// cc: unknown
+int func_80045D5C(u_long *ot, int n) {
+    *g_GpuDmaDpcr |= 0x08000000;
+    *g_GpuDma6Chcr = 0;
+    *g_GpuDma6Madr = (u_long)&ot[n - 1];
+    *g_GpuDma6Bcr = n;
+    *g_GpuDma6Chcr = 0x11000002;
+    func_80046EFC();
+    while (*g_GpuDma6Chcr & 0x1000000) {
+        if (func_80046F30())
+            return -1;
+    }
+    return n;
+}
+
+// cc: unknown
+int func_80045E44(RECT *rect, u_long color) {
+    limitRange(rect->w, 0, g_GpuScreenWidth - 1);
+    limitRange(rect->h, 0, g_GpuScreenHeight - 1);
+
+    /* A 0x60 fill is shifted by the drawing offset, so the draw area has to be set
+       to the whole screen first and put back afterwards; a rectangle aligned to 64
+       fills unscaled (0x02) and needs neither. */
+    if ((rect->x & 0x3F) != 0 || (rect->w & 0x3F) != 0) {
+        /* load-bearing: written inline, cc1 folds 0xE1000000 onto the status read
+           and the result lands in the wrong register (96.03%) */
+        u_long drawMode;
+
+        drawMode = (color >> 31 << 10) | 0xE1000000;
+        g_GpuClearPacket[0] = 0x08000000 | ((u_long)g_GpuClearRestorePacket & 0xFFFFFF);
+        g_GpuClearPacket[1] = 0xE3000000;
+        g_GpuClearPacket[2] = 0xE4FFFFFF;
+        g_GpuClearPacket[3] = 0xE5000000;
+        g_GpuClearPacket[4] = 0xE6000000;
+        g_GpuClearPacket[5] = (*g_GpuGp1Port & 0x7FF) | drawMode;
+        g_GpuClearPacket[6] = 0x60000000 | (color & 0xFFFFFF);
+        g_GpuClearPacket[7] = *(u_long *)&rect->x;
+        g_GpuClearPacket[8] = *(u_long *)&rect->w;
+        g_GpuClearRestorePacket[0] = 0x03FFFFFF;
+        g_GpuClearRestorePacket[1] = 0xE3000000 | func_80046638(3);
+        g_GpuClearRestorePacket[2] = 0xE4000000 | func_80046638(4);
+        g_GpuClearRestorePacket[3] = 0xE5000000 | func_80046638(5);
+    } else {
+        /* load-bearing: written inline, cc1 folds 0xE1000000 onto the status read
+           and the result lands in the wrong register (96.03%) */
+        u_long drawMode;
+
+        drawMode = (color >> 31 << 10) | 0xE1000000;
+        g_GpuClearPacket[0] = 0x05FFFFFF;
+        g_GpuClearPacket[1] = 0xE6000000;
+        g_GpuClearPacket[2] = (*g_GpuGp1Port & 0x7FF) | drawMode;
+        g_GpuClearPacket[3] = 0x02000000 | (color & 0xFFFFFF);
+        g_GpuClearPacket[4] = *(u_long *)&rect->x;
+        g_GpuClearPacket[5] = *(u_long *)&rect->w;
+    }
+    func_800465EC((u_long)g_GpuClearPacket);
+    return 0;
+}
+
+// cc: unknown
+int func_800460A0(RECT *rect, u_long *p) {
+    int total;
+    int size;
+    int blocks;
+    int rest;
+    int mode;
+
+    func_80046EFC();
+    mode = 0;
+    rect->w = rect->w < 0 ? 0 : (rect->w > g_GpuScreenWidth ? g_GpuScreenWidth : rect->w);
+    rect->h = rect->h < 0 ? 0 : (rect->h > g_GpuScreenHeight ? g_GpuScreenHeight : rect->h);
+    total = rect->w * rect->h + 1;
+    size = total / 2;
+    if (size <= 0)
+        return -1;
+    rest = size >> 4;
+    rest = size - rest * 16;
+    blocks = size >> 4;
+    while (!(*g_GpuGp1Port & 0x04000000)) {
+        if (func_80046F30())
+            return -1;
+    }
+    *g_GpuGp1Port = 0x04000000;
+    *g_GpuGp0Port = 0x01000000;
+    *g_GpuGp0Port = mode ? 0xB0000000 : 0xA0000000;
+    *g_GpuGp0Port = *(u_long *)&rect->x;
+    *g_GpuGp0Port = *(u_long *)&rect->w;
+    while (--rest != -1)
+        *g_GpuGp0Port = *p++;
+    if (blocks != 0) {
+        *g_GpuGp1Port = 0x04000002;
+        *g_GpuDma2Madr = (u_long)p;
+        *g_GpuDma2Bcr = (blocks << 16) | 0x10;
+        *g_GpuDma2Chcr = 0x01000201;
+    }
+    return 0;
+}
+
+// cc: unknown
+int func_800462DC(RECT *rect, u_long *p) {
+    int total;
+    int size;
+    int blocks;
+    int rest;
+
+    func_80046EFC();
+    rect->w = rect->w < 0 ? 0 : (rect->w > g_GpuScreenWidth ? g_GpuScreenWidth : rect->w);
+    rect->h = rect->h < 0 ? 0 : (rect->h > g_GpuScreenHeight ? g_GpuScreenHeight : rect->h);
+    total = rect->w * rect->h + 1;
+    size = total / 2;
+    if (size <= 0)
+        return -1;
+    /* load-bearing: rest doubles as the block count so cc1 keeps the copy */
+    rest = size >> 4;
+    rest = size - rest * 16;
+    blocks = size >> 4;
+    while (!(*g_GpuGp1Port & 0x04000000)) {
+        if (func_80046F30())
+            return -1;
+    }
+    *g_GpuGp1Port = 0x04000000;
+    *g_GpuGp0Port = 0x01000000;
+    *g_GpuGp0Port = 0xC0000000;
+    *g_GpuGp0Port = *(u_long *)&rect->x;
+    *g_GpuGp0Port = *(u_long *)&rect->w;
+    while (!(*g_GpuGp1Port & 0x08000000)) {
+        if (func_80046F30())
+            return -1;
+    }
+    while (--rest != -1)
+        *p++ = *g_GpuGp0Port;
+    if (blocks != 0) {
+        *g_GpuGp1Port = 0x04000003;
+        *g_GpuDma2Madr = (u_long)p;
+        *g_GpuDma2Bcr = (blocks << 16) | 0x10;
+        *g_GpuDma2Chcr = 0x01000200;
+    }
+    return 0;
+}
+
+// cc: unknown
+void func_80046560(u_long value) {
+    *g_GpuGp1Port = value;
+    g_GpuOpcodeShadow[value >> 24] = value;
+}
+
+// cc: unknown
+u_char func_80046588(int index) {
+    return g_GpuOpcodeShadow[index];
+}
+
+// cc: unknown
+void func_800465EC(u_long value) {
+    *g_GpuGp1Port = 0x04000002;
+    *g_GpuDma2Madr = value;
+    *g_GpuDma2Bcr = 0;
+    *g_GpuDma2Chcr = 0x01000401;
+}
+
+// cc: unknown
+u_long func_80046638(u_long value) {
+    *g_GpuGp1Port = value | 0x10000000;
+    return *g_GpuGp0Port & 0xFFFFFF;
+}
+
+// cc: unknown
+int func_8004668C(void (*pFunc)(u_long *p0, u_long *p1), u_long *p, int n, u_long *arg) {
+    int i;
+
+    func_80046EFC();
+
+    while (((g_GpuQueueTail + 1) & 0x3F) == g_GpuQueueHead) {
+        if (func_80046F30() != 0)
+            return -1;
+        func_8004696C();
+    }
+
+    g_GpuQueueIntrMask = SetIntrMask(0);
+    g_DrawSyncCallbackPending = 1;
+
+    if (g_GraphQue == 0 || (g_GpuQueueTail == g_GpuQueueHead && !(*g_GpuDma2Chcr & 0x1000000)
+            && g_DrawSyncCallbackFn == 0)) {
+        while (!(*g_GpuGp1Port & 0x4000000))
+            ;
+
+        pFunc(p, arg);
+        D_800569C4[0] = (u_long)pFunc;
+        D_800569C8 = (u_long)p;
+        D_800569CC = (u_long)arg;
+        SetIntrMask(g_GpuQueueIntrMask);
+        return 0;
+    }
+
+    DMACallback(2, (void (*)())func_8004696C);
+
+    if (n != 0) {
+        for (i = 0; i < n / 4; i++)
+            D_8006BE40[g_GpuQueueTail][i] = p[i];
+        D_8006BE38[g_GpuQueueTail][0] = &D_8006BE40[g_GpuQueueTail][0];
+    } else {
+        D_8006BE38[g_GpuQueueTail][0] = p;
+    }
+    D_8006BE3C[g_GpuQueueTail][0] = arg;
+    do {
+    } while (0);
+    g_GpuQueueTable[g_GpuQueueTail][0] = pFunc;
+    do {
+    } while (0);
+    g_GpuQueueTail = (g_GpuQueueTail + 1) & 0x3F;
+
+    SetIntrMask(g_GpuQueueIntrMask);
+    func_8004696C();
+
+    return (g_GpuQueueTail - g_GpuQueueHead) & 0x3F;
+}
+
+// cc: unknown
+int func_8004696C(void) {
+    u_long *pQue;
+    volatile u_long *pPending;
+
+    if (*g_GpuDma2Chcr & 0x1000000)
+        return 1;
+
+    g_SavedIntrMask = SetIntrMask(0);
+
+    if (g_GpuQueueTail != g_GpuQueueHead && !(*g_GpuDma2Chcr & 0x1000000)) {
+        pQue = &D_800569C4;
+        do {
+            if (((g_GpuQueueHead + 1) & 0x3F) == g_GpuQueueTail) {
+                if (!g_DrawSyncCallbackFn)
+                    DMACallback(2, 0);
+            }
+
+            while (!(*g_GpuGp1Port & 0x4000000))
+                ;
+
+            g_GpuQueueTable[g_GpuQueueHead][0](D_8006BE38[g_GpuQueueHead][0],
+                    D_8006BE3C[g_GpuQueueHead][0]);
+            do {
+                *pQue = (u_long)g_GpuQueueTable[g_GpuQueueHead][0];
+            } while (0);
+            do {
+                D_800569C8 = (u_long)D_8006BE38[g_GpuQueueHead][0];
+            } while (0);
+            do {
+                D_800569CC = (u_long)D_8006BE3C[g_GpuQueueHead][0];
+            } while (0);
+            g_GpuQueueHead = (g_GpuQueueHead + 1) & 0x3F;
+        } while (g_GpuQueueTail != g_GpuQueueHead && !(*g_GpuDma2Chcr & 0x1000000));
+    }
+
+    SetIntrMask(g_SavedIntrMask);
+
+    if (g_GpuQueueTail == g_GpuQueueHead && !(*g_GpuDma2Chcr & 0x1000000)) {
+        pPending = &g_DrawSyncCallbackPending;
+        if (*pPending && g_DrawSyncCallbackFn) {
+            *pPending = 0;
+            g_DrawSyncCallbackFn();
+        }
+    }
+
+    return (g_GpuQueueTail - g_GpuQueueHead) & 0x3F;
+}
+
+// cc: unknown
+int func_80046C58(u_long mode) {
+    u_char v;
+
+    g_GpuSavedIntrMask = SetIntrMask(0);
+    g_GpuQueueHead = 0;
+    g_GpuQueueTail = g_GpuQueueHead;
+
+    v = mode & 7;
+    switch (v) {
+    case 5:
+    case 0:
+        *g_GpuDma2Chcr = 0x401;
+        *g_GpuDmaDpcr |= 0x800;
+        *g_GpuGp1Port = 0;
+        func_80047178(g_GpuOpcodeShadow, 0, 0x100);
+        func_80047178(g_GpuQueueTable, 0, 0x1800);
+        break;
+    case 1:
+    case 3:
+        *g_GpuDma2Chcr = 0x401;
+        *g_GpuDmaDpcr |= 0x800;
+        *g_GpuGp1Port = 0x2000000;
+        *g_GpuGp1Port = 0x1000000;
+        break;
+    }
+
+    SetIntrMask(g_GpuSavedIntrMask);
+
+    if ((mode & 7) == 0)
+        return func_8004709C(mode);
+
+    return 0;
+}
+
+// cc: unknown
+int func_80046DB4(int mode) {
+    u_long n;
+
+    if (mode == 0) {
+        func_80046EFC();
+
+        while (g_GpuQueueTail != g_GpuQueueHead) {
+            func_8004696C();
+            if (func_80046F30() != 0)
+                return -1;
+        }
+
+        while ((*g_GpuDma2Chcr & 0x1000000) || !(*g_GpuGp1Port & 0x4000000)) {
+            if (func_80046F30() != 0)
+                return -1;
+        }
+
+        return 0;
+    }
+
+    n = (g_GpuQueueTail - g_GpuQueueHead) & 0x3F;
+    if (n != 0)
+        func_8004696C();
+
+    if ((*g_GpuDma2Chcr & 0x1000000) || !(*g_GpuGp1Port & 0x4000000)) {
+        if (n == 0)
+            return 1;
+        return n;
+    }
+
+    return n;
+}
+
+// cc: unknown
+void func_80046EFC(void) {
+    g_GpuTimeoutDeadline = Vsync(-1) + 0xF0;
+    g_GpuTimeoutCount = 0;
+}
+
+// cc: unknown
+int func_80046F30(void) {
+    u_long dma2ChcrWord;
+    int queued;
+
+    if (g_GpuTimeoutDeadline < Vsync(-1) || g_GpuTimeoutCount++ > 0xF0000) {
+        (void)*g_GpuGp1Port;
+        queued = g_GpuQueueTail;
+        queued = queued - g_GpuQueueHead;
+        printf(D_80019240, queued & 0x3F, *g_GpuGp1Port,
+               *g_GpuDma2Chcr, *g_GpuDma2Madr);
+        dma2ChcrWord = D_800569C8;
+        printf(D_80019274, D_800569C4[0], dma2ChcrWord, D_800569CC);
+        g_GpuSavedIntrMask = SetIntrMask(0);
+        g_GpuQueueHead = 0;
+        g_GpuQueueTail = g_GpuQueueHead;
+        *g_GpuDma2Chcr = 0x401;
+        *g_GpuDmaDpcr |= 0x800;
+        *g_GpuGp1Port = 0x2000000;
+        *g_GpuGp1Port = 0x1000000;
+        SetIntrMask(g_GpuSavedIntrMask);
+        return -1;
+    }
+
+    return 0;
+}
+
+// cc: unknown
+int func_8004709C(u_long mode) {
+    *g_GpuGp1Port = 0x10000007;
+
+    if ((*g_GpuGp0Port & 0xFFFFFF) != 2) {
+        *g_GpuGp0Port = (*g_GpuGp1Port & 0x3FFF) | 0xE1001000;
+        (void)*g_GpuGp0Port; // the status port is read back to flush the write
+        if (!(*g_GpuGp1Port & 0x1000))
+            return 0;
+        if (!(mode & 8))
+            return 1;
+        *g_GpuGp1Port = 0x20000504;
+        return 2;
+    }
+
+    if (!(mode & 8))
+        return 3;
+
+    *g_GpuGp1Port = 0x09000001;
+    return 4;
+}
+
+// cc: unknown
+void func_80047178(void *p, int value, int n) {
+    u_char *pByte = p;
+
+    while (n-- != 0)
+        *pByte++ = value;
+}
+
+// cc: unknown
+TmdPrimObject *func_8004726C(TmdPrimObject *pObj) {
+    TmdVector *pVert;
+    TmdVector *pNorm;
+    int size;
+
+    if ((size = func_800477D0((TmdPrimPacket *)g_TmdPrimBase, pObj)) < 0)
+        return 0;
+
+    pVert = (TmdVector *)g_TmdVertBase;
+    pNorm = (TmdVector *)g_TmdNormBase;
+    pObj->vertBase = (u_long)pVert;
+    pObj->normBase = (u_long)pNorm;
+
+    pObj->norms[0].x = pNorm[pObj->normIndex[0]].x;
+    pObj->norms[0].y = pNorm[pObj->normIndex[0]].y;
+    pObj->norms[0].z = pNorm[pObj->normIndex[0]].z;
+    pObj->norms[1].x = pNorm[pObj->normIndex[1]].x;
+    pObj->norms[1].y = pNorm[pObj->normIndex[1]].y;
+    pObj->norms[1].z = pNorm[pObj->normIndex[1]].z;
+    pObj->norms[2].x = pNorm[pObj->normIndex[2]].x;
+    pObj->norms[2].y = pNorm[pObj->normIndex[2]].y;
+    pObj->norms[2].z = pNorm[pObj->normIndex[2]].z;
+
+    // advancing the prim pointer between the two copies is what retail does
+    g_TmdPrimBase = (u_long *)((u_char *)g_TmdPrimBase + size);
+
+    pObj->norms[3].x = pNorm[pObj->normIndex[3]].x;
+    pObj->norms[3].y = pNorm[pObj->normIndex[3]].y;
+    pObj->norms[3].z = pNorm[pObj->normIndex[3]].z;
+
+    pObj->verts[0].x = pVert[pObj->vertIndex[0]].x;
+    pObj->verts[0].y = pVert[pObj->vertIndex[0]].y;
+    pObj->verts[0].z = pVert[pObj->vertIndex[0]].z;
+    pObj->verts[1].x = pVert[pObj->vertIndex[1]].x;
+    pObj->verts[1].y = pVert[pObj->vertIndex[1]].y;
+    pObj->verts[1].z = pVert[pObj->vertIndex[1]].z;
+    pObj->verts[2].x = pVert[pObj->vertIndex[2]].x;
+    pObj->verts[2].y = pVert[pObj->vertIndex[2]].y;
+    pObj->verts[2].z = pVert[pObj->vertIndex[2]].z;
+    pObj->verts[3].x = pVert[pObj->vertIndex[3]].x;
+    pObj->verts[3].y = pVert[pObj->vertIndex[3]].y;
+    pObj->verts[3].z = pVert[pObj->vertIndex[3]].z;
+
+    return pObj;
+}
+
+// cc: unknown
+int func_80047518(u_long *p, TIM_IMAGE *tim) {
+    int clutSize;
+    int size;
+
+    if (*p++ != 0x10)
+        return -1;
+
+    tim->mode = *p++;
+
+    if (GetGraphDebug() == 2)
+        printf(g_StrTimIdFormat, 0x10);
+    if (GetGraphDebug() == 2)
+        printf(g_StrTimModeFormat, tim->mode);
+    if (GetGraphDebug() == 2)
+        printf(g_StrTimAddrFormat, p);
+
+    if (tim->mode & 8) {
+        clutSize = *p >> 2;
+        tim->crect = (RECT *)(p + 1);
+        tim->caddr = (u_long *)(p + 3);
+        p += clutSize;
+    } else {
+        tim->crect = 0;
+        tim->caddr = 0;
+        clutSize = 0;
+    }
+
+    size = (*p >> 2) + 2;
+    tim->prect = (RECT *)(p + 1);
+    tim->paddr = (u_long *)(p + 3);
+    return clutSize + size;
+}
+
+// cc: unknown
+u_long func_80047638(u_long *tmd, int obj_no, u_long *pPrim, u_long *pVert, u_long *pNorm) {
+    TmdObj *pObj = (TmdObj *)((u_char *)tmd + 0xC);
+
+    if (GetGraphDebug() == 2)
+        printf(g_StrTmdAnalyzing);
+    if (GetGraphDebug() == 2)
+        printf(g_StrTmdObjectFormat, tmd[0], tmd[1], tmd[2], obj_no);
+    if (GetGraphDebug() == 2)
+        printf(g_StrTmdVertFormat, pObj[obj_no].vertop, pObj[obj_no].vern);
+    if (GetGraphDebug() == 2)
+        printf(g_StrTmdNormFormat, pObj[obj_no].nortop, pObj[obj_no].norn);
+    if (GetGraphDebug() == 2)
+        printf(g_StrTmdPrimFormat, pObj[obj_no].primtop, pObj[obj_no].primn);
+
+    *pVert = (u_long)((u_char *)pObj + pObj[obj_no].vertop);
+    *pNorm = (u_long)((u_char *)pObj + pObj[obj_no].nortop);
+    *pPrim = (u_long)((u_char *)pObj + pObj[obj_no].primtop);
+
+    return pObj[obj_no].primn;
+}
+
+// cc: unknown
+int func_800477D0(TmdPrimPacket *pPrim, TmdPrimObject *pObj) {
+    u_long type;
+
+    memset(pObj, 0, sizeof(*pObj));
+
+    type = pPrim->tag;
+    pObj->tag = type;
+
+    switch (type & GPU_PRIM_ID_MASK) {
+    case 0x20000304:
+    case 0x20020304:
+        if (GetGraphDebug() == 2)
+            printf(g_StrPrimF3L); // "F3L "
+        pObj->colors[0].r = pPrim->bytes[0x4];
+        pObj->colors[0].g = pPrim->bytes[0x5];
+        pObj->colors[0].b = pPrim->bytes[0x6];
+        pObj->colors[1].r = pPrim->bytes[0x4];
+        pObj->colors[1].g = pPrim->bytes[0x5];
+        pObj->colors[1].b = pPrim->bytes[0x6];
+        pObj->colors[2].r = pPrim->bytes[0x4];
+        pObj->colors[2].g = pPrim->bytes[0x5];
+        pObj->colors[2].b = pPrim->bytes[0x6];
+        pObj->vertIndex[0] = pPrim->shorts[0x5];
+        pObj->vertIndex[1] = pPrim->shorts[0x6];
+        pObj->vertIndex[2] = pPrim->shorts[0x7];
+        pObj->normIndex[0] = pPrim->shorts[0x4];
+        pObj->normIndex[1] = pPrim->shorts[0x4];
+        pObj->normIndex[2] = pPrim->shorts[0x4];
+        return 16;
+    case 0x30000406:
+    case 0x30020406:
+        if (GetGraphDebug() == 2)
+            printf(D_80019340); // "G3L "
+        pObj->colors[0].r = pPrim->bytes[0x4];
+        pObj->colors[0].g = pPrim->bytes[0x5];
+        pObj->colors[0].b = pPrim->bytes[0x6];
+        pObj->colors[1].r = pPrim->bytes[0x4];
+        pObj->colors[1].g = pPrim->bytes[0x5];
+        pObj->colors[1].b = pPrim->bytes[0x6];
+        pObj->colors[2].r = pPrim->bytes[0x4];
+        pObj->colors[2].g = pPrim->bytes[0x5];
+        pObj->colors[2].b = pPrim->bytes[0x6];
+        pObj->vertIndex[0] = pPrim->shorts[0x5];
+        pObj->vertIndex[1] = pPrim->shorts[0x7];
+        pObj->vertIndex[2] = pPrim->shorts[0x9];
+        pObj->normIndex[0] = pPrim->shorts[0x4];
+        pObj->normIndex[1] = pPrim->shorts[0x6];
+        pObj->normIndex[2] = pPrim->shorts[0x8];
+        return 20;
+    case 0x24000507:
+    case 0x24020507:
+        if (GetGraphDebug() == 2)
+            printf(D_80019348); // "FT3L "
+        pObj->unk14 = pPrim->shorts[0x5];
+        pObj->unk16 = pPrim->shorts[0x3];
+        pObj->unk18[0] = pPrim->bytes[0x4];
+        pObj->unk18[1] = pPrim->bytes[0x5];
+        pObj->unk18[2] = pPrim->bytes[0x8];
+        pObj->unk18[3] = pPrim->bytes[0x9];
+        pObj->unk18[4] = pPrim->bytes[0xC];
+        pObj->unk18[5] = pPrim->bytes[0xD];
+        pObj->vertIndex[0] = pPrim->shorts[0x9];
+        pObj->vertIndex[1] = pPrim->shorts[0xA];
+        pObj->vertIndex[2] = pPrim->shorts[0xB];
+        pObj->normIndex[0] = pPrim->shorts[0x8];
+        pObj->normIndex[1] = pPrim->shorts[0x8];
+        pObj->normIndex[2] = pPrim->shorts[0x8];
+        return 24;
+    case 0x34000609:
+    case 0x34020609:
+        if (GetGraphDebug() == 2)
+            printf(D_80019350); // "GT3L "
+        pObj->unk14 = pPrim->shorts[0x5];
+        pObj->unk16 = pPrim->shorts[0x3];
+        pObj->unk18[0] = pPrim->bytes[0x4];
+        pObj->unk18[1] = pPrim->bytes[0x5];
+        pObj->unk18[2] = pPrim->bytes[0x8];
+        pObj->unk18[3] = pPrim->bytes[0x9];
+        pObj->unk18[4] = pPrim->bytes[0xC];
+        pObj->unk18[5] = pPrim->bytes[0xD];
+        pObj->vertIndex[0] = pPrim->shorts[0x9];
+        pObj->vertIndex[1] = pPrim->shorts[0xB];
+        pObj->vertIndex[2] = pPrim->shorts[0xD];
+        pObj->normIndex[0] = pPrim->shorts[0x8];
+        pObj->normIndex[1] = pPrim->shorts[0xA];
+        pObj->normIndex[2] = pPrim->shorts[0xC];
+        return 28;
+    case 0x21010304:
+    case 0x21030304:
+        if (GetGraphDebug() == 2)
+            printf(D_80019358); // "F3 "
+        pObj->colors[0].r = pPrim->bytes[0x4];
+        pObj->colors[0].g = pPrim->bytes[0x5];
+        pObj->colors[0].b = pPrim->bytes[0x6];
+        pObj->colors[1].r = pPrim->bytes[0x4];
+        pObj->colors[1].g = pPrim->bytes[0x5];
+        pObj->colors[1].b = pPrim->bytes[0x6];
+        pObj->colors[2].r = pPrim->bytes[0x4];
+        pObj->colors[2].g = pPrim->bytes[0x5];
+        pObj->colors[2].b = pPrim->bytes[0x6];
+        pObj->vertIndex[0] = pPrim->shorts[0x4];
+        pObj->vertIndex[1] = pPrim->shorts[0x5];
+        pObj->vertIndex[2] = pPrim->shorts[0x6];
+        return 16;
+    case 0x31010506:
+    case 0x31030506:
+        if (GetGraphDebug() == 2)
+            printf(D_8001935C); // "G3 "
+        pObj->colors[0].r = pPrim->bytes[0x4];
+        pObj->colors[0].g = pPrim->bytes[0x5];
+        pObj->colors[0].b = pPrim->bytes[0x6];
+        pObj->colors[1].r = pPrim->bytes[0x8];
+        pObj->colors[1].g = pPrim->bytes[0x9];
+        pObj->colors[1].b = pPrim->bytes[0xA];
+        pObj->colors[2].r = pPrim->bytes[0xC];
+        pObj->colors[2].g = pPrim->bytes[0xD];
+        pObj->colors[2].b = pPrim->bytes[0xE];
+        pObj->vertIndex[0] = pPrim->shorts[0x8];
+        pObj->vertIndex[1] = pPrim->shorts[0x9];
+        pObj->vertIndex[2] = pPrim->shorts[0xA];
+        return 24;
+    case 0x25010607:
+    case 0x25030607:
+        if (GetGraphDebug() == 2)
+            printf(D_80019360); // "FT3 "
+        pObj->unk14 = pPrim->shorts[0x5];
+        pObj->unk16 = pPrim->shorts[0x3];
+        pObj->unk18[0] = pPrim->bytes[0x4];
+        pObj->unk18[1] = pPrim->bytes[0x5];
+        pObj->unk18[2] = pPrim->bytes[0x8];
+        pObj->unk18[3] = pPrim->bytes[0x9];
+        pObj->unk18[4] = pPrim->bytes[0xC];
+        pObj->unk18[5] = pPrim->bytes[0xD];
+        pObj->colors[0].r = pPrim->bytes[0x10];
+        pObj->colors[0].g = pPrim->bytes[0x11];
+        pObj->colors[0].b = pPrim->bytes[0x12];
+        pObj->colors[1].r = pPrim->bytes[0x10];
+        pObj->colors[1].g = pPrim->bytes[0x11];
+        pObj->colors[1].b = pPrim->bytes[0x12];
+        pObj->colors[2].r = pPrim->bytes[0x10];
+        pObj->colors[2].g = pPrim->bytes[0x11];
+        pObj->colors[2].b = pPrim->bytes[0x12];
+        pObj->vertIndex[0] = pPrim->shorts[0xA];
+        pObj->vertIndex[1] = pPrim->shorts[0xB];
+        pObj->vertIndex[2] = pPrim->shorts[0xC];
+        return 28;
+    case 0x35010809:
+    case 0x35030809:
+        if (GetGraphDebug() == 2)
+            printf(D_80019368); // "GT3 "
+        pObj->unk14 = pPrim->shorts[0x5];
+        pObj->unk16 = pPrim->shorts[0x3];
+        pObj->unk18[0] = pPrim->bytes[0x4];
+        pObj->unk18[1] = pPrim->bytes[0x5];
+        pObj->unk18[2] = pPrim->bytes[0x8];
+        pObj->unk18[3] = pPrim->bytes[0x9];
+        pObj->unk18[4] = pPrim->bytes[0xC];
+        pObj->unk18[5] = pPrim->bytes[0xD];
+        pObj->vertIndex[0] = pPrim->shorts[0xE];
+        pObj->vertIndex[1] = pPrim->shorts[0xF];
+        pObj->vertIndex[2] = pPrim->shorts[0x10];
+        pObj->colors[0].r = pPrim->bytes[0x10];
+        pObj->colors[0].g = pPrim->bytes[0x11];
+        pObj->colors[0].b = pPrim->bytes[0x12];
+        pObj->colors[1].r = pPrim->bytes[0x14];
+        pObj->colors[1].g = pPrim->bytes[0x15];
+        pObj->colors[1].b = pPrim->bytes[0x16];
+        pObj->colors[2].r = pPrim->bytes[0x18];
+        pObj->colors[2].g = pPrim->bytes[0x19];
+        pObj->colors[2].b = pPrim->bytes[0x1A];
+        return 36;
+    case 0x28000405:
+    case 0x28020405:
+        if (GetGraphDebug() == 2)
+            printf(D_80019370); // "F4L "
+        pObj->colors[0].r = pPrim->bytes[0x4];
+        pObj->colors[0].g = pPrim->bytes[0x5];
+        pObj->colors[0].b = pPrim->bytes[0x6];
+        pObj->colors[1].r = pPrim->bytes[0x4];
+        pObj->colors[1].g = pPrim->bytes[0x5];
+        pObj->colors[1].b = pPrim->bytes[0x6];
+        pObj->colors[2].r = pPrim->bytes[0x4];
+        pObj->colors[2].g = pPrim->bytes[0x5];
+        pObj->colors[2].b = pPrim->bytes[0x6];
+        pObj->colors[3].r = pPrim->bytes[0x4];
+        pObj->colors[3].g = pPrim->bytes[0x5];
+        pObj->colors[3].b = pPrim->bytes[0x6];
+        pObj->vertIndex[0] = pPrim->shorts[0x5];
+        pObj->vertIndex[1] = pPrim->shorts[0x6];
+        pObj->vertIndex[2] = pPrim->shorts[0x7];
+        pObj->vertIndex[3] = pPrim->shorts[0x8];
+        pObj->normIndex[0] = pPrim->shorts[0x4];
+        pObj->normIndex[1] = pPrim->shorts[0x4];
+        pObj->normIndex[2] = pPrim->shorts[0x4];
+        pObj->normIndex[3] = pPrim->shorts[0x4];
+        return 20;
+    case 0x38000508:
+    case 0x38020508:
+        if (GetGraphDebug() == 2)
+            printf(D_80019378); // "G4L "
+        pObj->colors[0].r = pPrim->bytes[0x4];
+        pObj->colors[0].g = pPrim->bytes[0x5];
+        pObj->colors[0].b = pPrim->bytes[0x6];
+        pObj->colors[1].r = pPrim->bytes[0x4];
+        pObj->colors[1].g = pPrim->bytes[0x5];
+        pObj->colors[1].b = pPrim->bytes[0x6];
+        pObj->colors[2].r = pPrim->bytes[0x4];
+        pObj->colors[2].g = pPrim->bytes[0x5];
+        pObj->colors[2].b = pPrim->bytes[0x6];
+        pObj->colors[3].r = pPrim->bytes[0x4];
+        pObj->colors[3].g = pPrim->bytes[0x5];
+        pObj->colors[3].b = pPrim->bytes[0x6];
+        pObj->vertIndex[0] = pPrim->shorts[0x5];
+        pObj->vertIndex[1] = pPrim->shorts[0x7];
+        pObj->vertIndex[2] = pPrim->shorts[0x9];
+        pObj->vertIndex[3] = pPrim->shorts[0xB];
+        pObj->normIndex[0] = pPrim->shorts[0x4];
+        pObj->normIndex[1] = pPrim->shorts[0x6];
+        pObj->normIndex[2] = pPrim->shorts[0x8];
+        pObj->normIndex[3] = pPrim->shorts[0xA];
+        return 24;
+    case 0x2C000709:
+    case 0x2C020709:
+        if (GetGraphDebug() == 2)
+            printf(D_80019380); // "FT4L "
+        pObj->unk14 = pPrim->shorts[0x5];
+        pObj->unk16 = pPrim->shorts[0x3];
+        pObj->unk18[0] = pPrim->bytes[0x4];
+        pObj->unk18[1] = pPrim->bytes[0x5];
+        pObj->unk18[2] = pPrim->bytes[0x8];
+        pObj->unk18[3] = pPrim->bytes[0x9];
+        pObj->unk18[4] = pPrim->bytes[0xC];
+        pObj->unk18[5] = pPrim->bytes[0xD];
+        pObj->unk18[6] = pPrim->bytes[0x10];
+        pObj->unk18[7] = pPrim->bytes[0x11];
+        pObj->vertIndex[0] = pPrim->shorts[0xB];
+        pObj->vertIndex[1] = pPrim->shorts[0xC];
+        pObj->vertIndex[2] = pPrim->shorts[0xD];
+        pObj->vertIndex[3] = pPrim->shorts[0xE];
+        pObj->normIndex[0] = pPrim->shorts[0xA];
+        pObj->normIndex[1] = pPrim->shorts[0xA];
+        pObj->normIndex[2] = pPrim->shorts[0xA];
+        pObj->normIndex[3] = pPrim->shorts[0xA];
+        return 32;
+    case 0x3C00080C:
+    case 0x3C02080C:
+        if (GetGraphDebug() == 2)
+            printf(D_80019388); // "GT4L "
+        pObj->unk14 = pPrim->shorts[0x5];
+        pObj->unk16 = pPrim->shorts[0x3];
+        pObj->unk18[0] = pPrim->bytes[0x4];
+        pObj->unk18[1] = pPrim->bytes[0x5];
+        pObj->unk18[2] = pPrim->bytes[0x8];
+        pObj->unk18[3] = pPrim->bytes[0x9];
+        pObj->unk18[4] = pPrim->bytes[0xC];
+        pObj->unk18[5] = pPrim->bytes[0xD];
+        pObj->unk18[6] = pPrim->bytes[0x10];
+        pObj->unk18[7] = pPrim->bytes[0x11];
+        pObj->vertIndex[0] = pPrim->shorts[0xB];
+        pObj->vertIndex[1] = pPrim->shorts[0xD];
+        pObj->vertIndex[2] = pPrim->shorts[0xF];
+        pObj->vertIndex[3] = pPrim->shorts[0x11];
+        pObj->normIndex[0] = pPrim->shorts[0xA];
+        pObj->normIndex[1] = pPrim->shorts[0xC];
+        pObj->normIndex[2] = pPrim->shorts[0xE];
+        pObj->normIndex[3] = pPrim->shorts[0x10];
+        return 36;
+    case 0x29010305:
+    case 0x29030305:
+        if (GetGraphDebug() == 2)
+            printf(D_80019390); // "F4 "
+        pObj->colors[0].r = pPrim->bytes[0x4];
+        pObj->colors[0].g = pPrim->bytes[0x5];
+        pObj->colors[0].b = pPrim->bytes[0x6];
+        pObj->colors[1].r = pPrim->bytes[0x4];
+        pObj->colors[1].g = pPrim->bytes[0x5];
+        pObj->colors[1].b = pPrim->bytes[0x6];
+        pObj->colors[2].r = pPrim->bytes[0x4];
+        pObj->colors[2].g = pPrim->bytes[0x5];
+        pObj->colors[2].b = pPrim->bytes[0x6];
+        pObj->colors[3].r = pPrim->bytes[0x4];
+        pObj->colors[3].g = pPrim->bytes[0x5];
+        pObj->colors[3].b = pPrim->bytes[0x6];
+        pObj->vertIndex[0] = pPrim->shorts[0x4];
+        pObj->vertIndex[1] = pPrim->shorts[0x5];
+        pObj->vertIndex[2] = pPrim->shorts[0x6];
+        pObj->vertIndex[3] = pPrim->shorts[0x7];
+        return 16;
+    case 0x39010608:
+    case 0x39030608:
+        if (GetGraphDebug() == 2)
+            printf(D_80019394); // "G4 "
+        pObj->colors[0].r = pPrim->bytes[0x4];
+        pObj->colors[0].g = pPrim->bytes[0x5];
+        pObj->colors[0].b = pPrim->bytes[0x6];
+        pObj->colors[1].r = pPrim->bytes[0x8];
+        pObj->colors[1].g = pPrim->bytes[0x9];
+        pObj->colors[1].b = pPrim->bytes[0xA];
+        pObj->colors[2].r = pPrim->bytes[0xC];
+        pObj->colors[2].g = pPrim->bytes[0xD];
+        pObj->colors[2].b = pPrim->bytes[0xE];
+        pObj->colors[3].r = pPrim->bytes[0x10];
+        pObj->colors[3].g = pPrim->bytes[0x11];
+        pObj->colors[3].b = pPrim->bytes[0x12];
+        pObj->vertIndex[0] = pPrim->shorts[0xA];
+        pObj->vertIndex[1] = pPrim->shorts[0xB];
+        pObj->vertIndex[2] = pPrim->shorts[0xC];
+        pObj->vertIndex[3] = pPrim->shorts[0xD];
+        return 28;
+    case 0x2D010709:
+    case 0x2D030709:
+        if (GetGraphDebug() == 2)
+            printf(D_80019398); // "FT4 "
+        pObj->unk14 = pPrim->shorts[0x5];
+        pObj->unk16 = pPrim->shorts[0x3];
+        pObj->unk18[0] = pPrim->bytes[0x4];
+        pObj->unk18[1] = pPrim->bytes[0x5];
+        pObj->unk18[2] = pPrim->bytes[0x8];
+        pObj->unk18[3] = pPrim->bytes[0x9];
+        pObj->unk18[4] = pPrim->bytes[0xC];
+        pObj->unk18[5] = pPrim->bytes[0xD];
+        pObj->unk18[6] = pPrim->bytes[0x10];
+        pObj->unk18[7] = pPrim->bytes[0x11];
+        pObj->colors[0].r = pPrim->bytes[0x14];
+        pObj->colors[0].g = pPrim->bytes[0x15];
+        pObj->colors[0].b = pPrim->bytes[0x16];
+        pObj->colors[1].r = pPrim->bytes[0x14];
+        pObj->colors[1].g = pPrim->bytes[0x15];
+        pObj->colors[1].b = pPrim->bytes[0x16];
+        pObj->colors[2].r = pPrim->bytes[0x14];
+        pObj->colors[2].g = pPrim->bytes[0x15];
+        pObj->colors[2].b = pPrim->bytes[0x16];
+        pObj->colors[3].r = pPrim->bytes[0x14];
+        pObj->colors[3].g = pPrim->bytes[0x15];
+        pObj->colors[3].b = pPrim->bytes[0x16];
+        pObj->vertIndex[0] = pPrim->shorts[0xC];
+        pObj->vertIndex[1] = pPrim->shorts[0xD];
+        pObj->vertIndex[2] = pPrim->shorts[0xE];
+        pObj->vertIndex[3] = pPrim->shorts[0xF];
+        return 32;
+    case 0x3D010A0C:
+    case 0x3D030A0C:
+        if (GetGraphDebug() == 2)
+            printf(D_800193A0); // "GT4 "
+        pObj->unk14 = pPrim->shorts[0x5];
+        pObj->unk16 = pPrim->shorts[0x3];
+        pObj->unk18[0] = pPrim->bytes[0x4];
+        pObj->unk18[1] = pPrim->bytes[0x5];
+        pObj->unk18[2] = pPrim->bytes[0x8];
+        pObj->unk18[3] = pPrim->bytes[0x9];
+        pObj->unk18[4] = pPrim->bytes[0xC];
+        pObj->unk18[5] = pPrim->bytes[0xD];
+        pObj->unk18[6] = pPrim->bytes[0x10];
+        pObj->unk18[7] = pPrim->bytes[0x11];
+        pObj->vertIndex[0] = pPrim->shorts[0x12];
+        pObj->vertIndex[1] = pPrim->shorts[0x13];
+        pObj->vertIndex[2] = pPrim->shorts[0x14];
+        pObj->vertIndex[3] = pPrim->shorts[0x15];
+        pObj->colors[0].r = pPrim->bytes[0x14];
+        pObj->colors[0].g = pPrim->bytes[0x15];
+        pObj->colors[0].b = pPrim->bytes[0x16];
+        pObj->colors[1].r = pPrim->bytes[0x18];
+        pObj->colors[1].g = pPrim->bytes[0x19];
+        pObj->colors[1].b = pPrim->bytes[0x1A];
+        pObj->colors[2].r = pPrim->bytes[0x1C];
+        pObj->colors[2].g = pPrim->bytes[0x1D];
+        pObj->colors[2].b = pPrim->bytes[0x1E];
+        pObj->colors[3].r = pPrim->bytes[0x20];
+        pObj->colors[3].g = pPrim->bytes[0x21];
+        pObj->colors[3].b = pPrim->bytes[0x22];
+        return 44;
+    default:
+        printf(g_StrPrimUnsupportedFmt, pObj->tag & GPU_PRIM_ID_MASK);
+        return -1;
+    }
+}
+
+// cc: unknown
+void func_80048DD8(void) {
+    __asm__ volatile (".set\tnoreorder\n\t"
+                      "mtc2\t$8, $9\n\t"
+                      "mtc2\t$9, $10\n\t"
+                      "mtc2\t$10, $11\n\t"
+                      "nop\n\t"
+                      ".word\t0x4aa00428\n\t"
+                      "mfc2\t$11, $25\n\t"
+                      "mfc2\t$12, $26\n\t"
+                      "mfc2\t$13, $27\n\t"
+                      "add\t$11, $11, $12\n\t"
+                      "add\t$2, $11, $13\n\t"
+                      "mtc2\t$2, $30\n\t"
+                      "nop\n\t"
+                      "nop\n\t"
+                      "mfc2\t$3, $31\n\t"
+                      "addiu\t$at, $zero, -2\n\t"
+                      "and\t$3, $3, $at\n\t"
+                      "addiu\t$14, $zero, 31\n\t"
+                      "sub\t$14, $14, $3\n\t"
+                      "addi\t$11, $3, -24\n\t"
+                      "bltz\t$11, .L80048E34\n\t"
+                      "sra\t$14, $14, 1\n\t"
+                      "b\t.L80048E40\n\t"
+                      "sllv\t$12, $2, $11\n\t"
+                      ".L80048E34:\n\t"
+                      "addiu\t$11, $zero, 24\n\t"
+                      "sub\t$11, $11, $3\n\t"
+                      "srav\t$12, $2, $11\n\t"
+                      ".L80048E40:\n\t"
+                      "addi\t$12, $12, -64\n\t"
+                      "sll\t$12, $12, 1\n\t"
+                      "lui\t$13, %%hi(D_80056B94)\n\t"
+                      "addu\t$13, $13, $12\n\t"
+                      "lh\t$13, %%lo(D_80056B94)($13)\n\t"
+                      "nop\n\t"
+                      "mtc2\t$13, $8\n\t"
+                      "mtc2\t$8, $9\n\t"
+                      "mtc2\t$9, $10\n\t"
+                      "mtc2\t$10, $11\n\t"
+                      "nop\n\t"
+                      "nop\n\t"
+                      ".word\t0x4b90003d\n\t"
+                      "mfc2\t$8, $25\n\t"
+                      "mfc2\t$9, $26\n\t"
+                      "mfc2\t$10, $27\n\t"
+                      "srav\t$8, $8, $14\n\t"
+                      "srav\t$9, $9, $14\n\t"
+                      "srav\t$10, $10, $14\n\t"
+                      ".set\treorder"
+                      : : : "$1", "$2", "$3", "$8", "$9", "$10", "$11", "$12",
+                          "$13", "$14", "memory");
 }
 
 // cc: MASPSX
@@ -3189,4 +4980,9 @@ static __inline__ void restore_device(long (*func)()) {
             return;
         }
     }
+}
+
+// cc: unknown
+void siocons(u_long *p, int x, int y) {
+    func_8004668C(p, x, 0, y);
 }

@@ -11,12 +11,14 @@ void CardPatchFunctions(void) {
     }
 }
 
-// cc: gcc-2.8.1-psx
-void InitCARD(int mode) {
+// cc: GCC 2.7.
+extern void InitCARD(long val)
+{
     ChangeClearPAD(0);
     EnterCriticalSection();
-    if (!ReadInitPadFlag()) mode = 0;
-    InitCARD2(mode);
+    if (ReadInitPadFlag() == 0)
+        val = 0;
+    InitCARD2((int)val);
     _copy_memcard_patch();
     _patch_card();
     _patch_card2();
@@ -28,34 +30,1159 @@ void LIBCARD_PATCH_text_70(void) {
     goto *(void *)D_A000DFAC;
 }
 
-// cc: gcc-2.8.1-psx
-void StartCARD(void) {
+// cc: MASPSX
+int MemCardSync(int mode, int *command, int *result) {
+    if (CardCurrentCommand == 0 || CardCommandStatus == 1) {
+        *result = 0;
+        *command = 0;
+        return -1;
+    }
+    if (mode == 0) {
+        while (CardCommandStatus < 5);
+    }
+    *command = CardCurrentCommand;
+    switch (CardCommandStatus) {
+    case 4:
+    case 2:
+        *result = 0;
+        return 0;
+    case 17:
+        {
+            int transmitted = CardTxCount;
+            if (transmitted == 1) {
+                *result = transmitted;
+            } else {
+                *result = 2;
+            }
+        }
+        break;
+    case 33:
+        *result = 2;
+        break;
+    default:
+        if (D_80114741 == 8) {
+            *result = 3;
+        } else {
+            *result = 0;
+        }
+        break;
+    }
+    CardCurrentCommand = 0;
+    return 1;
+}
+
+// cc: GCC 2.7.
+extern long StartCARD(void)
+{
     EnterCriticalSection();
     StartCARD2();
     ChangeClearPAD(0);
     ExitCriticalSection();
 }
 
-// cc: gcc-2.8.1-psx
-void StopCARD(void) {
+// cc: GCC 2.7.
+extern long StopCARD(void)
+{
     StopCARD2();
     _ExitCard();
 }
 
-// cc: maspsx
-void _copy_memcard_patch(void) {
-    register unsigned *dst = (unsigned *)0xdf80;
-    register const unsigned *src asm("$10") = func_8007DE30;
-    register const unsigned *end asm("$9") = (const unsigned *)LIBCARD_PATCH_text_70;
-    register unsigned value asm("$3");
+// cc: MASPSX
+s32 _cardChkSioIrq(void) {
+    InterruptRegisters *registers=I_STAT_Card;
+    s32 result;
+    if(registers->mask&0x80) {
+        if(registers->pending&0x80) result=1;
+        else {
+            result=0;
+            /* ASM_BARRIER: Preserve the conditional false-result block instead of folding the predicate. */
+            __asm__ volatile("" : : "r"(result));
+        }
+    } else result=0;
+    return result;
+}
+
+// cc: MASPSX
+s32 _cardChkVsyncIrq(void) {
+    InterruptRegisters *registers=I_STAT_Card;
+    s32 result;
+    if(registers->mask&1) {
+        if(registers->pending&1) result=1;
+        else {
+            result=0;
+            /* ASM_BARRIER: Preserve the conditional false-result block instead of folding the predicate. */
+            __asm__ volatile("" : : "r"(result));
+        }
+    } else result=0;
+    return result;
+}
+
+// cc: MASPSX
+s32 _cardCmd58Begin(s32 request, u32 *first, u32 *second) {
+    s32 result;
+    s32 active;
+    if (!rr_command_begin(request)) return 0;
+    /* ASM_BARRIER: keep success initialization before the command configuration stores. */
+    __asm__ volatile("" : "=r"(result) : "0"(1) : "$3", "memory");
+    CardCurrentCommand = 100;
+    CardCommandReader = _cardCmd58Tx;
+    CardWriteHandler = _cardCmd58Rx;
+    active = 2;
+    CardCmdResultPtrA = first;
+    CardCmdResultPtrB = second;
+    CardCommandStatus = active;
+    return result;
+}
+
+// cc: MASPSX
+s32 _cardCmd58Rx(s32 value) {
+    s32 result;
+    switch(CardRxCount) {
+    case 3: CardBytesRemaining=value & 255; break;
+    case 4: *(u32 *)CardCmdResultPtrA=value & 255; break;
+    case 5: *CardCmdResultPtrB=value & 255; break;
+    }
+    result=0;
+    return result;
+}
+
+// cc: MASPSX
+int _cardCmd58Tx() {
+    if (CardTxCount == 2) return 0x58;
+    return 0;
+}
+
+// cc: MASPSX
+s32 _cardCmd59Begin(s32 a0, u32 *a1) {
+    int r;
+    if (!(CardCommandStatus & 1)) {
+        r = 0;
+    } else {
+        CardReceiveIndex = 0; CardRxCount = 0; CardBytesRemaining = 0; CardTxCount = 0; CardCommandRequest = a0;
+        r = 1;
+    }
+    if (!r) return 0;
+    CardCmdSector = -2;
+    CardCurrentCommand = 1;
+    CardCommandReader = _cardCmd59Tx;
+    CardWriteHandler = _cardCmd59Rx;
+    CardCmdResultPtrA = a1;
+    CardCommandStatus = 2;
+    return 1;
+}
+
+// cc: MASPSX
+s32 _cardCmd59ParamBegin(s32 request, s32 parameter, u8 *buffer) {
+    s32 mode;
+    if (parameter >= 0) {
+        if (parameter >= 16) return 0;
+        {
+            s32 *base;
+            /* PAL mapping: base[0x4724 / 4] is CardCmdSector. */
+            base = (s32 *)0x80110000U;
+            base[0x4724 / 4] = parameter;
+        }
+    } else CardCmdSector = -1;
+    if (!rr_command_begin(request)) return 0;
+    mode = 2;
+    /* ASM_BARRIER: Form command state 2 before callback materialization and parameter stores. */
+    __asm__ volatile("" : "=r"(mode) : "0"(mode) : "$4", "memory");
+    CardCommandReader = _cardCmd59ParamTx;
+    CardCmdParam.buffer = buffer;
+    CardCmdBuffer = buffer;
+    CardCurrentCommand = mode;
+    CardWriteHandler = _cardRxStatusByte;
+    CardCommandStatus = mode;
+    return 1;
+}
+
+// cc: MASPSX
+int _cardCmd59ParamTx() {
+    switch (CardTxCount) {
+    case 2: return 0x59;
+    case 4: return D_80114725;
+    case 5: return *(u8 *)&CardCmdSector;
+    }
+    if (CardTxCount < 6) return 0;
+    if (CardTxCount >= 10) return 0;
+    return CardCmdBuffer[CardTxCount - 6];
+}
+
+// cc: MASPSX
+s32 _cardCmd59Rx(s32 value) {
+    s32 result;
+    switch(CardRxCount) {
+    case 3: CardBytesRemaining=value & 255; break;
+    case 4: *(u32 *)CardCmdResultPtrA=value & 255; break;
+    case 5: *(u32 *)CardCmdResultPtrA+=(value & 255) * 0x100U; break;
+    }
+    result=0;
+    return result;
+}
+
+// cc: MASPSX
+int _cardCmd59Tx() {
+    int a; 
+    register int r __asm__("$2");
+    int t; 
+    int c; 
+    a = CardTxCount;
+    t = 2;
+    if (a == t) {
+        r = 0x59;
+        goto out;
+    }
+    r = 0;
+    if (a < 2) goto out;
+    if (a >= 6) goto out;
+    c = a < 4;
+    if (c) goto out;
+    /* ASM_BARRIER: stops 2.7.2 if-converting the last compare into xori/negu/andi */
+    __asm__("" : "=r"(r) : "0"(0xFF));
+out:
+    return r;
+}
+
+// cc: MASPSX
+s32 _cardCmd5ABegin(s32 request, u8 *buffer) {
+    s32 result;
+    s32 active;
+    if (!rr_command_begin(request)) return 0;
+    /* ASM_BARRIER: keep success initialization before the command configuration stores. */
+    __asm__ volatile("" : "=r"(result) : "0"(1) : "$3", "memory");
+    CardCurrentCommand = 12;
+    CardCommandReader = _cardCmd5ATx;
+    CardWriteHandler = _cardCmd5ARx;
+    active = 2;
+    CardCmdBuffer = buffer;
+    CardCommandStatus = active;
+    return result;
+}
+
+// cc: MASPSX
+int _cardCmd5ATx() {
+    if (CardTxCount == 2) return 0x5A;
+    return 0;
+}
+
+// cc: MASPSX
+s32 _cardCmd5BBegin(s32 request, u8 *buffer) {
+    s32 result;
+    s32 active;
+    if (!rr_command_begin(request)) return 0;
+    /* ASM_BARRIER: keep success initialization before the command configuration stores. */
+    __asm__ volatile("" : "=r"(result) : "0"(1) : "$3", "memory");
+    CardCurrentCommand = 3;
+    CardCommandReader = _cardCmd5BTx;
+    CardWriteHandler = _cardCmd5BRx;
+    active = 2;
+    CardCmdBuffer = buffer;
+    CardCommandStatus = active;
+    return result;
+}
+
+// cc: MASPSX
+s32 _cardCmd5BRangeBegin(s32 request, u8 *buffer, s32 sector, s32 input_count) {
+    s32 result;
+    s32 active;
+    /* ASM_BARRIER: retain the count in the original callee-saved register across validation calls. */
+    register s32 count __asm__("$17") = input_count;
+    /* ASM_BARRIER: finish preserving count before preparing the first validation call. */
+    __asm__("" : "=r"(count) : "0"(count));
+    if (!_cardValidateSector(0, sector)) return 0;
+    if (!_cardValidateSector(0, ((u32)sector + count - 1))) return 0;
+    if (!rr_command_begin(request)) return 0;
+    /* ASM_BARRIER: keep success initialization before the command configuration stores. */
+    __asm__ volatile("" : "=r"(result) : "0"(1) : "$3", "memory");
+    CardCurrentCommand = 4;
+    CardCommandReader = _cardCmd5BRangeTx;
+    CardWriteHandler = _cardCmd5BRangeRx;
+    active = 2;
+    CardCmdBuffer = buffer;
+    CardCmdSector = sector;
+    CardCmdCount = count;
+    CardCommandStatus = active;
+    return result;
+}
+
+// cc: MASPSX
+s32 _cardCmd5BRangeRx(s32 value) {
+    s32 phase=CardRxCount;
+    s32 result;
+    if(phase==9) CardBytesRemaining=CardCmdCount+1U;
+    else if(phase>=11) CardCmdBuffer[phase-11]=value;
+    result=0;
+    return result;
+}
+
+// cc: MASPSX
+int _cardCmd5BRangeTx() {
+    switch (CardTxCount) {
+    case 2: return 0x5B;
+    case 3: return 1;
+    case 5: return *(u8 *)&CardCmdSector;
+    case 6: return D_80114725;
+    case 7: return D_80114726;
+    case 8: return D_80114727;
+    case 9: return CardCmdCount;
+    }
+    return 0;
+}
+
+// cc: MASPSX
+s32 _cardCmd5BRx(s32 value) {
+    u8 v=value;
+    s32 phase=CardRxCount;
+    if(phase==5) CardBytesRemaining=v;
+    else if(phase==10) CardCmdBuffer[4]=v-1U;
+    else if(phase>=6) CardCmdBuffer[phase-6]=v;
+    return 0;
+}
+
+// cc: MASPSX
+int _cardCmd5BTx() {
+    /* ASM_BARRIER: share $v0 between threshold and return value. */
+    register int r asm("$2") = 2;
+    int d = CardTxCount;
+    if (d == r) r = 0x5B;
+    else r = 0;
+    return r;
+}
+
+// cc: MASPSX
+s32 _cardCmd5BVarBegin(s32 request, s32 parameter, u8 *buffer, u8 *first) {
+    s32 result;
+    s32 active;
+    if (!rr_command_begin(request)) return 0;
+    /* ASM_BARRIER: keep success initialization before the command configuration stores. */
+    __asm__ volatile("" : "=r"(result) : "0"(1) : "$3", "memory");
+    CardCurrentCommand = 14;
+    CardCommandReader = _cardCmd5BVarTx;
+    CardWriteHandler = _cardCmd5BVarRx;
+    active = 2;
+    CardCmdSector = parameter;
+    CardCmdBuffer = buffer;
+    CardCmdResultPtrA = first;
+    CardCmdCount = 0;
+    CardCmdParam.value = 0;
+    CardCommandStatus = active;
+    return result;
+}
+
+// cc: MASPSX
+s32 _cardCmd5BVarRx(s32 value) {
+    s32 saved=value;
+    s32 received;
+    SerialPortRegisters *port;
+    s32 result;
+    if(CardRxCount==3) {
+        port=CardCmdSioRegs;
+        RR_NOP_DEP_ON(port);
+        while(!(port->status & 2)) { }
+        CardCmdCount=CardCmdSioRegs->data;
+    } else if(CardRxCount>=4) {
+        if(CardRxCount==CardCmdCount+4U) {
+            port=CardCmdSioRegs;
+            RR_NOP_DEP_ON(port);
+            while(!(port->status & 2)) { }
+            received=CardCmdSioRegs->data;
+            CardCmdBuffer=CardCmdResultPtrA;
+            CardCmdParam.value=1;
+            CardBytesRemaining=received+1;
+        }
+        {
+            s32 count=CardCmdCount;
+            s32 phase=CardRxCount;
+            if((s32)(count+5U)<phase) {
+                /* Preserve native pointer width and the original wrapping 32-bit difference. */
+                unsigned long address=(phase-count);
+                address+=(unsigned long)CardCmdBuffer;
+                ((u8 *)address)[-6]=saved;
+            }
+        }
+    }
+    result=0;
+    return result;
+}
+
+// cc: MASPSX
+int _cardCmd5BVarTx() {
+    switch (CardTxCount) {
+    case 2: return 0x5B;
+    case 3: return CardCmdSector;
+    }
+    if (CardTxCount < 5) return 0;
+    if (CardCmdParam.value != 0) return 0;
+    if (CardTxCount >= CardCmdCount + 5) return 0;
+    return CardCmdBuffer[CardTxCount - 5];
+}
+
+// cc: MASPSX
+s32 _cardCmd5CRangeBegin(s32 request, u8 *buffer, s32 sector, s32 input_count) {
+    s32 result;
+    s32 active;
+    /* ASM_BARRIER: retain the count in the original callee-saved register across validation calls. */
+    register s32 count __asm__("$17") = input_count;
+    /* ASM_BARRIER: finish preserving count before preparing the first validation call. */
+    __asm__("" : "=r"(count) : "0"(count));
+    if (!_cardValidateSector(1, sector)) return 0;
+    if (!_cardValidateSector(1, ((u32)sector + count - 1))) return 0;
+    if (!rr_command_begin(request)) return 0;
+    /* ASM_BARRIER: keep success initialization before the command configuration stores. */
+    __asm__ volatile("" : "=r"(result) : "0"(1) : "$3", "memory");
+    CardCurrentCommand = 5;
+    CardCommandReader = _cardCmd5CRangeTx;
+    CardWriteHandler = _cardCmd5CRangeRx;
+    active = 2;
+    CardCmdBuffer = buffer;
+    CardCmdSector = sector;
+    CardCmdCount = count;
+    CardCommandStatus = active;
+    return result;
+}
+
+// cc: MASPSX
+int _cardCmd5CRangeRx() { if (CardRxCount == 9) CardBytesRemaining = CardCmdCount + 1; return 0; }
+
+// cc: MASPSX
+int _cardCmd5CRangeTx() {
+    switch (CardTxCount) {
+    case 2: return 0x5C;
+    case 3: return 1;
+    case 5: return *(u8 *)&CardCmdSector;
+    case 6: return D_80114725;
+    case 7: return D_80114726;
+    case 8: return D_80114727;
+    case 9: return CardCmdCount;
+    case 4:
+    case 10: break;
+    default: return CardCmdBuffer[CardTxCount - 0xB];
+    }
+    return 0;
+}
+
+// cc: MASPSX
+s32 _cardCmd5CVarBegin(s32 request, s32 parameter, u8 *buffer, u8 *first) {
+    s32 result;
+    s32 active;
+    if (!rr_command_begin(request)) return 0;
+    /* ASM_BARRIER: keep success initialization before the command configuration stores. */
+    __asm__ volatile("" : "=r"(result) : "0"(1) : "$3", "memory");
+    CardCurrentCommand = 15;
+    CardCommandReader = _cardCmd5CVarTx;
+    CardWriteHandler = _cardCmd5CVarRx;
+    active = 2;
+    CardCmdSector = parameter;
+    CardCmdBuffer = buffer;
+    CardCmdResultPtrA = first;
+    CardCmdCount = 0;
+    CardCmdParam.value = 0;
+    CardCommandStatus = active;
+    return result;
+}
+
+// cc: MASPSX
+s32 _cardCmd5CVarRx(s32 unused) {
+    s32 received;
+    SerialPortRegisters *port;
+    s32 result;
+    if(CardRxCount==3) {
+        port=CardCmdSioRegs;
+        RR_NOP_DEP_ON(port);
+        while(!(port->status & 2)) { }
+        CardCmdCount=CardCmdSioRegs->data;
+    } else if(CardRxCount>=4) {
+        if(CardRxCount==CardCmdCount+4U) {
+            port=CardCmdSioRegs;
+            RR_NOP_DEP_ON(port);
+            while(!(port->status & 2)) { }
+            received=CardCmdSioRegs->data;
+            CardCmdBuffer=CardCmdResultPtrA;
+            CardCmdParam.value=1;
+            CardBytesRemaining=received+1;
+        }
+    }
+    result=0;
+    return result;
+}
+
+// cc: MASPSX
+int _cardCmd5CVarTx() {
+    switch (CardTxCount) {
+    case 2: return 0x5C;
+    case 3: return CardCmdSector;
+    }
+    if (CardTxCount < 5) return 0;
+    if (CardCmdParam.value == 0) {
+        if (CardTxCount >= CardCmdCount + 5) return 0;
+        return CardCmdBuffer[CardTxCount - 5];
+    }
+    return CardCmdBuffer[CardTxCount - CardCmdCount - 6];
+}
+
+// cc: MASPSX
+s32 _cardCmd5DBegin(s32 request, s32 parameter, s32 count) {
+    s32 result;
+    s32 active;
+    if (!rr_command_begin(request)) return 0;
+    /* ASM_BARRIER: keep success initialization before the command configuration stores. */
+    __asm__ volatile("" : "=r"(result) : "0"(1) : "$3", "memory");
+    CardCurrentCommand = 6;
+    CardCommandReader = _cardCmd5DTx;
+    CardWriteHandler = _cardRxStatusByte;
+    active = 2;
+    CardCmdSector = parameter;
+    CardCmdCount = count;
+    CardCmdParam.value = 0;
+    {
+        s32 *base;
+        /* PAL RAM mapping: base[-0x421C / 4] is CardCommandStatus. */
+        base = (s32 *)0x800B0000U;
+        base[-0x421C / 4] = active;
+    }
+    return result;
+}
+
+// cc: MASPSX
+s32 _cardCmd5DTx(void) {
+    s32 result;
+    switch(CardTxCount) {
+    case 2: result=0x5D; break;
+    case 4: result=CardCmdSector; break;
+    case 5: result=CardCmdParam.value; break;
+    case 6: result=CardCmdCount; break;
+    default: result=0; break;
+    }
+    return result;
+}
+
+// cc: MASPSX
+s32 _cardCmd5DValueBegin(s32 request, s32 parameter) {
+    s32 result;
+    s32 active;
+    if (!rr_command_begin(request)) return 0;
+    /* ASM_BARRIER: keep success initialization before the command configuration stores. */
+    __asm__ volatile("" : "=r"(result) : "0"(1) : "$3", "memory");
+    CardCurrentCommand = 7;
+    CardCommandReader = _cardCmd5DTx;
+    CardWriteHandler = _cardRxStatusByte;
+    active = 2;
+    CardCmdParam.value = parameter;
+    {
+        s32 *base;
+        /* PAL RAM mapping: base[-0x421C / 4] is CardCommandStatus. */
+        base = (s32 *)0x800B0000U;
+        base[-0x421C / 4] = active;
+    }
+    return result;
+}
+
+// cc: MASPSX
+s32 _cardCmd5EBegin(s32 request, s32 parameter, s32 count) {
+    s32 result;
+    s32 active;
+    if (!rr_command_begin(request)) return 0;
+    /* ASM_BARRIER: keep success initialization before the command configuration stores. */
+    __asm__ volatile("" : "=r"(result) : "0"(1) : "$3", "memory");
+    CardCurrentCommand = 13;
+    CardCommandReader = _cardCmd5ETx;
+    CardWriteHandler = _cardRxStatusByte;
+    active = 2;
+    CardCmdSector = parameter;
+    CardCmdCount = count;
+    {
+        s32 *base;
+        /* PAL RAM mapping: base[-0x421C / 4] is CardCommandStatus. */
+        base = (s32 *)0x800B0000U;
+        base[-0x421C / 4] = active;
+    }
+    return result;
+}
+
+// cc: MASPSX
+int _cardCmd5ETx() {
+    int v = CardTxCount;
+    int r;
+    if (v == 4) goto c4;
+    if (v < 5) {
+        if (v == 2) goto c2;
+        r = 0;
+        goto end;
+    }
+    if (v == 5) goto c5;
+    r = 0;
+    goto end;
+c2:
+    r = 0x5E;
+    goto end;
+c4:
+    r = CardCmdSector;
+    goto end;
+c5:
+    r = CardCmdCount;
+end:
+    return r;
+}
+
+// cc: MASPSX
+s32 _cardCmd5FBegin(s32 request, s32 parameter) {
+    s32 result;
+    s32 active;
+    if (!rr_command_begin(request)) return 0;
+    /* ASM_BARRIER: keep success initialization before the command configuration stores. */
+    __asm__ volatile("" : "=r"(result) : "0"(1) : "$3", "memory");
+    CardCurrentCommand = 8;
+    CardCommandReader = _cardCmd5FTx;
+    CardWriteHandler = _cardRxStatusByte;
+    active = 2;
+    CardCmdSector = parameter;
+    {
+        s32 *base;
+        /* PAL RAM mapping: base[-0x421C / 4] is CardCommandStatus. */
+        base = (s32 *)0x800B0000U;
+        base[-0x421C / 4] = active;
+    }
+    return result;
+}
+
+// cc: MASPSX
+int _cardCmd5FTx() {
+    switch (CardTxCount) {
+    case 2: return 0x5F;
+    case 4: return CardCmdSector;
+    }
+    return 0;
+}
+
+// cc: MASPSX
+s32 _cardCmdReset(s32 value) {
+    s32 result;
+    if (!(CardCommandStatus & 1)) return 0;
+    CardReceiveIndex = 0;
+    CardRxCount = 0;
+    CardBytesRemaining = 0;
+    CardTxCount = 0;
+    result = 1;
+    CardCommandRequest = value;
+    return result;
+}
+
+// cc: MASPSX
+s32 _cardCmdStep(void) {
+    s32 initial=CardTxCount;
+    s32 one;
+    /* ASM_BARRIER: Preserve the original masked exchange argument and delay slot. */
+    register s32 byte __asm__("$4");
+    s32 value;
+    one=1;
+    if(initial==one) {
+        s32 slot=CardCommandRequest;
+        u32 header;
+        u32 count;
+        CardCommandStatus=4;
+        _cardSelectSlot(slot>>4);
+        _cardXferByte(~((CardCommandRequest&15)+0x81));
+        header=*(u8 *)&CardCommandRequest;
+        count=CardReceiveIndex;
+        D_801147D8[0]=(header&15)-0x7F;
+        CardReceiveIndex=count+1;
+        return 0;
+    }
+    {
+        u32 remaining=CardBytesRemaining;
+        CommandReadCallback reader=CardCommandReader;
+        s32 *page;
+        remaining--;
+        page=(s32 *)0x80110000U;
+        page[0x4730/4]=remaining;
+        byte=reader()&255;
+    }
+    {
+        s32 *count=&CardReceiveIndex;
+        u32 index;
+        index=*count;
+        D_801147D8[index]=byte;
+        *count=index+1;
+        value=_cardXferByte(byte);
+    }
+    byte=value&255;
+    if(value<0) {return value-1000U;}
+    {
+        s32 *phase=&CardRxCount;
+        u32 index;
+        CommandWriteCallback writer;
+        index=*phase;
+        CardRxTrace[index]=value;
+        writer=CardWriteHandler;
+        *phase=index+1;
+        value=writer(byte);
+    }
+    if(value) {return value-2000;}
+    if(CardBytesRemaining!=one) {return 0;}
+    if(CardCurrentCommand==14) goto special;
+    /* ASM_BARRIER: Retain the separate fresh subtype read for the second comparison. */
+    __asm__("" : : : "$2", "$3", "memory");
+    if(CardCurrentCommand!=15) goto wait;
+special:
+    if(CardRxCount==CardCmdCount+4U) goto final_byte;
+wait:
+    {
+        SerialPortRegisters *port=CardCmdSioRegs;
+        /* ASM_BARRIER: Keep the captured-port load gap before the shared polling label. */
+        RR_NOP_DEP_ON(port);
+        while(!(port->status&2)) {}
+    }
+final_byte:
+    {
+        s32 *phase=&CardRxCount;
+        u32 tick;
+        u32 remaining,index;
+        SerialPortRegisters *port;
+        CommandWriteCallback writer;
+        tick=((s32 *)0x800B0000U)[-0x4218/4];
+        remaining=CardBytesRemaining;
+        CardTxCount=tick+1;
+        port=CardCmdSioRegs;
+        CardBytesRemaining=remaining-1;
+        value=port->data;
+        index=*phase;
+        CardRxTrace[index]=value;
+        index++;
+        /* ASM_BARRIER: Increment the trace index before preparing the fresh writer and argument. */
+        __asm__("" : "+r"(index) : : "$2", "$4");
+        writer=CardWriteHandler;
+        *phase=index;
+        value=writer(value);
+    }
+    if(value) return value-3000;
+    return 1;
+}
+
+// cc: MASPSX
+s32 _cardGetIdBegin(s32 request, u32 *first, u32 *second) {
+    s32 result;
+    s32 active;
+    if (!rr_command_begin(request)) return 0;
+    /* ASM_BARRIER: keep success initialization before the command configuration stores. */
+    __asm__ volatile("" : "=r"(result) : "0"(1) : "$3", "memory");
+    CardCurrentCommand = 101;
+    CardCommandReader = _cardGetIdTx;
+    CardWriteHandler = _cardGetIdRx;
+    active = 2;
+    CardCmdResultPtrA = first;
+    CardCmdResultPtrB = second;
+    CardCommandStatus = active;
+    return result;
+}
+
+// cc: MASPSX
+s32 _cardGetIdRx(s32 value) {
+    switch (CardRxCount) {
+    case 2:CardBytesRemaining=8;break;
+    case 3:if ((value&255)!=0x5A) return -1;break;
+    case 7:*(u32 *)CardCmdResultPtrA=value&255;break;
+    case 8:*(u32 *)CardCmdResultPtrA=(*(u32 *)CardCmdResultPtrA<<8)+(value&255);break;
+    case 9:*CardCmdResultPtrB=value&255;break;
+    case 10:{
+        u32 *word=CardCmdResultPtrB;
+        /* ASM_BARRIER: Place the pointer load gap before the shared accumulation entry. */
+        RR_NOP_DEP_ON(word);
+        *word=(*word<<8)+(value&255);
+        break;
+    }
+    }
+    return 0;
+}
+
+// cc: MASPSX
+int _cardGetIdTx() {
+    if (CardTxCount == 2) return 0x53;
+    return 0;
+}
+
+// cc: MASPSX
+s32 _cardSectorBegin(s32 a0, s32 a1, s32 a2) {
+    int r;
+    CardCmdSector = a1;
+    if ((a1 - 1U) < 0xF) {
+        if (!(CardCommandStatus & 1)) {
+            r = 0;
+        } else {
+            r = 1;
+            CardReceiveIndex = 0;
+            CardRxCount = 0;
+            CardBytesRemaining = 0;
+            CardTxCount = 0;
+            CardCommandRequest = a0;
+        }
+        if (r != 0) {
+            CardCmdParam.value = a2 != 0;
+            CardCurrentCommand = 0xB;
+            CardCommandReader = _cardSectorTx;
+            CardWriteHandler = _cardSectorRx;
+            CardRetriesLeft = 1;
+            CardCommandStatus = 2;
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}
+
+// cc: MASPSX
+s32 _cardSectorRx(s32 input) {
+    s32 original = input;
+    u8 value;
+    value = original;
+    if (CardRetriesLeft) {
+        switch (CardRxCount) {
+        case 2:
+            if (value == 8) {
+                CardRetriesLeft = 0;
+                CardBytesRemaining = 1;
+                return 0;
+            }
+            CardBytesRemaining = 138;
+            return 0;
+        case 3:
+            goto handshake;
+        case 8:
+            if (value != 0x5D) return -8;
+            CardSectorRxChecksum = 0;
+            return 0;
+        case 9:
+            if (value != ((u8 *)&CardCmdSector)[1]) return -9;
+            goto fold_original;
+        case 10:
+            if (value != *(u8 *)&CardCmdSector) return -10;
+fold_original:
+            CardSectorRxChecksum ^= original;
+            goto success;
+        case 139:
+            if (value == CardSectorRxChecksum) goto success;
+            return -139;
+        case 140:
+            if (value != 0x47) return -140;
+            /* fallthrough */
+        default:
+            if (CardRxCount - 11U < 128) CardSectorRxChecksum ^= value;
+            return 0;
+        }
+    } else {
+        switch (CardRxCount) {
+        case 2:
+            if (value == 8) {
+                CardBytesRemaining = 1;
+                return 0;
+            }
+            CardBytesRemaining = 136;
+            return 0;
+        case 3:
+handshake:
+            if (value != 0x5A) return -3;
+            goto success;
+        case 137:
+            if (value != 0x5D) return -137;
+            goto success;
+        default:
+            return 0;
+        case 138:
+            if (value != 0x47) return -138;
+            break;
+        }
+    }
+success:
+    return 0;
+}
+
+// cc: MASPSX
+s32 _cardSectorTx(void) {
+    s32 result;
+    if(CardRetriesLeft) {
+        switch(CardTxCount) {
+        case 2: return 0x52;
+        case 5: return ((u8 *)&CardCmdSector)[1];
+        case 6: return *(u8 *)&CardCmdSector;
+        default: return 0;
+        }
+    }
+    switch(CardTxCount) {
+    case 2: CardChecksum=0; return 0x57;
+    case 5: return ((u8 *)&CardCmdSector)[1];
+    case 6: return *(u8 *)&CardCmdSector;
+    case 133: result=CardCmdParam.value; CardChecksum^=result; return result;
+    case 134: return CardChecksum;
+    case 135: return ((CardCmdSector>>8)^CardCmdSector)&255;
+    default:
+        if(CardTxCount<7) return 0;
+        if(CardTxCount>=133) return 0;
+        result=CardRxTrace[CardTxCount+3];
+        CardChecksum^=result;
+        return result;
+    }
+}
+
+// cc: MASPSX
+s32 _cardSioHandler(void) {
+    s32 result;
+    InterruptRegisters *registers;
+    u32 count=CardTxCount+1U;
+    CardTxCount=count;
+    result=_cardCmdStep();
+    registers=I_STAT_Card;
+    registers->pending=~0x80U;
+    registers->mask|=0x80;
+    if(result!=0) {
+        /* ASM_BARRIER: Prepare the event argument in the original branch delay slots. */
+        register s32 flag __asm__("$4");
+        void *event;
+        /* ASM_BARRIER: Keep argument preparation after the zero-result gate. */
+        __asm__("" : : : "$2", "$4");
+        {
+            s32 one=1;
+            /* ASM_BARRIER: Retain the explicit success-comparison value before the branch. */
+            __asm__("" : "+r"(one) : : "$4");
+            flag=1;
+            if(result==one) {
+                s32 retry=CardRetriesLeft;
+                /* ASM_BARRIER: Retain argument preparation and retry load before status store. */
+                __asm__ volatile("" : "+r"(flag) : "r"(retry));
+                CardCommandStatus=0x41;
+                if(retry!=0) {
+                    _cardCmdReset(CardCommandRequest);
+                    CardCommandStatus=2;
+                    CardRetriesLeft=CardRetriesLeft-1;
+                    /* ASM_BARRIER: Finish retry bookkeeping before preparing the event argument again. */
+                    __asm__("" : : : "$4", "memory");
+                    flag=1;
+                } else {
+                    flag=1;
+                }
+                event=CardIrqQueueEntryPtr;
+                /* Stop the SIO transfer through the actual hardware register. */
+                CardSio0Regs->control=0;
+            } else {
+                event=CardIrqQueueEntryPtr;
+                /* Stop the SIO transfer through the actual hardware register. */
+                CardSio0Regs->control=0;
+                CardCommandStatus=0x21;
+            }
+        }
+        CardTxCount=0;
+        SysDeqIntRP(flag,event);
+    }
+    return 0;
+}
+
+// cc: MASPSX
+void _cardStartCom(void)
+{
+    InterruptRegisters *q;
+    CardSio0Regs->control = 0x40;
+    CardSio0Regs->baud = 0x88;
+    CardSio0Regs->mode = 0xD;
+    EnterCriticalSection();
+    SysDeqIntRP(2, &CardIrqQueueEntry);
+    SysEnqIntRP(2, &CardIrqQueueEntry);
+    q = I_STAT_Card;
+    q->pending = ~1U;
+    *(u32 *)&q->mask = q->mask | 1;
+    ChangeClearRCnt(3, 0);
+    ExitCriticalSection();
+}
+
+// cc: MASPSX
+void _cardStopCom() { EnterCriticalSection(); ChangeClearRCnt(3, 1); SysDeqIntRP(2, &CardIrqQueueEntry); ExitCriticalSection(); }
+
+// cc: MASPSX
+int _cardVsyncHandler() {
+    InterruptRegisters *g;
+    SerialPortRegisters *h;
+    if (CardTxCount) {
+        g = I_STAT_Card;
+        CardCommandStatus = 0x11;
+        CardTxCount = 0;
+        g->pending = ~0x80U;
+        g->mask &= ~0x80U;
+        h = CardSio0Regs;
+        *(u16 *)&h->control = 0;
+        SysDeqIntRP(1, CardIrqQueueEntryPtr);
+        CardSio0Regs->control = 0x40;
+        CardSio0Regs->baud = 0x88;
+        CardSio0Regs->mode = 0xD;
+        CardSio0Regs->control = 0;
+        return 0;
+    }
+    if (CardCommandStatus & 1) return 0;
+    SysDeqIntRP(1, CardIrqQueueEntryPtr);
+    SysEnqIntRP(1, CardIrqQueueEntryPtr);
+    _cardSioHandler();
+    return 0;
+}
+
+// cc: MASPSX
+s32 _cardXferByte(s32 value) {
+    s32 ready, completed, input;
+    SerialPortRegisters *initial=CardSio0Base;
+    SerialPortRegisters *port;
+    u32 *interrupt;
+    {
+        u8 byte=initial->data;
+        s32 *page;
+        input=value;
+        page=(s32 *)0x80110000U;
+        page[0x4700/4]=byte;
+    }
+    if(input<0) {
+        while(!(initial->status&1)) {}
+        while(!chkRC2wait()) {}
+        CardSio0Base->data = ~input;
+        goto success;
+    }
+    goto irq_test;
+irq_wait:
+    if(chkRC2wait()) { ready=0;goto irq_done; }
+irq_test:
+    if(!(*I_STAT_CardSel&0x80)) goto irq_wait;
+    ready=1;
+irq_done:
+    if(!ready) return (u32)-0x200-D_80114700;
+    setRC2wait(5);
+    while(!chkRC2wait()) {}
+    CardSio0Base->data = input;
+    setRC2wait(60);
+    interrupt=I_STAT_CardSel;
+    port=CardSio0Base;
+    *interrupt=~0x80U;
+    if(port->status&0x80) {
+        do {
+            if(chkRC2wait()) { completed=0;goto transmit_done; }
+        } while(CardSio0Base->status&0x80);
+    }
+    completed=1;
+    CardSio0Base->control|=0x10;
+transmit_done:
+    if(!completed) return (u32)-0x300-D_80114700;
+success:
+    return D_80114700;
+}
+
+// cc: MASPSX
+s32 _card_format(s32 arg0){
+    s32 port=arg0;
+    s32 i=0;
+    CardFormatSector *scratch=&D_80114328;
+    CardDirectoryRecord *base=CardFormatDirRecords;
+    s32 state=0xA0,last=0xFFFF,success=1;
+    s32 next;
+    s32 status;
+    s32 result;
+    CardDirectoryRecord *entry;
+    u32 offset;
+    CardBrokenRecord *slot;
+
     do {
-        value = *src;
-        asm("" : "=r"(value) : "0"(value));
-        *dst = value;
-        asm("" ::: "memory");
-        src++;
-        dst++;
-    } while (src != end);
+        PsyqBzero(scratch,128);
+        offset=i*32U;
+        entry=(CardDirectoryRecord*)(offset+(unsigned long)base);
+        PsyqBzero(entry,32);
+
+        CardFormatDirRecords[i].fields.state=state;
+        CardFormatDirRecords[i].fields.size=0;
+        CardFormatDirRecords[i].fields.next=last;
+        scratch->directory=entry->wire;
+        next=i+1;
+        if(_card_sector_write(port,next,scratch->bytes)!=success){result=0;goto done;}
+        i=next;
+    }while(i<15);
+    {
+    CardFormatSector *second;
+    s32 invalid;
+    s32 one;
+    i=0;
+    invalid=-1;second=scratch;one=1;
+    slot=D_801142D8;
+
+    do {
+        slot->value=invalid;
+        PsyqBzero(second,128);
+        second->broken=slot->wire;
+        status=_card_sector_write(port,i+16,second->bytes);
+        i++;
+        if(status!=one){result=0;goto done;}
+        slot++;
+    }while(i<20);
+    PsyqBzero(second,128);
+    second->bytes[0]='M';second->bytes[1]='C';
+    result=_card_sector_write(port,0,second->bytes)==1;
+}
+done:
+    return result;
+}
+
+// cc: MASPSX
+s32 _card_sector_write(s32 port,s32 sector,u8 *buffer) {
+    u8 readback[128];
+    s32 tries=0,count;
+    u8 *cursor;
+    u8 *scratch;
+    s32 one;
+    u32 checksum=0;
+    {
+        u8 *p=buffer;
+        u32 sum;
+        s32 count;
+        u32 next;
+        sum = 0;
+        count=126;
+        do {
+            u32 byte=*p++;
+            count--;
+            next=sum^byte;
+            sum=next;
+        } while(count>=0);
+        *p=next;
+    }
+    one=1;
+    scratch=readback;
+    for(;;) {
+        if(tries>=8) return 0;
+        _new_card();
+        if(_card_write(port,sector,buffer)!=one) return 0;
+        while(!(_card_status(port>>4)&1)) {}
+        PsyqBzero(scratch,128);
+        _new_card();
+        if(_card_read(port,sector,scratch)!=one) {
+            DebugPrintStub(CardReadErrorMsg);
+        } else {
+            while(!(_card_status(port>>4)&1)) {}
+        }
+        cursor=readback;checksum=0;count=126;
+        do {checksum^=*cursor++;} while(--count>=0);
+        tries++;
+        if(buffer[127]==(checksum&255)) return 1;
+    }
+}
+
+// cc: MASPSX
+s32 _firstfile_hook(s32 *a0,s32 a1,s32 a2) {
+    BiosDeviceHandler handler;
+    BiosDevice *device, *end, *limit;
+    if(*a0==0) *a0=1;
+    device=*(BiosDevice **)0x150;
+    handler=CardFirstFileHandler;
+    end=device+(*(u32 *)0x154/sizeof(BiosDevice));
+    if(device<end) {
+        limit=end;
+        do {
+            if(device->name && PsyqStrcmp(device->name,D_801143C0)==0) {
+                device->handler=handler;
+                break;
+            }
+            device++;
+        } while(device<limit);
+    }
+    return CardFirstFileHandler(a0,a1,a2);
 }
 
 // cc: GCC 2.6.3
@@ -2342,6 +3469,24 @@ void enter_save_slot_menu_input(CardSaveMenuBody *record_data) {
     NODE_HEADER(record_data)->update_callback = card_boot_update_save_slot_menu_input;
 }
 
+// cc: MASPSX
+s32 func_800190E4(void) {
+    s32 s = func_80022964_q();
+    func_80018D84_q();
+    ChangeClearPAD_q(0);
+    if (s == 1) {
+        func_80022974_q();
+    }
+    return 0;
+}
+
+// cc: MASPSX
+s32 func_8001912C(void) {
+    func_80018D94();
+    func_80019154();
+    return 0;
+}
+
 // cc: ASPSX
 Node8002BB08 *init_card_boot_request_object(ObjectNodeHeader *request, s32 mode) {
     Node8002BB08 *node = &D_8002BB08;
@@ -2577,6 +3722,25 @@ void route_save_slot_validation(CardSaveMenuBody *context) {
         return;
     }
     func_800264D8(context);
+}
+
+// cc: MASPSX
+static __inline__ s32 save_first_file_handler(void) {
+    BiosDevice *device, *end, *limit;
+
+    device = *(BiosDevice **)0x150;
+    end = device + (*(u32 *)0x154 / sizeof(BiosDevice));
+    if (device < end) {
+        limit = end;
+        do {
+            if (device->name && PsyqStrcmp(device->name, D_801143C0) == 0) {
+                CardFirstFileHandler = device->handler;
+                return 1;
+            }
+            device++;
+        } while (device < limit);
+    }
+    return 0;
 }
 
 // cc: ASPSX

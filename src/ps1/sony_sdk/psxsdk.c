@@ -67,67 +67,6 @@ void COUNTER_OBJ_94(void) {
 void COUNTER_OBJ_CC(void) {
 }
 
-// cc: psyq-3.6
-int CdGetToc2(int session, CdlLOC *table) {
-    u8 param[4];
-    u8 result[8];
-    s32 first;
-    s32 last;
-    s32 n;
-    s32 i;
-    u32 a;
-    u32 b;
-    CdlCB old;
-
-    param[0] = 1;
-    old = CdSyncCallback(0);
-    if (CdControlB(CdlGetTN, 0, result) != 0) {
-        a = result[1];
-        b = result[2];
-        first = (a >> 4) * 10 + (a & 0xF);
-        last = (b >> 4) * 10 + (b & 0xF);
-        if (CD_debug >= 2) {
-            printf(sCdGetToc2TrackFormat, first, last);
-        }
-        param[0] = 0;
-        if (CdControlB(CdlGetTD, param, result) != 0) {
-            table[0].minute = result[1];
-            table[0].second = result[2];
-            table[0].sector = 0;
-            i = 1;
-            if (first <= last) {
-                do {
-                    param[0] = ((first / 10) << 4) + (first % 10) +
-                               ((first << 4) & 0xF);
-                    if (CdControlB(CdlGetTD, param, result) == 0) {
-                        goto fail;
-                    }
-                    table[i].minute = result[1];
-                    table[i].second = result[2];
-                    table[i].sector = 0;
-                    i++;
-                    first++;
-                } while (first <= last);
-            }
-            n = i - 1;
-            if (CD_debug >= 2) {
-                for (i = 0; i <= n; i++) {
-                    printf(sCdGetToc2TimeFormat, table[i].minute,
-                           table[i].second);
-                }
-            }
-            CdSyncCallback(old);
-            return n;
-        }
-    }
-fail:
-    if (CD_debug != 0) {
-        printf(sCdGetToc2ErrorMessage);
-    }
-    CdSyncCallback(old);
-    return 0;
-}
-
 // cc: PSYQ41
 void EVENT_OBJ_84(void) {
     DeliverEvent(0xF0000003, 0x20);
@@ -229,46 +168,6 @@ void NormalColor_nom(SVECTOR *v0) {
                      "lwc2 $1, 4($a0)\n\t"
                      "nop\n\t"
                      "ncs");
-}
-
-// cc: psyq-3.6
-void ReadLightMatrix(MATRIX *m) {
-    __asm__("cfc2 $t0, $8\n\t"
-            "cfc2 $t1, $9\n\t"
-            "cfc2 $t2, $10\n\t"
-            "cfc2 $t3, $11\n\t"
-            "cfc2 $t4, $12\n\t"
-            "sw $t0, 0($a0)\n\t"
-            "sw $t1, 4($a0)\n\t"
-            "sw $t2, 8($a0)\n\t"
-            "sw $t3, 12($a0)\n\t"
-            "sw $t4, 16($a0)\n\t"
-            "cfc2 $t0, $13\n\t"
-            "cfc2 $t1, $14\n\t"
-            "cfc2 $t2, $15\n\t"
-            "sw $t0, 20($a0)\n\t"
-            "sw $t1, 24($a0)\n\t"
-            "sw $t2, 28($a0)");
-}
-
-// cc: psyq-3.6
-void ReadRotMatrix(MATRIX *m) {
-    __asm__("cfc2 $t0, $0\n\t"
-            "cfc2 $t1, $1\n\t"
-            "cfc2 $t2, $2\n\t"
-            "cfc2 $t3, $3\n\t"
-            "cfc2 $t4, $4\n\t"
-            "sw $t0, 0($a0)\n\t"
-            "sw $t1, 4($a0)\n\t"
-            "sw $t2, 8($a0)\n\t"
-            "sw $t3, 12($a0)\n\t"
-            "sw $t4, 16($a0)\n\t"
-            "cfc2 $t0, $5\n\t"
-            "cfc2 $t1, $6\n\t"
-            "cfc2 $t2, $7\n\t"
-            "sw $t0, 20($a0)\n\t"
-            "sw $t1, 24($a0)\n\t"
-            "sw $t2, 28($a0)");
 }
 
 // cc: psyq-3.6
@@ -659,19 +558,6 @@ void SpuSetCommonAttrDraft(SpuCommonAttr *attr) {
 }
 
 // cc: psyq-3.6
-s32 SpuSetMute(s32 onOff) {
-    switch (onOff) {
-    case 0:
-        D_800A26AC[0][0xD5] |= 0x4000;
-        break;
-    case 1:
-        D_800A26AC[0][0xD5] &= 0xBFFF;
-        break;
-    }
-    return onOff;
-}
-
-// cc: psyq-3.6
 u8 SpuVmAllocVoice(s32 arg0) {
     u8 var_t2;
     u16 var_t0;
@@ -984,18 +870,6 @@ s32 SpuVmSetVolImpl(s16 seq_sep_no, s16 vabId, s16 prog, u16 arg3, u16 arg4) {
 // cc: psyq-3.6
 static __inline__ int SsDataEntryLow7(u8 data) {
     return data & 0x7F;
-}
-
-// cc: psyq-3.6
-void SsSetMarkCallback(s16 arg0, s16 arg1, s32 arg2) {
-    s32 shifted;
-    s32(*rows)[16];
-    s32 *row;
-
-    shifted = arg0 << 16;
-    rows = D_800BDF0C;
-    row = (s32 *)((shifted >> 10) + (s32)rows);
-    row[arg1] = arg2;
 }
 
 // cc: psyq-3.6

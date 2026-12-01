@@ -11,11 +11,6 @@ static void CdCmd_UnusedStub2(void)
 }
 
 // cc: gcc 2.8.1
-void SpuGetReverbModeType(s32 *a) {
-    *a = s_spuReverbMode;
-}
-
-// cc: gcc 2.8.1
 s32 func_80014544(void) {
     return *s_gpuStatusReg;
 }

@@ -1,31 +1,6 @@
 /* SLUS_006_28-MENU: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
 // cc: psyq-4.5
-void MDEC_rest(int option)
-{
-    switch (option) {
-    case 0:
-        *D_80197878 = 0x80000000;
-        *D_8019784C = 0;
-        *D_80197858 = 0;
-        *D_80197878 = 0x60000000;
-        func_80196F8C(D_80197734, 32);
-        func_80196F8C(D_801977B8, 32);
-        break;
-    case 1:
-        *D_80197878 = 0x80000000;
-        *D_8019784C = 0;
-        *D_80197858 = 0;
-        *D_80197858;
-        *D_80197878 = 0x60000000;
-        break;
-    default:
-        printf(D_8019605C, option);
-        break;
-    }
-}
-
-// cc: psyq-4.5
 void func_80196F8C(u_long *adr, int size)
 {
     MDEC_in_sync();

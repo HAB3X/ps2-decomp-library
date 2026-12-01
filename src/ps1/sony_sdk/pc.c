@@ -1,0 +1,1671 @@
+/* pc: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
+
+// cc: PsyQ 3.6
+VECTOR *ApplyMatrixCC(MATRIX *m, SVECTOR *v0, VECTOR *v1)
+{
+    long xt, yt, zt;
+    long stage1, stage2, stage3;
+
+    xt = v0->vx;
+    yt = v0->vy;
+    zt = v0->vz;
+
+    stage1 = (xt * m->m[0][0]) >> SHIFT;
+    stage2 = (yt * m->m[0][1]) >> SHIFT;
+    stage3 = (zt * m->m[0][2]) >> SHIFT;
+    v1->vx = stage1 + stage2 + stage3 + m->t[0];
+
+    stage1 = (xt * m->m[1][0]) >> SHIFT;
+    stage2 = (yt * m->m[1][1]) >> SHIFT;
+    stage3 = (zt * m->m[1][2]) >> SHIFT;
+    v1->vy = stage1 + stage2 + stage3 + m->t[1];
+
+    stage1 = (xt * m->m[2][0]) >> SHIFT;
+    stage2 = (yt * m->m[2][1]) >> SHIFT;
+    stage3 = (zt * m->m[2][2]) >> SHIFT;
+    v1->vz = stage1 + stage2 + stage3 + m->t[2];
+
+    return v1;
+}
+
+// cc: PsyQ 3.6
+static __inline void ApplyMatrixInline(MATRIX *m, SVECTOR *vIn, VECTOR *r)
+{
+    long xt, yt, zt;
+
+    __asm {
+        mov eax, m
+        mov ebx, vIn
+        mov ecx, r
+        mov edi, eax
+        mov edx, ecx
+        mov cx, [ebx]
+        mov ax, [ebx + 2]
+        mov bx, [ebx + 4]
+        shl ecx, 16
+        shl eax, 16
+        shl ebx, 16
+        sar ecx, 16
+        sar eax, 16
+        sar ebx, 16
+        mov xt, ecx
+        mov yt, eax
+        mov zt, ebx
+        mov cx, [edi]
+        mov ax, [edi + 2]
+        mov bx, [edi + 4]
+        shl ecx, 16
+        shl eax, 16
+        shl ebx, 16
+        sar ecx, 16
+        sar eax, 16
+        sar ebx, 16
+        imul ecx, xt
+        imul eax, yt
+        imul ebx, zt
+        sar ecx, 12
+        sar eax, 12
+        sar ebx, 12
+        add ecx, eax
+        add ecx, ebx
+        add ecx, [edi + 20]
+        mov [edx], ecx
+        mov cx, [edi + 6]
+        mov ax, [edi + 8]
+        mov bx, [edi + 10]
+        shl ecx, 16
+        shl eax, 16
+        shl ebx, 16
+        sar ecx, 16
+        sar eax, 16
+        sar ebx, 16
+        imul ecx, xt
+        imul eax, yt
+        imul ebx, zt
+        sar ecx, 12
+        sar eax, 12
+        sar ebx, 12
+        add ecx, eax
+        add ecx, ebx
+        add ecx, [edi + 24]
+        mov [edx + 4], ecx
+        mov cx, [edi + 12]
+        mov ax, [edi + 14]
+        mov bx, [edi + 16]
+        shl ecx, 16
+        shl eax, 16
+        shl ebx, 16
+        sar ecx, 16
+        sar eax, 16
+        sar ebx, 16
+        imul ecx, xt
+        imul eax, yt
+        imul ebx, zt
+        sar ecx, 12
+        sar eax, 12
+        sar ebx, 12
+        add ecx, eax
+        add ecx, ebx
+        add ecx, [edi + 28]
+        mov [edx + 8], ecx
+    }
+}
+
+// cc: PsyQ 3.6
+long AverageZ3CC(long sz0, long sz1, long sz2)
+{
+    long average, term;
+
+    average = (sz0 + sz1 + sz2) >> 2;
+    term = average;
+    term >>= 2;
+    average += term;
+    term >>= 2;
+    average += term;
+    term >>= 2;
+    average += term;
+    term >>= 2;
+    average += term;
+    return (average >> 2);
+}
+
+// cc: PsyQ 3.6
+long AverageZ4CC(long sz0, long sz1, long sz2, long sz3)
+{
+#ifdef NETPLAY
+    return (sz3 + sz2 + sz1 + sz0) / 16;
+#else
+    return (sz0 + sz1 + sz2 + sz3) / 16;
+#endif
+}
+
+// cc: PsyQ 3.6
+void CdClose(void)
+{
+    if (networkGame)
+        return;
+    mciSendCommandA(g_cdDeviceID, MCI_CLOSE, 0, 0);
+}
+
+// cc: PsyQ 3.6
+int CdCountTracks(int unused, CdlLOC *unusedBuffer)
+{
+    MCI_SET_PARMS set;
+    MCI_STATUS_PARMS parms;
+    MCIERROR error;
+    int audioFound;
+    int trackTotal;
+    int i;
+
+    audioFound = 0;
+    set.dwTimeFormat = MCI_FORMAT_MSF;
+    error = mciSendCommandA(g_cdDeviceID, MCI_SET, MCI_SET_TIME_FORMAT, (DWORD)&set);
+    if (error != 0) {
+        mciSendCommandA(g_cdDeviceID, MCI_CLOSE, 0, 0);
+        return 0;
+    }
+    parms.dwItem = MCI_STATUS_NUMBER_OF_TRACKS;
+    error = mciSendCommandA(g_cdDeviceID, MCI_STATUS, MCI_STATUS_ITEM, (DWORD)&parms);
+    if (error != 0) {
+        mciSendCommandA(g_cdDeviceID, MCI_CLOSE, 0, 0);
+        return 0;
+    }
+    trackTotal = parms.dwReturn;
+    for (i = 0; i < trackTotal; i++) {
+        parms.dwItem = MCI_CDA_STATUS_TYPE_TRACK;
+        parms.dwTrack = i;
+        error = mciSendCommandA(g_cdDeviceID, MCI_STATUS, MCI_STATUS_ITEM | MCI_TRACK, (DWORD)&parms);
+        if (error != 0) {
+            /* a track whose type can't be read is skipped */
+        } else if (parms.dwReturn == MCI_CDA_TRACK_AUDIO) {
+            audioFound = 1;
+        }
+    }
+    if (!audioFound)
+        trackTotal = 0;
+    wsprintfA(g_cdMessage, "%d cd tracks\n", trackTotal);
+    OutputDebugString(g_cdMessage);
+    return trackTotal;
+}
+
+// cc: PsyQ 3.6
+int CdIsActive(void)
+{
+    MCI_STATUS_PARMS status;
+
+    status.dwItem = MCI_STATUS_MODE;
+    {
+        MCIERROR err;
+
+        err = mciSendCommandA(g_cdDeviceID, MCI_STATUS, MCI_STATUS_ITEM, (DWORD)&status);
+        if (err != 0)
+            return 1;
+    }
+    if (status.dwReturn == MCI_MODE_PAUSE || status.dwReturn == MCI_MODE_PLAY) {
+        return 1;
+        /* Unreachable, but the executable still contains this call. */
+        OutputDebugString("CD PAUSED");
+    }
+    return 0;
+}
+
+// cc: PsyQ 3.6
+int CdIsDoorOpen(void)
+{
+    MCI_STATUS_PARMS status;
+
+    status.dwItem = MCI_STATUS_MODE;
+    {
+        MCIERROR err;
+
+        err = mciSendCommandA(g_cdDeviceID, MCI_STATUS, MCI_STATUS_ITEM, (DWORD)&status);
+        if (err != 0)
+            return err;
+    }
+    if (status.dwReturn == MCI_MODE_OPEN)
+        return 1;
+    else
+        return 0;
+}
+
+// cc: PsyQ 3.6
+void CdMusicPlay(int track, int unused)
+{
+    CdPlayTrack(g_hwnd, track);
+}
+
+// cc: PsyQ 3.6
+void CdMusicStop(void)
+{
+    CdPause();
+    CdControlB(9, 0, 0);
+    OutputDebugString(msgCdMusicStop);
+}
+
+// cc: PsyQ 3.6
+void CdOpen(void)
+{
+    MCIERROR err;
+    MCI_OPEN_PARMS parms;
+
+    do {
+        parms.lpstrDeviceType = (char *)MCI_DEVTYPE_CD_AUDIO;
+        err = mciSendCommandA(0, MCI_OPEN, MCI_OPEN_TYPE | MCI_OPEN_TYPE_ID | MCI_OPEN_SHAREABLE, (DWORD)&parms);
+        if (err != 0)
+            continue;
+        break;
+    } while (1);
+    g_cdDeviceID = parms.wDeviceID;
+}
+
+// cc: PsyQ 3.6
+MCIERROR CdPause(void)
+{
+    MCI_GENERIC_PARMS parms;
+    MCIERROR err;
+
+    err = mciSendCommandA(g_cdDeviceID, MCI_PAUSE, MCI_WAIT, (DWORD)&parms);
+    if (err != 0)
+        return err;
+    return 0;
+}
+
+// cc: PsyQ 3.6
+int CdPlay(void)
+{
+    MCIERROR err;
+    MCI_PLAY_PARMS parms;
+
+    parms.dwCallback = 0;
+    err = mciSendCommandA(g_cdDeviceID, MCI_PLAY, MCI_NOTIFY, (DWORD)&parms);
+    if (err != 0)
+        return 1;
+    return 0;
+}
+
+// cc: PsyQ 3.6
+MCIERROR CdPlayTrack(void *notifyWnd, unsigned char track)
+{
+    MCI_SET_PARMS set;
+    unsigned char playTrack = 0;
+    MCI_PLAY_PARMS play;
+
+    {
+        MCIERROR error;
+
+        playTrack = track;
+        wsprintfA(g_cdMessage, "Playing track = %d\n", track);
+        OutputDebugString(g_cdMessage);
+        set.dwTimeFormat = MCI_FORMAT_TMSF;
+        error = mciSendCommandA(g_cdDeviceID, MCI_SET, MCI_SET_TIME_FORMAT, (DWORD)&set);
+        if (error != 0) {
+            mciSendCommandA(g_cdDeviceID, MCI_CLOSE, 0, 0);
+            return error;
+        }
+        play.dwFrom = 0;
+        play.dwTo = 0;
+        play.dwFrom = track;
+        play.dwCallback = (DWORD)notifyWnd;
+        if (playTrack != cdMusicCount) {
+            play.dwTo = (unsigned char)(track + 1);
+            error = mciSendCommandA(g_cdDeviceID, MCI_PLAY, MCI_FROM | MCI_TO | MCI_NOTIFY, (DWORD)&play);
+            if (error != 0)
+                return error;
+        } else {
+            error = mciSendCommandA(g_cdDeviceID, MCI_PLAY, MCI_FROM | MCI_NOTIFY, (DWORD)&play);
+            if (error != 0)
+                return error;
+        }
+    }
+    return 0;
+}
+
+// cc: gcc-2.7.2
+int CdReadFile(char *file, u_long *addr, int nbyte)
+{
+    CdlFILE f;
+    int n;
+    if (!CdSearchFile(&f, file))
+        return 0;
+    n = nbyte ? nbyte : (int)f.size;
+    s_lba = CdPosToInt(&f.pos);
+    {
+        /* whole sectors, like the PS1 DMA: up to 2047 bytes past the file get the rest of its last sector */
+        u_char *p = (u_char *)addr;
+        int k;
+        for (k = (n + 2047) / 2048; k > 0; k--, p += 2048)
+            read_sector(s_lba++, p);
+    }
+    return n;
+}
+
+// cc: PsyQ 3.6
+int CdReadTrackTable(void)
+{
+    char text[0x200] = "\0";
+    MCI_SET_PARMS set;
+    short firstTrackNum;
+    char tmp[64];
+    int trackLen;
+    MCI_STATUS_PARMS parms;
+    int i;
+    MCIERROR error;
+    int trackTotal;
+
+    firstTrackNum = 1;
+    g_cdTrackError = 0;
+    for (i = 0; i < 25; i++) {
+        cdTrackTable[i].minutes = 0;
+        cdTrackTable[i].seconds = 0;
+        cdTrackTable[i].frames = 0;
+        cdTrackTable[i].start = 0;
+        cdTrackFrames[i] = 0;
+    }
+    set.dwTimeFormat = MCI_FORMAT_MSF;
+    error = mciSendCommandA(g_cdDeviceID, MCI_SET, MCI_SET_TIME_FORMAT, (DWORD)&set);
+    if (error != 0) {
+        g_cdTrackError = 1;
+        mciSendCommandA(g_cdDeviceID, MCI_CLOSE, 0, 0);
+        if (error == 0x101)
+            CdOpen();
+    }
+    parms.dwItem = MCI_STATUS_NUMBER_OF_TRACKS;
+    error = mciSendCommandA(g_cdDeviceID, MCI_STATUS, MCI_STATUS_ITEM, (DWORD)&parms);
+    if (error != 0) {
+        trackTotal = 0;
+        g_cdTrackError = 1;
+    } else {
+        trackTotal = parms.dwReturn;
+    }
+    for (i = firstTrackNum; i <= trackTotal; i++) {
+        parms.dwItem = MCI_STATUS_POSITION;
+        parms.dwTrack = i;
+        error = mciSendCommandA(g_cdDeviceID, MCI_STATUS, MCI_STATUS_ITEM | MCI_TRACK, (DWORD)&parms);
+        if (error != 0) {
+            g_cdTrackError = 1;
+            break;
+        }
+        trackLen = parms.dwReturn;
+        wsprintfA(tmp, "Track %2d - %02d:%02d:%02d\n", i, (unsigned char)trackLen, (unsigned char)(trackLen >> 8), (unsigned char)(trackLen >> 16));
+        lstrcatA(text, tmp);
+        cdTrackTable[i - firstTrackNum].minutes = (unsigned char)trackLen;
+        cdTrackTable[i - firstTrackNum].seconds = (unsigned char)(trackLen >> 8);
+        cdTrackTable[i - firstTrackNum].frames = (unsigned char)(trackLen >> 16);
+        cdTrackTable[i - firstTrackNum].start = cdTrackTable[i - firstTrackNum].minutes * 60 * 75 + cdTrackTable[i - firstTrackNum].seconds * 75 + cdTrackTable[i - firstTrackNum].frames;
+    }
+    for (i = 1; i < trackTotal - 1; i++) {
+        cdTrackFrames[i] = cdTrackTable[i + 1].start - cdTrackTable[i].start - 150;
+        if (cdTrackFrames[i] != cdTrackLengths[i]) {
+            g_cdTrackError = 1;
+        }
+    }
+    if (trackTotal < 3) {
+        g_cdTrackError = 1;
+    }
+    return 0;
+}
+
+// cc: PsyQ 3.6
+MCIERROR CdStop(void)
+{
+    MCI_GENERIC_PARMS parms;
+    MCIERROR err;
+
+    err = mciSendCommandA(g_cdDeviceID, MCI_STOP, MCI_WAIT, (DWORD)&parms);
+    if (err != 0)
+        return err;
+    return 0;
+}
+
+// cc: PsyQ 3.6
+void CdValidate(void)
+{
+    int result;
+
+    CdReadTrackTable();
+    while (g_cdTrackError == 1) {
+        g_cdValidating = 1;
+        result = MessageBoxA(g_hwnd, "Make sure Wipeout XL CD is in the CD drive.\n", "Wipeout XL CD Validator",
+                             MB_OKCANCEL | MB_ICONINFORMATION | MB_TASKMODAL);
+        g_cdValidating = 0;
+        if (result == IDOK)
+            CdReadTrackTable();
+        else
+            exit(-1);
+    }
+    cdMusicCount = CdCountTracks(1, g_cdTrackBuffer);
+}
+
+// cc: PsyQ 3.6
+void ColorMatCol(SVECTOR *v0, CVECTOR *v1, CVECTOR *v2, long matc)
+{
+    long xt, yt, zt;
+
+    xt = v0->vx;
+    yt = v0->vy;
+    zt = v0->vz;
+
+    LLV[2].vx = (((xt * LLM.m[0][0]) + (yt * LLM.m[0][1]) + (zt * LLM.m[0][2])) >> SHIFT);
+    LLV[2].vy = (((xt * LLM.m[1][0]) + (yt * LLM.m[1][1]) + (zt * LLM.m[1][2])) >> SHIFT);
+    LLV[2].vz = (((xt * LLM.m[2][0]) + (yt * LLM.m[2][1]) + (zt * LLM.m[2][2])) >> SHIFT);
+
+    LLV[2].vx = pow(LLV[2].vx, (pow(2, matc)));
+    LLV[2].vy = pow(LLV[2].vy, (pow(2, matc)));
+    LLV[2].vz = pow(LLV[2].vz, (pow(2, matc)));
+
+    xt = (long)(LLV[2].vx);
+    yt = (long)(LLV[2].vy);
+    zt = (long)(LLV[2].vz);
+
+    grgb[2].r = (((xt * LCM.m[0][0]) + (yt * LCM.m[0][1]) + (zt * LCM.m[0][2])) >> SHIFT) + (BK.r);
+    grgb[2].g = (((xt * LCM.m[1][0]) + (yt * LCM.m[1][1]) + (zt * LCM.m[1][2])) >> SHIFT) + (BK.g);
+    grgb[2].b = (((xt * LCM.m[2][0]) + (yt * LCM.m[2][1]) + (zt * LCM.m[2][2])) >> SHIFT) + (BK.b);
+
+    xt = (long)(grgb[2].r);
+    yt = (long)(grgb[2].g);
+    zt = (long)(grgb[2].b);
+
+    v2->r = ((xt * v1->r) + (yt * v1->r) + (zt * v1->r)) >> SHIFT;
+    v2->g = ((xt * v1->g) + (yt * v1->g) + (zt * v1->g)) >> SHIFT;
+    v2->b = ((xt * v1->b) + (yt * v1->b) + (zt * v1->b)) >> SHIFT;
+}
+
+// cc: PsyQ 3.6
+void ColorMatDpq(SVECTOR *v0, CVECTOR *v1, long p, CVECTOR *v2, long matc)
+{
+    long xt, yt, zt;
+    long p2 = ONE - p;
+
+    xt = v0->vx;
+    yt = v0->vy;
+    zt = v0->vz;
+
+    LLV[2].vx = ((zt * LLM.m[0][2]) + (yt * LLM.m[0][1]) + (xt * LLM.m[0][0])) >> SHIFT;
+    LLV[2].vy = ((zt * LLM.m[1][2]) + (xt * LLM.m[1][0]) + (yt * LLM.m[1][1])) >> SHIFT;
+    LLV[2].vz = ((zt * LLM.m[2][2]) + (xt * LLM.m[2][0]) + (yt * LLM.m[2][1])) >> SHIFT;
+
+    LLV[2].vx = pow(LLV[2].vx, (pow(2, matc)));
+    LLV[2].vy = pow(LLV[2].vy, (pow(2, matc)));
+    LLV[2].vz = pow(LLV[2].vz, (pow(2, matc)));
+
+    xt = (long)(LLV[2].vx);
+    yt = (long)(LLV[2].vy);
+    zt = (long)(LLV[2].vz);
+
+    grgb[2].r = (((xt * LCM.m[0][0]) + (yt * LCM.m[0][1]) + (zt * LCM.m[0][2])) >> SHIFT) + (BK.r);
+    grgb[2].g = (((xt * LCM.m[1][0]) + (yt * LCM.m[1][1]) + (zt * LCM.m[1][2])) >> SHIFT) + (BK.g);
+    grgb[2].b = (((xt * LCM.m[2][0]) + (yt * LCM.m[2][1]) + (zt * LCM.m[2][2])) >> SHIFT) + (BK.b);
+
+    v2->r = grgb[2].r = ((p2 * v1->r * grgb[2].r) + (p * FC.r)) >> SHIFT2;
+    v2->g = grgb[2].g = ((p2 * v1->g * grgb[2].g) + (p * FC.g)) >> SHIFT2;
+    v2->b = grgb[2].b = ((p2 * v1->b * grgb[2].b) + (p * FC.b)) >> SHIFT2;
+}
+
+// cc: PsyQ 3.6
+void CreateSineTable(void)
+{
+    long angle;
+#ifdef NETPLAY
+    for (angle = 0; angle < TableSize; angle++)
+        SineTable[angle] = (double)rsin(angle);
+#else
+    long index, result;
+
+    for (angle = 0; angle < TableSize; angle++) {
+        index = angle;
+        if (abs(index) > TableSize)
+            index %= TableSize;
+        if (index < 0)
+            index = -index;
+        if (angle < 0.0)
+            result = -SineTable[index];
+        else
+            result = SineTable[index];
+        SineTable[angle] = result;
+    }
+#endif
+}
+
+// cc: PsyQ 3.6
+void FlipRotMatrixX(void)
+{
+    MATRIX RMat;
+
+#ifdef NETPLAY
+    ReadRotMatrix(&RMat);
+#else
+    RMat = RTM;
+#endif
+
+    RMat.m[0][0] = -RMat.m[0][0];
+    RMat.m[0][1] = -RMat.m[0][1];
+    RMat.m[0][2] = -RMat.m[0][2];
+
+#ifdef NETPLAY
+    SetRotMatrix(&RMat);
+#else
+    memcpy(&(RTM.m), &(RMat.m), sizeof(short) * 9);
+#endif
+}
+
+// cc: PsyQ 3.6
+void FlipTRX(void)
+{
+    MATRIX RMat;
+
+#ifdef NETPLAY
+    ReadRotMatrix(&RMat);
+#else
+    RMat = RTM;
+#endif
+    RMat.t[0] = -RMat.t[0];
+#ifdef NETPLAY
+    SetTransMatrix(&RMat);
+#else
+    memcpy(&(RTM.t), &(RMat.t), sizeof(long) * 3);
+#endif
+}
+
+// cc: PsyQ 3.6
+void InterpolShort(SVECTOR *vi0, SVECTOR *vi1, long p0, SVECTOR *vt1)
+{
+    float p1 = (ONE - (float)p0) / ONE;
+
+    vt1->vx = ((vi1->vx - vi0->vx) * p1) + vi0->vx;
+    vt1->vy = ((vi1->vy - vi0->vy) * p1) + vi0->vy;
+    vt1->vz = ((vi1->vz - vi0->vz) * p1) + vi0->vz;
+}
+
+// cc: PsyQ 3.6
+void InvSquareRoot(long a, long *b, long *c)
+{
+    double mantissa;
+    int exponent;
+
+    mantissa = frexp(ONE / (sqrt(a)), &exponent);
+    *b = (long)(mantissa);
+    *c = (long)(exponent);
+}
+
+// cc: PsyQ 3.6
+void LoadClut4(RECT *rect, u_short *source, u_short *cluts)
+{
+#ifdef NETPLAY
+    /* The network build copies the CLUT with an element loop. */
+    u_short *dst;
+    int i;
+
+    dst = cluts;
+    for (i = 0; i < 16; i++) {
+        *dst = *source;
+        source++;
+        dst++;
+    }
+#else
+    memcpy(cluts, source, 32);
+#endif
+}
+
+// cc: PsyQ 3.6
+void LoadClut8(RECT *rect, u_short *source, u_short *cluts)
+{
+#ifdef NETPLAY
+    /* The network build copies the CLUT with an element loop. */
+    u_short *dst;
+    int i;
+
+    dst = cluts;
+    for (i = 0; i < 256; i++) {
+        *dst = *source;
+        source++;
+        dst++;
+    }
+#else
+    memcpy(cluts, source, 512);
+#endif
+}
+
+// cc: PsyQ 3.6
+int LoadImage4(RECT *rect, u_long *pixels, u_short *cluts) { return 1; }
+
+// cc: PsyQ 3.6
+int LoadImage8(RECT *rect, u_long *pixels, u_short *cluts) { return 1; }
+
+// cc: PsyQ 3.6
+int LoadImageStub(void *rect, unsigned long *pixels)
+{
+    return 0;
+}
+
+// cc: PsyQ 3.6
+static __inline void PerspectiveInline(long *sxy, VECTOR *r0, long *flagOut)
+{
+    long sxyAddr;
+    VECTOR *r0Addr;
+    long *flagAddr;
+    long flag;
+    long x, y, z;
+
+    __asm {
+        mov eax, sxy
+        mov ebx, r0
+        mov ecx, flagOut
+        mov sxyAddr, eax
+        mov r0Addr, ebx
+        mov flagAddr, ecx
+        mov flag, 0
+        mov eax, [ebx]
+        mov x, eax
+        mov eax, [ebx + 4]
+        mov y, eax
+        mov eax, [ebx + 8]
+        mov z, eax
+        cmp z, 0
+        jge nonegz
+        or flag, 0x00040000
+    nonegz:
+        mov ebx, [HalfZValue]
+        cmp z, ebx
+        jle nobigz
+        or flag, 0x00400000
+    nobigz:
+        mov ebx, [SCR2]
+        cmp z, ebx
+        jge noscr2clip
+        mov z, ebx
+        or flag, 0x00020000
+    noscr2clip:
+        mov ebx, [MaxZValue]
+        cmp z, ebx
+        jle nomaxzclip
+        mov z, ebx
+    nomaxzclip:
+        mov ebx, [FNEAR]
+        cmp z, ebx
+        jge nozfnear
+        or flag, 0x00001000
+        jmp nozffar
+    nozfnear:
+        mov ebx, [FFAR]
+        cmp z, ebx
+        jle nozffar
+        or flag, 0x00001000
+    nozffar:
+        cmp x, 32767
+        jle nomaxxclip
+        mov x, 32767
+        or flag, 0x81000000
+    nomaxxclip:
+        cmp y, 32767
+        jle nomaxyclip
+        mov y, 32767
+        or flag, 0x80800000
+    nomaxyclip:
+        cmp x, -32767
+        jge nominxclip
+        mov x, -32767
+        or flag, 0x81000000
+    nominxclip:
+        cmp y, -32767
+        jge nominyclip
+        mov y, -32767
+        or flag, 0x80800000
+    nominyclip:
+        mov eax, [screenZ]
+        imul x
+        idiv z
+        add eax, [xOffset]
+        mov ebx, eax
+        mov eax, [screenZ]
+        imul y
+        idiv z
+        add eax, [yOffset]
+        mov ecx, eax
+        cmp ebx, -1024
+        jge nominxt0clip
+        mov ebx, -1024
+        or flag, 0x80004000
+    nominxt0clip:
+        cmp ebx, 1023
+        jle nomaxxt0clip
+        mov ebx, 1023
+        or flag, 0x80004000
+    nomaxxt0clip:
+        cmp ecx, -1024
+        jge nominyt0clip
+        mov ecx, -1024
+        or flag, 0x80002000
+    nominyt0clip:
+        cmp ecx, 1023
+        jle nomaxyt0clip
+        mov ecx, 1023
+        or flag, 0x80002000
+    nomaxyt0clip:
+        and ebx, 0x0000FFFF
+        shl ecx, 16
+        or ebx, ecx
+        mov edx, sxyAddr
+        mov [edx], ebx
+        mov ebx, flag
+        mov edx, flagAddr
+        mov [edx], ebx
+    }
+}
+
+// cc: PsyQ 3.6
+void PopMatrix(void)
+{
+    if (stackPtr != 0) {
+        stackPtr--;
+        RTM = stack[stackPtr];
+    }
+}
+
+// cc: PsyQ 3.6
+void PushMatrix(void)
+{
+    if (stackPtr != 20) {
+        stack[stackPtr] = RTM;
+        stackPtr++;
+    }
+}
+
+// cc: PsyQ 3.6
+DISPENV *PutDispEnvStub(DISPENV *value)
+{
+    return value;
+}
+
+// cc: PsyQ 3.6
+DRAWENV *PutDrawEnvStub(DRAWENV *value)
+{
+    return value;
+}
+
+// cc: PsyQ 3.6
+void ReadRGBfifo(CVECTOR *v0, CVECTOR *v1, CVECTOR *v2)
+{
+    v0->r = grgb[0].r;
+    v0->g = grgb[0].g;
+    v0->b = grgb[0].b;
+    v1->r = grgb[1].r;
+    v1->g = grgb[1].g;
+    v1->b = grgb[1].b;
+    v2->r = grgb[2].r;
+    v2->g = grgb[2].g;
+    v2->b = grgb[2].b;
+}
+
+// cc: PsyQ 3.6
+void ReadSXSYfifo(long *sxy0, long *sxy1, long *sxy2)
+{
+    *sxy0 = gsxy[0];
+    *sxy1 = gsxy[1];
+    *sxy2 = gsxy[2];
+}
+
+// cc: PsyQ 3.6
+void ReadSZfifo4(long *sz, long *sz0, long *sz1, long *sz2)
+{
+    *sz = gsz[0];
+    *sz0 = gsz[1];
+    *sz1 = gsz[2];
+    *sz2 = gsz[2];
+}
+
+// cc: PsyQ 3.6
+long RotAverageNclipColorCol3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, SVECTOR *v4, SVECTOR *v5, CVECTOR *v6, long *sxy0, long *sxy1, long *sxy2, CVECTOR *v7, CVECTOR *v8, CVECTOR *v9, long *otz, long *flag)
+{
+    long yt0, xt0;
+    long fogLevel;
+    long yt1, xt1;
+    long yt2, xt2;
+    VECTOR rot0;
+    VECTOR rot1;
+    VECTOR rot2;
+    long depthZ;
+
+    *flag = 0;
+
+    ApplyMatrix(&RTM, v0, &rot0);
+    ApplyMatrix(&RTM, v1, &rot1);
+    ApplyMatrix(&RTM, v2, &rot2);
+
+    depthZ = rot0.vz;
+    if (depthZ < 0)
+        *flag |= 0x00040000;
+    if (depthZ > 32768)
+        *flag |= 0x00400000;
+    if (depthZ < SCR2) {
+        *flag |= 0x00020000;
+        depthZ = SCR2;
+    }
+    if (depthZ > 65536)
+        depthZ = 65536;
+    if ((FNEAR > depthZ) || (FFAR < depthZ))
+        *flag |= 0x00001000;
+    if (rot0.vx > 32767) {
+        *flag |= 0x81000000;
+        rot0.vx = 32767;
+    }
+    if (rot0.vy > 32767) {
+        *flag |= 0x80800000;
+        rot0.vy = 32767;
+    }
+    if (rot0.vx < -32767) {
+        *flag |= 0x81000000;
+        rot0.vx = -32767;
+    }
+    if (rot0.vy < -32767) {
+        *flag |= 0x80800000;
+        rot0.vy = -32767;
+    }
+    xt0 = ((screenZ * rot0.vx) / depthZ) + xOffset;
+    yt0 = ((screenZ * rot0.vy) / depthZ) + yOffset;
+    if (xt0 < -1024) {
+        *flag |= 0x80004000;
+        xt0 = -1024;
+    }
+    if (xt0 > 1023) {
+        *flag |= 0x80004000;
+        xt0 = 1023;
+    }
+    if (yt0 < -1024) {
+        *flag |= 0x80002000;
+        yt0 = -1024;
+    }
+    if (yt0 > 1023) {
+        *flag |= 0x80002000;
+        yt0 = 1023;
+    }
+
+    depthZ = rot1.vz;
+    if (depthZ > 32768)
+        *flag |= 0x00400000;
+    if (depthZ < 0)
+        *flag |= 0x00040000;
+    if (depthZ < SCR2) {
+        *flag |= 0x00020000;
+        depthZ = SCR2;
+    }
+    if (depthZ > 65536)
+        depthZ = 65536;
+    if ((FNEAR > depthZ) || (FFAR < depthZ))
+        *flag |= 0x00001000;
+    if (rot1.vx > 32767) {
+        *flag |= 0x81000000;
+        rot1.vx = 32767;
+    }
+    if (rot1.vy > 32767) {
+        *flag |= 0x80800000;
+        rot1.vy = 32767;
+    }
+    if (rot1.vx < -32767) {
+        *flag |= 0x81000000;
+        rot1.vx = -32767;
+    }
+    if (rot1.vy < -32767) {
+        *flag |= 0x80800000;
+        rot1.vy = -32767;
+    }
+    xt1 = ((screenZ * rot1.vx) / depthZ) + xOffset;
+    yt1 = ((screenZ * rot1.vy) / depthZ) + yOffset;
+    if (xt1 < -1024) {
+        *flag |= 0x80004000;
+        xt1 = -1024;
+    }
+    if (xt1 > 1023) {
+        *flag |= 0x80004000;
+        xt1 = 1023;
+    }
+    if (yt1 < -1024) {
+        *flag |= 0x80002000;
+        yt1 = -1024;
+    }
+    if (yt1 > 1023) {
+        *flag |= 0x80002000;
+        yt1 = 1023;
+    }
+
+    depthZ = rot2.vz;
+    if (depthZ < 0)
+        *flag |= 0x00040000;
+    if (depthZ > 32768)
+        *flag |= 0x00400000;
+    if (depthZ < SCR2) {
+        *flag |= 0x00020000;
+        depthZ = SCR2;
+    }
+    if (depthZ > 65536)
+        depthZ = 65536;
+    if ((FNEAR > depthZ) || (FFAR < depthZ))
+        *flag |= 0x00001000;
+    if (rot2.vx > 32767) {
+        *flag |= 0x01000000;
+        rot2.vx = 32767;
+    }
+    if (rot2.vy > 32767) {
+        *flag |= 0x00800000;
+        rot2.vy = 32767;
+    }
+    if (rot2.vx < -32767) {
+        *flag |= 0x81000000;
+        rot2.vx = -32767;
+    }
+    if (rot2.vy < -32767) {
+        *flag |= 0x80800000;
+        rot2.vy = -32767;
+    }
+    xt2 = ((screenZ * rot2.vx) / depthZ) + xOffset;
+    yt2 = ((screenZ * rot2.vy) / depthZ) + yOffset;
+    if (xt2 < -1024) {
+        *flag |= 0x80004000;
+        xt2 = -1024;
+    }
+    if (xt2 > 1023) {
+        *flag |= 0x80004000;
+        xt2 = 1023;
+    }
+    if (yt2 < -1024) {
+        *flag |= 0x80002000;
+        yt2 = -1024;
+    }
+    if (yt2 > 1023) {
+        *flag |= 0x80002000;
+        yt2 = 1023;
+    }
+
+    *sxy0 = (xt0 & 0x0000FFFF) | (yt0 << 16);
+    *sxy1 = (xt1 & 0x0000FFFF) | (yt1 << 16);
+    *sxy2 = (xt2 & 0x0000FFFF) | (yt2 << 16);
+
+    *otz = (rot0.vz + rot1.vz + rot2.vz) / 12;
+
+    NormalColorCol3(v3, v4, v5, v6, v7, v8, v9);
+
+    return NormalClip(*sxy0, *sxy1, *sxy2);
+}
+
+// cc: PsyQ 3.6
+long RotAverageNclipColorDpq3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, SVECTOR *v4, SVECTOR *v5, CVECTOR *v6, long *sxy0, long *sxy1, long *sxy2, CVECTOR *v7, CVECTOR *v8, CVECTOR *v9, long *otz, long *flag)
+{
+    long z;
+    long xt1, yt1;
+    long xt2, yt2;
+    long xt0, yt0;
+    VECTOR r0, r1, r2;
+    long p;
+
+    *flag = 0;
+
+    ApplyMatrix(&RTM, v0, &r0);
+    ApplyMatrix(&RTM, v1, &r1);
+    ApplyMatrix(&RTM, v2, &r2);
+
+    z = r0.vz;
+    if (z < 0)
+        *flag |= 0x00040000;
+    if (z > 32768)
+        *flag |= 0x00400000;
+    if (z < SCR2) {
+        *flag |= 0x00020000;
+        z = SCR2;
+    }
+    if (z > 65536)
+        z = 65536;
+    if ((FNEAR > z) || (FFAR < z))
+        *flag |= 0x00001000;
+    if (r0.vx > 32767) {
+        *flag |= 0x81000000;
+        r0.vx = 32767;
+    }
+    if (r0.vy > 32767) {
+        *flag |= 0x80800000;
+        r0.vy = 32767;
+    }
+    if (r0.vx < -32767) {
+        *flag |= 0x81000000;
+        r0.vx = -32767;
+    }
+    if (r0.vy < -32767) {
+        *flag |= 0x80800000;
+        r0.vy = -32767;
+    }
+    xt0 = ((screenZ * r0.vx) / z) + xOffset;
+    yt0 = ((screenZ * r0.vy) / z) + yOffset;
+    if (xt0 < -1024) {
+        *flag |= 0x80004000;
+        xt0 = -1024;
+    }
+    if (xt0 > 1023) {
+        *flag |= 0x80004000;
+        xt0 = 1023;
+    }
+    if (yt0 < -1024) {
+        *flag |= 0x80002000;
+        yt0 = -1024;
+    }
+    if (yt0 > 1023) {
+        *flag |= 0x80002000;
+        yt0 = 1023;
+    }
+
+    z = r1.vz;
+    if (z > 32768)
+        *flag |= 0x00400000;
+    if (z < 0)
+        *flag |= 0x00040000;
+    if (z < SCR2) {
+        *flag |= 0x00020000;
+        z = SCR2;
+    }
+    if (z > 65536)
+        z = 65536;
+    if ((FNEAR > z) || (FFAR < z))
+        *flag |= 0x00001000;
+    if (r1.vx > 32767) {
+        *flag |= 0x81000000;
+        r1.vx = 32767;
+    }
+    if (r1.vy > 32767) {
+        *flag |= 0x80800000;
+        r1.vy = 32767;
+    }
+    if (r1.vx < -32767) {
+        *flag |= 0x81000000;
+        r1.vx = -32767;
+    }
+    if (r1.vy < -32767) {
+        *flag |= 0x80800000;
+        r1.vy = -32767;
+    }
+    xt1 = ((screenZ * r1.vx) / z) + xOffset;
+    yt1 = ((screenZ * r1.vy) / z) + yOffset;
+    if (xt1 < -1024) {
+        *flag |= 0x80004000;
+        xt1 = -1024;
+    }
+    if (xt1 > 1023) {
+        *flag |= 0x80004000;
+        xt1 = 1023;
+    }
+    if (yt1 < -1024) {
+        *flag |= 0x80002000;
+        yt1 = -1024;
+    }
+    if (yt1 > 1023) {
+        *flag |= 0x80002000;
+        yt1 = 1023;
+    }
+
+    z = r2.vz;
+    if (z < 0)
+        *flag |= 0x00040000;
+    if (z > 32768)
+        *flag |= 0x00400000;
+    if (z < SCR2) {
+        *flag |= 0x00020000;
+        z = SCR2;
+    }
+    if (z > 65536)
+        z = 65536;
+    if ((FNEAR > z) || (FFAR < z))
+        *flag |= 0x00001000;
+    if (r2.vx > 32767) {
+        *flag |= 0x01000000;
+        r2.vx = 32767;
+    }
+    if (r2.vy > 32767) {
+        *flag |= 0x00800000;
+        r2.vy = 32767;
+    }
+    if (r2.vx < -32767) {
+        *flag |= 0x81000000;
+        r2.vx = -32767;
+    }
+    if (r2.vy < -32767) {
+        *flag |= 0x80800000;
+        r2.vy = -32767;
+    }
+    xt2 = ((screenZ * r2.vx) / z) + xOffset;
+    yt2 = ((screenZ * r2.vy) / z) + yOffset;
+    if (xt2 < -1024) {
+        *flag |= 0x80004000;
+        xt2 = -1024;
+    }
+    if (xt2 > 1023) {
+        *flag |= 0x80004000;
+        xt2 = 1023;
+    }
+    if (yt2 < -1024) {
+        *flag |= 0x80002000;
+        yt2 = -1024;
+    }
+    if (yt2 > 1023) {
+        *flag |= 0x80002000;
+        yt2 = 1023;
+    }
+
+    *sxy0 = (yt0 << 16) | (xt0 & 0x0000FFFF);
+    *sxy1 = (yt1 << 16) | (xt1 & 0x0000FFFF);
+    *sxy2 = (yt2 << 16) | (xt2 & 0x0000FFFF);
+
+    *otz = (r0.vz + r1.vz + r2.vz) / 12;
+
+    if ((FNEAR < SCR2) && (z < SCR2))
+        p = lnFOG(SCR2);
+    else
+        p = lnFOG(z);
+
+    NormalColorDpq3(v3, v4, v5, v6, p, v7, v8, v9);
+
+    return NormalClip(*sxy0, *sxy1, *sxy2);
+}
+
+// cc: PsyQ 3.6
+long RotColorDpq(SVECTOR *v0, SVECTOR *v1, CVECTOR *v2, long *sxy, CVECTOR *v3, long *flag)
+{
+    long p, p2, xt;
+    long rotZ;
+    VECTOR ztoff;
+    long zclip;
+    VECTOR vtmp2;
+    long ys;
+    VECTOR pos;
+
+    *flag = 0;
+
+    ApplyMatrix(&RTM, v0, &pos);
+
+    zclip = pos.vz;
+    if (zclip < 0)
+        *flag |= 0x00040000;
+    if (zclip > 32768)
+        *flag |= 0x00400000;
+    if (zclip < SCR2) {
+        *flag |= 0x00020000;
+        zclip = SCR2;
+    }
+    if (zclip > 65536)
+        zclip = 65536;
+    if ((FNEAR > zclip) || (FFAR < zclip))
+        *flag |= 0x00001000;
+    if (pos.vx > 32767) {
+        *flag |= 0x81000000;
+        pos.vx = 32767;
+    }
+    if (pos.vy > 32767) {
+        *flag |= 0x80800000;
+        pos.vy = 32767;
+    }
+    if (pos.vx < -32767) {
+        *flag |= 0x81000000;
+        pos.vx = -32767;
+    }
+    if (pos.vy < -32767) {
+        *flag |= 0x80800000;
+        pos.vy = -32767;
+    }
+    xt = ((screenZ * pos.vx) / zclip) + xOffset;
+    ys = ((screenZ * pos.vy) / zclip) + yOffset;
+    if (xt < -1024) {
+        *flag |= 0x80004000;
+        xt = -1024;
+    }
+    if (xt > 1023) {
+        *flag |= 0x80004000;
+        xt = 1023;
+    }
+    if (ys < -1024) {
+        *flag |= 0x80002000;
+        ys = -1024;
+    }
+    if (ys > 1023) {
+        *flag |= 0x80002000;
+        ys = 1023;
+    }
+
+    *sxy = (xt & 0x0000FFFF) | (ys << 16);
+
+    if ((FNEAR < SCR2) && (zclip < SCR2))
+        p = lnFOG(SCR2);
+    else
+        p = lnFOG(zclip);
+
+    p2 = ONE - p;
+
+    xt = v1->vx;
+    ys = v1->vy;
+    rotZ = v1->vz;
+    LLV[2].vx = ((xt * LLM.m[0][0]) + (ys * LLM.m[0][1]) + (rotZ * LLM.m[0][2])) >> SHIFT;
+    LLV[2].vy = ((xt * LLM.m[1][0]) + (ys * LLM.m[1][1]) + (rotZ * LLM.m[1][2])) >> SHIFT;
+    LLV[2].vz = ((xt * LLM.m[2][0]) + (ys * LLM.m[2][1]) + (rotZ * LLM.m[2][2])) >> SHIFT;
+
+    xt = LLV[2].vx;
+    ys = LLV[2].vy;
+    rotZ = LLV[2].vz;
+    grgb[2].r = (((xt * LCM.m[0][0]) + (ys * LCM.m[0][1]) + (rotZ * LCM.m[0][2])) >> SHIFT) + BK.r;
+    grgb[2].g = (((xt * LCM.m[1][0]) + (ys * LCM.m[1][1]) + (rotZ * LCM.m[1][2])) >> SHIFT) + BK.g;
+    grgb[2].b = (((xt * LCM.m[2][0]) + (ys * LCM.m[2][1]) + (rotZ * LCM.m[2][2])) >> SHIFT) + BK.b;
+
+    v3->r = grgb[2].r = ((p2 * v2->r * grgb[2].r) + (p * FC.r)) >> SHIFT2;
+    v3->g = grgb[2].g = ((p2 * v2->g * grgb[2].g) + (p * FC.g)) >> SHIFT2;
+    v3->b = grgb[2].b = ((p2 * v2->b * grgb[2].b) + (p * FC.b)) >> SHIFT2;
+
+    return pos.vz >> 2;
+}
+
+// cc: PsyQ 3.6
+long RotColorDpq3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, SVECTOR *v4, SVECTOR *v5, CVECTOR *v6, long *sxy0, long *sxy1, long *sxy2, CVECTOR *v7, CVECTOR *v8, CVECTOR *v9, long *flag)
+{
+    long z;
+    long p;
+    long xt0, yt0;
+    long xt1, yt1;
+    long xt2, yt2;
+    VECTOR r0, r1, r2;
+
+    *flag = 0;
+
+    ApplyMatrix(&RTM, v0, &r0);
+    ApplyMatrix(&RTM, v1, &r1);
+    ApplyMatrix(&RTM, v2, &r2);
+
+    z = r0.vz;
+    if (z < 0)
+        *flag |= 0x00040000;
+    if (z > 32768)
+        *flag |= 0x00400000;
+    if (z < SCR2) {
+        *flag |= 0x00020000;
+        z = SCR2;
+    }
+    if (z > 65536)
+        z = 65536;
+    if ((FNEAR > z) || (FFAR < z))
+        *flag |= 0x00001000;
+    if (r0.vx > 32767) {
+        *flag |= 0x81000000;
+        r0.vx = 32767;
+    }
+    if (r0.vy > 32767) {
+        *flag |= 0x80800000;
+        r0.vy = 32767;
+    }
+    if (r0.vx < -32767) {
+        *flag |= 0x81000000;
+        r0.vx = -32767;
+    }
+    if (r0.vy < -32767) {
+        *flag |= 0x80800000;
+        r0.vy = -32767;
+    }
+    xt0 = ((screenZ * r0.vx) / z) + xOffset;
+    yt0 = ((screenZ * r0.vy) / z) + yOffset;
+    if (xt0 < -1024) {
+        *flag |= 0x80004000;
+        xt0 = -1024;
+    }
+    if (xt0 > 1023) {
+        *flag |= 0x80004000;
+        xt0 = 1023;
+    }
+    if (yt0 < -1024) {
+        *flag |= 0x80002000;
+        yt0 = -1024;
+    }
+    if (yt0 > 1023) {
+        *flag |= 0x80002000;
+        yt0 = 1023;
+    }
+
+    z = r1.vz;
+    if (z > 32768)
+        *flag |= 0x00400000;
+    if (z < 0)
+        *flag |= 0x00040000;
+    if (z < SCR2) {
+        *flag |= 0x00020000;
+        z = SCR2;
+    }
+    if (z > 65536)
+        z = 65536;
+    if ((FNEAR > z) || (FFAR < z))
+        *flag |= 0x00001000;
+    if (r1.vx > 32767) {
+        *flag |= 0x81000000;
+        r1.vx = 32767;
+    }
+    if (r1.vy > 32767) {
+        *flag |= 0x80800000;
+        r1.vy = 32767;
+    }
+    if (r1.vx < -32767) {
+        *flag |= 0x81000000;
+        r1.vx = -32767;
+    }
+    if (r1.vy < -32767) {
+        *flag |= 0x80800000;
+        r1.vy = -32767;
+    }
+    xt1 = ((screenZ * r1.vx) / z) + xOffset;
+    yt1 = ((screenZ * r1.vy) / z) + yOffset;
+    if (xt1 < -1024) {
+        *flag |= 0x80004000;
+        xt1 = -1024;
+    }
+    if (xt1 > 1023) {
+        *flag |= 0x80004000;
+        xt1 = 1023;
+    }
+    if (yt1 < -1024) {
+        *flag |= 0x80002000;
+        yt1 = -1024;
+    }
+    if (yt1 > 1023) {
+        *flag |= 0x80002000;
+        yt1 = 1023;
+    }
+
+    z = r2.vz;
+    if (z < 0)
+        *flag |= 0x00040000;
+    if (z > 32768)
+        *flag |= 0x00400000;
+    if (z < SCR2) {
+        *flag |= 0x00020000;
+        z = SCR2;
+    }
+    if (z > 65536)
+        z = 65536;
+    if ((FNEAR > z) || (FFAR < z))
+        *flag |= 0x00001000;
+    if (r2.vx > 32767) {
+        *flag |= 0x01000000;
+        r2.vx = 32767;
+    }
+    if (r2.vy > 32767) {
+        *flag |= 0x00800000;
+        r2.vy = 32767;
+    }
+    if (r2.vx < -32767) {
+        *flag |= 0x81000000;
+        r2.vx = -32767;
+    }
+    if (r2.vy < -32767) {
+        *flag |= 0x80800000;
+        r2.vy = -32767;
+    }
+    xt2 = ((screenZ * r2.vx) / z) + xOffset;
+    yt2 = ((screenZ * r2.vy) / z) + yOffset;
+    if (xt2 < -1024) {
+        *flag |= 0x80004000;
+        xt2 = -1024;
+    }
+    if (xt2 > 1023) {
+        *flag |= 0x80004000;
+        xt2 = 1023;
+    }
+    if (yt2 < -1024) {
+        *flag |= 0x80002000;
+        yt2 = -1024;
+    }
+    if (yt2 > 1023) {
+        *flag |= 0x80002000;
+        yt2 = 1023;
+    }
+
+    *sxy0 = (yt0 << 16) | (xt0 & 0x0000FFFF);
+    *sxy1 = (yt1 << 16) | (xt1 & 0x0000FFFF);
+    *sxy2 = (yt2 << 16) | (xt2 & 0x0000FFFF);
+
+    if ((FNEAR < SCR2) && (z < SCR2))
+        p = lnFOG(SCR2);
+    else
+        p = lnFOG(z);
+
+    NormalColorDpq3(v3, v4, v5, v6, p, v7, v8, v9);
+
+    return ((r0.vz + r1.vz + r2.vz) / 12) >> 2;
+}
+
+// cc: PsyQ 3.6
+long RotColorMatDpq(SVECTOR *v0, SVECTOR *v1, CVECTOR *v2, long *sxy, CVECTOR *v3, long matc, long *flag)
+{
+    long p, p2, xt;
+    long rotZ;
+    VECTOR ztoff;
+    long zclip;
+    VECTOR vtmp2;
+    long ys;
+    VECTOR pos;
+
+    *flag = 0;
+
+    ApplyMatrix(&RTM, v0, &pos);
+
+    zclip = pos.vz;
+    if (zclip < 0)
+        *flag |= 0x00040000;
+    if (zclip > 32768)
+        *flag |= 0x00400000;
+    if (zclip < SCR2) {
+        *flag |= 0x00020000;
+        zclip = SCR2;
+    }
+    if (zclip > 65536)
+        zclip = 65536;
+    if ((FNEAR > zclip) || (FFAR < zclip))
+        *flag |= 0x00001000;
+    if (pos.vx > 32767) {
+        *flag |= 0x81000000;
+        pos.vx = 32767;
+    }
+    if (pos.vy > 32767) {
+        *flag |= 0x80800000;
+        pos.vy = 32767;
+    }
+    if (pos.vx < -32767) {
+        *flag |= 0x81000000;
+        pos.vx = -32767;
+    }
+    if (pos.vy < -32767) {
+        *flag |= 0x80800000;
+        pos.vy = -32767;
+    }
+    xt = ((screenZ * pos.vx) / zclip) + xOffset;
+    ys = ((screenZ * pos.vy) / zclip) + yOffset;
+    if (xt < -1024) {
+        *flag |= 0x80004000;
+        xt = -1024;
+    }
+    if (xt > 1023) {
+        *flag |= 0x80004000;
+        xt = 1023;
+    }
+    if (ys < -1024) {
+        *flag |= 0x80002000;
+        ys = -1024;
+    }
+    if (ys > 1023) {
+        *flag |= 0x80002000;
+        ys = 1023;
+    }
+
+    *sxy = (xt & 0x0000FFFF) | (ys << 16);
+
+    if ((FNEAR < SCR2) && (zclip < SCR2))
+        p = lnFOG(SCR2);
+    else
+        p = lnFOG(zclip);
+
+    p2 = ONE - p;
+
+    xt = v1->vx;
+    ys = v1->vy;
+    rotZ = v1->vz;
+
+    LLV[2].vx = ((rotZ * LLM.m[0][2]) + (ys * LLM.m[0][1]) + (xt * LLM.m[0][0])) >> SHIFT;
+    LLV[2].vy = ((rotZ * LLM.m[1][2]) + (xt * LLM.m[1][0]) + (ys * LLM.m[1][1])) >> SHIFT;
+    LLV[2].vz = ((rotZ * LLM.m[2][2]) + (xt * LLM.m[2][0]) + (ys * LLM.m[2][1])) >> SHIFT;
+
+    LLV[2].vx = pow(LLV[2].vx, (pow(2, matc)));
+    LLV[2].vy = pow(LLV[2].vy, (pow(2, matc)));
+    LLV[2].vz = pow(LLV[2].vz, (pow(2, matc)));
+
+    xt = (long)(LLV[2].vx);
+    ys = (long)(LLV[2].vy);
+    rotZ = (long)(LLV[2].vz);
+
+    grgb[2].r = (((xt * LCM.m[0][0]) + (ys * LCM.m[0][1]) + (rotZ * LCM.m[0][2])) >> SHIFT) + (BK.r);
+    grgb[2].g = (((xt * LCM.m[1][0]) + (ys * LCM.m[1][1]) + (rotZ * LCM.m[1][2])) >> SHIFT) + (BK.g);
+    grgb[2].b = (((xt * LCM.m[2][0]) + (ys * LCM.m[2][1]) + (rotZ * LCM.m[2][2])) >> SHIFT) + (BK.b);
+
+    v3->r = grgb[2].r = ((p2 * v2->r * grgb[2].r) + (p * FC.r)) >> SHIFT2;
+    v3->g = grgb[2].g = ((p2 * v2->g * grgb[2].g) + (p * FC.g)) >> SHIFT2;
+    v3->b = grgb[2].b = ((p2 * v2->b * grgb[2].b) + (p * FC.b)) >> SHIFT2;
+
+    return pos.vz >> 2;
+}
+
+// cc: PsyQ 3.6
+MATRIX *RotMatrixC(SVECTOR *r, MATRIX *m)
+{
+    return RotMatrix(r, m);
+}
+
+// cc: PsyQ 3.6
+long RotNClip3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *otz, long *flag)
+{
+    long result;
+
+    result = RotAverageNclip3(v0, v1, v2, sxy0, sxy1, sxy2, p, otz, flag);
+    return result;
+}
+
+// cc: PsyQ 3.6
+long RotNClip4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3, long *p, long *otz, long *flag)
+{
+    long result;
+
+    result = RotAverageNclip4(v0, v1, v2, v3, sxy0, sxy1, sxy2, sxy3, p, otz, flag);
+    return result;
+}
+
+// cc: PsyQ 3.6
+long RotTransPersForN(SVECTOR *v0, long *sxy, long *p, long *flag)
+{
+    VECTOR r0;
+
+#ifdef NETPLAY
+    ApplyMatrix(&RTM, v0, &r0);
+    RotTransPersV(sxy, &r0, flag);
+#else
+    ApplyMatrixInline(&RTM, v0, &r0);
+    PerspectiveInline(sxy, &r0, flag);
+#endif
+    if (FNEAR > r0.vz) {
+        *p = 0;
+    } else if (FFAR < r0.vz) {
+        *p = 4095;
+    } else {
+        *p = (long)(((r0.vz - FNEAR) * 4095.0) / (float)(FFAR - FNEAR));
+    }
+    return r0.vz;
+}
+
+// cc: PsyQ 3.6
+void RotTransPersN(SVECTOR *v0, DVECTOR *v1, u_short *sz, u_short *flag, long n)
+{
+    int loop;
+    SVECTOR *ip;
+    DVECTOR *op;
+#ifdef NETPLAY
+    long depthProjection;
+#else
+    VECTOR r0;
+#endif
+    long long_flag;
+
+    long_flag = 0;
+    ip = v0;
+    op = v1;
+#ifdef NETPLAY
+    depthProjection = 0;
+#endif
+    for (loop = 0; loop < n; loop++) {
+#ifdef NETPLAY
+        *sz++ = (u_short)RotTransPersForN(ip++, (long *)op, &depthProjection, &long_flag);
+#else
+        ApplyMatrixInline(&RTM, ip++, &r0);
+        PerspectiveInline((long *)op, &r0, &long_flag);
+        *sz++ = (u_short)r0.vz;
+#endif
+        op++;
+        *flag++ = (u_short)(long_flag >> 12);
+    }
+}
+
+// cc: PsyQ 3.6
+void SetFogFar(long a, long h)
+{
+    FFAR = a;
+    FNEAR = a / 5;
+}
+
+// cc: gcc-2.7.2
+unsigned int SpuWrite0(unsigned int size) { return size; }
+
+// cc: gcc-2.7.2
+void SsGetSerialVol(char s_num, SNDVOL *v) { v->left = v->right = 127; }
+
+// cc: PsyQ 3.6
+void SubPol3(void *p, void *sp, int ndiv)
+{
+}
+
+// cc: PsyQ 3.6
+void SubPol4(void *p, void *sp, int ndiv)
+{
+}
+
+// cc: PsyQ 3.6
+void gteMIMefunc(SVECTOR *otp, SVECTOR *dfp, long n, long p)
+{
+    int i;
+
+    for (i = 0; i < n; i++) {
+        (otp + i)->vx += ((int)((dfp + i)->vx) * p) >> SHIFT;
+        (otp + i)->vy += ((int)((dfp + i)->vy) * p) >> SHIFT;
+        (otp + i)->vz += ((int)((dfp + i)->vz) * p) >> SHIFT;
+    }
+}
+
+// cc: PsyQ 3.6
+long lnFOG(long a)
+{
+    double u;
+
+    u = (double)(a - FNEAR) / (double)(FFAR - FNEAR) * 256.0;
+
+    if (u < 1)
+        return 0;
+
+    if (u > 256)
+        return ONE;
+
+    /* 1700.827 is 4096 / log10(256), so the 1..256 log range maps onto 0..ONE. */
+    return (long)(log10(u) * 1700.827);
+}
+
+// cc: PsyQ 3.6
+static long slow_rcos(long a)
+{
+    return (long)(cos(((double)a / ONE_FLOAT) * 6.28318530718) * ONE_FLOAT);
+}
+
+// cc: PsyQ 3.6
+static long slow_rsin(long a)
+{
+    return (long)(sin(((double)a / ONE_FLOAT) * 6.28318530718) * ONE_FLOAT);
+}

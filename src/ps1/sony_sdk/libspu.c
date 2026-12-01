@@ -1,42 +1,9 @@
 /* libspu: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
-// cc: cc1-psx-26
-void SpuGetAllKeysStatus(s8* status) {
-    SpuRGetAllKeysStatus(0, NUM_SPU_CHANNELS, status);
-}
-
-// cc: PsyQ 4.0
-s32 SpuGetKeyStatus(u32 voice_bit) {
-    volatile SPU_VOICE_REG *voices;
-    s32 voice;
-    s32 i;
-    s32 voice_mask;
-    u16 volumex;
-
-    voice = -1;
-    for (i = 0; i < 0x18; i++) {
-        if (voice_bit & (1 << i)) {
-            voice = i;
-            break;
-        }
-    }
-    if (voice == -1) {
-        return -1;
-    }
-    voices = _spu_RXX->rxx.voice;
-    volumex = voices[voice].volumex;
-    voice_mask = 1 << voice;
-    if (_spu_keystat & voice_mask) {
-        if (volumex > 0) {
-            return 1;
-        } else {
-            return 3;
-        }
-    } else if (volumex > 0) {
-        return 2;
-    } else {
-        return 0;
-    }
+// cc: unknown
+void SpuGetReverbModeType(long* type)
+{
+    *type = _spu_rev_attr.mode;
 }
 
 // cc: cc1-psx-26
@@ -57,42 +24,31 @@ void SpuGetVoiceAttr(SpuVoiceAttr* arg) {
     }
 }
 
-// cc: gcc-2.8.1-psx
-void SpuGetVoiceEnvelope(s32 voice, s16 *envelope) { *envelope = SPURV(voice, volumex); }
-
-// cc: gcc-2.8.1-psx
-void SpuGetVoiceVolume(s32 vNum, s16* volL, s16* volR) {
-    u16 left = SPURV(vNum, volume.left);
-    u16 right = SPURV(vNum, volume.right);
-
-    assign(left, volL);
-    assign(right, volR);
+// cc: MASPSX
+void SpuGetVoiceEnvelope(s32 voice, u16 *env) {
+    *env = D_8006AE10[voice * 8 + 6];
 }
 
-// cc: cc1-psx-26
-void SpuInit(void) { _SpuInit(0); }
+// cc: unknown
+void SpuGetVoiceEnvelopeAttr(int vNum, long* keyStat, short* envx) {
+    u_short volx;
+    long offset;
 
-// cc: cc1-psx-26
-s32 SpuIsTransferCompleted(s32 arg0) {
-    s32 in_transfer;
+    offset = (vNum * SPU_VOICE_REG_SIZE) + SPU_VOICE_REG_VOLUMEX;
+    volx = _spu_RXX->raw[offset];
 
-    if ((_spu_trans_mode == 1) || (_spu_inTransfer == 1)) {
-        return 1;
-    }
-    in_transfer = TestEvent(_spu_EVdma);
-    if (arg0 == 1) {
-        if (in_transfer == 0) {
-            do {
-            } while (TestEvent(_spu_EVdma) == 0);
+    *envx = volx;
+    if (_spu_keystat & (1 << vNum)) {
+        if ((volx << 16) > 0) {
+            *keyStat = SPU_ON;
+        } else {
+            *keyStat = SPU_ON_ENV_OFF;
         }
-        in_transfer = 1;
-        _spu_inTransfer = in_transfer;
-        return in_transfer;
+    } else if ((volx << 16) > 0) {
+        *keyStat = SPU_OFF_ENV_ON;
+    } else {
+        *keyStat = SPU_OFF;
     }
-    if (in_transfer == 1) {
-        _spu_inTransfer = in_transfer;
-    }
-    return in_transfer;
 }
 
 // cc: cc1-psx-26
@@ -365,42 +321,13 @@ void SpuQuit(void) {
     }
 }
 
-// cc: cc1-psx-26
-inline s32 SpuRGetAllKeysStatus(s32 min, s32 max, s8* status) {
-    s32 voice;
-    u16 volumex;
-
-    if (min < 0) {
-        min = 0;
+// cc: gcc-2.7.2-psx
+long SpuReserveReverbWorkArea(long on_off) {
+    if (on_off != 0 && _SpuIsInAllocateArea_(_spu_rev_offsetaddr) == 0) {
+        _spu_rev_reserve_wa = 1;
+        return 1;
     }
-    if (min >= NUM_SPU_CHANNELS) {
-        return -3;
-    }
-    if (max >= NUM_SPU_CHANNELS) {
-        max = NUM_SPU_CHANNELS - 1;
-    }
-    if (max < 0 || max < min) {
-        return -3;
-    }
-
-    max++;
-    for (voice = min; voice < max; voice++) {
-        volumex = _spu_RXX->raw[(8 * voice) + 6];
-        if ((1 << voice) & _spu_keystat) {
-            if (volumex != 0) {
-                status[voice] = 1;
-            } else {
-                status[voice] = 3;
-            }
-        } else {
-            if (volumex != 0) {
-                status[voice] = 2;
-            } else {
-                status[voice] = 0;
-            }
-        }
-    }
-
+    _spu_rev_reserve_wa = 0;
     return 0;
 }
 
@@ -450,130 +377,161 @@ s32 SpuSetIRQ(s32 arg0) {
     return arg0;
 }
 
-// cc: cc1-psx-26
-SpuIRQCallbackProc SpuSetIRQCallback(SpuIRQCallbackProc func) {
-    void (*temp_s0)();
-
-    temp_s0 = _spu_IRQCallback;
-    if (func != temp_s0) {
-        _spu_IRQCallback = func;
-        _SpuCallback(func);
+// cc: MASPSX
+s32 SpuSetIRQAddr(u32 addr) {
+    if (addr > 0x7FFF8) {
+        return 0;
     }
-    return temp_s0;
+    return _spu_FsetRXXa(0xD2, addr);
 }
 
-// cc: cc1-psx-26
-void SpuSetKey(long on_off, unsigned long voice_bit) {
-    u32 temp_a1;
-    unsigned short new_var;
-    u32 temp_a3;
-    temp_a1 = voice_bit & 0xFFFFFF;
-    temp_a3 = temp_a1 >> 0x10;
-    new_var = temp_a1;
-
-    switch (on_off) {
-    case 1:
-#ifndef PLATFORM_PSYZ
-        _spu_RXX->rxx.key_on[0] = new_var;
-        _spu_RXX->rxx.key_on[1] = temp_a3;
-#else
-        write_16(0x1F801D88, new_var, __FILE__, __LINE__);
-        write_16(0x1F801D8A, temp_a3, __FILE__, __LINE__);
-#endif
-        _spu_keystat |= temp_a1;
-        break;
-
-    case 0:
-#ifndef PLATFORM_PSYZ
-        _spu_RXX->rxx.key_off[0] = temp_a1;
-        _spu_RXX->rxx.key_off[1] = temp_a3;
-#else
-        write_16(0x1F801D8C, temp_a1, __FILE__, __LINE__);
-        write_16(0x1F801D8E, temp_a3, __FILE__, __LINE__);
-#endif
-        _spu_keystat &= ~temp_a1;
-        break;
+// cc: MASPSX
+void *SpuSetIRQCallback(void *f) {
+    void *old = D_8006AE4C;
+    if (f != old) {
+        D_8006AE4C = f;
+        func_8004BC34(f);
     }
+    return old;
 }
 
-// cc: maspsx
-void SpuSetReverbModeDepth(short left, short right) {
-    SpuVolume *vol;
+// cc: unknown
+void SpuSetReverbModeDelayTime(long delay) {
+    ReverbPreset preset;
+    s32 scaledDelay;
+    s32 scaledDelay2;
 
-    _spu_RXX->reverb_volume_left = left;
-    _spu_RXX->reverb_volume_right = right;
-    asm volatile("" : "=r"(vol) : "0"(&g_SpuReverbState.depth));
-    vol->left = left;
-    vol->right = right;
+    if (_spu_rev_attr.mode > SPU_REV_MODE_DELAY) {
+        return;
+    }
+
+    if (_spu_rev_attr.mode < SPU_REV_MODE_ECHO) {
+        return;
+    }
+
+    _memcpy(&preset, &_spu_rev_param[_spu_rev_attr.mode], sizeof(ReverbPreset));
+
+    preset.m_Mask = SPU_REV_MASK_mLSAME
+        | SPU_REV_MASK_mRSAME
+        | SPU_REV_MASK_mLCOMB1
+        | SPU_REV_MASK_dLSAME
+        | SPU_REV_MASK_mLAPF1
+        | SPU_REV_MASK_mRAPF1;
+
+    scaledDelay  = (delay << 12) / 127;  /* delay * 4096 / 127 */
+    scaledDelay2 = (delay << 13) / 127;  /* delay * 8192 / 127 */
+
+    preset.m_Regs.m_mLSAME  = scaledDelay2 - preset.m_Regs.m_dAPF1;
+    preset.m_Regs.m_mRSAME  = scaledDelay  - preset.m_Regs.m_dAPF2;
+    preset.m_Regs.m_mLCOMB1 = preset.m_Regs.m_mRCOMB1 + scaledDelay;
+    preset.m_Regs.m_dLSAME  = preset.m_Regs.m_dRSAME + scaledDelay;
+    preset.m_Regs.m_mLAPF1  = preset.m_Regs.m_mLAPF2 + scaledDelay;
+    preset.m_Regs.m_mRAPF1  = preset.m_Regs.m_mRAPF2 + scaledDelay;
+
+    _spu_rev_attr.delay = delay;
+    _spu_setReverbAttr(&preset);
 }
 
-// cc: maspsx
-int SpuSetReverbModeType(u32 mode) {
-    SpuReverbRegisterAttrs attr;
-    int clear = 0;
-    u32 enabled;
-    u32 *area;
-    unsigned char *src;
-    unsigned char *dst;
-    int i;
-    int result;
-    if (mode & 0x100) {
-        mode &= ~0x100;
-        clear = 1;
+// cc: unknown
+void SpuSetReverbModeDepth(short DepthL, short DepthR)
+{
+    short* RL = &_spu_RXX->_rxx.rev_vol.left;
+    short* RR = &_spu_RXX->_rxx.rev_vol.right;
+    *RL = DepthL;
+    *RR = DepthR;
+    _spu_rev_attr.depth.left = DepthL;
+    _spu_rev_attr.depth.right = DepthR;
+}
+
+// cc: unknown
+void SpuSetReverbModeFeedback(long feedback) {
+    ReverbPreset preset;
+
+    if (_spu_rev_attr.mode > SPU_REV_MODE_DELAY) {
+        return;
     }
-    if (mode >= 10) return -1;
-    result = mode << 2;
-    area = (u32 *)((unsigned char *)g_SpuReverbWorkAreaTable + result);
-    result = _SpuIsInAllocateArea_(*area);
-    dst = (unsigned char *)&attr;
-    if (result) return -1;
-    g_SpuReverbState.mode = mode;
-    _spu_rev_offsetaddr = *area;
-    src = (unsigned char *)&g_SpuReverbPresetRegisters[mode];
-    for (i = sizeof(attr) - 1; i != -1; i--) {
-        unsigned char byte = *src++;
-        *dst++ = byte;
+
+    if (_spu_rev_attr.mode < SPU_REV_MODE_ECHO) {
+        return;
     }
-    attr.mask = 0;
+
+    _memcpy(&preset, &_spu_rev_param[_spu_rev_attr.mode], sizeof(ReverbPreset));
+
+    _spu_rev_attr.feedback = feedback;
+    preset.m_Mask = SPU_REV_MASK_vWALL;
+    preset.m_Regs.m_vWALL = (feedback * 0x8100) / 127;
+    _spu_setReverbAttr(&preset);
+}
+
+// cc: unknown
+long SpuSetReverbModeType(long mode) {
+    ReverbPreset preset;
+    s32 bClearWorkArea;
+    u32 bMasterReverbEnableFlag;
+    u16 spucnt;
+
+    bClearWorkArea = 0;
+
+    if (mode & SPU_REV_MODE_CLEAR_WA) {
+        mode &= ~SPU_REV_MODE_CLEAR_WA;
+        bClearWorkArea = 1;
+    }
+
+    if (mode < 0 || mode >= SPU_REV_MODE_MAX) {
+        return SPU_ERROR;
+    }
+
+    if (_SpuIsInAllocateArea_(_spu_rev_startaddr[mode])) {
+        return SPU_ERROR;
+    }
+
+    _spu_rev_attr.mode = mode;
+    _spu_rev_offsetaddr = _spu_rev_startaddr[mode];
+
+    _memcpy(&preset, &_spu_rev_param[mode], sizeof(ReverbPreset));
+
+    preset.m_Mask = 0;
     switch (mode) {
-    case 7:
-        g_SpuReverbState.feedback = 0x7F;
-        g_SpuReverbState.delay = 0x7F;
-        break;
-    case 8:
-        g_SpuReverbState.feedback = 0;
-        g_SpuReverbState.delay = 0x7F;
-        break;
-    default:
-        g_SpuReverbState.feedback = 0;
-        g_SpuReverbState.delay = 0;
-        break;
+        case SPU_REV_MODE_ECHO:
+            _spu_rev_attr.feedback = 0x7F;
+            _spu_rev_attr.delay = 0x7F;
+            break;
+        case SPU_REV_MODE_DELAY:
+            _spu_rev_attr.feedback = 0;
+            _spu_rev_attr.delay = 0x7F;
+            break;
+        default:
+            _spu_rev_attr.feedback = 0;
+            _spu_rev_attr.delay = 0;
+            break;
     }
-    {
-        u32 current = (_spu_RXX->spucnt >> 7) & 1;
-        enabled = current;
-        if (current) _spu_RXX->spucnt &= ~0x80;
+
+    bMasterReverbEnableFlag = (_spu_RXX->rxx.spucnt & SPU_CTRL_MASK_REVERB_MASTER_ENABLE) != 0;
+    if (bMasterReverbEnableFlag) {
+        spucnt = _spu_RXX->rxx.spucnt;
+        spucnt &= ~SPU_CTRL_MASK_REVERB_MASTER_ENABLE;
+        _spu_RXX->rxx.spucnt = spucnt;
     }
-    _spu_RXX->reverb_volume_left = 0;
-    _spu_RXX->reverb_volume_right = 0;
-    g_SpuReverbState.depth.left = 0;
-    g_SpuReverbState.depth.right = 0;
-    _spu_setReverbAttr(&attr);
-    if (clear) SpuClearReverbWorkArea(mode);
-    _spu_FsetRXX(0xD1, _spu_rev_offsetaddr, 0);
-    if (enabled) _spu_RXX->spucnt |= 0x80;
-    return 0;
-}
 
-// cc: cc1-psx-26
-s32 SpuSetTransferStartAddr(s32 arg0) {
-    _spu_tsa = _spu_FsetRXXa(-1, arg0);
-    return arg0;
-}
+    _spu_RXX->rxx.rev_vol.left = 0;
+    _spu_RXX->rxx.rev_vol.right = 0;
+    _spu_rev_attr.depth.left = 0;
+    _spu_rev_attr.depth.right = 0;
 
-// cc: cc1-psx-26
-void SpuSetVoiceAttr(SpuVoiceAttr* arg) {
-    _SpuSetVoiceAttr(arg, 0, NUM_SPU_CHANNELS - 1, 0);
+    _spu_setReverbAttr(&preset);
+
+    if (bClearWorkArea) {
+        SpuClearReverbWorkArea(mode);
+    }
+
+    _spu_FsetRXX(SPU_RXX_REV_WA_START_ADDR, _spu_rev_offsetaddr, 0);
+
+    if (bMasterReverbEnableFlag) {
+        spucnt = _spu_RXX->rxx.spucnt;
+        spucnt |= SPU_CTRL_MASK_REVERB_MASTER_ENABLE;
+        _spu_RXX->rxx.spucnt = spucnt;
+    }
+    return SPU_SUCCESS;
 }
 
 // cc: maspsx
@@ -620,17 +578,30 @@ void SpuSetVoiceVolumeAttr(int voice, u16 left, u16 right, s16 leftMode, u16 rig
     }
 }
 
-// cc: cc1-psx-26
-void SpuStart(void) {
-    if (_spu_isCalled == 0) {
-        _spu_isCalled = 1;
-        EnterCriticalSection();
-        D_80033098 = 0;
-        _SpuDataCallback(_spu_FiDMA);
-        _spu_EVdma = OpenEvent(HwSPU, EvSpCOMP, EvMdNOINTR, NULL);
-        EnableEvent(_spu_EVdma);
-        ExitCriticalSection();
+// cc: unknown
+long SpuTransferStatus(long addr, long mode) {
+    long size;
+    u_long status;
+
+    switch (mode) {
+    case 5:
+        mode = 0;
+        size = 0x20;
+        break;
+    case 6:
+        mode = 0x100;
+        addr += 0x800;
+        size = 0x20;
+        break;
+    default:
+        mode = 0;
+        size = 0x40;
+        break;
     }
+
+    _spu_startDmaTransfer(addr, mode, size);
+    status = g_SpuRegBase->raw[0xD7] & 0x800;
+    return status > 0;
 }
 
 // cc: gcc-2.5.7
@@ -707,6 +678,23 @@ u32 SpuWritePartly(u8* addr, u32 size) {
     if (_spu_transferCallback == NULL) {
         _spu_inTransfer = 0;
     }
+    return size;
+}
+
+// cc: unknown
+u_long Spu_ReadFromSpu(long addr, u_long requested) {
+    u_long size = requested;
+
+    if (0x7F000 < size) {
+        size = 0x7F000;
+    }
+
+    _spu_Fw(addr, size);
+
+    if (g_SpuTransferCallback == 0) {
+        g_SpuTransferCompleted = 0;
+    }
+
     return size;
 }
 
@@ -794,29 +782,14 @@ void SsSepSetCrescendo(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
 // cc: gcc-2.5.7
 void SsSeqSetCrescendo(s16 a,s16 b,s32 c) {_SsSndSetCres(a,0,b,c);}
 
-// cc: cc1-psx-26
-void _SpuInit(s32 arg0) {
-    s32 i;
-    ResetCallback();
-    _spu_init(arg0);
-    if (arg0 == 0) {
-        for (i = 0; i < NUM_SPU_CHANNELS; i++) {
-            _spu_voice_centerNote[i] = 0xC000;
-        }
-    }
-    SpuStart();
-    _spu_rev_flag = 0;
-    _spu_rev_reserve_wa = 0;
-    _spu_rev_attr.unk18 = 0;
-    _spu_rev_attr.unk1c = 0;
-    _spu_rev_attr.unk1e = 0;
-    _spu_rev_attr.unk20 = 0;
-    _spu_rev_attr.unk24 = 0;
-    _spu_rev_offsetaddr = _spu_rev_startaddr[0];
-    _spu_FsetRXX(0xD1, _spu_rev_startaddr[0], 0);
-    _spu_trans_mode = 0;
-    _spu_transMode = 0;
-    _spu_keystat = 0;
+// cc: MASPSX
+void SsSetMarkCallback(short a0, short a1, int a2) { _SsMarkCallback[a0][a1] = a2; }
+
+// cc: MASPSX
+s32 VsGetAddr(u32 bytes, s32 address, s16 bank) {
+    (void)bytes;
+    (void)bank;
+    return address;
 }
 
 // cc: cc1-psx-26
@@ -1257,19 +1230,6 @@ s32 _SpuSetVoiceAttr(SpuVoiceAttr* attr, s32 min, s32 max, s32 arg3) {
 void _SpuVmSetNoiseVoice(s32 a,s32 b) {_SpuSetAnyVoice(a,b,0xca,0xcb);}
 
 // cc: gcc-2.5.7
-void _SsContDataEntry(s16 sequence,s16 channel) {
-    SequenceState *state=g_ss_score_table[sequence]+channel;
-    SsUtReverbOff();
-    SpuVmDamperOff();
-    state->programs[state->channel]=state->channel;
-    state->rpn_flag=0;
-    state->nrpn_voice=0;
-    state->gains[state->channel]=127;
-    state->panpot[state->channel]=64;
-    state->step_counter=_SsReadDeltaValue(sequence,channel);
-}
-
-// cc: gcc-2.5.7
 s32 _SsInitSoundSep(s16 arg0, s16 arg1, s16 arg2, u8 *arg3) {
     s32 fifteen_ticks;
     u32 tempo_mid;
@@ -1527,14 +1487,13 @@ inline u32 _spu_2pitch(u32 atten, u32 rem) {
     return (lower + (((upper - lower) >> 5) * frac)) >> 12;
 }
 
-// cc: cc1-psx-26
-u32 _spu_FgetRXXa(s32 arg0, s32 arg1) {
-    u16 temp = _spu_RXX->raw[arg0];
-    if (arg1 == -1) {
-        return temp;
-    } else {
-        return temp << _spu_mem_mode_plus;
+// cc: MASPSX
+s32 _spu_FgetRXXa(s32 reg, s32 mode) {
+    u16 v = D_8006AE10_n[reg];
+    if (mode == -1) {
+        return v;
     }
+    return v << D_8006AE38;
 }
 
 // cc: cc1-psx-26
@@ -1565,26 +1524,25 @@ void _spu_FiDMA(void) {
     DeliverEvent(HwSPU, EvSpCOMP);
 }
 
-// cc: maspsx
-s32 _spu_Fr(void *address, s32 size) {
-    _spu_t(2, g_SpuTransferAddr << _spu_mem_mode.shift);
-    _spu_t(0);
-    _spu_t(3, address, size);
+// cc: MASPSX
+s32 _spu_Fr(void *addr, s32 size) {
+    _spu_t_q(2, D_8006AE28_q << D_8006AE38);
+    _spu_t_q(0);
+    _spu_t_q(3, addr, size);
     return size;
 }
 
-// cc: maspsx
-void _spu_Fr_(void *address, u16 spuAddress, u32 blocks)
-{
-    _spu_RXX->trans_addr = spuAddress;
+// cc: unknown
+void _spu_Fr_(s32 madr, u16 trans_addr, s32 bcr) {
+    _spu_RXX->rxx.trans_addr = trans_addr;
     _spu_Fw1ts();
-    _spu_RXX->spucnt |= 0x30;
+    _spu_RXX->rxx.spucnt |= SPU_CTRL_TRANSFER_MODE_DMA_READ;
     _spu_Fw1ts();
     _spu_FsetDelayR();
-    *g_SpuDmaMadrPtr = PSX_ADDRESS(address);
-    *g_SpuDmaBcrPtr = (blocks << 16) | 0x10;
-    g_SpuDmaDirection = 1;
-    *g_SpuDmaChcrPtr = 0x1000200;
+    *_spu_madr = madr;
+    *_spu_bcr = (bcr << 16) | 16;
+    _spu_dma_mode = SPU_DMA_MODE_READ;
+    *_spu_chcr = DMA_CHCR_SPU_READ;
 }
 
 // cc: cc1-psx-26
@@ -1597,29 +1555,23 @@ static inline void _spu_FsetDelayW(void) {
     *D_80033518 = (*D_80033518 & 0xF0FFFFFF) | 0x20000000;
 }
 
-// cc: maspsx
-void _spu_FsetPCR(s32 high_priority) {
-    *_spu_sys_pcr &= 0xFFF8FFFF;
-
-    if (high_priority) {
-        *_spu_sys_pcr |= 0x30000;
+// cc: MASPSX
+void _spu_FsetPCR(s32 on) {
+    *D_8006AE20_r &= 0xFFF8FFFF;
+    if (on) {
+        *D_8006AE20_r |= 0x30000;
     } else {
-        *_spu_sys_pcr |= 0x50000;
+        *D_8006AE20_r |= 0x50000;
     }
 }
 
-// cc: cc1-psx-26
-void _spu_FsetRXX(s32 arg0, u32 arg1, s32 arg2) {
-    if (arg2 == 0) {
-#ifdef PLATFORM_PSYZ
-        write_16(0x1F801C00 + arg0 * 2, arg1, __FILE__, __LINE__);
-#else
-        _spu_RXX->raw[arg0] = arg1;
-#endif
-        return;
+// cc: MASPSX
+void _spu_FsetRXX(s32 reg, u32 val, s32 mode) {
+    if (mode == 0) {
+        D_8006AE10_n[reg] = val;
+    } else {
+        D_8006AE10_n[reg] = val >> D_8006AE38;
     }
-
-    _spu_RXX->raw[arg0] = arg1 >> _spu_mem_mode_plus;
 }
 
 // cc: cc1-psx-26
@@ -1645,79 +1597,108 @@ u32 _spu_FsetRXXa(s32 arg0, u32 arg1) {
     }
 }
 
-// cc: maspsx
-u32 _spu_Fw(void *address, u32 size)
-{
-    if (_spu_transMode == 0) {
-        _spu_t(2, g_SpuTransferAddr << _spu_mem_mode.shift);
-        _spu_t(1);
-        _spu_t(3, address, size);
+// cc: MASPSX
+s32 _spu_Fw(void *addr, s32 size) {
+    if (D_8006AE2C_w == 0) {
+        _spu_t_w(2, D_8006AE28_w << D_8006AE38);
+        _spu_t_w(1);
+        _spu_t_w(3, addr, size);
     } else {
-        _spu_FwriteByIO(address, size);
+        func_80028BB4_w(addr, size);
     }
     return size;
 }
 
-// cc: maspsx
+// cc: unknown
 void _spu_Fw1ts(void) {
-    volatile int i;
-    volatile u32 value;
+    volatile s32 counter;
+    volatile s32 value;
 
     value = 13;
-    for (i = 0; i < 60; i = i + 1) {
+    counter = 0;
+
+    while (counter < 60) {
         value = value * 13;
+        counter++;
     }
 }
 
-// cc: maspsx
-void _spu_FwriteByIO(void *address, u32 size) {
-    u16 *source = address;
-    u16 initial_status;
-    u32 timer;
-    int count, i;
-    u16 control;
-    {
-        SpuRegs *spu = _spu_RXX;
-        initial_status = spu->transfer_status & 0x7FF;
-        spu->trans_addr = g_SpuTransferAddr;
+// cc: gcc-2.7.2-psx
+void _spu_FwaitFs(void) {
+    volatile int i;
+    volatile int sp4;
+
+    sp4 = 13;
+    for (i = 0; i < 0xF0; i++) {
+        sp4 *= 3;
     }
+}
+
+// cc: unknown
+static void _spu_FwriteByIO(void* data, u32 size) {
+    u16 initStatus;
+    s32 dmaTimer;
+    s32 blockSize;
+    u16 spucnt;
+    u16* data16 = data;
+
+	// TODO(jperos): 0x7FF is the 11 lowest bits. Should macro this in a way that makes sense for whatever this represents
+    initStatus = _spu_RXX->rxx.spustat & 0x7FF;
+    _spu_RXX->rxx.trans_addr = _spu_tsa;
     _spu_Fw1ts();
-    while (size) {
-        count = size > 64 ? 64 : size;
-        i = 0;
-        if (count > 0) {
-            do {
-                _spu_RXX->transfer_fifo = *source++;
-                i += 2;
-            } while (i < count);
-        }
+
+    while (size != 0)
+    {
+		// TODO(jperos): I've seen 0x40 in a few other transfers - is this max chunk size?
+        if (size <= 0x40)
         {
-            SpuRegs *spu = _spu_RXX;
-            control = spu->spucnt;
-            /* Single control write in the following wait call's delay slot. */
-            *(u16 *)&spu->spucnt = (control & ~0x30) | 0x10;
+            blockSize = size;
         }
+        else
+        {
+            blockSize = 0x40;
+        }
+
+        dmaTimer = 0;
+        while (dmaTimer < blockSize)
+        {
+            _spu_RXX->rxx.trans_fifo = *data16++;
+             dmaTimer += 2;
+        }
+
+        spucnt = _spu_RXX->rxx.spucnt;
+        spucnt &= ~SPU_CTRL_TRANSFER_MODE_DMA_READ;
+        spucnt |= SPU_CTRL_TRANSFER_MODE_MANUAL_WRITE;
+        _spu_RXX->rxx.spucnt = spucnt;
         _spu_Fw1ts();
-        timer = 0;
-        while (_spu_RXX->transfer_status & 0x400) {
-            if (++timer > 0xF00u) {
-                printf(g_SpuTimeoutFormat, g_SpuWaitWrdyText);
+
+        dmaTimer = 0;
+        while (_spu_RXX->rxx.spustat & SPU_STAT_MASK_DATA_TRANSFER_BUSY)
+        {
+            if (++dmaTimer > DMA_TIMEOUT)
+            {
+                printf("SPU:T/O [%s]\n", "wait (wrdy H -> L)");
                 break;
             }
         }
+
         _spu_Fw1ts();
-        size -= count;
         _spu_Fw1ts();
+
+        size -= blockSize;
     }
+
+    spucnt = _spu_RXX->rxx.spucnt;
+    spucnt &= ~SPU_CTRL_TRANSFER_MODE_DMA_READ;
+    spucnt |= SPU_CTRL_TRANSFER_MODE_STOP;
+    _spu_RXX->rxx.spucnt = spucnt;
+
+    dmaTimer = 0;
+    while ((_spu_RXX->rxx.spustat & 0x7FF) != initStatus)
     {
-        SpuRegs *spu = _spu_RXX;
-        control = spu->spucnt;
-        spu->spucnt = control & ~0x30;
-    }
-    timer = 0;
-    while ((_spu_RXX->transfer_status & 0x7FF) != initial_status) {
-        if (++timer > 0xF00u) {
-            printf(g_SpuTimeoutFormat, g_SpuWaitDmafText);
+        if (++dmaTimer > DMA_TIMEOUT)
+        {
+            printf("SPU:T/O [%s]\n", "wait (dmaf clear/W)");
             break;
         }
     }
@@ -1791,190 +1772,99 @@ void _spu_gcSPU(void) {
     }
 }
 
-// cc: cc1-psx-26
-s32 _spu_getInTransfer(void) { return _spu_inTransfer == 0; }
+// cc: unknown
+long _spu_init(long bHot) {
+    u32 dmaTimer;
+    int i;
 
-// cc: gcc-2.5.7
-s32 _spu_init(s32 arg0) {
-    /* The hardware delay repeatedly accesses these two stack words. */
-    volatile s32 delay_count;
-    volatile u32 delay_value;
-    s32 poll_count;
-    s32 voice;
-    volatile u16 *registers;
+    *_spu_sys_pcr |= DMA_DPCR_SPU_PRIORITY_HIGH | DMA_DPCR_MASK_DMA4_ENABLE;
+    _spu_RXX->rxx.main_vol.left = 0;
+    _spu_RXX->rxx.main_vol.right = 0;
+    _spu_RXX->rxx.spucnt = 0;
+    _spu_transMode = 0;
+    _spu_addrMode = 0;
+    _spu_tsa = 0;
+    _spu_Fw1ts();
+    _spu_RXX->rxx.main_vol.left = 0;
+    _spu_RXX->rxx.main_vol.right = 0;
 
-    *g_spu_reverb_reserved |= 0xB0000;
-    g_spu_RXX[0xC0] = 0;
-    g_spu_RXX[0xC1] = 0;
-    g_spu_RXX[0xD5] = 0;
-    delay_value = 0xD;
-    delay_count = 0;
-    g_spu_reverb_depth_l = 0;
-    g_spu_reverb_delay = 0;
-    g_spu_adsr_dummy_1 = 0;
-    if (delay_count < 0xF0) {
-        do {
-            delay_value *= 3;
-            delay_count++;
-        } while (delay_count < 0xF0);
-    }
-    g_spu_RXX[0xC0] = 0;
-    g_spu_RXX[0xC1] = 0;
-    g_spu_attr_zero_3 = 0;
-    if (g_spu_RXX[0xD7] & 0x7FF) {
-loop_3:
-        poll_count = g_spu_attr_zero_3 + 1;
-        g_spu_attr_zero_3 = poll_count;
-        if (poll_count >= 0x1389) {
-            BIOS_Printf(g_str_cd_ack_err, g_str_hardware_init_wait_reset);
-        } else if (g_spu_RXX[0xD7] & 0x7FF) {
-            goto loop_3;
+    dmaTimer = 0;
+    while (_spu_RXX->rxx.spustat & 0x7FF)
+    {
+        if (++dmaTimer > DMA_TIMEOUT)
+        {
+            printf("SPU:T/O [%s]\n", "wait (reset)");
+            break;
         }
     }
-    g_spu_voice_bit_lo = 2;
-    g_spu_trans_mode = 3;
-    g_spu_reverb_master_on = 8;
-    g_spu_key_stat_mask = 7;
-    g_spu_RXX[0xD6] = 4;
-    g_spu_RXX[0xC2] = 0;
-    g_spu_RXX[0xC3] = 0;
-    g_spu_RXX[0xC6] = 0xFFFFU;
-    g_spu_RXX[0xC7] = 0xFFFFU;
-    g_spu_RXX[0xCC] = 0;
-    g_spu_RXX[0xCD] = 0;
-    if (arg0 == 0) {
-        g_spu_RXX[0xC8] = 0;
-        g_spu_RXX[0xC9] = 0;
-        g_spu_RXX[0xCA] = 0;
-        g_spu_RXX[0xCB] = 0;
-        g_spu_RXX[0xD8] = 0;
-        g_spu_RXX[0xD9] = 0;
-        g_spu_RXX[0xDA] = 0;
-        g_spu_RXX[0xDB] = 0;
-        g_spu_adsr_dummy_1 = 0x200;
-        _spu_writeByIO(g_spu_zero_block, 0x10);
-        registers = g_spu_RXX;
-        for (voice=0; voice<24; voice++) {
-            registers[voice * 8 + 0] = 0;
-            registers[voice * 8 + 1] = 0;
-            registers[voice * 8 + 2] = 0x3FFF;
-            registers[voice * 8 + 3] = 0x200;
-            registers[voice * 8 + 4] = 0;
-            registers[voice * 8 + 5] = 0;
-        }
-        g_spu_RXX[0xC4] |= 0xFFFFU;
-        g_spu_RXX[0xC5] = (u16) (g_spu_RXX[0xC5] | 0xFF);
-        delay_value = 13;
-        for (delay_count = 0; delay_count < 240; delay_count++) {
-            delay_value *= 3;
-        }
-        delay_value = 13;
-        for (delay_count = 0; delay_count < 240; delay_count++) {
-            delay_value *= 3;
-        }
-        delay_value = 13;
-        for (delay_count = 0; delay_count < 240; delay_count++) {
-            delay_value *= 3;
-        }
-        delay_value = 13;
-        for (delay_count = 0; delay_count < 240; delay_count++) {
-            delay_value *= 3;
-        }
-        g_spu_RXX[0xC6] |= 0xFFFFU;
-        g_spu_RXX[0xC7] = (u16) (g_spu_RXX[0xC7] | 0xFF);
-        delay_value = 13;
-        for (delay_count = 0; delay_count < 240; delay_count++) {
-            delay_value *= 3;
-        }
-        delay_value = 13;
-        for (delay_count = 0; delay_count < 240; delay_count++) {
-            delay_value *= 3;
-        }
-        delay_value = 13;
-        for (delay_count = 0; delay_count < 240; delay_count++) {
-            delay_value *= 3;
-        }
-        delay_value = 13;
-        for (delay_count = 0; delay_count < 240; delay_count++) {
-            delay_value *= 3;
-        }
+
+	// TODO(jperos): These are definitely macros
+    _spu_mem_mode = 2;
+    _spu_mem_mode_plus = 3;
+    _spu_mem_mode_unit = 8;
+    _spu_mem_mode_unitM = 7;
+    _spu_RXX->rxx.data_trans = 4;
+
+    _spu_RXX->rxx.rev_vol.left = 0;
+    _spu_RXX->rxx.rev_vol.right = 0;
+    _spu_RXX->rxx.key_off[0] = 0xFFFF;
+    _spu_RXX->rxx.key_off[1] = 0xFFFF;
+    _spu_RXX->rxx.rev_mode[0] = 0;
+    _spu_RXX->rxx.rev_mode[1] = 0;
+
+    for (i = 0; i < 10; i++)
+    {
+        _spu_RQ[i] = 0;
     }
-    g_spu_trans_start_addr = 1;
-    g_spu_RXX[0xD5] = 0xC000;
-    g_spu_dma_done_cb = 0;
-    g_spu_irq_cb = 0;
+
+    if (!bHot)
+    {
+        _spu_RXX->rxx.chan_fm[0] = 0;
+        _spu_RXX->rxx.chan_fm[1] = 0;
+        _spu_RXX->rxx.noise_mode[0] = 0;
+        _spu_RXX->rxx.noise_mode[1] = 0;
+        _spu_RXX->rxx.cd_vol.left = 0;
+        _spu_RXX->rxx.cd_vol.right = 0;
+        _spu_RXX->rxx.ex_vol.left = 0;
+        _spu_RXX->rxx.ex_vol.right = 0;
+        _spu_tsa = _SPU_DEFAULT_ADDR;
+
+        _spu_FwriteByIO(&_spu_dummy, ARRAY_COUNT(_spu_dummy));
+
+        for(i = 0; i < NUM_VOICES; i++)
+        {
+            _spu_RXX->rxx.voice[i].volume.left = 0; /* left volume */
+            _spu_RXX->rxx.voice[i].volume.right = 0; /* right volume */
+            _spu_RXX->rxx.voice[i].pitch = 0x3fff;  /* pitch */
+            _spu_RXX->rxx.voice[i].addr = _SPU_DEFAULT_ADDR;  /* addr */
+            _spu_RXX->rxx.voice[i].adsr[0] = 0; /* adsr1 */
+            _spu_RXX->rxx.voice[i].adsr[1] = 0; /* adsr2 */
+        }
+
+        _spu_RXX->rxx.key_on[0] = 0xFFFF;
+        _spu_RXX->rxx.key_on[1] = 0xFF;
+        _spu_Fw1ts();
+        _spu_Fw1ts();
+        _spu_Fw1ts();
+        _spu_Fw1ts();
+        _spu_RXX->rxx.key_off[0] = 0xFFFF;
+        _spu_RXX->rxx.key_off[1] = 0xFF;
+        _spu_Fw1ts();
+        _spu_Fw1ts();
+        _spu_Fw1ts();
+        _spu_Fw1ts();
+    }
+
+    _spu_inTransfer = 1;
+    _spu_RXX->rxx.spucnt = SPU_CTRL_MASK_MUTE_SPU | SPU_CTRL_MASK_SPU_ENABLE;
+    _spu_transferCallback = NULL;
+    _spu_IRQCallback = NULL;
     return 0;
 }
 
-// cc: cc1-psx-26
-s32 _spu_note2pitch(s32 center_note, u16 center_note_frac, s32 offset_note,
-                    u16 offset_note_frac) {
-    s16 octave;
-    s16 var_a1;
-    s16 var_v1_2;
-    u16 sample_rate;
-    s32 pos;
-
-    var_a1 = (offset_note_frac + center_note_frac) / 8;
-    for (var_v1_2 = 0; var_a1 >= 16; var_v1_2++) {
-        var_a1 -= 16;
-    }
-    if (var_a1 < 0) {
-        var_a1 = 0;
-    }
-    var_v1_2 += offset_note - (center_note - 60);
-    pos = ((var_v1_2 % 12) * 16) + var_a1;
-    sample_rate = D_80033860[pos];
-    octave = (var_v1_2 / 12) - 5;
-    if (octave > 0) {
-        sample_rate <<= octave;
-    } else if (octave < 0) {
-        sample_rate >>= -octave;
-    }
-    return sample_rate;
-}
-
-// cc: cc1-psx-26
-s32 _spu_pitch2note(u16 arg0, u16 arg1, u16 arg2) {
-    s32 temp_a0;
-    s32 note_high;
-    s32 lsb_mask;
-    s32 temp_v1;
-    s32 lsb;
-    s32 note_low;
-    s32 i;
-
-    // Find least significant bit of arg2
-    lsb = 0;
-    for (i = 0; i < 16; i++) {
-        if ((arg2 >> i) & 1) {
-            lsb = i;
-        }
-    }
-
-    // Equivalent to `lsb_mask = 1 << lsb;`
-    lsb_mask = (1 << (lsb + 1)) - (1 << lsb);
-
-    // Mask out lsb of arg2
-    temp_a0 = arg2 - (1 << lsb);
-
-    temp_v1 =
-        arg1 +
-        ((temp_a0 - (lsb_mask * ((temp_a0 * 12) / lsb_mask)) / 12) * 0x600) /
-            lsb_mask;
-    note_high = arg0 + ((lsb - 12) * 12) + (temp_a0 * 12) / lsb_mask;
-
-    note_low = temp_v1 % 0x80;
-    note_high += (temp_v1 < 0x80) ? 0 : 1;
-
-    if (note_high < 0) {
-        return -1;
-    }
-    if (note_high >= 0x80) {
-        return -1;
-    }
-
-    return (note_high << 8) | note_low;
+// cc: unknown
+u_long _spu_isTransferIdle(void) {
+    return g_SpuTransferCompleted == 0;
 }
 
 // cc: cc1-psx-26
@@ -2021,13 +1911,29 @@ s32 _spu_reset(void) {
     return 0;
 }
 
-// cc: cc1-psx-26
-void _spu_setInTransfer(s32 arg0) {
-    if (arg0 == 1) {
-        _spu_inTransfer = 0;
-    } else {
-        _spu_inTransfer = 1;
+// cc: unknown
+long _spu_resetTransferControl(void) {
+    volatile long i;
+    volatile long delay;
+    u_short cnt;
+
+    cnt = g_SpuRegBase->raw[0xD5];
+    g_SpuRegBase->raw[0xD5] = cnt & 0x7FCF;
+
+    delay = 0xD;
+    i = 0;
+    while (i < 0xF0) {
+        delay *= 3;
+        i++;
     }
+
+    {
+        volatile u_short *base = g_SpuRegBase;
+
+        cnt &= 0xFFCF;
+        base[0xD5] = cnt;
+    }
+    return 0;
 }
 
 // cc: cc1-psx-26
@@ -2133,6 +2039,67 @@ void _spu_setReverbAttr(struct rev_param_entry* arg0) {
     }
 }
 
+// cc: unknown
+void _spu_setTransferCompletionFlag(long completed) {
+    if (completed == 1) {
+        g_SpuTransferCompleted = 0;
+    } else {
+        g_SpuTransferCompleted = 1;
+    }
+}
+
+// cc: unknown
+void _spu_startDmaTransfer(u_long ramAddr, u_short spuAddr, u_long words) {
+    u_long addr = ramAddr;
+    volatile long i;
+    volatile long delay;
+    u_short cnt;
+    u_long value;
+
+    g_SpuRegBase->raw[0xD3] = spuAddr;
+
+    delay = 0xD;
+    i = 0;
+    while (i < 0xF0) {
+        delay *= 3;
+        i++;
+    }
+
+    delay = 0xD;
+    i = 0;
+    while (i < 0xF0) {
+        delay *= 3;
+        i++;
+    }
+
+    cnt = g_SpuRegBase->raw[0xD5];
+    g_SpuRegBase->raw[0xD5] = cnt | 0x30;
+
+    delay = 0xD;
+    i = 0;
+    while (i < 0xF0) {
+        delay *= 3;
+        i++;
+    }
+
+    delay = 0xD;
+    i = 0;
+    while (i < 0xF0) {
+        delay *= 3;
+        i++;
+    }
+
+    value = *g_SpuDelayReg;
+    value &= 0xF0FFFFFF;
+    value |= 0x22000000;
+    *g_SpuDelayReg = value;
+
+    *g_SpuDmaMadr = addr;
+    *g_SpuDmaBcr = (words << 0x10) | 0x10;
+    g_SpuTransferIsRead = 1;
+    *g_SpuDmaChcr = 0x01000200;
+}
+
 // cc: cc1-psx-26
 s32 _spu_t(s32 arg0, ...) {
     s32 var_a2;
@@ -2221,6 +2188,62 @@ s32 _spu_t(s32 arg0, ...) {
     return 0;
 }
 
+// cc: unknown
+void _spu_transferCallback(void) {
+    volatile long i;
+    volatile long delay;
+    u_short cnt;
+    long wait;
+    void (*callback)(void);
+
+    if (g_SpuTransferIsRead == 0) {
+        delay = 0xD;
+        i = 0;
+        while (i < 0xF0) {
+            delay *= 3;
+            i++;
+        }
+
+        delay = 0xD;
+        i = 0;
+        while (i < 0xF0) {
+            delay *= 3;
+            i++;
+        }
+
+        delay = 0xD;
+        i = 0;
+        while (i < 0xF0) {
+            delay *= 3;
+            i++;
+        }
+    }
+
+    cnt = g_SpuRegBase->raw[0xD5];
+    g_SpuRegBase->raw[0xD5] = cnt & 0xFFCF;
+
+    wait = 0;
+    if ((g_SpuRegBase->raw[0xD5] & 0x30) != 0) {
+        while (1) {
+            wait++;
+            if (wait >= 0xF01) {
+                break;
+            }
+            if ((g_SpuRegBase->raw[0xD5] & 0x30) == 0) {
+                wait--;
+                break;
+            }
+        }
+    }
+
+    if (g_SpuTransferCallback != 0) {
+        callback = (void (*)(void))g_SpuTransferCallback;
+        callback();
+    } else {
+        DeliverEvent(0xF0000009, 0x20);
+    }
+}
+
 // cc: cc1-psx-26
 s32 _spu_write(u8* arg0, u32 size) {
 
@@ -2234,67 +2257,54 @@ s32 _spu_write(u8* arg0, u32 size) {
     return size;
 }
 
-// cc: gcc-2.5.7
-void _spu_writeByIO(u16 *arg0, u32 arg1)
-{
-    volatile s32 delay_count;
-    volatile s32 delay_value;
-    s32 count;
-    u32 total;
-    u16 *ptr;
-    s32 i;
-    u16 ctrl;
-    u16 stat;
+// cc: gcc-2.7.2-psx
+void _spu_writeByIO(unsigned char* addr, u_long size) {
+    unsigned short spustat;
+    int num_to_trans;
+    unsigned short* cur_pos;
+    int spustat_cur;
+    int i;
+    unsigned short cnt;
+    unsigned timeout;
 
-    total = arg1;
-    stat = g_spu_RXX[0xD7] & 0x7FF;
-    ptr = arg0;
-    g_spu_RXX[0xD3] = g_spu_adsr_dummy_1;
-    delay_value = 13;
-    for (delay_count = 0; delay_count < 240; delay_count++) {
-        delay_value *= 3;
-    }
-    while (total != 0) {
-        count = total;
-        if (total > 0x40) {
-            count = 0x40;
+    cur_pos = (unsigned short*)addr;
+    spustat = SPUR(spustat) & 0x7FF;
+    SPUW(trans_addr, _spu_tsa);
+    _spu_FwaitFs();
+    while (size > 0) {
+        num_to_trans = (size > 0x40) ? 0x40 : size;
+        for (i = 0; i < num_to_trans; i += 2) {
+            SPUW(trans_fifo, *cur_pos++);
         }
-        for (i = 0; i < count; i += 2) {
-            g_spu_RXX[0xD4] = *ptr++;
-        }
-        ctrl = g_spu_RXX[0xD5];
-        ctrl = (ctrl & 0xFFCF) | 0x10;
-        g_spu_RXX[0xD5] = ctrl;
-        delay_value = 13;
-        for (delay_count = 0; delay_count < 240; delay_count++) {
-            delay_value *= 3;
-        }
-        g_spu_attr_zero_3 = 0;
-        while (g_spu_RXX[0xD7] & 0x400) {
-            if (++g_spu_attr_zero_3 > 0x1388) {
-                BIOS_Printf(g_str_cd_ack_err, g_str_fifo_write_wait_wrdy_h_l);
+        cnt = SPUR(spucnt);
+        cnt &= ~SPU_CTRL_MASK_SRAM_TRANSFER_MODE;
+        cnt |= SPU_CTRL_MASK_TRANSFER_MANUAL_WRITE;
+        SPUW(spucnt, cnt);
+        _spu_FwaitFs();
+        timeout = 0;
+        while (SPUR(spustat) & 0x400) {
+            timeout++;
+            if (timeout > 0xF00) {
+                printf("SPU:T/O [%s]\n", "wait (wrdy H -> L)");
                 break;
             }
         }
-        delay_value = 13;
-        for (delay_count = 0; delay_count < 240; delay_count++) {
-            delay_value *= 3;
-        }
-        delay_value = 13;
-        for (delay_count = 0; delay_count < 240; delay_count++) {
-            delay_value *= 3;
-        }
-        total -= count;
+        _spu_FwaitFs();
+        _spu_FwaitFs();
+        size -= num_to_trans;
     }
-    ctrl = g_spu_RXX[0xD5];
-    ctrl &= 0xFFCF;
-    g_spu_RXX[0xD5] = ctrl;
-    g_spu_attr_zero_3 = 0;
-    while ((g_spu_RXX[0xD7] & 0x7FF) != stat) {
-        if (++g_spu_attr_zero_3 > 0x1388) {
-            BIOS_Printf(g_str_cd_ack_err, g_str_fifo_write_wait_dmaf_clear_w);
-            break;
+    cnt = SPUR(spucnt);
+    cnt &= ~SPU_CTRL_MASK_SRAM_TRANSFER_MODE;
+    SPUW(spucnt, cnt);
+    timeout = 0;
+    spustat_cur = SPUR(spustat) & 0x7FF;
+    while (spustat_cur != spustat) {
+        timeout++;
+        if (timeout > 0xF00) {
+            printf("SPU:T/O [%s]\n", "wait (dmaf clear/W)");
+            return;
         }
+        spustat_cur = SPUR(spustat) & 0x7FF;
     }
 }
 
@@ -2320,6 +2330,25 @@ static inline u16 clamp_rate4(const u16 *rate) {
 // cc: gcc-2.5.7
 static __inline__ u32 clock_divisor(u32 ticks) {
     return ticks << 2;
+}
+
+// cc: MASPSX
+static __inline__ void copy(u8 *dst, u8 *src, s32 n) {
+    for (n--; n != -1; n--) {
+        *dst++ = *src++;
+    }
+}
+
+// cc: unknown
+static inline void copy_reverb_attr(SpuReverbRegAttr *dst, SpuReverbRegAttr *src) {
+    u_char *d = (u_char *)dst;
+    u_char *s = (u_char *)src;
+    long size = sizeof(SpuReverbRegAttr) - 1;
+
+    while (size != -1) {
+        *d++ = *s++;
+        size--;
+    }
 }
 
 // cc: gcc-2.5.7
@@ -2357,6 +2386,50 @@ static __inline__ u32 finish_chunk(u32 remaining, s32 event) {
     return remaining - 0x400;
 }
 
+// cc: MASPSX
+void func_800293BC(void) {
+    *D_8006AE24 = (*D_8006AE24 & 0xF0FFFFFF) | 0x20000000;
+}
+
+// cc: MASPSX
+void func_800293E4(void) {
+    *D_8006AE24 = (*D_8006AE24 & 0xF0FFFFFF) | 0x22000000;
+}
+
+// cc: MASPSX
+void func_80029474(void *f) {
+    DMACallback(4, f);
+}
+
+// cc: MASPSX
+void func_8004BC34(void *f) {
+    InterruptCallback(9, f);
+}
+
+// cc: MASPSX
+u32 func_8004BCC4(void *addr, u32 size) {
+    if (size > 0x7EFF0) {
+        size = 0x7EFF0;
+    }
+    _spu_Fw_p(addr, size);
+    if (D_8006AE48_p == 0) {
+        D_8006AE44_p = 0;
+    }
+    return size;
+}
+
+// cc: MASPSX
+void func_8004BD24(s32 v) {
+    if (v != D_8006AE48) {
+        D_8006AE48 = v;
+    }
+}
+
+// cc: MASPSX
+void func_80051F14(s32 *p) {
+    *p = D_8006ADB4;
+}
+
 // cc: cc1-psx-26
 static inline u16 inline_fn(u16 arg0, u16 arg1) { return arg0 & arg1; }
 
@@ -2368,4 +2441,116 @@ static inline void psyq_spu_copy_reverb_parameters(
     u32 size = sizeof(*destination);
     while (size--)
         *destination_bytes++ = *source_bytes++;
+}
+
+// cc: unknown
+void spu_delay()
+{
+    volatile int i;
+    volatile int x;
+
+    for (i = 0; i < 0xF0; i++)
+        x = x * 3;
+}
+
+// cc: unknown
+void spu_mem_compact()
+{
+    int i, j, n;
+    BLK *tbl, *cur, *p;
+    unsigned long a, b, size, t;
+
+    i = 0;
+    n = spu_malloc_max;
+    tbl = spu_malloc_tbl;
+    if (n > 0) {
+        cur = tbl;
+        do {
+            a = cur->addr;
+            j = i + 1;
+            if (a & BLK_FREE) {
+                p = tbl + j;
+                while (1) {
+                    b = p->addr;
+                    if (b != BLK_DEAD)
+                        break;
+                    p++;
+                }
+                if ((b & BLK_FREE) && (b & BLK_MASK) == (a & BLK_MASK) + cur->size) {
+                    p->addr = BLK_DEAD;
+                    cur->size = cur->size + p->size;
+                    continue;
+                }
+            }
+            i = j;
+            cur++;
+        } while (i < n);
+        i = 0;
+    }
+    if (n > 0) {
+        cur = tbl;
+        do {
+            if (cur->addr & BLK_END)
+                break;
+            j = i + 1;
+            if (i < n - 1) {
+                p = tbl + j;
+                do {
+                    b = p->addr;
+                    if (b & BLK_END)
+                        break;
+                    if ((b & BLK_MASK) < (cur->addr & BLK_MASK)) {
+                        t = cur->addr;
+                        cur->addr = b;
+                        size = cur->size;
+                        cur->size = p->size;
+                        p->addr = t;
+                        p->size = size;
+                    }
+                    j++;
+                    p++;
+                } while (j < n);
+            }
+            i = i + 1;
+            cur++;
+        } while (i < n);
+        i = 0;
+    }
+    if (n > 0) {
+        cur = tbl;
+        do {
+            if (cur->addr & BLK_END)
+                break;
+            if (cur->addr == BLK_DEAD) {
+                p = tbl + spu_malloc_next;
+                cur->addr = p->addr;
+                cur->size = p->size;
+                spu_malloc_next = i;
+                break;
+            }
+            i++;
+            cur++;
+        } while (i != n);
+    }
+}
+
+// cc: unknown
+void spu_mem_dump()
+{
+    int i;
+
+    spu_mem_compact();
+    for (i = 0; i <= spu_malloc_max; i++) {
+        printf(spu_malloc_dump_fmt, i, spu_malloc_tbl[i].addr, spu_malloc_tbl[i].size);
+        if (spu_malloc_tbl[i].addr & BLK_END)
+            return;
+    }
+}
+
+// cc: unknown
+int spu_transfer_pending()
+{
+    if (spu_transfer_idle == 0)
+        return 1;
+    return 0;
 }

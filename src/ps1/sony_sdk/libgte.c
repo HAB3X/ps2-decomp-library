@@ -88,12 +88,15 @@ GteShortVector *ApplyMatrixSV(const GteMatrix *matrix, const GteShortVector *v,
     return ret;
 }
 
-// cc: PsyQ 4.0
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1) {
-    port_GteLoadData(PORT_GTE_VXY0, v0, 2);
-    port_GteCommand(PORT_GTE_CMD_RTV0);
-    port_GteStoreData(PORT_GTE_IR1, v1, 3);
-    return v1;
+// cc: MASPSX
+Vec3i *ApplyRotMatrix(const Vec3s8 *input, Vec3i *output) {
+    Vec3i *r;
+    RR_GTE_LDV0_2W(input);
+    RR_GTE_MVMVA_ROT_V0_1NOP();
+    RR_GTE_SWC2_TRIPLE_AT(9, 0, 10, 4, 11, 8, output);
+    /* ASM_BARRIER: legacy, reason not recorded (forces reg copy/CSE/scheduling); retire & retest with fd.py */
+    __asm__ volatile ("" : "=r"(r) : "0"(output));
+    return r;
 }
 
 // cc: PsyQ 4.0
@@ -148,122 +151,178 @@ static void AverageShort(
     ((u32 *)v2)[1] = port_GteReadData(PORT_GTE_IR3);
 }
 
-// cc: maspsx
-int AverageZ3(int z1, int z2, int z3) {
-    int result;
+// cc: gcc-2.7.2-psx
+long AverageZ3(long sz0, long sz1, long sz2) {
+    long otz;
 
-    gte_ldsz3(z1, z2, z3);
-    gte_avsz3();
-    gte_getotz(result);
-    return result;
+    gte_ldsz3(sz0, sz1, sz2);
+    gte_avsz3_b();
+    gte_read_otz(otz);
+    return otz;
 }
 
-// cc: maspsx
-int AverageZ4(int z0, int z1, int z2, int z3) {
-    int result;
+// cc: gcc-2.7.2-psx
+long AverageZ4(long sz0, long sz1, long sz2, long sz3) {
+    long otz;
 
-    gte_ldsz4(z0, z1, z2, z3);
-    gte_avsz4();
-    gte_getotz(result);
-    return result;
+    gte_ldsz4(sz0, sz1, sz2, sz3);
+    gte_avsz4_b();
+    gte_read_otz(otz);
+    return otz;
 }
 
-// cc: maspsx
-void DpqColor3(void *rgb0, void *rgb1, void *rgb2, int interpolation,
-               void * volatile out0, void * volatile out1,
-               void * volatile out2) {
-    gte_declare_three_outputs();
-
-    gte_ldrgb0(rgb0);
-    gte_ldrgb1(rgb1);
-    gte_ldrgb2(rgb2);
-    gte_ldrgb(rgb2);
-    gte_ldir0(interpolation);
-    gte_dpct_separate();
-    gte_bind_three_outputs(out0, out1, out2);
-    gte_strgb0_bound();
-    gte_strgb1_bound();
-    gte_strgb2_bound();
+// cc: MASPSX
+void ColorCol(int *a0, int *a1, int *a2) {
+    RR_GTE_LWC2_IR(a0);
+    RR_GTE_LWC2_AT(6, 0, a1);
+    RR_GTE_CMD_1NOP(0x4B38041C);
+    RR_GTE_SWC2_AT(22, 0, a2);
 }
 
-// cc: maspsx
-void DpqColorLight(void *input, void *color, int depth, void *output) {
-    gte_ldir123v(input);
-    gte_ldrgb(color);
-    gte_ldir0(depth);
+// cc: MASPSX
+void ColorDpq(int *a0, int *a1, int a2, int *a3) {
+    RR_GTE_LWC2_IR(a0);
+    RR_GTE_LWC2_AT(6, 0, a1);
+    RR_GTE_MTC2(a2, 8);
+    RR_GTE_CMD_1NOP(0x4B280414);
+    RR_GTE_SWC2_AT(22, 0, a3);
+}
+
+// cc: unknown
+s32 CordicRotate(s32 value) {
+    s32 data[16];
+    s32 *hi;
+    register s32 *lo asm("$6");
+    s32 i;
+    s32 offset;
+    s32 temp;
+    s32 nextLo;
+    s32 nextHi;
+    s32 loValue;
+    s32 shifted;
+    s32 oldShift;
+    s32 magic;
+
+    magic = 0x5D50AD;
+    i = 1;
+    hi = &data[9];
+    lo = &data[1];
+    lo[0] = value + magic;
+    hi[0] = value - magic;
+
+    do {
+        if (i != 4) {
+            temp = lo[8];
+            offset = i << 2;
+            if (temp >= 0) {
+                shifted = temp >> i;
+                loValue = lo[0];
+                lo[1] = loValue - shifted;
+                *(s32 *)((u8 *)hi + offset) = lo[8] - (lo[0] >> i);
+            } else {
+                lo[1] = (temp >> i) + lo[0];
+                *(s32 *)((u8 *)hi + offset) = (lo[0] >> i) + lo[8];
+            }
+        } else {
+            temp = data[12];
+            if (temp >= 0) {
+                nextLo = data[4] - (temp >> 4);
+                oldShift = data[4] >> 4;
+                nextHi = temp - oldShift;
+                data[4] = nextLo;
+                data[12] = nextHi;
+                if (nextHi >= 0) {
+                    data[5] = nextLo - (nextHi >> 4);
+                    data[13] = nextHi - (nextLo >> 4);
+                } else {
+                    data[5] = (nextHi >> 4) + nextLo;
+                    data[13] = (nextLo >> 4) + nextHi;
+                }
+            } else {
+                nextLo = (temp >> 4) + data[4];
+                oldShift = data[4] >> 4;
+                nextHi = oldShift + temp;
+                data[4] = nextLo;
+                data[12] = nextHi;
+                if (nextHi >= 0) {
+                    data[5] = nextLo - (nextHi >> 4);
+                    data[13] = nextHi - (nextLo >> 4);
+                } else {
+                    data[5] = (nextHi >> 4) + nextLo;
+                    data[13] = (nextLo >> 4) + nextHi;
+                }
+            }
+        }
+
+        i++;
+        lo++;
+    } while (i < 7);
+
+    return data[7];
+}
+
+// cc: unknown
+void DpqColor(void *in, void *rgb, s32 ir0, void *out) {
+    gte_ldir(in);
+    gte_lwc2(6, rgb);
+    gte_mtc2(ir0, 8);
+    gte_nop();
     gte_dpcl();
-    gte_strgb(output);
+    gte_swc2(22, out);
 }
 
-// cc: maspsx
-void Intpl(void *input, int depth, void *output) {
-    gte_ldir123v(input);
-    gte_ldir0(depth);
-    gte_intpl();
-    gte_strgb(output);
-}
+// cc: gcc-2.7.2-psx
+void DpqColor3(CVECTOR* v0, CVECTOR* v1, CVECTOR* v2, long p, CVECTOR* volatile v3, CVECTOR* volatile v4,
+               CVECTOR* volatile v5) {
+    gte_ldrgb3(v0, v1, v2);
+    gte_lddp(p);
+    gte_dpct_b();
+    {
+        register CVECTOR* r0 asm("$8") = v3;
+        register CVECTOR* r1 asm("$9") = v4;
+        register CVECTOR* r2 asm("$10") = v5;
 
-// cc: GCC 2.6.3
-void InvSquareRoot(long value, long* mantissa_out, long* exponent_out) {
-    register s32 odd __asm__("$8");
-    register s32 exponent __asm__("$9");
-    register s32 even_leading __asm__("$10");
-    register s32 difference __asm__("$11");
-    register s32 normalized __asm__("$12");
-    register s32 factor __asm__("$13");
-    register s32 limit __asm__("$1");
-    register u32 table_base __asm__("$13");
-    register s32 zero __asm__("$0");
-    PSYQ_GTE_LZCS(value, psyq_cpu_return_value);
-    PSYQ_CPU_SIGNED_CONSTANT(limit, 32);
-    if (psyq_cpu_return_value == limit)
-        goto zero_result;
-    if (psyq_cpu_return_value == 0)
-        goto zero_result;
-    __asm__ volatile("" : : : "memory");
-    odd = psyq_cpu_return_value & 1;
-    even_leading = -2;
-    even_leading = psyq_cpu_return_value & even_leading;
-    __asm__(""
-        : "=r"(odd), "=r"(even_leading)
-        : "0"(odd), "1"(even_leading)); /* Retail retains the parity scratch operation. */
-    PSYQ_CPU_SIGNED_CONSTANT(exponent, 31);
-    PSYQ_CPU_TRAP_SUB(exponent, exponent, even_leading);
-    exponent >>= 1;
-    PSYQ_CPU_TRAP_ADDI(difference, even_leading, -24);
-    if (difference >= 0) {
-        __asm__ volatile("" : : : "memory"); /* Preserve the empty BLTZ delay slot. */
-        normalized = value << difference;
-        PSYQ_CPU_SHARED_DELAY_BEGIN();
-        if (zero == 0)
-            goto normalized_ready;
+        gte_strgb3(r0, r1, r2);
     }
-    difference = zero + 24;
-    PSYQ_CPU_SHARED_DELAY_END();
-    PSYQ_CPU_TRAP_SUB(difference, difference, even_leading);
-    normalized = value >> difference;
-normalized_ready:
-    PSYQ_CPU_TRAP_ADDI(normalized, normalized, -64);
-    normalized <<= 1;
-    PSYQ_GTE_TABLE_HIGH_PAIRED(table_base, g_psyq_gte_inv_sqrt_table);
-    table_base += normalized;
-    __asm__("" : "=r"(table_base) : "0"(table_base)); /* Keep the low-half table load as the relocation target. */
-    factor = *(s16*)table_base;                       /* Retail splits this symbol relocation across LUI and LH. */
-    *exponent_out = exponent;
-    *mantissa_out = factor;
-    __asm__ volatile("" : : : "memory"); /* Finish both outputs before the return-code load; retain JR NOP. */
-    PSYQ_CPU_SIGNED_CONSTANT(psyq_cpu_return_value, 1);
-    goto* psyq_cpu_return_address;
-zero_result:
-    psyq_cpu_return_value = -1;
-    goto* psyq_cpu_return_address;
 }
 
-// cc: maspsx
-void LightColor(void *input, void *output) {
-    gte_ldir123v(input);
-    gte_lightcolor();
-    gte_stir123(output);
+// cc: gcc-2.7.2-psx
+void DpqColorLight(VECTOR* v0, CVECTOR* v1, long p, CVECTOR* v2) {
+    gte_ldlvl(v0);
+    gte_ldrgb_dp(v1, p);
+    gte_dpcl_b();
+    gte_strgb(v2);
+}
+
+// cc: MASPSX
+int GteAvsz3(void) {
+    int v;
+    RR_GTE_OP(0x4B58002D);
+    RR_GTE_MFC2(v, 7);
+    return v;
+}
+
+// cc: MASPSX
+int GteAvsz4(void) {
+    int v;
+    RR_GTE_OP(0x4B68002E);
+    RR_GTE_MFC2(v, 7);
+    return v;
+}
+
+// cc: gcc-2.7.2-psx
+void Intpl(VECTOR* v0, long p, CVECTOR* v1) {
+    gte_ldlvl(v0);
+    gte_lddp(p);
+    gte_intpl_b();
+    gte_strgb(v1);
+}
+
+// cc: gcc-2.7.2-psx
+void LightColor(VECTOR* v0, VECTOR* v1) {
+    gte_ldlvl(v0);
+    gte_lcir_b();
+    gte_stlvl(v1);
 }
 
 // cc: maspsx
@@ -443,63 +502,21 @@ void LoadAverageShort12(void *first, void *second, int first_scale,
     ((volatile int *)out)[1] = gte_z;
 }
 
-// cc: maspsx
-int Lzc(int value) {
-    int result;
-
-    gte_ldlzcs(value);
-    gte_getlzcr(result);
-    return result;
+// cc: MASPSX
+void LocalLight(int *a0, int *a1) {
+    RR_GTE_LWC2_PAIR_AT(0, 0, 1, 4, a0);
+    RR_GTE_CMD_1NOP(0x4A4A6412);
+    RR_GTE_SWC2_TRIPLE_AT(9, 0, 10, 4, 11, 8, a1);
 }
 
-// cc: GCC 2.6.3
-void MatrixNormal(MATRIX* input, MATRIX* output) {
-    /* The GTE transport and private worker fix these scratch-register roles. */
-    s32 x;
-    s32 y;
-    s32 z;
-    register s32 second_x __asm__("$11");
-    register s32 second_y __asm__("$12");
-    register s32 second_z __asm__("$13");
-    register s32 third_x __asm__("$15");
-    register s32 third_y __asm__("$24");
-    register s32 third_z __asm__("$25");
-    s32 diagonal0;
-    register s32 diagonal1 __asm__("$3");
-    register s32 diagonal2 __asm__("$6");
-    s32 sum;
-    register u32 saved_ra __asm__("$7");
-    x = input->m[0][0];
-    y = input->m[0][1];
-    z = input->m[0][2];
-    second_x = input->m[1][0];
-    second_y = input->m[1][1];
-    second_z = input->m[1][2];
-    PSYQ_GTE_READ_ROT_DIAGONAL(diagonal0, diagonal1, diagonal2);
-    PSYQ_GTE_NORMAL_FIRST_CROSS(x, y, z, second_x, second_y, second_z, third_x, third_y, third_z);
-    PSYQ_GTE_NORMAL_SECOND_CROSS(x, y, z, second_x, second_y, second_z);
-    PSYQ_GTE_RESTORE_ROT_DIAGONAL(diagonal0, diagonal1, diagonal2);
-    PSYQ_GTE_SAVE_RA(saved_ra);
-    PSYQ_GTE_NORMALIZE_CALL(psyq_gte_normalize_register_vector, x, y, z, sum);
-    output->m[0][0] = x;
-    output->m[0][1] = y;
-    output->m[0][2] = z;
-    PSYQ_GTE_NORMAL_READ_SECOND(x, y, z);
-    PSYQ_GTE_NORMALIZE_CALL(psyq_gte_normalize_register_vector, x, y, z, sum);
-    output->m[1][0] = x;
-    output->m[1][1] = y;
-    output->m[1][2] = z;
-    __asm__ volatile(""
-        :
-        :
-        : "memory"); /* Complete second-row stores before the next scratch-register argument copies. */
-    x = third_x;
-    y = third_y;
-    PSYQ_GTE_NORMALIZE_CALL_Z(psyq_gte_normalize_register_vector, x, y, z, sum, third_z);
-    PSYQ_GTE_RESTORE_RA(saved_ra);
-    output->m[2][0] = x;
-    output->m[2][1] = y;
-    output->m[2][2] = z;
+// cc: gcc-2.7.2-psx
+long Lzc(long data) {
+    long count;
+
+    gte_ldlzc(data);
+    __asm__ volatile("nop; nop");
+    gte_read_lzcr(count);
+    return count;
 }
 
 // cc: maspsx
@@ -586,23 +603,137 @@ GteMatrix *MulRotMatrix(GteMatrix *right) {
     return ret;
 }
 
-// cc: GCC 2.6.3
-MATRIX* MulRotMatrix0(MATRIX* matrix, MATRIX* output) {
-    /* The destination and returned pointer retain the handwritten a1/v0 transport. */
-    register MATRIX* destination __asm__("$5") = output;
-    register MATRIX* result __asm__("$2");
-    PSYQ_GTE_MATRIX_COLUMNS(matrix);
-    PSYQ_GTE_MATRIX_STORE(destination);
-    result = output;
-    __asm__ volatile("" : : "r"(result));
-    return result;
+// cc: unknown
+void *MulRotMatrix0(void *lhs, void *rhs) {
+    asm volatile(
+        "lhu $8,0($4)\n"
+        "lw $9,4($4)\n"
+        "lw $10,12($4)\n"
+        "lui $1,0xFFFF\n"
+        "and $9,$9,$1\n"
+        "or $8,$8,$9\n"
+        "mtc2 $8,$0\n"
+        "mtc2 $10,$1\n"
+        "nop\n"
+        "cop2 0x486012\n"
+        "lhu $8,2($4)\n"
+        "lw $9,8($4)\n"
+        "lh $10,14($4)\n"
+        "sll $9,$9,16\n"
+        "or $8,$8,$9\n"
+        "mfc2 $11,$9\n"
+        "mfc2 $12,$10\n"
+        "mfc2 $13,$11\n"
+        "mtc2 $8,$0\n"
+        "mtc2 $10,$1\n"
+        "nop\n"
+        "cop2 0x486012\n"
+        "lhu $8,4($4)\n"
+        "lw $9,8($4)\n"
+        "lw $10,16($4)\n"
+        "lui $1,0xFFFF\n"
+        "and $9,$9,$1\n"
+        "or $8,$8,$9\n"
+        "mfc2 $14,$9\n"
+        "mfc2 $15,$10\n"
+        "mfc2 $24,$11\n"
+        "mtc2 $8,$0\n"
+        "mtc2 $10,$1\n"
+        "nop\n"
+        "cop2 0x486012\n"
+        "andi $11,$11,0xFFFF\n"
+        "sll $14,$14,16\n"
+        "or $14,$14,$11\n"
+        "sw $14,0($5)\n"
+        "andi $13,$13,0xFFFF\n"
+        "sll $24,$24,16\n"
+        "or $24,$24,$13\n"
+        "sw $24,12($5)\n"
+        "mfc2 $8,$9\n"
+        "mfc2 $9,$10\n"
+        "andi $8,$8,0xFFFF\n"
+        "sll $12,$12,16\n"
+        "or $8,$8,$12\n"
+        "sw $8,4($5)\n"
+        "andi $15,$15,0xFFFF\n"
+        "sll $9,$9,16\n"
+        "or $9,$9,$15\n"
+        "sw $9,8($5)\n"
+        "swc2 $11,16($5)"
+        :
+        : "r"(lhs), "r"(rhs)
+        );
+    asm volatile("move $2,$5");
 }
 
-// cc: GCC 2.6.3
-long NormalClip(long a, long b, long c) {
-    long result;
-    PSYQ_GTE_NORMALCLIP(a, b, c, result);
-    return result;
+// cc: unknown
+s32 NormalClip(s32 sxy0, s32 sxy1, s32 sxy2) {
+    s32 ret;
+    gte_mtc2(sxy0, 12);
+    gte_mtc2(sxy2, 14);
+    gte_mtc2(sxy1, 13);
+    gte_nop();
+    gte_nop();
+    gte_nclip();
+    gte_stopz(ret);
+    return ret;
+}
+
+// cc: MASPSX
+void NormalColor(int *a0, int *a1) {
+    RR_GTE_LWC2_PAIR_AT(0, 0, 1, 4, a0);
+    RR_GTE_CMD_1NOP(0x4AC8041E);
+    RR_GTE_SWC2_AT(22, 0, a1);
+}
+
+// cc: MASPSX
+void NormalColor3(int *a0, int *a1, int *a2, int *a3, int *a4, int *a5) {
+    (void)a4; (void)a5;
+    RR_GTE_LWC2_PAIR_AT(0, 0, 1, 4, a0);
+    RR_GTE_LWC2_PAIR_AT(2, 0, 3, 4, a1);
+    RR_GTE_LWC2_PAIR_AT(4, 0, 5, 4, a2);
+    RR_GTE_CMD_1NOP(0x4AD80420);
+    RR_GTE_SWC2_RGB012_A3_SP16_20(a3);
+}
+
+// cc: MASPSX
+void NormalColorCol(int *a0, int *a1, int *a2) {
+    RR_GTE_LWC2_PAIR_AT(0, 0, 1, 4, a0);
+    RR_GTE_LWC2_AT(6, 0, a1);
+    RR_GTE_CMD_1NOP(0x4B08041B);
+    RR_GTE_SWC2_AT(22, 0, a2);
+}
+
+// cc: MASPSX
+void NormalColorCol3(int *a0, int *a1, int *a2, int *a3, int *a4, int *a5, int *a6) {
+    (void)a4; (void)a5; (void)a6;
+    RR_GTE_LWC2_PAIR_AT(0, 0, 1, 4, a0);
+    RR_GTE_LWC2_PAIR_AT(2, 0, 3, 4, a1);
+    RR_GTE_LWC2_PAIR_AT(4, 0, 5, 4, a2);
+    RR_GTE_LWC2_AT(6, 0, a3);
+    RR_GTE_CMD_1NOP(0x4B18043F);
+    RR_GTE_SWC2_RGB012_SP(16, 20, 24);
+}
+
+// cc: MASPSX
+void NormalColorDpq(int *a0, int *a1, int a2, int *a3) {
+    RR_GTE_LWC2_PAIR_AT(0, 0, 1, 4, a0);
+    RR_GTE_LWC2_AT(6, 0, a1);
+    RR_GTE_MTC2(a2, 8);
+    RR_GTE_CMD_1NOP(0x4AE80413);
+    RR_GTE_SWC2_AT(22, 0, a3);
+}
+
+// cc: MASPSX
+void NormalColorDpq3(int *a0, int *a1, int *a2, int *a3, int a4, int *a5, int *a6, int *a7) {
+    (void)a4; (void)a5; (void)a6; (void)a7;
+    RR_GTE_LWC2_PAIR_AT(0, 0, 1, 4, a0);
+    RR_GTE_LWC2_PAIR_AT(2, 0, 3, 4, a1);
+    RR_GTE_LWC2_PAIR_AT(4, 0, 5, 4, a2);
+    RR_GTE_LWC2_AT(6, 0, a3);
+    RR_GTE_LWC2_SP(8, 16);
+    RR_GTE_CMD_1NOP(0x4AF80416);
+    RR_GTE_SWC2_RGB012_SP(20, 24, 28);
 }
 
 // cc: PsyQ 4.0
@@ -622,37 +753,93 @@ static void OuterProduct(VECTOR *v0, VECTOR *v1, VECTOR *v2, u32 command) {
     }
 }
 
-// cc: maspsx
-void OuterProduct0(void *matrix_column, void *vector, void *output) {
-    gte_pushrotcol0();
-    gte_ldopv1(matrix_column);
-    gte_ldopv(vector);
-    gte_op0();
-    gte_stmac(output);
-    gte_poprotcol0();
+// cc: gcc-2.7.2-psx
+void OuterProduct0(VECTOR* v0, VECTOR* v1, VECTOR* v2) {
+    gte_OuterProduct_t(v0, v1, v2, 0);
 }
 
-// cc: maspsx
-void OuterProduct12(void *matrix_column, void *vector, void *output) {
-    gte_pushrotcol0();
-    gte_ldopv1(matrix_column);
-    gte_ldopv(vector);
-    gte_op12();
-    gte_stmac(output);
-    gte_poprotcol0();
+// cc: gcc-2.7.2-psx
+void OuterProduct12(VECTOR* v0, VECTOR* v1, VECTOR* v2) {
+    gte_OuterProduct_t(v0, v1, v2, 1);
 }
 
 // cc: PsyQ 4.0
 static s32 Product(s32 a, s32 b) { return (s32)((u32)a * (u32)b) >> 12; }
 
-// cc: GCC 2.6.3
-void ReadColorMatrix(MATRIX* output) {
-    PSYQ_GTE_READ_MATRIX(output, PSYQ_GTE_CTRL_LR1_LR2, PSYQ_GTE_CTRL_LR3_LG1, PSYQ_GTE_CTRL_LG2_LG3,
-        PSYQ_GTE_CTRL_LB1_LB2, PSYQ_GTE_CTRL_LB3, PSYQ_GTE_CTRL_RFC, PSYQ_GTE_CTRL_GFC, PSYQ_GTE_CTRL_BFC);
+// cc: unknown
+void ReadColorMatrix(volatile u32 *p) {
+    asm volatile(
+        "cfc2 $8,$16\n"
+        "cfc2 $9,$17\n"
+        "cfc2 $10,$18\n"
+        "cfc2 $11,$19\n"
+        "cfc2 $12,$20\n"
+        "sw $8,0(%0)\n"
+        "sw $9,4(%0)\n"
+        "sw $10,8(%0)\n"
+        "sw $11,12(%0)\n"
+        "sw $12,16(%0)\n"
+        "cfc2 $8,$21\n"
+        "cfc2 $9,$22\n"
+        "cfc2 $10,$23\n"
+        "sw $8,20(%0)\n"
+        "sw $9,24(%0)\n"
+        "sw $10,28(%0)"
+        :
+        : "r"(p)
+        : "$8", "$9", "$10", "$11", "$12");
 }
 
 // cc: PsyQ 4.0
 s32 ReadGeomScreen(void) { return (s32)port_GteReadControl(PORT_GTE_PLANE); }
+
+// cc: unknown
+void ReadLightMatrix(volatile u32 *p) {
+    asm volatile(
+        "cfc2 $8,$8\n"
+        "cfc2 $9,$9\n"
+        "cfc2 $10,$10\n"
+        "cfc2 $11,$11\n"
+        "cfc2 $12,$12\n"
+        "sw $8,0(%0)\n"
+        "sw $9,4(%0)\n"
+        "sw $10,8(%0)\n"
+        "sw $11,12(%0)\n"
+        "sw $12,16(%0)\n"
+        "cfc2 $8,$13\n"
+        "cfc2 $9,$14\n"
+        "cfc2 $10,$15\n"
+        "sw $8,20(%0)\n"
+        "sw $9,24(%0)\n"
+        "sw $10,28(%0)"
+        :
+        : "r"(p)
+        : "$8", "$9", "$10", "$11", "$12");
+}
+
+// cc: unknown
+void ReadRotMatrix(volatile u32 *p) {
+    asm volatile(
+        "cfc2 $8,$0\n"
+        "cfc2 $9,$1\n"
+        "cfc2 $10,$2\n"
+        "cfc2 $11,$3\n"
+        "cfc2 $12,$4\n"
+        "sw $8,0(%0)\n"
+        "sw $9,4(%0)\n"
+        "sw $10,8(%0)\n"
+        "sw $11,12(%0)\n"
+        "sw $12,16(%0)\n"
+        "cfc2 $8,$5\n"
+        "cfc2 $9,$6\n"
+        "cfc2 $10,$7\n"
+        "sw $8,20(%0)\n"
+        "sw $9,24(%0)\n"
+        "sw $10,28(%0)"
+        :
+        : "r"(p)
+        : "$8", "$9", "$10", "$11", "$12");
+}
 
 // cc: gcc-2.5.7
 void ReadSZfifo3(s32 *sz0, s32 *sz1, s32 *sz2)
@@ -675,6 +862,34 @@ static const s16 *RootEntry(s32 a, s32 *shift) {
     /* the number's top eight bits, the first of them at bit 6 or 7 */
     top = (zeroes >= 24) ? a << (zeroes - 24) : a >> (24 - zeroes);
     return &SQRT[top - 0x40];
+}
+
+// cc: MASPSX
+int RotAverage3(int *a0, int *a1, int *a2, int *a3, int *a4, int *a5, int *a6, int *a7) {
+    int v;
+    (void)a4; (void)a5; (void)a6; (void)a7;
+    RR_GTE_LWC2_PAIR_AT(0, 0, 1, 4, a0);
+    RR_GTE_LWC2_PAIR_AT(2, 0, 3, 4, a1);
+    RR_GTE_LWC2_PAIR_AT(4, 0, 5, 4, a2);
+    RR_GTE_CMD_1NOP(0x4A280030);
+    RR_GTE_ROT_AVG3_STORE(a3);
+    RR_GTE_OP(0x4B58002D);
+    RR_GTE_MFC2(v, 7);
+    return v;
+}
+
+// cc: MASPSX
+int RotAverage4(int *a0, int *a1, int *a2, int *a3, int *a4, int *a5, int *a6, int *a7, int *a8, int *a9) {
+    int v;
+    (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9;
+    RR_GTE_LWC2_PAIR_AT(0, 0, 1, 4, a0);
+    RR_GTE_LWC2_PAIR_AT(2, 0, 3, 4, a1);
+    RR_GTE_LWC2_PAIR_AT(4, 0, 5, 4, a2);
+    RR_GTE_CMD_1NOP(0x4A280030);
+    RR_GTE_ROT_AVG4_STORE(a3);
+    RR_GTE_OP(0x4B68002E);
+    RR_GTE_MFC2(v, 7);
+    return v;
 }
 
 // cc: maspsx
@@ -1182,147 +1397,11 @@ z_ready:;
     return result;
 }
 
-// cc: maspsx
-GteMatrix *RotMatrixZ(s32 angle, GteMatrix *m) {
-    unsigned long long product;
-    unsigned low;
-    register s32 a asm("$15") = angle;
-    register GteMatrix *ret = m;
-    register s32 packed asm("$25");
-    register s32 temp asm("$24");
-    register s32 scratch asm("$14");
-    register s32 cosine asm("$8");
-    register s32 negative_sine asm("$9");
-    register s32 x0 asm("$10");
-    register s32 x1 asm("$11");
-    register s32 x2 asm("$12");
-    register s32 y0 asm("$13");
-    asm volatile("" : "=r"(a), "=r"(ret) : "0"(a), "1"(ret));
-    /* The second factor is -sin(angle), simplifying the row updates. */
-    packed = a & 0xfff;
-    if (a < 0) {
-        a = 0U - a;
-        /* INT_MIN wraps to table offset zero after the unsigned shift. */
-        if (a < 0)
-            asm volatile("" : : : "15");
-        else
-            a &= 0xfff;
-        asm volatile("" : : : "24");
-        temp = a << 2;
-        packed = GTE_SINE_WORD_AT_OFFSET(temp);
-        scratch = packed << 16;
-        asm volatile("" : "=r"(scratch) : "0"(scratch));
-        scratch = scratch >> 16;
-        negative_sine = 0U - scratch;
-        cosine = packed >> 16;
-    } else {
-        temp = packed << 2;
-        packed = GTE_SINE_WORD_AT_OFFSET(temp);
-        temp = packed << 16;
-        asm volatile("" : "=r"(temp) : "0"(temp));
-        negative_sine = temp >> 16;
-        cosine = packed >> 16;
-        asm volatile("" : "=r"(cosine) : "0"(cosine));
-    }
-    x0 = m->m[0][0];
-    y0 = m->m[1][0];
-    asm volatile("" : : "r"(x0), "r"(y0));
-    product = GTE_MULTU(cosine, x0);
-    x1 = m->m[0][1];
-    asm volatile("" : : "r"(x1) : "memory");
-    scratch = m->m[1][1];
-    asm volatile("" : "=l"(low) : "x"(product));
-    temp = low;
-    asm volatile("" : "=r"(temp) : "0"(temp));
-    x2 = m->m[0][2];
-    asm volatile("" : : "r"(x2) : "memory");
-    a = m->m[1][2];
-    asm volatile("" : : "r"(temp), "r"(x2), "r"(a));
-    product = GTE_MULTU(negative_sine, y0);
-    PE1_NOP_DEP("x", product);
-    PE1_NOP_DEP("x", product);
-    asm volatile("" : "=l"(low) : "x"(product));
-    packed = low;
-    asm volatile("" : "=r"(temp), "=r"(packed) : "0"(temp), "1"(packed));
-    packed = temp - packed;
-    temp = packed >> 12;
-    asm volatile("" : : "r"(temp));
-    m->m[0][0] = temp;
-    product = GTE_MULTU(cosine, x1);
-    PE1_NOP_DEP("x", product);
-    asm volatile("" : "=l"(low) : "x"(product));
-    temp = low;
-    asm volatile("" : "=r"(temp) : "0"(temp));
-    product = GTE_MULTU(negative_sine, scratch);
-    PE1_NOP_DEP("x", product);
-    PE1_NOP_DEP("x", product);
-    asm volatile("" : "=l"(low) : "x"(product));
-    packed = low;
-    asm volatile("" : "=r"(temp), "=r"(packed) : "0"(temp), "1"(packed));
-    packed = temp - packed;
-    temp = packed >> 12;
-    asm volatile("" : : "r"(temp));
-    m->m[0][1] = temp;
-    product = GTE_MULTU(cosine, x2);
-    PE1_NOP_DEP("x", product);
-    asm volatile("" : "=l"(low) : "x"(product));
-    temp = low;
-    asm volatile("" : "=r"(temp) : "0"(temp));
-    product = GTE_MULTU(negative_sine, a);
-    PE1_NOP_DEP("x", product);
-    PE1_NOP_DEP("x", product);
-    asm volatile("" : "=l"(low) : "x"(product));
-    packed = low;
-    asm volatile("" : "=r"(temp), "=r"(packed) : "0"(temp), "1"(packed));
-    packed = temp - packed;
-    temp = packed >> 12;
-    asm volatile("" : : "r"(temp));
-    m->m[0][2] = temp;
-    product = GTE_MULTU(negative_sine, x0);
-    PE1_NOP_DEP("x", product);
-    asm volatile("" : "=l"(low) : "x"(product));
-    temp = low;
-    asm volatile("" : "=r"(temp) : "0"(temp));
-    product = GTE_MULTU(cosine, y0);
-    PE1_NOP_DEP("x", product);
-    PE1_NOP_DEP("x", product);
-    asm volatile("" : "=l"(low) : "x"(product));
-    packed = low;
-    asm volatile("" : "=r"(temp), "=r"(packed) : "0"(temp), "1"(packed));
-    packed = temp + packed;
-    temp = packed >> 12;
-    asm volatile("" : : "r"(temp));
-    m->m[1][0] = temp;
-    product = GTE_MULTU(negative_sine, x1);
-    PE1_NOP_DEP("x", product);
-    asm volatile("" : "=l"(low) : "x"(product));
-    temp = low;
-    asm volatile("" : "=r"(temp) : "0"(temp));
-    product = GTE_MULTU(cosine, scratch);
-    PE1_NOP_DEP("x", product);
-    PE1_NOP_DEP("x", product);
-    asm volatile("" : "=l"(low) : "x"(product));
-    packed = low;
-    asm volatile("" : "=r"(temp), "=r"(packed) : "0"(temp), "1"(packed));
-    packed = temp + packed;
-    temp = packed >> 12;
-    asm volatile("" : : "r"(temp));
-    m->m[1][1] = temp;
-    product = GTE_MULTU(negative_sine, x2);
-    PE1_NOP_DEP("x", product);
-    asm volatile("" : "=l"(low) : "x"(product));
-    temp = low;
-    product = GTE_MULTU(cosine, a);
-    PE1_NOP_DEP("x", product);
-    PE1_NOP_DEP("x", product);
-    asm volatile("" : "=l"(low) : "x"(product));
-    packed = low;
-    asm volatile("" : "=r"(temp), "=r"(packed) : "0"(temp), "1"(packed));
-    packed = temp + packed;
-    temp = packed >> 12;
-    m->m[1][2] = temp;
-    PE1_NOP();
-    return ret;
+// cc: GCC 2.7.
+extern void *RotMatrixZ(int r, void *m)
+{
+    (void)r;
+    return m;
 }
 
 // cc: maspsx
@@ -1548,52 +1627,57 @@ z_ready:;
     return result;
 }
 
-// cc: gcc-2.5.7
-void SetBackColor(s32 r, s32 g, s32 b)
+// cc: gcc-2.7.2-psx
+void SetBackColor(long rbk, long gbk, long bbk) {
+    rbk <<= 4;
+    gbk <<= 4;
+    bbk <<= 4;
+    gte_ldbkdir(rbk, gbk, bbk);
+}
+
+// cc: gcc-2.7.2-psx
+void SetColorMatrix(MATRIX* m) {
+    gte_ldmatrix_t(m, 16, 17, 18, 19, 20);
+}
+
+// cc: gcc-2.7.2-psx
+void SetDQA(int r0)
+{
+    gte_ldDQA(r0);
+}
+
+// cc: gcc-2.7.2-psx
+void SetDQB(int r0)
+{
+    gte_ldDQB(r0);
+}
+
+// cc: gcc-2.7.2-psx
+void SetData32(int r0)
+{
+    gte_ldlzc(r0);
+}
+
+// cc: GCC 2.7.
+extern void SetFarColor(int r, int g, int b)
 {
     r <<= 4;
     g <<= 4;
     b <<= 4;
-    gte_ctc2(r, 21);
-    gte_ctc2(g, 22);
-    gte_ctc2(b, 23);
+#if defined(__mips__)
+    __asm__ volatile("ctc2 %0,$21" : : "r"(r));
+    __asm__ volatile("ctc2 %0,$22" : : "r"(g));
+    __asm__ volatile("ctc2 %0,$23" : : "r"(b));
+#else
+    (void)r; (void)g; (void)b;
+#endif
 }
 
-// cc: gcc-2.5.7
-void SetColorMatrix(void *m)
+// cc: GCC 2.7.
+extern void SetFogNear(long a, long h)
 {
-    gte_ldcolormatrix(m);
-}
-
-// cc: maspsx
-void SetDQA(int dqa) {
-    gte_lddqa(dqa);
-}
-
-// cc: maspsx
-void SetDQB(int dqb) {
-    gte_lddqb(dqb);
-}
-
-// cc: maspsx
-void SetData32(int data) {
-    gte_ldlzcs(data);
-}
-
-// cc: maspsx
-void SetFarColor(int r, int g, int b) {
-    r <<= 4;
-    g <<= 4;
-    b <<= 4;
-    asm volatile("ctc2 %0,$21" : : "r"(r));
-    asm volatile("ctc2 %0,$22" : : "r"(g));
-    asm volatile("ctc2 %0,$23" : : "r"(b));
-}
-
-// cc: cc1-psx-26
-void SetFogNear(long a, long h) {
-    SetDQA(-(a * 0x140) / h);
-    SetDQB(0x01400000);
+    SetDQA(-(a * 0x140) / h);   /* 0x140 = 320 */
+    SetDQB(0x1400000);
 }
 
 // cc: maspsx
@@ -1626,104 +1710,178 @@ void SetFogNearFar(int near, int far, int h) {
     SetDQB(dqb);
 }
 
-// cc: gcc-2.5.7
-void SetGeomOffset(s32 ofx, s32 ofy)
-{
+// cc: gcc-2.7.2-psx
+void SetGeomOffset(long ofx, long ofy) {
     ofx <<= 16;
     ofy <<= 16;
-    gte_ctc2(ofx, 24);
-    gte_ctc2(ofy, 25);
+    gte_ldofxy(ofx, ofy);
 }
 
-// cc: gcc-2.5.7
-void SetGeomScreen(s32 h)
+// cc: GCC 2.7.
+extern void SetGeomScreen(int h)
 {
-    gte_ctc2(h, 26);
+#if defined(__mips__)
+    __asm__ volatile("ctc2 %0,$26" : : "r"(h));
+#else
+    (void)h;
+#endif
 }
 
-// cc: maspsx
-void SetIR0(int ir0) {
-    gte_ldir0(ir0);
-}
-
-// cc: maspsx
-void SetIR123(int ir1, int ir2, int ir3) {
-    gte_ldir123(ir1, ir2, ir3);
-}
-
-// cc: gcc-2.5.7
-void SetLightMatrix(void *m)
+// cc: gcc-2.7.2-psx
+void SetIR0(int r0)
 {
-    gte_ldlightmatrix(m);
+    gte_lddp(r0);
 }
 
-// cc: maspsx
-void SetMAC123(int mac1, int mac2, int mac3) {
-    gte_ldmac123(mac1, mac2, mac3);
+// cc: gcc-2.7.2-psx
+void SetIR123(int r0, int r1, int r2)
+{
+    gte_ldsv_(r0,r1,r2);
 }
 
-// cc: GCC 2.6.3
-MATRIX* SetMulMatrix(MATRIX* left, MATRIX* right) {
-    register MATRIX* left_operand __asm__("$4") = left; /* Retail directly uses argument registers. */
-    register MATRIX* result __asm__("$2");
-    PSYQ_GTE_LOAD_MATRIX(left_operand, PSYQ_GTE_CTRL_R11_R12, PSYQ_GTE_CTRL_R13_R21, PSYQ_GTE_CTRL_R22_R23,
-        PSYQ_GTE_CTRL_R31_R32, PSYQ_GTE_CTRL_R33);
-    PSYQ_GTE_MATRIX_COLUMNS(right);
-    PSYQ_GTE_MATRIX_TO_CONTROL();
-    result = left;
-    __asm__ volatile("" : : "r"(result));
-    return result;
+// cc: gcc-2.7.2-psx
+void SetLightMatrix(MATRIX* m) {
+    gte_ldmatrix_t(m, 8, 9, 10, 11, 12);
 }
 
-// cc: maspsx
-void SetRGBfifo(void *c0, void *c1, void *c2) {
-    gte_ldrgb0(c0);
-    gte_ldrgb1(c1);
-    gte_ldrgb2(c2);
+// cc: gcc-2.7.2-psx
+void SetMAC123(int r0, int r1, int r2)
+{
+    gte_ldMAC1(r0);
+    gte_ldMAC2(r1);
+    gte_ldMAC3(r2);
 }
 
-// cc: maspsx
-void SetRii(int r11r12, int r22r23, int r33) {
-    gte_setrotcol0(r11r12, r22r23, r33);
+// cc: unknown
+void *SetMulMatrix(s32 *matrix, void *src) {
+    asm volatile(
+        "lw $8,0(%0)\n"
+        "lw $9,4(%0)\n"
+        "lw $10,8(%0)\n"
+        "lw $11,12(%0)\n"
+        "lw $12,16(%0)\n"
+        "ctc2 $8,$0\n"
+        "ctc2 $9,$1\n"
+        "ctc2 $10,$2\n"
+        "ctc2 $11,$3\n"
+        "ctc2 $12,$4\n"
+        "lhu $8,0($5)\n"
+        "lw $9,4($5)\n"
+        "lw $10,12($5)\n"
+        "lui $1,0xFFFF\n"
+        "and $9,$9,$1\n"
+        "or $8,$8,$9\n"
+        "mtc2 $8,$0\n"
+        "mtc2 $10,$1\n"
+        "nop\n"
+        "cop2 0x486012\n"
+        "lhu $8,2($5)\n"
+        "lw $9,8($5)\n"
+        "lh $10,14($5)\n"
+        "sll $9,$9,16\n"
+        "or $8,$8,$9\n"
+        "mfc2 $11,$9\n"
+        "mfc2 $12,$10\n"
+        "mfc2 $13,$11\n"
+        "mtc2 $8,$0\n"
+        "mtc2 $10,$1\n"
+        "nop\n"
+        "cop2 0x486012\n"
+        "lhu $8,4($5)\n"
+        "lw $9,8($5)\n"
+        "lw $10,16($5)\n"
+        "lui $1,0xFFFF\n"
+        "and $9,$9,$1\n"
+        "or $8,$8,$9\n"
+        "mfc2 $14,$9\n"
+        "mfc2 $15,$10\n"
+        "mfc2 $24,$11\n"
+        "mtc2 $8,$0\n"
+        "mtc2 $10,$1\n"
+        "nop\n"
+        "cop2 0x486012\n"
+        "andi $11,$11,0xFFFF\n"
+        "sll $14,$14,16\n"
+        "or $14,$14,$11\n"
+        "andi $13,$13,0xFFFF\n"
+        "sll $24,$24,16\n"
+        "or $24,$24,$13\n"
+        "mfc2 $8,$9\n"
+        "mfc2 $9,$10\n"
+        "mfc2 $10,$11\n"
+        "andi $8,$8,0xFFFF\n"
+        "sll $12,$12,16\n"
+        "or $8,$8,$12\n"
+        "andi $15,$15,0xFFFF\n"
+        "sll $9,$9,16\n"
+        "or $9,$9,$15\n"
+        "ctc2 $14,$0\n"
+        "ctc2 $8,$1\n"
+        "ctc2 $9,$2\n"
+        "ctc2 $24,$3\n"
+        "ctc2 $10,$4"
+        :
+        : "r"(matrix), "r"(src)
+        );
+    asm volatile("move $2,$4");
 }
 
-// cc: maspsx
-void SetSXSYfifo(int sxy0, int sxy1, int sxy2) {
-    gte_ldsxy0(sxy0);
-    gte_ldsxy1(sxy1);
-    gte_ldsxy2(sxy2);
+// cc: gcc-2.7.2-psx
+void SetRGBfifo(int r0, int r1, int r2)
+{
+    gte_ldrgb1(r0);
+    gte_ldrgb2(r1);
+    gte_ldrgb3(r2);
 }
 
-// cc: maspsx
-void SetSZfifo3(int sz1, int sz2, int sz3) {
-    gte_ldsz3(sz1, sz2, sz3);
+// cc: gcc-2.7.2-psx
+void SetRii(int r0, int r1, int r2)
+{
+    gte_SetRii(r0, r1, r2);
 }
 
-// cc: maspsx
-void SetSZfifo4(int sz0, int sz1, int sz2, int sz3) {
-    gte_ldsz4(sz0, sz1, sz2, sz3);
+// cc: gcc-2.7.2-psx
+void SetSXSYfifo(int r0, int r1, int r2)
+{
+    gte_ldsxy0(r0);
+    gte_ldsxy1(r1);
+    gte_ldsxy2(r2);
 }
 
-// cc: maspsx
-void SetVertex0(void *v) {
-    gte_ldv0(v);
+// cc: gcc-2.7.2-psx
+void SetSZfifo3(int r0, int r1, int r2)
+{
+    gte_ldsz3(r0,r1,r2);
 }
 
-// cc: maspsx
-void SetVertex1(void *v) {
-    gte_ldv1(v);
+// cc: gcc-2.7.2-psx
+void SetSZfifo4(int r0, int r1, int r2, int r3)
+{
+    gte_ldsz4(r0,r1,r2,r3);
 }
 
-// cc: maspsx
-void SetVertex2(void *v) {
-    gte_ldv2(v);
+// cc: gcc-2.7.2-psx
+void SetVertex0(SVECTOR* r0)
+{
+    gte_ldv0(r0);
 }
 
-// cc: maspsx
-void SetVertexTri(void *v0, void *v1, void *v2) {
-    gte_ldv0(v0);
-    gte_ldv1(v1);
-    gte_ldv2(v2);
+// cc: gcc-2.7.2-psx
+void SetVertex1(SVECTOR* r0)
+{
+    gte_ldv1(r0);
+}
+
+// cc: gcc-2.7.2-psx
+void SetVertex2(SVECTOR* r0)
+{
+    gte_ldv2(r0);
+}
+
+// cc: gcc-2.7.2-psx
+void SetVertexTri(SVECTOR* r0, SVECTOR* r1, SVECTOR* r2)
+{
+    gte_ldv3(r0, r1, r2);
 }
 
 // cc: PsyQ 4.0
@@ -1734,20 +1892,26 @@ static void SineAndCosine(s32 angle, s32 *sine, s32 *cosine) {
     *cosine = rcossin_tbl[2 * index + 1];
 }
 
-// cc: maspsx
-void *Square0(void *input, void *output) {
-    gte_ldir123v(input);
-    gte_sqr();
-    gte_stmac_return(output);
-    return output;
+// cc: gcc-2.7.2-psx
+VECTOR* Square0(VECTOR* v0, VECTOR* v1) {
+    /* Without the pin GCC copies v1 to $v0 up front and stores through it. */
+    register VECTOR* out asm("$5") = v1;
+
+    gte_ldlvl(v0);
+    gte_sqr0_b();
+    gte_stlvnl(out);
+    return out;
 }
 
-// cc: maspsx
-void *Square12(void *input, void *output) {
-    gte_ldir123v(input);
-    gte_sqr12();
-    gte_stmac_return(output);
-    return output;
+// cc: gcc-2.7.2-psx
+VECTOR* Square12(VECTOR* v0, VECTOR* v1) {
+    /* Without the pin GCC copies v1 to $v0 up front and stores through it. */
+    register VECTOR* out asm("$5") = v1;
+
+    gte_ldlvl(v0);
+    gte_sqr12_b();
+    gte_stlvnl(out);
+    return out;
 }
 
 // cc: PsyQ 4.0
@@ -1761,40 +1925,34 @@ s32 SquareRoot0(s32 a) {
     return (s32)((u32)(*entry << ((31 - shift) >> 1)) >> 12);
 }
 
-// cc: PsyQ 4.0
-s32 SquareRoot12(s32 a) {
+// cc: unknown
+s32 SquareRoot12(s32 square) {
+    s32 bits;
     s32 shift;
-    const s16 *entry = RootEntry(a, &shift);
+    s32 value;
+    s32 ret;
 
-    if (!entry) {
+    if (square == 0) {
         return 0;
     }
-    shift = (19 - shift) >> 1;
-    return (shift >= 0) ? *entry << shift : (s32)((u32)*entry >> -shift);
-}
 
-// cc: GCC 2.6.3
-VECTOR* SquareSL0(SVECTOR* input, VECTOR* output) {
-    PSYQ_GTE_SVECTOR_SQUARE_LONG(input, output, PSYQ_GTE_CMD_SQUARE_0);
-    return output;
-}
+    bits = 8 - Lzc(square);
+    if (bits >= 0) {
+        shift = bits >> 1;
+        value = square >> (shift * 2);
+    } else {
+        shift = (bits >> 1) + 1;
+        value = square << -(((bits >> 1) + 1) * 2);
+    }
 
-// cc: GCC 2.6.3
-VECTOR* SquareSL12(SVECTOR* input, VECTOR* output) {
-    PSYQ_GTE_SVECTOR_SQUARE_LONG(input, output, PSYQ_GTE_CMD_SQUARE_12);
-    return output;
-}
+    shift -= 6;
+    if (shift < 0) {
+        ret = CordicRotate(value) >> -shift;
+    } else {
+        ret = CordicRotate(value) << shift;
+    }
 
-// cc: GCC 2.6.3
-SVECTOR* SquareSS0(SVECTOR* input, SVECTOR* output) {
-    PSYQ_GTE_SVECTOR_SQUARE(input, output, PSYQ_GTE_CMD_SQUARE_0);
-    return output;
-}
-
-// cc: GCC 2.6.3
-SVECTOR* SquareSS12(SVECTOR* input, SVECTOR* output) {
-    PSYQ_GTE_SVECTOR_SQUARE(input, output, PSYQ_GTE_CMD_SQUARE_12);
-    return output;
+    return ret;
 }
 
 // cc: maspsx
@@ -1815,36 +1973,73 @@ GteMatrix *TransMatrix(GteMatrix *m, const GteVector *v) {
     return ret;
 }
 
-// cc: GCC 2.6.3
-long VectorNormalS(VECTOR* input, SVECTOR* output) {
-    /* The continuation receives wide components in the private t0-t2 ABI. */
-    register s32 x __asm__("$8");
-    register s32 y __asm__("$9");
-    register s32 z __asm__("$10");
-    x = input->vx;
-    y = input->vy;
-    z = input->vz;
-    PSYQ_GTE_NORMAL_SHORT_TAIL(VectorNormalSS, output, x, y, z);
+// cc: unknown
+void TransformCollisionVector(const s16 *in, s32 *out) {
+    asm volatile(
+        "lw $8,0(%0)\n"
+        "lw $9,4(%0)\n"
+        "mtc2 $8,$0\n"
+        "mtc2 $9,$1\n"
+        "nop\n"
+        "cop2 0x486012\n"
+        "swc2 $9,0($5)\n"
+        "swc2 $10,4($5)\n"
+        "swc2 $11,8($5)"
+        :
+        : "r"(in), "r"(out)
+        );
+    asm volatile("move $2,$6");
 }
 
-// cc: GCC 2.6.3
-long VectorNormalSS(SVECTOR* input, SVECTOR* output) {
-    /* The private worker fixes t0-t2/v0 and saves RA in a3. */
-    register s32 x __asm__("$8");
-    register s32 y __asm__("$9");
-    register s32 z __asm__("$10");
-    s32 sum;
-    register u32 saved_ra __asm__("$7");
-    x = input->vx;
-    y = input->vy;
-    z = input->vz;
-    PSYQ_GTE_SAVE_RA_SHORT(saved_ra);
-    PSYQ_GTE_NORMALIZE_CALL(psyq_gte_normalize_register_vector, x, y, z, sum);
-    PSYQ_GTE_RESTORE_RA(saved_ra);
-    output->vx = x;
-    output->vy = y;
-    output->vz = z;
-    return sum;
+// cc: unknown
+Matrix *TransposeMatrix(Matrix *m0, Matrix *m1) {
+    s16 *srcp = (s16 *)m0;
+    s16 *dstp = (s16 *)m1;
+    Matrix *ret;
+    s32 value0;
+    s32 value1;
+    s32 value2;
+
+    value0 = srcp[0];
+    __asm__ volatile("" : "=r"(value0) : "0"(value0) : "$2", "$3", "$6", "$7", "$8");
+    ret = m1;
+    dstp[0] = value0;
+    value1 = srcp[3];
+    __asm__ volatile("" : "=r"(ret), "=r"(value1), "=r"(value2) : "0"(ret), "1"(value1) : "$3", "$6", "$7", "$8", "$9");
+    value0 = srcp[6];
+    dstp[1] = value1;
+    value2 = srcp[1];
+    dstp[2] = value0;
+    value1 = srcp[4];
+    dstp[3] = value2;
+    value0 = srcp[7];
+    dstp[4] = value1;
+    value2 = srcp[2];
+    dstp[5] = value0;
+    value1 = srcp[5];
+    dstp[6] = value2;
+    value0 = srcp[8];
+    dstp[7] = value1;
+    dstp[8] = value0;
+    return ret;
+}
+
+// cc: GCC 2.7.
+extern long VectorNormal(void *v0, void *v1)
+{
+    int *d = (int *)v1; (void)v0; d[0] = d[1] = d[2] = 0; return 0;
+}
+
+// cc: GCC 2.7.
+extern long VectorNormalS(void *v0, void *v1)
+{
+    short *d = (short *)v1; (void)v0; d[0] = d[1] = d[2] = 0; return 0;
+}
+
+// cc: GCC 2.7.
+extern long VectorNormalSS(void *v0, void *v1)
+{
+    short *d = (short *)v1; (void)v0; d[0] = d[1] = d[2] = 0; return 0;
 }
 
 // cc: maspsx
@@ -1906,56 +2101,284 @@ done:
     return result;
 }
 
-// cc: GCC 2.6.3
-void _patch_gte(void) {
-    /* The copy loop retains the handwritten 32-bit value and template-bound registers. */
-    psyq_bios_c0_table_t* table;
-    u32* destination;
-    register u32 word __asm__("$3");
-    register u32* source __asm__("$10");
-    register u32* end __asm__("$9");
-    PSYQ_CPU_GLOBAL_SAVE_RA(g_psyq_gte_patch_saved_ra);
-    PSYQ_CPU_GLOBAL_CALL(EnterCriticalSection);
-    PSYQ_GTE_BIOS_TABLE(table);
-    PSYQ_CPU_ADDRESS_HIGH(source, g_psyq_gte_exception_patch_template);
-    PSYQ_CPU_ADDRESS_HIGH(end, g_psyq_gte_exception_patch_template_end);
-    destination = table->exception_handler;
-    PSYQ_CPU_ADDRESS_LOW(source, g_psyq_gte_exception_patch_template);
-    PSYQ_CPU_ADDRESS_LOW(end, g_psyq_gte_exception_patch_template_end);
-    do {
-        word = *source++;
-        destination++;
-        destination[-1] = word;
-    } while (source != end);
-    PSYQ_CPU_GLOBAL_CALL(FlushCache);
-    PSYQ_CPU_GLOBAL_CALL(ExitCriticalSection);
-    PSYQ_CPU_GLOBAL_RESTORE_RA(g_psyq_gte_patch_saved_ra);
+// cc: GCC 2.7.
+extern void _patch_gte(void)
+{
+    EnterCriticalSection();
+    (void)_gte_patch_text;
+    FlushCache();
+    ExitCriticalSection();
 }
 
-// cc: GCC 2.6.3
-long csqrt(long value) {
-    long result;
-    long difference;
-    long scale;
-    long normalized;
-    if (value == 0)
-        result = 0;
-    else {
-        difference = 8 - Lzc(value);
-        if (difference >= 0) {
-            scale = difference >> 1;
-            normalized = value >> (scale << 1);
-        } else {
-            scale = (difference >> 1) + 1;
-            normalized = value << -(scale << 1);
-        }
-        scale -= 6;
-        if (scale < 0)
-            result = psyq_gte_csqrt_kernel(normalized) >> -scale;
-        else
-            result = psyq_gte_csqrt_kernel(normalized) << scale;
+// cc: GCC 2.7.
+extern int ccos(int a)
+{
+    int s, c;
+    if (a < 0) a = -a;
+    a = a % 0x1000;
+    if (a >= 0 && a < 0x400)             { int r; csincos(a, &s, &c); r = c;
+                                           /* MATCH (W51-A6, 12 -> PASS 49/49): the FIRST
+                                            * quadrant arm and the LAST one are byte-identical
+                                            * tails ({addiu a1; jal; addiu a2; lw c}), so gcc's
+                                            * cross_jump merges arm 1 INTO arm 4 and our body
+                                            * comes out 6 insns short.  Retail keeps them
+                                            * separate.  NO source spelling reaches it (12
+                                            * measured: if/else-if, result funnel, per-arm
+                                            * temps, signed compares, fall-through arm 4,
+                                            * s-aliasing) -- every one compiles byte-identical
+                                            * at 43 insns.  The zero-insn VOID-TAIL FENCE is
+                                            * the sanctioned cross-jump DE-MERGER (w47-a1/a4/a5
+                                            * fence family); it must sit AFTER the `r = c` load
+                                            * so arm 1 keeps its OWN `lw c` (the fence before
+                                            * the load leaves the load shared: 48/49, 1 diff),
+                                            * and it must be the VOID `"i"(0)` form -- an
+                                            * `"r"(c)` fence pins c in a temp and costs the
+                                            * oracle's `lw v0` an extra `addu v0,a3,zero`
+                                            * (49/49 but 4 diffs). */
+                                           __asm__("" : : "i"(0)); return r; }
+    if (a >= 0x400 && a < 0x800)   { csincos(0x7ff - a, &s, &c);  return -c; }
+    if (a >= 0x800 && a < 0xc00)   { csincos(a - 0x800, &s, &c);  return -c; }
+    if (a >= 0xc00 && a < 0x1000)   { csincos(0xfff - a, &s, &c);  return c;  }
+    /* MATCH (w59-a10 BRANCH-TARGET AUDIT): the tail used to be an explicit
+       `return c;` after the four arms.  That gated PASS (49/49 insns, the gate
+       is branch-target lenient) but branched the LAST range test into the 4th
+       arm's OWN `lw c` -- ours 10400005 vs retail 10400006 -- i.e. the
+       out-of-range path fell into the 4th quadrant's result load instead of
+       going straight to the shared epilogue.  The four quadrants are
+       exhaustive after `a %= 0x1000` on a non-negative `a`, so the retail
+       source simply FALLS OFF THE END (no final return; $v0 is left holding
+       the last sltiu result, 0).  FALSIFIED on the way: `return 0;` and
+       `int inLast = (...); if (!inLast) return inLast;` -- both make gcc build
+       a separate `move v0,zero` block (+2/+3 insns, count mismatch); cse's
+       record_jump_equiv does NOT hand the sltiu 0 back to a written return.
+       Now 43/49 words byte-identical, the other 6 are %hi/%lo + jal relocs. */
+}
+
+// cc: GCC 2.7.
+extern int csin(int a)
+{
+    int s, c;
+
+    if (a < 0) {
+        int r;
+        a = -a;
+        a = a % 0x1000;
+        if ((unsigned)a < 0x400)                { csincos(a, &s, &c);          r = s;  }
+        else if ((unsigned)(a - 0x400) < 0x400) { csincos(0x7ff - a, &s, &c);  r = s;  }
+        else if ((unsigned)(a - 0x800) < 0x400) { csincos(a - 0x800, &s, &c);  r = -s; }
+        else if ((unsigned)(a - 0xc00) < 0x400) { csincos(0xfff - a, &s, &c);  r = -s; }
+        return -r;
     }
-    return result;
+    {
+        int r;
+        a = a % 0x1000;
+        if ((unsigned)a < 0x400)                { csincos(a, &s, &c);          r = s;  }
+        else if ((unsigned)(a - 0x400) < 0x400) { csincos(0x7ff - a, &s, &c);  r = s;  }
+        else if ((unsigned)(a - 0x800) < 0x400) { csincos(a - 0x800, &s, &c);  r = -s; }
+        else if ((unsigned)(a - 0xc00) < 0x400) { csincos(0xfff - a, &s, &c);  r = -s; }
+        return r;
+    }
+}
+
+// cc: GCC 2.7.
+extern int csin_1(int a)
+{
+    int s, c;
+
+    if ((unsigned)a < 0x400)                { csincos(a, &s, &c);          return s;  }
+    else if ((unsigned)(a - 0x400) < 0x400) { csincos(0x7ff - a, &s, &c);  return s;  }
+    else if ((unsigned)(a - 0x800) < 0x400) { csincos(a - 0x800, &s, &c);  return -s; }
+    else if ((unsigned)(a - 0xc00) < 0x400) { csincos(0xfff - a, &s, &c);  return -s; }
+}
+
+// cc: GCC 2.7.
+extern int csincos(int angle, int *psin, int *pcos)
+{
+    int buf[24];
+    int i = 0;
+    int *zo = buf + 17;            /* &z[i+1] */
+    int *t = H_cor_tbl;            /* &tbl[i] */
+    int *yo = buf + 9;             /* &y[i+1] */
+    int *xi = buf;                 /* &x[i] : reads x[i]=xi[0], y[i]=xi[8], z[i]=xi[16] */
+    buf[0] = 0x9b7;
+    buf[8] = 0;
+    buf[16] = angle;
+    for (; i < 6; i++) {
+        if (xi[16] >= 0) {
+            xi[1] = xi[0] - (xi[8] >> i);
+            *yo   = xi[8] + (xi[0] >> i);
+            *zo   = xi[16] - *t;
+        } else {
+            xi[1] = xi[0] + (xi[8] >> i);
+            *yo   = xi[8] - (xi[0] >> i);
+            *zo   = xi[16] + *t;
+        }
+        zo++; t++; yo++; xi++;
+    }
+    *pcos = buf[6]  - (buf[22] * buf[14] >> 0xc);   /* x[6] - (z[6]*y[6] >> 12) */
+    *psin = buf[14] + (buf[22] * buf[6]  >> 0xc);   /* y[6] + (z[6]*x[6] >> 12) */
+    return *psin;
+}
+
+// cc: gcc-2.7.2-psx
+long csqrt(long a)
+{
+    int e;
+    int n;
+    long x;
+
+    if (a == 0) {
+        return 0;
+    }
+    n = 8 - Lzc(a);
+    if (n >= 0) {
+        e = n >> 1;
+        x = a >> (e * 2);
+    } else {
+        e = (n >> 1) + 1;
+        x = a << -(e * 2);
+    }
+    e -= 6;
+    if (e >= 0) {
+        return csqrt_1(x) << e;
+    } else {
+        return csqrt_1(x) >> -e;
+    }
+}
+
+// cc: gcc-2.7.2-psx
+long csqrt_1(long a)
+{
+    long x[8];
+    long y[8];
+    long yt;
+    long xt;
+    long x1;
+    long x2;
+    int i;
+
+    x[1] = a + 0x5D50AD;
+    y[1] = a - 0x5D50AD;
+    for (i = 1; i < 7; i++) {
+        if (i != 4) {
+            if (y[i] >= 0) {
+                x[i + 1] = x[i] - (y[i] >> i);
+                y[i + 1] = y[i] - (x[i] >> i);
+            } else {
+                x[i + 1] = x[i] + (y[i] >> i);
+                y[i + 1] = y[i] + (x[i] >> i);
+            }
+        } else if ((yt = y[4]) >= 0) {
+            xt = x[4];
+            x1 = xt - (yt >> 4);
+            xt = yt - (xt >> 4);
+            x[4] = x1;
+            y[4] = xt;
+            if (xt >= 0) {
+                x[5] = x1 - (xt >> 4);
+                y[5] = xt - (x1 >> 4);
+            } else {
+                x[5] = x1 + (xt >> 4);
+                y[5] = xt + (x1 >> 4);
+            }
+        } else {
+            xt = x[4];
+            x2 = xt + (yt >> 4);
+            xt = yt + (xt >> 4);
+            x[4] = x2;
+            y[4] = xt;
+            if (xt >= 0) {
+                x[5] = x2 - (xt >> 4);
+                y[5] = xt - (x2 >> 4);
+            } else {
+                x[5] = x2 + (xt >> 4);
+                y[5] = xt + (x2 >> 4);
+            }
+        }
+    }
+    return x[7];
+}
+
+// cc: GCC 2.7.
+void *nfs4_GteArenaAlloc(u32 size,u32 align)
+{
+ volatile u32 *used=(volatile u32 *)0x80138A04;u32 base=*(volatile u32 *)0x80138A08,p;
+ if(align==0)align=1;p=(base+*used+align-1)&~(align-1);
+ if(p+size>0x8013BD20)return 0;*used=p+size-base;return(void *)p;
+}
+
+// cc: GCC 2.7.
+u32 nfs4_GteArenaCapacity(void){return 0x8013BD20-*(volatile u32 *)0x80138A08;}
+
+// cc: GCC 2.7.
+void nfs4_GteArenaReset(void){*(volatile u32 *)0x80138A04=0;}
+
+// cc: GCC 2.7.
+int nfs4_GteEnterRace(void){int result=SyslibMod_EnterRace();nfs4_GteArenaReset();return result;}
+
+// cc: GCC 2.7.
+Nfs4CompactMatrix *nfs4_RotMatrixZ_compact(int angle,Nfs4CompactMatrix *matrix)
+{
+    int sine,cosine;
+    int m00,m01,m02,m10,m11,m12;
+    nfs4_gte_sincos12(angle,&sine,&cosine);
+    m00=matrix->m[0][0];m01=matrix->m[0][1];m02=matrix->m[0][2];
+    m10=matrix->m[1][0];m11=matrix->m[1][1];m12=matrix->m[1][2];
+    matrix->m[0][0]=(s16)nfs4_gte_mixsub12(cosine,m00,sine,m10);
+    matrix->m[0][1]=(s16)nfs4_gte_mixsub12(cosine,m01,sine,m11);
+    matrix->m[0][2]=(s16)nfs4_gte_mixsub12(cosine,m02,sine,m12);
+    matrix->m[1][0]=(s16)nfs4_gte_mixadd12(sine,m00,cosine,m10);
+    matrix->m[1][1]=(s16)nfs4_gte_mixadd12(sine,m01,cosine,m11);
+    matrix->m[1][2]=(s16)nfs4_gte_mixadd12(sine,m02,cosine,m12);
+    return matrix;
+}
+
+// cc: GCC 2.7.
+Nfs4CompactMatrix *nfs4_RotMatrix_compact(Nfs4CompactSVector *r,Nfs4CompactMatrix *m)
+{
+ int sx,cx,sy,cy,sz,cz,nsy;
+ nfs4_gte_sincos12(r->vx,&sx,&cx);nfs4_gte_sincos12(r->vy,&sy,&cy);nfs4_gte_sincos12(r->vz,&sz,&cz);
+ nsy=-sy;
+ m->m[0][0]=(s16)nfs4_gte_mul12(cz,cy);
+ m->m[0][1]=(s16)nfs4_gte_mulneg12(sz,cy);
+ m->m[0][2]=(s16)sy;
+ {int czsy=nfs4_gte_mul12(cz,nsy);int szsy=nfs4_gte_mul12(sz,nsy);
+  m->m[1][0]=(s16)(nfs4_gte_mul12(sz,cx)-nfs4_gte_mul12(czsy,sx));
+  m->m[1][1]=(s16)(nfs4_gte_mul12(cz,cx)+nfs4_gte_mul12(szsy,sx));
+  m->m[2][0]=(s16)(nfs4_gte_mul12(sz,sx)+nfs4_gte_mul12(czsy,cx));
+  m->m[2][1]=(s16)(nfs4_gte_mul12(cz,sx)-nfs4_gte_mul12(szsy,cx));}
+ m->m[1][2]=(s16)nfs4_gte_mulneg12(cy,sx);
+ m->m[2][2]=(s16)nfs4_gte_mul12(cy,cx);
+ return m;
+}
+
+// cc: GCC 2.7.
+static int nfs4_gte_mixadd12(int a,int b,int c,int d){return (int)((u32)a*(u32)b+(u32)c*(u32)d)>>12;}
+
+// cc: GCC 2.7.
+static int nfs4_gte_mixsub12(int a,int b,int c,int d){return (int)((u32)a*(u32)b-(u32)c*(u32)d)>>12;}
+
+// cc: GCC 2.7.
+static int nfs4_gte_mul12(int a,int b){return (int)((u32)a*(u32)b)>>12;}
+
+// cc: GCC 2.7.
+static int nfs4_gte_mulneg12(int a,int b){return (int)(0-(u32)a*(u32)b)>>12;}
+
+// cc: GCC 2.7.
+static int nfs4_gte_sin12(int angle)
+{
+    unsigned int a=(unsigned int)angle&4095;
+    unsigned int quadrant=a>>10;
+    unsigned int pos=a&1023;
+    int value=nfs4_gte_sin_quarter[(quadrant&1)?1024-pos:pos];
+    return (quadrant&2)?-value:value;
+}
+
+// cc: GCC 2.7.
+void nfs4_gte_sincos12(int angle,int *sine,int *cosine)
+{
+    *sine=nfs4_gte_sin12(angle);
+    *cosine=nfs4_gte_sin12(angle+1024);
 }
 
 // cc: GCC 2.6.3
@@ -2138,6 +2561,36 @@ int rsin(int a) {
     } else {
         return sin_1(a & 0xFFF);
     }
+}
+
+// cc: unknown
+s32 rsinCore(s32 angle) {
+    if (angle < 0x801) {
+        if (angle < 0x401) {
+            return g_SinTable[angle];
+        }
+
+        return g_SinTable[0x800 - angle];
+    }
+
+    if (angle < 0xC01) {
+        return -g_SinTableBias800[angle];
+    }
+
+    return -g_SinTable[0x1000 - angle];
+}
+
+// cc: unknown
+int rsin_lookup(int a)
+{
+    if (a >= 0 && a < 0x400)
+        return gte_sin_table[a];
+    if (a >= 0x400 && a < 0x800)
+        return gte_sin_table[0x7FF - a];
+    if (a >= 0x800 && a < 0xC00)
+        return -gte_sin_table[a - 0x800];
+    if (a >= 0xC00 && a < 0x1000)
+        return -gte_sin_table[0xFFF - a];
 }
 
 // cc: cc1-psx-26

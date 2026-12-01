@@ -7,29 +7,6 @@ void abort(void)
 }
 
 // cc: gcc-2.8.1
-int strncmp(const char* a, const char* b, size_t n)
-{
-    for (; n != 0; n--, a++, b++) {
-        if (*a != *b)
-            return (unsigned char)*a - (unsigned char)*b;
-        if (*a == '\0')
-            break;
-    }
-    return 0;
-}
-
-// cc: gcc-2.8.1
-char* strncpy(char* dest, const char* src, size_t n)
-{
-    char* d = dest;
-    for (; n != 0 && *src != '\0'; n--)
-        *d++ = *src++;
-    for (; n != 0; n--)
-        *d++ = '\0';
-    return dest;
-}
-
-// cc: gcc-2.8.1
 int vsprintf(char* out, const char* format, va_list args)
 {
     char* start = out;

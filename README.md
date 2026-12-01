@@ -38,7 +38,7 @@ CRI's with ee-gcc 2.96 in most games.
 
 ## PS1 libraries (separate)
 
-`src/ps1/` starts a sister collection for the PlayStation 1: 2,303 library functions, mostly Sony's PsyQ libraries
+`src/ps1/` starts a sister collection for the PlayStation 1: PS1 library functions, mostly Sony's PsyQ libraries
 (libapi, libgpu, libgte, libcd, libspu, libetc...) plus libc, zlib and CRI, as C taken from PS1 decomps that are CC0
 or MIT licensed or whose authors gave permission (`data/permissions.txt`). Each has the compiler its decomp uses
 (`ps1-functions.csv`). They are not cross-matched yet. MIT notices are in `LICENSES/ps1/`.

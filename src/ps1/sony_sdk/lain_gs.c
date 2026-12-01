@@ -8,58 +8,6 @@ void GsGetLs(GsCOORDINATE2 *coord, MATRIX *ls) {
 }
 
 // cc: ASPSX
-void GsGetLw(GsCOORDINATE2 *coord, MATRIX *lw) {
-    GsCOORDINATE2 *chain[GS_MAX_DEPTH];
-    GsCOORDINATE2 *c = coord;
-    int dirty = -1;
-    int n = 0;
-    int start;
-    int i;
-
-    for (;;) {
-        chain[n] = c;
-        if (c->super == NULL) {
-            if (c->flg == PSDCNT || c->flg == 0) {
-                c->workm = c->coord;
-                c->flg = PSDCNT;
-                *lw = c->coord;
-                start = n;
-            } else if (dirty < 0) {
-                /* Nothing on the path changed: the cached result stands. */
-                *lw = chain[0]->workm;
-                start = 0;
-            } else {
-                start = dirty + 1;
-                *lw = chain[start]->workm;
-            }
-            break;
-        }
-        if (c->flg == PSDCNT) {
-            *lw = c->workm;
-            start = n;
-            break;
-        }
-        if (c->flg == 0) {
-            dirty = n;
-        }
-        if (n + 1 >= GS_MAX_DEPTH) {
-            fprintf(stderr, "libgs: coordinate hierarchy too deep\n");
-            *lw = c->coord;
-            start = n;
-            break;
-        }
-        c = c->super;
-        n++;
-    }
-
-    for (i = start - 1; i >= 0; i--) {
-        GsMulCoord3(lw, &chain[i]->coord);
-        chain[i]->workm = *lw;
-        chain[i]->flg = PSDCNT;
-    }
-}
-
-// cc: ASPSX
 void GsGetLws(GsCOORDINATE2 *coord, MATRIX *lw, MATRIX *ls) {
     GsGetLw(coord, lw);
     *ls = *lw;
@@ -72,63 +20,13 @@ int GsGetProjection(void) {
 }
 
 // cc: ASPSX
-PACKET *GsGetWorkBase(void) {
-    return GsOUT_PACKET_P;
-}
-
-// cc: ASPSX
 void GsLinkObject4(u_int *tmd_base, GsDOBJ2 *objp, int n) {
     objp->tmd = tmd_base + n * OBJ_WORDS;
 }
 
 // cc: ASPSX
-void GsMapModelingData(u_int *p) {
-    u_int nobj;
-    u_int *table;
-    u_int i;
-
-    if (p[0] & 1) {
-        return; /* already mapped */
-    }
-    p[0] |= 1;
-    nobj = p[1];
-    table = p + 2;
-    for (i = 0; i < nobj; i++) {
-        u_int *obj = table + i * OBJ_WORDS;
-        u_int self = i * OBJ_WORDS * 4; /* entry's offset from the table */
-
-        if (in_map(table)) {
-            u_int t = map_addr + (u_int)((u_char *)table - map_mem);
-            obj[0] += t; /* vert_top */
-            obj[2] += t; /* normal_top */
-            obj[4] += t; /* primitive_top */
-        } else {
-            obj[0] -= self; /* vert_top */
-            obj[2] -= self; /* normal_top */
-            obj[4] -= self; /* primitive_top */
-        }
-    }
-}
-
-// cc: ASPSX
 void GsSetFarClip(int farz) {
     gs_far_clip = farz;
-}
-
-// cc: ASPSX
-void GsSetFogParam(GsFOGPARAM *fogparm) {
-    SetDQA(fogparm->dqa);
-    SetDQB(fogparm->dqb);
-    SetFarColor(fogparm->rfc, fogparm->gfc, fogparm->bfc);
-}
-
-// cc: ASPSX
-void GsSetLightMode(int mode) {
-    if (mode < 0 || mode > 3) {
-        fprintf(stderr, "libgs: GsSetLightMode: bad mode %d\n", mode);
-        return;
-    }
-    gs_light_mode = mode;
 }
 
 // cc: ASPSX
@@ -152,96 +50,6 @@ void GsSetOrigin(int x, int y) {
 void GsSetOrign(int x, int y) {
     gs_origin_x = (short)x;
     gs_origin_y = (short)y;
-}
-
-// cc: ASPSX
-void GsSetProjection(int h) {
-    gs_proj_h = h;
-    SetGeomScreen(h);
-}
-
-// cc: ASPSX
-int GsSetRefView2(GsRVIEW2 *pv) {
-    MATRIX ws = GsIDMATRIX2;
-    MATRIX rot;
-    int v[6];
-    int maxv = 0;
-    int bits = 0;
-    int i;
-    int dx, dy, dz;
-    int dist, horiz;
-    int neg_vp[3];
-
-    /* Twist around the view axis (rz: 4096 per degree). */
-    if (pv->rz != 0) {
-        int a = -pv->rz / 360;
-        axis_matrix(&rot, rsin(a), rcos(a), 'z');
-        gs_mat_mul(&ws, &rot, &ws);
-    }
-
-    /* Direction of view, scaled down to keep the products in range. */
-    v[0] = pv->vpx; v[1] = pv->vpy; v[2] = pv->vpz;
-    v[3] = pv->vrx; v[4] = pv->vry; v[5] = pv->vrz;
-    for (i = 0; i < 6; i++) {
-        int a = v[i] < 0 ? -v[i] : v[i];
-        if (a > maxv) {
-            maxv = a;
-        }
-    }
-    while (maxv > 0) {
-        maxv >>= 1;
-        bits++;
-    }
-    if (bits >= 16) {
-        for (i = 0; i < 6; i++) {
-            v[i] >>= bits - 15;
-        }
-    }
-    dx = v[3] - v[0];
-    dy = v[4] - v[1];
-    dz = v[5] - v[2];
-    dist = isqrt64((int64_t)dx * dx + (int64_t)dy * dy + (int64_t)dz * dz);
-    if (dist == 0) {
-        return 1;
-    }
-    horiz = isqrt64((int64_t)dx * dx + (int64_t)dz * dz);
-
-    /* Pitch, then yaw. */
-    axis_matrix(&rot, (int)(((int64_t)dy << 12) / dist), (int)(((int64_t)horiz << 12) / dist), 'x');
-    gs_mat_mul(&ws, &rot, &ws);
-    if (horiz != 0) {
-        axis_matrix(&rot, (int)(-(((int64_t)dx << 12) / horiz)), (int)(((int64_t)dz << 12) / horiz),
-                    'y');
-        gs_mat_mul(&ws, &rot, &ws);
-    }
-
-    neg_vp[0] = -pv->vpx;
-    neg_vp[1] = -pv->vpy;
-    neg_vp[2] = -pv->vpz;
-    gs_mat_apply(&ws, neg_vp, ws.t);
-
-    if (pv->super != NULL) {
-        /* The view is given in super's coordinates: ws = ws * inverse(lw). */
-        MATRIX lw, inv;
-        int t[3];
-        int r, c;
-
-        GsGetLw(pv->super, &lw);
-        for (r = 0; r < 3; r++) {
-            for (c = 0; c < 3; c++) {
-                inv.m[r][c] = lw.m[c][r];
-            }
-        }
-        gs_mat_apply(&inv, lw.t, t);
-        inv.t[0] = -t[0];
-        inv.t[1] = -t[1];
-        inv.t[2] = -t[2];
-        GsMulCoord2(&ws, &inv);
-        ws = inv;
-    }
-
-    GsWSMATRIX = ws;
-    return 0;
 }
 
 // cc: ASPSX

@@ -25,6 +25,354 @@ void Mem_SwapBuffers(void *arg0, void *arg1, u32 len) {
     }
 }
 
+// cc: MASPSX
+u8 *PsyqMemmove(u8 *destination,const u8 *source,s32 length) {
+    u8 *cursor=destination;
+    if(cursor>=source) {
+        while(length-- > 0) {
+            cursor[length]=source[length];
+        }
+    } else {
+        while(length-- > 0) {
+            *cursor++=*source++;
+        }
+    }
+    return cursor;
+}
+
+// cc: MASPSX
+s32 PsyqSprintf(s8 *dst, const s8 *fmt, ...) {
+    s8 buf[512];
+    FmtState st;
+    s32 * ap;
+    s32 total;
+    s32 c;
+    s8 *p;
+    s32 len;
+    const s8 *digits;
+    u32 uval;
+    s32 sval;
+    s32 ch_minus;
+    s32 ch_plus;
+    s32 ch_space;
+    s32 ch_zero;
+
+    ap = (s32 *)(&fmt + 1);
+    total = 0;
+    c = *fmt;
+    if (c != 0) {
+        ch_minus = '-';
+        ch_plus = '+';
+        ch_space = ' ';
+        ch_zero = '0';
+        do {
+            if (c != '%') {
+                goto literal;
+            }
+            {
+                register FmtState *pst asm("$5"); /* ASM_BARRIER: pin &D_800ABC20 to a1 */
+                s32 w0;
+                s32 w1;
+                s32 w2;
+                pst = &D_800ABC20;
+                w0 = ((s32 *)pst)[0];
+                w1 = ((s32 *)pst)[1];
+                w2 = ((s32 *)pst)[2];
+                ((s32 *)&st)[0] = w0;
+                ((s32 *)&st)[1] = w1;
+                ((s32 *)&st)[2] = w2;
+                __asm__ volatile("" : : "m"(st)); /* ASM_BARRIER: complete struct stores before '#' init */
+            }
+            {
+                s32 ch_hash;
+                ch_hash = '#';
+                for (;;) {
+                    const s8 *f;
+                    const s8 *f1;
+                    f = fmt;
+                    f1 = f + 1;
+                    fmt = f1;
+                    c = f[1];
+                    if (c == ch_minus) {
+                        st.left = 1;
+                    } else if (c == ch_plus) {
+                        st.plus = 1;
+                    } else if (c == ch_space) {
+                        st.sign = c;
+                    } else if (c == ch_hash) {
+                        st.alt = 1;
+                    } else if (c == ch_zero) {
+                        st.zero = 1;
+                    } else {
+                        if (c == '*') {
+                            sval = *ap++;
+                            st.width = sval;
+                            if (sval < 0) {
+                                st.width = -sval;
+                                st.left = 1;
+                            }
+                            f1 = f + 2;
+                            fmt = f1;
+                            c = f[2];
+                        } else {
+                            u32 d;
+                            while ((d = c - '0') < 10U) {
+                                s32 w = st.width * 10 - '0';
+                                st.width = w + c;
+                                c = *++fmt;
+                            }
+                        }
+                        break;
+                    }
+                }
+            }
+            if (c == '.') {
+                register const s8 *f asm("$4"); /* ASM_BARRIER: pin fmt reload to a0 */
+                f = fmt;
+                fmt = f + 1;
+                c = f[1];
+                if (c == '*') {
+                    s32 pr = *ap++;
+                    st.prec = pr;
+                    fmt = f + 2;
+                    c = f[2];
+                } else {
+                    u32 d;
+                    while ((d = c - '0') < 10U) {
+                        s32 pr = st.prec * 10 - '0';
+                        st.prec = pr + c;
+                        c = *++fmt;
+                    }
+                }
+                if (st.prec >= 0) {
+                    st.has_prec = 1;
+                }
+            }
+            if (st.left) {
+                p = (s8 *)&st;
+                st.zero = 0;
+            } else {
+                p = (s8 *)&st;
+            }
+            again:
+                switch (c) {
+                case 'h':
+                    st.is_short = 1;
+                    c = *++fmt;
+                    goto again;
+                case 'l':
+                    st.is_long = 1;
+                    c = *++fmt;
+                    goto again;
+                case 'L':
+                    st.is_long_double = 1;
+                    c = *++fmt;
+                    goto again;
+                case 'd':
+                case 'i':
+                    sval = *ap++;
+                    __asm__ volatile("" : : "m"(st)); /* ASM_BARRIER: load st after ap++ */
+                    if (st.is_short) {
+                        sval = (s16)sval;
+                    }
+                    if (sval < 0) {
+                        uval = -sval;
+                        st.sign = ch_minus;
+                    } else {
+                        uval = sval;
+                        if (st.plus) {
+                            st.sign = ch_plus;
+                        }
+                    }
+                    goto do_dec;
+                case 'u':
+                    uval = *ap++;
+                    __asm__ volatile("" : : "m"(st)); /* ASM_BARRIER: load st after ap++ */
+                    if (st.is_short) {
+                        uval &= 0xFFFF;
+                    }
+                    st.sign = 0;
+                do_dec:
+                    if (!st.has_prec) {
+                        if (st.zero) {
+                            st.prec = st.width;
+                            if (st.sign != 0) {
+                                st.prec = st.width - 1;
+                            }
+                        }
+                        if (st.prec <= 0) {
+                            st.prec = 1;
+                        }
+                    }
+                    len = 0;
+                    while (uval != 0) {
+                        *--p = (uval % 10U) + '0';
+                        uval /= 10U;
+                        len++;
+                    }
+                    while (len < st.prec) {
+                        *--p = ch_zero;
+                        len++;
+                    }
+                    if (st.sign != 0) {
+                        *--p = st.sign;
+                        len++;
+                    }
+                    break;
+                case 'o':
+                    uval = *ap++;
+                    __asm__ volatile("" : : "m"(st)); /* ASM_BARRIER: load st after ap++ */
+                    if (st.is_short) {
+                        uval &= 0xFFFF;
+                    }
+                    if (!st.has_prec) {
+                        if (st.zero) {
+                            st.prec = st.width;
+                        }
+                        if (st.prec <= 0) {
+                            st.prec = 1;
+                        }
+                    }
+                    len = 0;
+                    while (uval != 0) {
+                        *--p = (uval & 7) + '0';
+                        uval >>= 3;
+                        len++;
+                    }
+                    if (st.alt && len != 0 && *p != ch_zero) {
+                        *--p = ch_zero;
+                        len++;
+                    }
+                    while (len < st.prec) {
+                        *--p = ch_zero;
+                        len++;
+                    }
+                    break;
+                case 'p':
+                    st.prec = 8;
+                    st.has_prec = 1;
+                    st.is_long = 1;
+                    /* fallthrough */
+                case 'X':
+                    digits = HexDigitsUpper;
+                    goto do_hex;
+                case 'x':
+                    digits = StrHexDigitsLower;
+                do_hex:
+                    uval = *ap++;
+                    __asm__ volatile("" : : "m"(st)); /* ASM_BARRIER: load st after ap++ */
+                    if (st.is_short) {
+                        uval &= 0xFFFF;
+                    }
+                    if (!st.has_prec) {
+                        if (st.zero) {
+                            s32 w;
+                            w = st.width;
+                            st.prec = w;
+                            if (st.alt) {
+                                s32 w2;
+                                w2 = w - 2;
+                                st.prec = w2;
+                            }
+                        }
+                        if (st.prec <= 0) {
+                            st.prec = 1;
+                        }
+                    }
+                    len = 0;
+                    while (uval != 0) {
+                        *--p = digits[uval & 0xF];
+                        uval >>= 4;
+                        len++;
+                    }
+                    while (len < st.prec) {
+                        *--p = ch_zero;
+                        len++;
+                    }
+                    if (st.alt) {
+                        *--p = c;
+                        *--p = ch_zero;
+                        len += 2;
+                    }
+                    break;
+                case 'c':
+                    {
+                        s32 *a;
+                        u8 ch;
+                        p--;
+                        a = *(s32 **)&ap;
+                        len = 1;
+                        ch = *(u8 *)a;
+                        a++;
+                        *p = ch;
+                        *(s32 **)&ap = a;
+                    }
+                    break;
+                case 's':
+                    p = (s8 *)*ap++;
+                    if (st.alt) {
+                        len = (u8)*p++;
+                        if (st.has_prec && st.prec < len) {
+                            len = st.prec;
+                        }
+                    } else if (!st.has_prec) {
+                        len = PsyqStrlen(p);
+                    } else {
+                        s8 *end = PsyqMemchr(p, 0, st.prec);
+                        len = end - p;
+                        if (end == 0) {
+                            len = st.prec;
+                        }
+                    }
+                    break;
+                case 'n':
+                    {
+                        register s32 *a asm("$2"); /* ASM_BARRIER: pin ap reload to v0 */
+                        u32 flags;
+                        register u32 is_sh asm("$2"); /* ASM_BARRIER: pin is_short shift to v0 */
+                        a = *(s32 **)&ap;
+                        flags = *(u32 *)&st;
+                        p = (s8 *)*a;
+                        a++;
+                        *(s32 **)&ap = a;
+                        is_sh = flags >> 5;
+                        is_sh &= 1;
+                        if (is_sh) {
+                            *(s16 *)p = total;
+                        } else {
+                            *(s32 *)p = total;
+                        }
+                        goto next_char;
+                    }
+                default:
+                    if (c != '%') {
+                        goto done;
+                    }
+                literal:
+                    dst[total++] = c;
+                    goto next_char;
+                }
+                if (len < st.width && !st.left) {
+                    do {
+                        dst[total++] = ch_space;
+                        st.width--;
+                    } while (len < st.width);
+                }
+                PsyqMemmove(dst + total, p, len);
+                total += len;
+                while (len < st.width) {
+                    dst[total++] = ch_space;
+                    len++;
+                }
+            next_char:
+            c = *++fmt;
+        } while (c != 0);
+    }
+done:
+    dst[total] = 0;
+    return total;
+}
+
 // cc: maspsx
 void *memmove(void *dst, const void *src, int len) {
     unsigned char *out = dst;

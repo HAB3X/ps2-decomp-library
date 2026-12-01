@@ -1,12 +1,6 @@
 /* SLUS_009_21: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
 // cc: psyq-4.5
-void SpuSetKeyOnWithAttr(SpuVoiceAttr *arg0) {
-    SpuSetVoiceAttr(arg0);
-    SpuSetKey(1, arg0->voice);
-}
-
-// cc: psyq-4.5
 void func_8011FA6C(s32 *arg0, s32 arg1)
 {
   s32 *var_a0;

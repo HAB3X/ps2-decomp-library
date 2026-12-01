@@ -257,32 +257,6 @@ int stat(const char *restrict path, struct stat *restrict st) {
 }
 
 // cc: gcc 2.7.2
-char *strchr(const char *s, int c) {
-  for (;; s++) {
-    if (*s == (char)c) {
-      return (char *)s;
-    }
-    if (!*s) {
-      return NULL;
-    }
-  }
-}
-
-// cc: gcc 2.7.2
-char *strrchr(const char *s, int c) {
-  const char *last = NULL;
-
-  for (;; s++) {
-    if (*s == (char)c) {
-      last = s;
-    }
-    if (!*s) {
-      return (char *)last;
-    }
-  }
-}
-
-// cc: gcc 2.7.2
 int vprintf(const char *restrict fmt, va_list ap) {
   char buf[1024];
   int n = vsnprintf(buf, sizeof(buf), fmt, ap);
