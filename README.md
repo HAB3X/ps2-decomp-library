@@ -7,7 +7,7 @@ soft-float, libm and zlib for PS2, and Sony's PsyQ libraries (libapi, libgpu, li
 If you are decompiling a PS2 or PS1 game (splat, ee-gcc, mwccps2, PsyQ, decomp.me), your game probably links dozens of
 these functions. Take them from here instead of decompiling them again.
 
-**[Search all functions →](https://hab3x.github.io/ps2-lib-matches/)** · [Quick start](#quick-start) ·
+**[Search all functions →](https://hab3x.github.io/ps2-decomp-library/)** · [Quick start](#quick-start) ·
 [What's inside](#whats-inside) · [Every PS2 and PS1 decomp](data/INDEX.md)
 
 > [!NOTE]
@@ -16,10 +16,10 @@ these functions. Take them from here instead of decompiling them again.
 
 ## Quick start
 
-1. **Find your function.** Search by name on the [search page](https://hab3x.github.io/ps2-lib-matches/), or in a
+1. **Find your function.** Search by name on the [search page](https://hab3x.github.io/ps2-decomp-library/), or in a
    clone:
    ```sh
-   git clone https://github.com/HAB3X/ps2-lib-matches
+   git clone https://github.com/HAB3X/ps2-decomp-library
    grep -rn "sceSifInitRpc" src/
    ```
 2. **Check the compiler.** The line above each function says what rebuilds it exactly, for example

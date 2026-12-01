@@ -8,7 +8,7 @@
 <meta name="keywords" content="PS2 decomp, PlayStation 2 decompilation, PS1 decomp, PSX decompilation, matching decompilation, Sony SDK, ee-gcc, mwccps2, PsyQ, splat, decomp.me, sceSifInitRpc, CRI ADX, Sofdec, libgcc, newlib">
 <meta property="og:title" content="PS2 & PS1 Decomp Library">
 <meta property="og:description" content="Matching C for the libraries every PS2 and PS1 game links. Search by function name.">
-<link rel="canonical" href="https://hab3x.github.io/ps2-lib-matches/">
+<link rel="canonical" href="https://hab3x.github.io/ps2-decomp-library/">
 <style>
   :root { --bg:#fff; --fg:#1c1f24; --muted:#5f6670; --line:#e3e6ea; --accent:#2457c5; --chip:#eef2f8;
           --p3:#1f7a3f; --p2:#2457c5; --p1:#8a6d00; }
@@ -41,7 +41,7 @@
   <h1>PS2 &amp; PS1 Decomp Library</h1>
   <p class="lead">Matching C for the library functions PlayStation 2 and PlayStation 1 games link: Sony SDK, CRI ADX/Sofdec,
     libc, libgcc, libm, zlib and PS1 PsyQ. Type a function name, such as <code>sceSifInitRpc</code>, <code>sceCdRead</code>
-    or <code>ADXT_Create</code>. <a href="https://github.com/HAB3X/ps2-lib-matches">Source on GitHub</a></p>
+    or <code>ADXT_Create</code>. <a href="https://github.com/HAB3X/ps2-decomp-library">Source on GitHub</a></p>
   <div class="bar">
     <input id="q" type="search" placeholder="Function name (part is enough)" autofocus aria-label="Function name">
     <select id="console" aria-label="Console"><option value="">PS2 and PS1</option><option value="ps2">PS2</option><option value="ps1">PS1</option></select>
@@ -56,7 +56,7 @@
     <span class="p1">collected, not cross-matched yet</span>. An unofficial community collection; no game data, binaries, compilers or SDK files.</footer>
 </main>
 <script>
-const REPO = "https://github.com/HAB3X/ps2-lib-matches/blob/main/";
+const REPO = "https://github.com/HAB3X/ps2-decomp-library/blob/main/";
 let all = [];
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
