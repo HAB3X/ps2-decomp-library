@@ -32,6 +32,13 @@ them with your game's.
 The compilers are not included. The Sony libraries were built with Sony's ee-gcc (2.9-991111, 2.9-991111-01 or 2.96);
 CRI's with ee-gcc 2.96 in most games.
 
+## PS1 libraries (separate)
+
+`src/ps1/` starts a sister collection for the PlayStation 1: 865 functions of Sony's PsyQ libraries (libapi, libgpu,
+libgte, libcd, libspu, libetc...), libc and zlib, as C taken from PS1 decomps under CC0 or MIT licences, each with the
+compiler its decomp uses (`ps1-functions.csv`). They are not cross-matched yet. MIT notices are in `LICENSES/ps1/`;
+`data/catalog/ps1-needs-permission.tsv` lists the PS1 decomps whose library C needs its authors' permission first.
+
 ## Finding more: the PS2 decomp downloader
 
 The collection grows by matching library code across every public PS2 decompilation. `tools/downloader/ps2_decomps.py`

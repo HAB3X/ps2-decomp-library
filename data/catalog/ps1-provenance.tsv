@@ -1,0 +1,866 @@
+library	function	decomp	file	licence
+CRI	sjis_append_number	Y0oshi/lain-psx-decompiled	port/game/8003C084.c	MIT
+Sony SDK	AddPrim	LuizORAS/fft-decomp	src/lib/psyq/libgpu/AddPrim.c	MIT
+Sony SDK	AddPrimToOT	theMagicalKarp/open-spyro	src/main/render/ot.c	CC0-1.0
+Sony SDK	AddPrimToOTSlot	theMagicalKarp/open-spyro	src/native/handasm/ha_AddPrimToOTSlot.c	CC0-1.0
+Sony SDK	AddPrims	LuizORAS/fft-decomp	src/lib/psyq/libgpu/AddPrims.c	MIT
+Sony SDK	ApplyMatrix	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	ApplyMatrixLV	LuizORAS/fft-decomp	src/lib/psyq/libgte/ApplyMatrixLV.c	MIT
+Sony SDK	ApplyMatrixSV	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	ApplyRotMatrix	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	ApplyRotMatrixLV	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	AverageZ3	LuizORAS/fft-decomp	src/lib/psyq/libgte/AverageZ3.c	MIT
+Sony SDK	AverageZ4	LuizORAS/fft-decomp	src/lib/psyq/libgte/AverageZ4.c	MIT
+Sony SDK	BreakDraw	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGPU.C	MIT
+Sony SDK	CD_cw	LuizORAS/fft-decomp	src/lib/psyq/libcd/CD_cw.c	MIT
+Sony SDK	CD_datasync	LuizORAS/fft-decomp	src/lib/psyq/libcd/CD_datasync.c	MIT
+Sony SDK	CD_flush	LuizORAS/fft-decomp	src/lib/psyq/libcd/CD_flush.c	MIT
+Sony SDK	CD_getsector	LuizORAS/fft-decomp	src/lib/psyq/libcd/CD_getsector.c	MIT
+Sony SDK	CD_init	LuizORAS/fft-decomp	src/lib/psyq/libcd/CD_init.c	MIT
+Sony SDK	CD_initintr	LuizORAS/fft-decomp	src/lib/psyq/libcd/CD_initintr.c	MIT
+Sony SDK	CD_initvol	LuizORAS/fft-decomp	src/lib/psyq/libcd/CD_initvol.c	MIT
+Sony SDK	CD_ready	LuizORAS/fft-decomp	src/lib/psyq/libcd/CD_ready.c	MIT
+Sony SDK	CD_set_test_parmnum	LuizORAS/fft-decomp	src/lib/psyq/libcd/CD_set_test_parmnum.c	MIT
+Sony SDK	CD_sync	LuizORAS/fft-decomp	src/lib/psyq/libcd/CD_sync.c	MIT
+Sony SDK	CD_vol	LuizORAS/fft-decomp	src/lib/psyq/libcd/CD_vol.c	MIT
+Sony SDK	COUNTER_OBJ_94	roengstrom/ff8-decomp	src/psxsdk/libapi.c	CC0-1.0
+Sony SDK	COUNTER_OBJ_CC	roengstrom/ff8-decomp	src/psxsdk/libapi.c	CC0-1.0
+Sony SDK	CatPrim	LuizORAS/fft-decomp	src/lib/psyq/libgpu/CatPrim.c	MIT
+Sony SDK	CdCheckStatusAndRead	marcovoc/spyro2-decomp	src/o2/func_8001570C.c	CC0-1.0
+Sony SDK	CdCmd_UnusedStub1	GabeRealB/parasite-eve-2-decomp	src/main/cdcmd.c	CC0-1.0
+Sony SDK	CdCmd_UnusedStub2	GabeRealB/parasite-eve-2-decomp	src/main/cdcmd.c	CC0-1.0
+Sony SDK	CdComstr	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdComstr.c	MIT
+Sony SDK	CdControl	StreamResearch/MeadowValley-BackToEarth-SlateOne-04-Decomp	Dev/scripts/d4_harness/parity_stubs_and_main.c	MIT
+Sony SDK	CdControlB	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdControlB.c	MIT
+Sony SDK	CdControlBlocking	theMagicalKarp/open-spyro	src/native/wasm/sdk_shim.c	CC0-1.0
+Sony SDK	CdControlF	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdControlF.c	MIT
+Sony SDK	CdControlForce	theMagicalKarp/open-spyro	src/native/wasm/sdk_shim.c	CC0-1.0
+Sony SDK	CdDataCallback	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdDataCallback.c	MIT
+Sony SDK	CdDataSync	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	CdDiskReady	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	CdFlush	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	CdGetSector	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	CdGetSector2	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	CdInit	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdInit.c	MIT
+Sony SDK	CdInitState	Y0oshi/lain-psx-decompiled	port/game/80039734.c	MIT
+Sony SDK	CdIntToPos	StreamResearch/MeadowValley-BackToEarth-SlateOne-04-Decomp	Dev/scripts/d4_harness/parity_stubs_and_main.c	MIT
+Sony SDK	CdIntstr	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdIntstr.c	MIT
+Sony SDK	CdLastCom	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	CdLastPos	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	CdMix	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	CdMode	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	CdPollStatus	Y0oshi/lain-psx-decompiled	port/game/80039734.c	MIT
+Sony SDK	CdPosToInt	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdPosToInt.c	MIT
+Sony SDK	CdPurgeInline	Y0oshi/lain-psx-decompiled	port/game/80013138.c	MIT
+Sony SDK	CdRead	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdRead.c	MIT
+Sony SDK	CdRead2	Y0oshi/lain-psx-decompiled	port/psx/src/lain_press/lain_stream.c	MIT
+Sony SDK	CdReadCallback	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdReadCallback.c	MIT
+Sony SDK	CdReadCompleteCallback	theMagicalKarp/open-spyro	src/main/load/cd_stream.c	CC0-1.0
+Sony SDK	CdReadFile	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	CdReadSync	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdReadSync.c	MIT
+Sony SDK	CdReadSyncSectors	theMagicalKarp/open-spyro	src/main/load/cd_stream.c	CC0-1.0
+Sony SDK	CdReady	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	CdReadyCallback	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdReadyCallback.c	MIT
+Sony SDK	CdReset	Y0oshi/lain-psx-decompiled	port/psx/src/lain_xa/cd_drive.c	MIT
+Sony SDK	CdResetDrive	marcovoc/spyro2-decomp	src/o1/cdrom.c	CC0-1.0
+Sony SDK	CdSearchFile	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	CdSearchInline	Y0oshi/lain-psx-decompiled	port/game/80013138.c	MIT
+Sony SDK	CdSeekInline	Y0oshi/lain-psx-decompiled	port/game/80013138.c	MIT
+Sony SDK	CdSetDebug	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdSetDebug.c	MIT
+Sony SDK	CdStatus	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	CdSubsystemInitializationAndFirstRead	marcovoc/spyro2-decomp	src/o2/cddriver.c	CC0-1.0
+Sony SDK	CdSync	marcovoc/spyro2-decomp	src/o2/func_8005ED5C.c	CC0-1.0
+Sony SDK	CdSyncCallback	LuizORAS/fft-decomp	src/lib/psyq/libcd/CdSyncCallback.c	MIT
+Sony SDK	ChangeClearPAD	LuizORAS/fft-decomp	src/lib/psyq/libapi/ChangeClearPAD.c	MIT
+Sony SDK	ChangeClearRCnt	LuizORAS/fft-decomp	src/lib/psyq/libapi/ChangeClearRCnt.c	MIT
+Sony SDK	ChangeTh	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	CheckCallback	roengstrom/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
+Sony SDK	ClearImage	LuizORAS/fft-decomp	src/lib/psyq/libgpu/ClearImage.c	MIT
+Sony SDK	ClearImage2	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGPU.C	MIT
+Sony SDK	ClearOTag	LuizORAS/fft-decomp	src/lib/psyq/libgpu/ClearOTag.c	MIT
+Sony SDK	ClearOTagR	LuizORAS/fft-decomp	src/lib/psyq/libgpu/ClearOTagR.c	MIT
+Sony SDK	ClearTouchesDisplay	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGPU.C	MIT
+Sony SDK	CloseEvent	LuizORAS/fft-decomp	src/lib/psyq/libapi/CloseEvent.c	MIT
+Sony SDK	CloseTh	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	ColorCol	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	ColorDpq	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	CompMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/CompMatrix.c	MIT
+Sony SDK	CompMatrixLV	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	DMACallback	roengstrom/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
+Sony SDK	DecDCTBufSize	LuizORAS/fft-decomp	src/lib/psyq/libpress/DecDCTBufSize.c	MIT
+Sony SDK	DecDCTGetEnv	LuizORAS/fft-decomp	src/lib/psyq/libpress/DecDCTGetEnv.c	MIT
+Sony SDK	DecDCTPutEnv	LuizORAS/fft-decomp	src/lib/psyq/libpress/DecDCTPutEnv.c	MIT
+Sony SDK	DecDCTReset	Y0oshi/lain-psx-decompiled	port/psx/src/lain_press/lain_mdec.c	MIT
+Sony SDK	DecDCTin	Y0oshi/lain-psx-decompiled	port/psx/src/lain_press/lain_mdec.c	MIT
+Sony SDK	DecDCTinCallback	Y0oshi/lain-psx-decompiled	port/psx/src/lain_press/lain_mdec.c	MIT
+Sony SDK	DecDCTinSync	Y0oshi/lain-psx-decompiled	port/psx/src/lain_press/lain_mdec.c	MIT
+Sony SDK	DecDCTout	roengstrom/ff8-decomp	src/psxsdk/libpress.c	CC0-1.0
+Sony SDK	DecDCToutCallback	Y0oshi/lain-psx-decompiled	port/psx/src/lain_press/lain_mdec.c	MIT
+Sony SDK	DecDCToutSync	Y0oshi/lain-psx-decompiled	port/psx/src/lain_press/lain_mdec.c	MIT
+Sony SDK	DecDCTvlc	LuizORAS/fft-decomp	src/lib/psyq/libpress/DecDCTvlc.c	MIT
+Sony SDK	DecDCTvlcSize	LuizORAS/fft-decomp	src/lib/psyq/libpress/DecDCTvlcSize.c	MIT
+Sony SDK	DeliverEvent	LuizORAS/fft-decomp	src/lib/psyq/libapi/DeliverEvent.c	MIT
+Sony SDK	DisableEvent	LuizORAS/fft-decomp	src/lib/psyq/libapi/DisableEvent.c	MIT
+Sony SDK	DisablePAD	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	DpqColor	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	DpqColor3	LuizORAS/fft-decomp	src/lib/psyq/libgte/DpqColor3.c	MIT
+Sony SDK	DpqColorLight	LuizORAS/fft-decomp	src/lib/psyq/libgte/DpqColorLight.c	MIT
+Sony SDK	DrawOTag	LuizORAS/fft-decomp	src/lib/psyq/libgpu/DrawOTag.c	MIT
+Sony SDK	DrawOTagEnv	LuizORAS/fft-decomp	src/lib/psyq/libgpu/DrawOTagEnv.c	MIT
+Sony SDK	DrawPrim	LuizORAS/fft-decomp	src/lib/psyq/libgpu/DrawPrim.c	MIT
+Sony SDK	DrawSync	theMagicalKarp/open-spyro	src/native/host/main.c	CC0-1.0
+Sony SDK	DrawSyncCallback	LuizORAS/fft-decomp	src/lib/psyq/libgpu/DrawSyncCallback.c	MIT
+Sony SDK	DumpClut	LuizORAS/fft-decomp	src/lib/psyq/libgpu/DumpClut.c	MIT
+Sony SDK	DumpDispEnv	LuizORAS/fft-decomp	src/lib/psyq/libgpu/DumpDispEnv.c	MIT
+Sony SDK	DumpDrawEnv	LuizORAS/fft-decomp	src/lib/psyq/libgpu/DumpDrawEnv.c	MIT
+Sony SDK	DumpTPage	LuizORAS/fft-decomp	src/lib/psyq/libgpu/DumpTPage.c	MIT
+Sony SDK	EVENT_OBJ_84	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	EVENT_OBJ_AC	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	EnableEvent	LuizORAS/fft-decomp	src/lib/psyq/libapi/EnableEvent.c	MIT
+Sony SDK	EnablePAD	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	EnterCriticalSection	LuizORAS/fft-decomp	src/lib/psyq/libapi/EnterCriticalSection.c	MIT
+Sony SDK	Exception	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	Exec	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	ExitCriticalSection	LuizORAS/fft-decomp	src/lib/psyq/libapi/ExitCriticalSection.c	MIT
+Sony SDK	FlushCache	LuizORAS/fft-decomp	src/lib/psyq/libapi/FlushCache.c	MIT
+Sony SDK	FntFlush	LuizORAS/fft-decomp	src/lib/psyq/libgpu/FntFlush.c	MIT
+Sony SDK	FntLoad	LuizORAS/fft-decomp	src/lib/psyq/libgpu/FntLoad.c	MIT
+Sony SDK	FntOpen	LuizORAS/fft-decomp	src/lib/psyq/libgpu/FntOpen.c	MIT
+Sony SDK	FntPrint	LuizORAS/fft-decomp	src/lib/psyq/libgpu/FntPrint.c	MIT
+Sony SDK	GEO_01_OBJ_98	roengstrom/ff8-decomp	src/psxsdk/libgte.c	CC0-1.0
+Sony SDK	GPU_cw	LuizORAS/fft-decomp	src/lib/psyq/libapi/GPU_cw.c	MIT
+Sony SDK	GetClut	LuizORAS/fft-decomp	src/lib/psyq/libgpu/GetClut.c	MIT
+Sony SDK	GetConf	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	GetCr	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	GetCurrentDirName	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	GetDispEnv	LuizORAS/fft-decomp	src/lib/psyq/libgpu/GetDispEnv.c	MIT
+Sony SDK	GetDrawEnv	LuizORAS/fft-decomp	src/lib/psyq/libgpu/GetDrawEnv.c	MIT
+Sony SDK	GetGp	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	GetGraphDebug	roengstrom/ff8-decomp	src/psxsdk/libgpu.c	CC0-1.0
+Sony SDK	GetGraphType	LuizORAS/fft-decomp	src/lib/psyq/libgpu/GetGraphType.c	MIT
+Sony SDK	GetIntrMask	roengstrom/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
+Sony SDK	GetODE	LuizORAS/fft-decomp	src/lib/psyq/libgpu/GetODE.c	MIT
+Sony SDK	GetRCnt	LuizORAS/fft-decomp	src/lib/psyq/libapi/GetRCnt.c	MIT
+Sony SDK	GetSp	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	GetSr	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	GetSysSp	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	GetTPage	LuizORAS/fft-decomp	src/lib/psyq/libgpu/GetTPage.c	MIT
+Sony SDK	GetVideoMode	LuizORAS/fft-decomp	src/lib/psyq/libetc/GetVideoMode.c	MIT
+Sony SDK	GsClearOt	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsDefDispBuff	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsDefDispBuff2	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsDrawOt	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsGetActiveBuff	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsGetLs	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsGetLw	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsGetLws	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsGetProjection	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsGetTimInfo	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_2d.c	MIT
+Sony SDK	GsGetWorkBase	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsInit3D	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsInitCoordinate2	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsInitGraph	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsInitGraph2	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsLinkObject4	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_tmd.c	MIT
+Sony SDK	GsMapModelingData	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_tmd.c	MIT
+Sony SDK	GsMulCoord2	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsMulCoord3	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsSetAmbient	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsSetClip2D	LuizORAS/fft-decomp	src/lib/psyq/libgs/GsSetClip2D.c	MIT
+Sony SDK	GsSetDrawBuffClip	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsSetDrawBuffOffset	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsSetFarClip	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsSetFlatLight	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsSetFogParam	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsSetLightMatrix	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsSetLightMode	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsSetLsMatrix	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsSetMapBase	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_tmd.c	MIT
+Sony SDK	GsSetNearClip	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsSetOrigin	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsSetOrign	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsSetProjection	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsSetRefView2	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsSetWorkBase	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsSortBoxFill	LuizORAS/fft-decomp	src/lib/psyq/libgs/GsSortBoxFill.c	MIT
+Sony SDK	GsSortClear	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsSortFastSprite	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_2d.c	MIT
+Sony SDK	GsSortFlipSprite	LuizORAS/fft-decomp	src/lib/psyq/libgs/GsSortFlipSprite.c	MIT
+Sony SDK	GsSortGLine	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_2d.c	MIT
+Sony SDK	GsSortLine	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_2d.c	MIT
+Sony SDK	GsSortObject4	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_tmd.c	MIT
+Sony SDK	GsSortOt	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsSortPoly	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_2d.c	MIT
+Sony SDK	GsSortSprite	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_2d.c	MIT
+Sony SDK	GsSwapDispBuff	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GteWorldToScreenTransform	marcovoc/spyro2-decomp	src/o2/func_8001E0EC.c	CC0-1.0
+Sony SDK	HookEntryInt	LuizORAS/fft-decomp	src/lib/psyq/libapi/HookEntryInt.c	MIT
+Sony SDK	INTR_DMA_OBJ_270	roengstrom/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
+Sony SDK	INTR_VB_OBJ_C4	roengstrom/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
+Sony SDK	ISO9660_OBJ_2D8	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	InitCARD	LuizORAS/fft-decomp	src/lib/psyq/libcard/InitCARD.c	MIT
+Sony SDK	InitCARD2	LuizORAS/fft-decomp	src/lib/psyq/libapi/InitCARD2.c	MIT
+Sony SDK	InitGeom	LuizORAS/fft-decomp	src/lib/psyq/libgte/InitGeom.c	MIT
+Sony SDK	InitHeap	LuizORAS/fft-decomp	src/lib/psyq/libapi/InitHeap.c	MIT
+Sony SDK	InitPAD	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	InterruptCallback	roengstrom/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
+Sony SDK	Intpl	LuizORAS/fft-decomp	src/lib/psyq/libgte/Intpl.c	MIT
+Sony SDK	InvSquareRoot	LuizORAS/fft-decomp	src/lib/psyq/libgte/InvSquareRoot.c	MIT
+Sony SDK	IsEndPrim	LuizORAS/fft-decomp	src/lib/psyq/libgpu/IsEndPrim.c	MIT
+Sony SDK	KanjiFntFlush	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGPU.C	MIT
+Sony SDK	KanjiFntOpen	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGPU.C	MIT
+Sony SDK	Krom2RawAdd	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	Krom2RawAdd2	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	LIBPRESS_OBJ_5F4	roengstrom/ff8-decomp	src/psxsdk/libpress.c	CC0-1.0
+Sony SDK	LightColor	LuizORAS/fft-decomp	src/lib/psyq/libgte/LightColor.c	MIT
+Sony SDK	Load	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	LoadClut	LuizORAS/fft-decomp	src/lib/psyq/libgpu/LoadClut.c	MIT
+Sony SDK	LoadClut2	LuizORAS/fft-decomp	src/lib/psyq/libgpu/LoadClut2.c	MIT
+Sony SDK	LoadExec	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	LoadImage	LuizORAS/fft-decomp	src/lib/psyq/libgpu/LoadImage.c	MIT
+Sony SDK	LoadImage2	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGPU.C	MIT
+Sony SDK	LoadTPage	LuizORAS/fft-decomp	src/lib/psyq/libgpu/LoadTPage.c	MIT
+Sony SDK	LoadTest	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	LocalLight	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	Lzc	LuizORAS/fft-decomp	src/lib/psyq/libgte/Lzc.c	MIT
+Sony SDK	MDEC_in	LuizORAS/fft-decomp	src/lib/psyq/libpress/MDEC_in.c	MIT
+Sony SDK	MDEC_in_sync	LuizORAS/fft-decomp	src/lib/psyq/libpress/MDEC_in_sync.c	MIT
+Sony SDK	MDEC_out	LuizORAS/fft-decomp	src/lib/psyq/libpress/MDEC_out.c	MIT
+Sony SDK	MDEC_out_sync	LuizORAS/fft-decomp	src/lib/psyq/libpress/MDEC_out_sync.c	MIT
+Sony SDK	MDEC_reset	LuizORAS/fft-decomp	src/lib/psyq/libpress/MDEC_reset.c	MIT
+Sony SDK	MargePrim	LuizORAS/fft-decomp	src/lib/psyq/libgpu/MargePrim.c	MIT
+Sony SDK	MatrixNormal	LuizORAS/fft-decomp	src/lib/psyq/libgte/MatrixNormal.c	MIT
+Sony SDK	MemCardAccept	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardCallback	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardClose	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardCloseSession	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
+Sony SDK	MemCardCreateFile	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
+Sony SDK	MemCardDeleteFile	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardEnd	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardExist	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardFormat	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
+Sony SDK	MemCardGetDirentry	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardInit	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardLoad	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
+Sony SDK	MemCardOpen	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardOpenSession	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
+Sony SDK	MemCardRead	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
+Sony SDK	MemCardReadData	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardReadFile	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardReset	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
+Sony SDK	MemCardStart	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardStop	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardSync	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
+Sony SDK	MemCardUnformat	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardWrite	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
+Sony SDK	MemCardWriteData	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardWriteFile	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MoveImage	LuizORAS/fft-decomp	src/lib/psyq/libgpu/MoveImage.c	MIT
+Sony SDK	MulMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/MulMatrix.c	MIT
+Sony SDK	MulMatrix0	LuizORAS/fft-decomp	src/lib/psyq/libgte/MulMatrix0.c	MIT
+Sony SDK	MulMatrix2	LuizORAS/fft-decomp	src/lib/psyq/libgte/MulMatrix2.c	MIT
+Sony SDK	MulRotMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/MulRotMatrix.c	MIT
+Sony SDK	MulRotMatrix0	LuizORAS/fft-decomp	src/lib/psyq/libgte/MulRotMatrix0.c	MIT
+Sony SDK	NextPrim	LuizORAS/fft-decomp	src/lib/psyq/libgpu/NextPrim.c	MIT
+Sony SDK	NormalClip	LuizORAS/fft-decomp	src/lib/psyq/libgte/NormalClip.c	MIT
+Sony SDK	NormalColor	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	NormalColor3	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	NormalColorCol	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	NormalColorCol3	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	NormalColorDpq	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	OpenBinaryImageFile	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	OpenEvent	LuizORAS/fft-decomp	src/lib/psyq/libapi/OpenEvent.c	MIT
+Sony SDK	OpenTIM	LuizORAS/fft-decomp	src/lib/psyq/libgpu/OpenTIM.c	MIT
+Sony SDK	OpenTMD	LuizORAS/fft-decomp	src/lib/psyq/libgpu/OpenTMD.c	MIT
+Sony SDK	OpenTh	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	OuterProduct0	LuizORAS/fft-decomp	src/lib/psyq/libgte/OuterProduct0.c	MIT
+Sony SDK	OuterProduct12	LuizORAS/fft-decomp	src/lib/psyq/libgte/OuterProduct12.c	MIT
+Sony SDK	PAD_dr	LuizORAS/fft-decomp	src/lib/psyq/libapi/PAD_dr.c	MIT
+Sony SDK	PAD_init2	LuizORAS/fft-decomp	src/lib/psyq/libapi/PAD_init2.c	MIT
+Sony SDK	PadChkVsync	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBPAD.C	MIT
+Sony SDK	PadEnableCom	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBPAD.C	MIT
+Sony SDK	PadEnableGun	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBPAD.C	MIT
+Sony SDK	PadGetState	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBPAD.C	MIT
+Sony SDK	PadInfoAct	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBPAD.C	MIT
+Sony SDK	PadInfoComb	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBPAD.C	MIT
+Sony SDK	PadInfoMode	theMagicalKarp/open-spyro	src/native/wasm/sdk_shim.c	CC0-1.0
+Sony SDK	PadInit	LuizORAS/fft-decomp	src/lib/psyq/libetc/PadInit.c	MIT
+Sony SDK	PadInitDirect	theMagicalKarp/open-spyro	src/native/wasm/sdk_shim.c	CC0-1.0
+Sony SDK	PadInitGun	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBPAD.C	MIT
+Sony SDK	PadInitMtap	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBPAD.C	MIT
+Sony SDK	PadRead	roengstrom/ff8-decomp	src/psxsdk/libetc/pad_init.c	CC0-1.0
+Sony SDK	PadRemoveGun	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBPAD.C	MIT
+Sony SDK	PadSetAct	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBPAD.C	MIT
+Sony SDK	PadSetActAlign	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBPAD.C	MIT
+Sony SDK	PadSetMainMode	theMagicalKarp/open-spyro	src/native/wasm/sdk_shim.c	CC0-1.0
+Sony SDK	PadStartCom	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBPAD.C	MIT
+Sony SDK	PadStop	LuizORAS/fft-decomp	src/lib/psyq/libetc/PadStop.c	MIT
+Sony SDK	PadStopCom	theMagicalKarp/open-spyro	src/native/wasm/sdk_shim.c	CC0-1.0
+Sony SDK	ParseCueSheet	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	PopMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/PopMatrix.c	MIT
+Sony SDK	PsyX_CDFS_Init	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	PsyX_CDFS_Init_Mem	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	PsyX_CDFS_SwapImage	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	PsyX_CD_CheckImageAvailable	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	PsyX_CD_GetImageInfo	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	PsyX_IsCDImageInit	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	PushMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/PushMatrix.c	MIT
+Sony SDK	PutDispEnv	LuizORAS/fft-decomp	src/lib/psyq/libgpu/PutDispEnv.c	MIT
+Sony SDK	PutDrawEnv	LuizORAS/fft-decomp	src/lib/psyq/libgpu/PutDrawEnv.c	MIT
+Sony SDK	ReadColorMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/ReadColorMatrix.c	MIT
+Sony SDK	ReadGeomScreen	LuizORAS/fft-decomp	src/lib/psyq/libgte/ReadGeomScreen.c	MIT
+Sony SDK	ReadInitPadFlag	roengstrom/ff8-decomp	src/psxsdk/libetc/pad.c	CC0-1.0
+Sony SDK	ReadLightMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/ReadLightMatrix.c	MIT
+Sony SDK	ReadRotMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/ReadRotMatrix.c	MIT
+Sony SDK	ReadTIM	LuizORAS/fft-decomp	src/lib/psyq/libgpu/ReadTIM.c	MIT
+Sony SDK	ReadTMD	LuizORAS/fft-decomp	src/lib/psyq/libgpu/ReadTMD.c	MIT
+Sony SDK	ResetCallback	roengstrom/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
+Sony SDK	ResetEntryInt	LuizORAS/fft-decomp	src/lib/psyq/libapi/ResetEntryInt.c	MIT
+Sony SDK	ResetGraph	LuizORAS/fft-decomp	src/lib/psyq/libgpu/ResetGraph.c	MIT
+Sony SDK	ResetRCnt	LuizORAS/fft-decomp	src/lib/psyq/libapi/ResetRCnt.c	MIT
+Sony SDK	RestartCallback	roengstrom/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
+Sony SDK	ReturnFromException	LuizORAS/fft-decomp	src/lib/psyq/libapi/ReturnFromException.c	MIT
+Sony SDK	RotAverageNclip4	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	RotMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/RotMatrix.c	MIT
+Sony SDK	RotMatrixX	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	RotMatrixY	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	RotMatrixYXZ	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	RotMatrixZ	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	RotMatrixZYX_gte	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	RotTrans	LuizORAS/fft-decomp	src/lib/psyq/libgte/RotTrans.c	MIT
+Sony SDK	RotTransPers	LuizORAS/fft-decomp	src/lib/psyq/libgte/RotTransPers.c	MIT
+Sony SDK	RotTransPers3	LuizORAS/fft-decomp	src/lib/psyq/libgte/RotTransPers3.c	MIT
+Sony SDK	RotTransPers4	LuizORAS/fft-decomp	src/lib/psyq/libgte/RotTransPers4.c	MIT
+Sony SDK	RotTransSV	LuizORAS/fft-decomp	src/lib/psyq/libgte/RotTransSV.c	MIT
+Sony SDK	SPU_OBJ_948	roengstrom/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
+Sony SDK	SPU_OBJ_9EC	roengstrom/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
+Sony SDK	SPU_OBJ_A28	roengstrom/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
+Sony SDK	SYS_OBJ_108	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	SYS_OBJ_13C	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	SYS_OBJ_18F8	roengstrom/ff8-decomp	src/psxsdk/libgpu.c	CC0-1.0
+Sony SDK	SYS_OBJ_21CC	roengstrom/ff8-decomp	src/psxsdk/libgpu.c	CC0-1.0
+Sony SDK	SYS_OBJ_2B9C	roengstrom/ff8-decomp	src/psxsdk/libgpu.c	CC0-1.0
+Sony SDK	S_M_UTIL_OBJ_78	roengstrom/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
+Sony SDK	ScaleMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/ScaleMatrix.c	MIT
+Sony SDK	ScaleMatrixL	LuizORAS/fft-decomp	src/lib/psyq/libgte/ScaleMatrixL.c	MIT
+Sony SDK	SetBackColor	LuizORAS/fft-decomp	src/lib/psyq/libgte/SetBackColor.c	MIT
+Sony SDK	SetBlockFill	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetBlockFill.c	MIT
+Sony SDK	SetColorMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/SetColorMatrix.c	MIT
+Sony SDK	SetConf	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	SetDQA	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	SetDQB	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	SetDefDispEnv	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetDefDispEnv.c	MIT
+Sony SDK	SetDefDrawEnv	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetDefDrawEnv.c	MIT
+Sony SDK	SetDispMask	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetDispMask.c	MIT
+Sony SDK	SetDrawArea	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetDrawArea.c	MIT
+Sony SDK	SetDrawEnv	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetDrawEnv.c	MIT
+Sony SDK	SetDrawLoad	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetDrawLoad.c	MIT
+Sony SDK	SetDrawMode	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetDrawMode.c	MIT
+Sony SDK	SetDrawMove	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetDrawMove.c	MIT
+Sony SDK	SetDrawOffset	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetDrawOffset.c	MIT
+Sony SDK	SetDrawTPage	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetDrawTPage.c	MIT
+Sony SDK	SetDumpFnt	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetDumpFnt.c	MIT
+Sony SDK	SetFarColor	LuizORAS/fft-decomp	src/lib/psyq/libgte/SetFarColor.c	MIT
+Sony SDK	SetFogNear	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	SetFogNearFar	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	SetGeomOffset	LuizORAS/fft-decomp	src/lib/psyq/libgte/SetGeomOffset.c	MIT
+Sony SDK	SetGeomScreen	LuizORAS/fft-decomp	src/lib/psyq/libgte/SetGeomScreen.c	MIT
+Sony SDK	SetGraphDebug	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetGraphDebug.c	MIT
+Sony SDK	SetGraphQueue	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetGraphQueue.c	MIT
+Sony SDK	SetGraphReverse	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetGraphReverse.c	MIT
+Sony SDK	SetIntrMask	LuizORAS/fft-decomp	src/lib/psyq/libetc/SetIntrMask.c	MIT
+Sony SDK	SetLightMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/SetLightMatrix.c	MIT
+Sony SDK	SetLineF2	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetLineF2.c	MIT
+Sony SDK	SetLineF3	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetLineF3.c	MIT
+Sony SDK	SetLineF4	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetLineF4.c	MIT
+Sony SDK	SetLineG2	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetLineG2.c	MIT
+Sony SDK	SetLineG3	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetLineG3.c	MIT
+Sony SDK	SetLineG4	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetLineG4.c	MIT
+Sony SDK	SetMem	LuizORAS/fft-decomp	src/lib/psyq/libapi/SetMem.c	MIT
+Sony SDK	SetMulMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/SetMulMatrix.c	MIT
+Sony SDK	SetPolyF3	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetPolyF3.c	MIT
+Sony SDK	SetPolyF4	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetPolyF4.c	MIT
+Sony SDK	SetPolyFT3	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetPolyFT3.c	MIT
+Sony SDK	SetPolyFT4	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetPolyFT4.c	MIT
+Sony SDK	SetPolyG3	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetPolyG3.c	MIT
+Sony SDK	SetPolyG4	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetPolyG4.c	MIT
+Sony SDK	SetPolyGT3	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetPolyGT3.c	MIT
+Sony SDK	SetPolyGT4	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetPolyGT4.c	MIT
+Sony SDK	SetPriority	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetPriority.c	MIT
+Sony SDK	SetPsyXDebugMarker	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGPU.C	MIT
+Sony SDK	SetPsyXTexture	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGPU.C	MIT
+Sony SDK	SetRCnt	LuizORAS/fft-decomp	src/lib/psyq/libapi/SetRCnt.c	MIT
+Sony SDK	SetRotMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/SetRotMatrix.c	MIT
+Sony SDK	SetSemiTrans	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetSemiTrans.c	MIT
+Sony SDK	SetShadeTex	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetShadeTex.c	MIT
+Sony SDK	SetSp	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	SetSprt	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetSprt.c	MIT
+Sony SDK	SetSprt16	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetSprt16.c	MIT
+Sony SDK	SetSprt8	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetSprt8.c	MIT
+Sony SDK	SetTexWindow	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetTexWindow.c	MIT
+Sony SDK	SetTile	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetTile.c	MIT
+Sony SDK	SetTile1	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetTile1.c	MIT
+Sony SDK	SetTile16	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetTile16.c	MIT
+Sony SDK	SetTile8	LuizORAS/fft-decomp	src/lib/psyq/libgpu/SetTile8.c	MIT
+Sony SDK	SetTransMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/SetTransMatrix.c	MIT
+Sony SDK	SetVideoMode	LuizORAS/fft-decomp	src/lib/psyq/libetc/SetVideoMode.c	MIT
+Sony SDK	SpuClearReverbWorkArea	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuFlush	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuFree	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetAllKeysStatus	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetCommonAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetCommonCDMix	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetCommonCDReverb	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetCommonCDVolume	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetCommonMasterVolume	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetCommonMasterVolumeAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetCommonMasterVolumeX	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetIRQ	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetIRQAddr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetKeyStatus	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetMute	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetNoiseClock	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetNoiseVoice	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetPitchLFOVoice	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetReverb	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetReverbModeDelayTime	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetReverbModeDepth	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetReverbModeFeedback	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetReverbModeParam	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetReverbModeType	roengstrom/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
+Sony SDK	SpuGetReverbVoice	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetTransferMode	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetTransferStartAddr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceADSR	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceADSRAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceAR	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceARAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceDR	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceEnvelope	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceEnvelopeAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceLoopStartAddr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceNote	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoicePitch	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceRR	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceRRAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceSL	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceSR	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceSRAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceSampleNote	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceStartAddr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceVolume	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceVolumeAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetVoiceVolumeX	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuInit	theMagicalKarp/open-spyro	src/main/boot/init.c	CC0-1.0
+Sony SDK	SpuInitHot	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuInitMalloc	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuInitialize	marcovoc/spyro2-decomp	src/o2/func_80056CB8.c	CC0-1.0
+Sony SDK	SpuIsReverbWorkAreaReserved	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuIsTransferCompleted	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuLSetVoiceAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuMalloc	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuMallocWithStartAddr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuNGetVoiceAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuNSetVoiceAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuQuit	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuRGetAllKeysStatus	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuRSetVoiceAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuRead	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuReadDecodedData	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuReserveReverbWorkArea	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetCommonAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetCommonCDMix	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetCommonCDReverb	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetCommonCDVolume	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetCommonMasterVolume	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetCommonMasterVolumeAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetEnv	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetIRQ	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetIRQAddr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetIRQCallback	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetKey	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetKeyOnWithAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetMute	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetNoiseClock	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetNoiseVoice	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetPitchLFOVoice	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetReverb	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetReverbDepth	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetReverbModeDelayTime	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetReverbModeDepth	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetReverbModeFeedback	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetReverbModeParam	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetReverbModeType	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetReverbVoice	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetTransferCallback	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetTransferMode	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetTransferStartAddr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceADSR	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceADSRAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceAR	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceARAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceDR	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceLoopStartAddr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceNote	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoicePitch	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceRR	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceRRAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceSL	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceSR	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceSRAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceSampleNote	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceStartAddr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceVolume	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetVoiceVolumeAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuStart	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuWrite	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuWrite0	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuWritePartly	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	Square0	LuizORAS/fft-decomp	src/lib/psyq/libgte/Square0.c	MIT
+Sony SDK	Square12	LuizORAS/fft-decomp	src/lib/psyq/libgte/Square12.c	MIT
+Sony SDK	SquareRoot0	LuizORAS/fft-decomp	src/lib/psyq/libgte/SquareRoot0.c	MIT
+Sony SDK	SquareRoot12	LuizORAS/fft-decomp	src/lib/psyq/libgte/SquareRoot12.c	MIT
+Sony SDK	SquareSL0	LuizORAS/fft-decomp	src/lib/psyq/libgte/SquareSL0.c	MIT
+Sony SDK	SquareSL12	LuizORAS/fft-decomp	src/lib/psyq/libgte/SquareSL12.c	MIT
+Sony SDK	SquareSS0	LuizORAS/fft-decomp	src/lib/psyq/libgte/SquareSS0.c	MIT
+Sony SDK	SquareSS12	LuizORAS/fft-decomp	src/lib/psyq/libgte/SquareSS12.c	MIT
+Sony SDK	SsEnd	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsGetMVol	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsInit	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsInitHot	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsIsEos	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c	MIT
+Sony SDK	SsPitchFromNote	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_voice.c	MIT
+Sony SDK	SsQuit	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsSeqCalledTbyT	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsSeqClose	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c	MIT
+Sony SDK	SsSeqGetVol	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c	MIT
+Sony SDK	SsSeqOpen	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c	MIT
+Sony SDK	SsSeqPause	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c	MIT
+Sony SDK	SsSeqPlay	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c	MIT
+Sony SDK	SsSeqReplay	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c	MIT
+Sony SDK	SsSeqSetCrescendo	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c	MIT
+Sony SDK	SsSeqSetDecrescendo	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c	MIT
+Sony SDK	SsSeqSetNext	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c	MIT
+Sony SDK	SsSeqSetVol	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c	MIT
+Sony SDK	SsSeqStop	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c	MIT
+Sony SDK	SsSetMVol	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsSetReservedVoice	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsSetSerialAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsSetSerialVol	StreamResearch/MeadowValley-BackToEarth-SlateOne-04-Decomp	Dev/scripts/d4_harness/parity_stubs_and_main.c	MIT
+Sony SDK	SsSetTableSize	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsSetTickMode	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsStart	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsStart2	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsUtAllKeyOff	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_voice.c	MIT
+Sony SDK	SsUtChangePitch	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_voice.c	MIT
+Sony SDK	SsUtGetReverbType	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsUtGetVVol	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_voice.c	MIT
+Sony SDK	SsUtKeyOff	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_voice.c	MIT
+Sony SDK	SsUtKeyOffV	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_voice.c	MIT
+Sony SDK	SsUtKeyOn	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_voice.c	MIT
+Sony SDK	SsUtKeyOnV	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_voice.c	MIT
+Sony SDK	SsUtReverbOff	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsUtReverbOn	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsUtSetReverbDelay	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsUtSetReverbDepth	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsUtSetReverbFeedback	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsUtSetReverbType	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsUtSetVVol	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_voice.c	MIT
+Sony SDK	SsUtVibrateOff	waterrr1389/valkyrie-profile-decomp	src/ovl_4911/ovl_4911.c	CC0-1.0
+Sony SDK	SsUtVibrateOn	waterrr1389/valkyrie-profile-decomp	src/ovl_4911/ovl_4911.c	CC0-1.0
+Sony SDK	SsVabClose	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsVabOpen	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsVabOpenHead	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsVabTransBody	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	SsVabTransCompleted	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_vab.c	MIT
+Sony SDK	StCdInterrupt	LuizORAS/fft-decomp	src/lib/psyq/libcd/StCdInterrupt.c	MIT
+Sony SDK	StClearRing	LuizORAS/fft-decomp	src/lib/psyq/libcd/StClearRing.c	MIT
+Sony SDK	StFreeRing	LuizORAS/fft-decomp	src/lib/psyq/libcd/StFreeRing.c	MIT
+Sony SDK	StGetBackloc	LuizORAS/fft-decomp	src/lib/psyq/libcd/StGetBackloc.c	MIT
+Sony SDK	StGetNext	LuizORAS/fft-decomp	src/lib/psyq/libcd/StGetNext.c	MIT
+Sony SDK	StRingStatus	LuizORAS/fft-decomp	src/lib/psyq/libcd/StRingStatus.c	MIT
+Sony SDK	StSetMask	LuizORAS/fft-decomp	src/lib/psyq/libcd/StSetMask.c	MIT
+Sony SDK	StSetRing	LuizORAS/fft-decomp	src/lib/psyq/libcd/StSetRing.c	MIT
+Sony SDK	StSetStream	LuizORAS/fft-decomp	src/lib/psyq/libcd/StSetStream.c	MIT
+Sony SDK	StUnSetRing	LuizORAS/fft-decomp	src/lib/psyq/libcd/StUnSetRing.c	MIT
+Sony SDK	StartCARD	LuizORAS/fft-decomp	src/lib/psyq/libcard/StartCARD.c	MIT
+Sony SDK	StartCARD2	LuizORAS/fft-decomp	src/lib/psyq/libapi/StartCARD2.c	MIT
+Sony SDK	StartPAD	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	StartRCnt	LuizORAS/fft-decomp	src/lib/psyq/libapi/StartRCnt.c	MIT
+Sony SDK	StopCARD	LuizORAS/fft-decomp	src/lib/psyq/libcard/StopCARD.c	MIT
+Sony SDK	StopCARD2	LuizORAS/fft-decomp	src/lib/psyq/libapi/StopCARD2.c	MIT
+Sony SDK	StopCallback	roengstrom/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
+Sony SDK	StopPAD	LuizORAS/fft-decomp	src/lib/psyq/libapi/StopPAD.c	MIT
+Sony SDK	StopRCnt	LuizORAS/fft-decomp	src/lib/psyq/libapi/StopRCnt.c	MIT
+Sony SDK	StoreImage	theMagicalKarp/open-spyro	src/native/host/main.c	CC0-1.0
+Sony SDK	StoreImage2	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGPU.C	MIT
+Sony SDK	SwEnterCriticalSection	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	SwExitCriticalSection	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	SystemError	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	TermPrim	LuizORAS/fft-decomp	src/lib/psyq/libgpu/TermPrim.c	MIT
+Sony SDK	TestEvent	LuizORAS/fft-decomp	src/lib/psyq/libapi/TestEvent.c	MIT
+Sony SDK	TransMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/TransMatrix.c	MIT
+Sony SDK	UnDeliverEvent	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	VSync	LuizORAS/fft-decomp	src/lib/psyq/libetc/VSync.c	MIT
+Sony SDK	VSyncCallback	LuizORAS/fft-decomp	src/lib/psyq/libetc/VSyncCallback.c	MIT
+Sony SDK	VSyncCallbacks	roengstrom/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
+Sony SDK	VSync_HCount	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBETC.C	MIT
+Sony SDK	VectorNormal	LuizORAS/fft-decomp	src/lib/psyq/libgte/VectorNormal.c	MIT
+Sony SDK	VectorNormalS	LuizORAS/fft-decomp	src/lib/psyq/libgte/VectorNormalS.c	MIT
+Sony SDK	VectorNormalSS	LuizORAS/fft-decomp	src/lib/psyq/libgte/VectorNormalSS.c	MIT
+Sony SDK	WaitEvent	LuizORAS/fft-decomp	src/lib/psyq/libapi/WaitEvent.c	MIT
+Sony SDK	_96_init	theMagicalKarp/open-spyro	src/native/wasm/sdk_shim.c	CC0-1.0
+Sony SDK	_96_remove	LuizORAS/fft-decomp	src/lib/psyq/libapi/_96_remove.c	MIT
+Sony SDK	_SpuDataCallback	LuizORAS/fft-decomp	src/lib/psyq/libspu/_SpuDataCallback.c	MIT
+Sony SDK	_SpuInit	LuizORAS/fft-decomp	src/lib/psyq/libspu/_SpuInit.c	MIT
+Sony SDK	_SpuIsInAllocateArea	LuizORAS/fft-decomp	src/lib/psyq/libspu/_SpuIsInAllocateArea.c	MIT
+Sony SDK	_SpuIsInAllocateArea_	LuizORAS/fft-decomp	src/lib/psyq/libspu/_SpuIsInAllocateArea_.c	MIT
+Sony SDK	_SpuSetAnyVoice	LuizORAS/fft-decomp	src/lib/psyq/libspu/_SpuSetAnyVoice.c	MIT
+Sony SDK	__SN_ENTRY_POINT	LuizORAS/fft-decomp	src/lib/psyq/crt/__SN_ENTRY_POINT.c	MIT
+Sony SDK	__do_global_dtors	LuizORAS/fft-decomp	src/lib/psyq/crt/__do_global_dtors.c	MIT
+Sony SDK	__main	LuizORAS/fft-decomp	src/lib/psyq/crt/__main.c	MIT
+Sony SDK	_addque	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_addque.c	MIT
+Sony SDK	_addque2	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_addque2.c	MIT
+Sony SDK	_boot	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	_bu_init	LuizORAS/fft-decomp	src/lib/psyq/libapi/_bu_init.c	MIT
+Sony SDK	_card_auto	LuizORAS/fft-decomp	src/lib/psyq/libapi/_card_auto.c	MIT
+Sony SDK	_card_chan	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	_card_clear	LuizORAS/fft-decomp	src/lib/psyq/libcard/_card_clear.c	MIT
+Sony SDK	_card_format	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	_card_info	LuizORAS/fft-decomp	src/lib/psyq/libapi/_card_info.c	MIT
+Sony SDK	_card_load	LuizORAS/fft-decomp	src/lib/psyq/libapi/_card_load.c	MIT
+Sony SDK	_card_read	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	_card_status	LuizORAS/fft-decomp	src/lib/psyq/libapi/_card_status.c	MIT
+Sony SDK	_card_wait	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	_card_write	LuizORAS/fft-decomp	src/lib/psyq/libapi/_card_write.c	MIT
+Sony SDK	_clr	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_clr.c	MIT
+Sony SDK	_ctl	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_ctl.c	MIT
+Sony SDK	_cwb	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_cwb.c	MIT
+Sony SDK	_cwc	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_cwc.c	MIT
+Sony SDK	_drs	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_drs.c	MIT
+Sony SDK	_dws	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_dws.c	MIT
+Sony SDK	_eCdControlF_Pause	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	_eCdControlF_ReadS	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	_eCdDataCallback	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	_eCdGetSector	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	_eCdReadyCallback	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	_eCdSpoolerFunc	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	_eCdSpoolerThreadFunc	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	_exeque	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_exeque.c	MIT
+Sony SDK	_get_errno	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	_get_error	LuizORAS/fft-decomp	src/lib/psyq/libapi/_get_error.c	MIT
+Sony SDK	_getctl	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_getctl.c	MIT
+Sony SDK	_new_card	LuizORAS/fft-decomp	src/lib/psyq/libapi/_new_card.c	MIT
+Sony SDK	_otc	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_otc.c	MIT
+Sony SDK	_param	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_param.c	MIT
+Sony SDK	_patch_card	LuizORAS/fft-decomp	src/lib/psyq/libcard/_patch_card.c	MIT
+Sony SDK	_patch_card2	LuizORAS/fft-decomp	src/lib/psyq/libcard/_patch_card2.c	MIT
+Sony SDK	_patch_gte	LuizORAS/fft-decomp	src/lib/psyq/libgte/_patch_gte.c	MIT
+Sony SDK	_reset	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_reset.c	MIT
+Sony SDK	_spu_FgetRXXa	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_FgetRXXa.c	MIT
+Sony SDK	_spu_FiDMA	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_FiDMA.c	MIT
+Sony SDK	_spu_Fr	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_Fr.c	MIT
+Sony SDK	_spu_Fr_	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_Fr_.c	MIT
+Sony SDK	_spu_FsetDelayR	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_FsetDelayR.c	MIT
+Sony SDK	_spu_FsetDelayW	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_FsetDelayW.c	MIT
+Sony SDK	_spu_FsetPCR	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_FsetPCR.c	MIT
+Sony SDK	_spu_FsetRXX	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_FsetRXX.c	MIT
+Sony SDK	_spu_FsetRXXa	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_FsetRXXa.c	MIT
+Sony SDK	_spu_Fw	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_Fw.c	MIT
+Sony SDK	_spu_Fw1ts	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_Fw1ts.c	MIT
+Sony SDK	_spu_gcSPU	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_gcSPU.c	MIT
+Sony SDK	_spu_init	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_init.c	MIT
+Sony SDK	_spu_setReverbAttr	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_setReverbAttr.c	MIT
+Sony SDK	_spu_t	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_t.c	MIT
+Sony SDK	_spu_writeByIO	LuizORAS/fft-decomp	src/lib/psyq/libspu/_spu_writeByIO.c	MIT
+Sony SDK	_status	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_status.c	MIT
+Sony SDK	_sync	LuizORAS/fft-decomp	src/lib/psyq/libgpu/_sync.c	MIT
+Sony SDK	bcopy	LuizORAS/fft-decomp	src/lib/psyq/libapi/bcopy.c	MIT
+Sony SDK	bzero	LuizORAS/fft-decomp	src/lib/psyq/libapi/bzero.c	MIT
+Sony SDK	callback	LuizORAS/fft-decomp	src/lib/psyq/libcd/callback.c	MIT
+Sony SDK	cb_read	LuizORAS/fft-decomp	src/lib/psyq/libcd/cb_read.c	MIT
+Sony SDK	cd	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	cd_copy_result	LuizORAS/fft-decomp	src/lib/psyq/libcd/getintr.c	MIT
+Sony SDK	cd_read_retry	LuizORAS/fft-decomp	src/lib/psyq/libcd/cd_read_retry.c	MIT
+Sony SDK	checkRECT	LuizORAS/fft-decomp	src/lib/psyq/libgpu/checkRECT.c	MIT
+Sony SDK	close	LuizORAS/fft-decomp	src/lib/psyq/libapi/close.c	MIT
+Sony SDK	csqrt	LuizORAS/fft-decomp	src/lib/psyq/libgte/csqrt.c	MIT
+Sony SDK	data_ready_callback	LuizORAS/fft-decomp	src/lib/psyq/libcd/data_ready_callback.c	MIT
+Sony SDK	def_cbread	LuizORAS/fft-decomp	src/lib/psyq/libcd/def_cbread.c	MIT
+Sony SDK	def_cbready	LuizORAS/fft-decomp	src/lib/psyq/libcd/def_cbready.c	MIT
+Sony SDK	def_cbsync	LuizORAS/fft-decomp	src/lib/psyq/libcd/def_cbsync.c	MIT
+Sony SDK	dma_execute	LuizORAS/fft-decomp	src/lib/psyq/libcd/dma_execute.c	MIT
+Sony SDK	emCDSpoolerCallback	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	erase	LuizORAS/fft-decomp	src/lib/psyq/libapi/erase.c	MIT
+Sony SDK	firstfile	LuizORAS/fft-decomp	src/lib/psyq/libapi/firstfile.c	MIT
+Sony SDK	format	LuizORAS/fft-decomp	src/lib/psyq/libapi/format.c	MIT
+Sony SDK	func_80029118	Wyrelade/Digimon-World-2-Decomp	src/main/psyq.c	CC0-1.0
+Sony SDK	get_alarm	LuizORAS/fft-decomp	src/lib/psyq/libgpu/get_alarm.c	MIT
+Sony SDK	get_ce	LuizORAS/fft-decomp	src/lib/psyq/libgpu/get_ce.c	MIT
+Sony SDK	get_cs	LuizORAS/fft-decomp	src/lib/psyq/libgpu/get_cs.c	MIT
+Sony SDK	get_dx	LuizORAS/fft-decomp	src/lib/psyq/libgpu/get_dx.c	MIT
+Sony SDK	get_mode	LuizORAS/fft-decomp	src/lib/psyq/libgpu/get_mode.c	MIT
+Sony SDK	get_ofs	LuizORAS/fft-decomp	src/lib/psyq/libgpu/get_ofs.c	MIT
+Sony SDK	get_tw	LuizORAS/fft-decomp	src/lib/psyq/libgpu/get_tw.c	MIT
+Sony SDK	getintr	LuizORAS/fft-decomp	src/lib/psyq/libcd/getintr.c	MIT
+Sony SDK	init_ring_status	LuizORAS/fft-decomp	src/lib/psyq/libcd/init_ring_status.c	MIT
+Sony SDK	ioctl	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	lain_legacy_setloc	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	lseek	LuizORAS/fft-decomp	src/lib/psyq/libapi/lseek.c	MIT
+Sony SDK	mem2mem	LuizORAS/fft-decomp	src/lib/psyq/libcd/mem2mem.c	MIT
+Sony SDK	memchr	LuizORAS/fft-decomp	src/lib/psyq/libc/memchr.c	MIT
+Sony SDK	memcpy	LuizORAS/fft-decomp	src/lib/psyq/libapi/memcpy.c	MIT
+Sony SDK	memmove	LuizORAS/fft-decomp	src/lib/psyq/libc/memmove.c	MIT
+Sony SDK	memset	LuizORAS/fft-decomp	src/lib/psyq/libapi/memset.c	MIT
+Sony SDK	nextfile	LuizORAS/fft-decomp	src/lib/psyq/libapi/nextfile.c	MIT
+Sony SDK	open	LuizORAS/fft-decomp	src/lib/psyq/libapi/open.c	MIT
+Sony SDK	printf	LuizORAS/fft-decomp	src/lib/psyq/libapi/printf.c	MIT
+Sony SDK	psyq_card_interrupt_tail	LuizORAS/fft-decomp	src/lib/psyq/libcard/psyq_card_interrupt_tail.c	MIT
+Sony SDK	psyq_card_long_delay	LuizORAS/fft-decomp	src/lib/psyq/libcard/psyq_card_long_delay.c	MIT
+Sony SDK	psyq_card_restore_exception_prefix	LuizORAS/fft-decomp	src/lib/psyq/libcard/psyq_card_restore_exception_prefix.c	MIT
+Sony SDK	psyq_card_short_delay	LuizORAS/fft-decomp	src/lib/psyq/libcard/psyq_card_short_delay.c	MIT
+Sony SDK	psyq_cd_stream_ready_callback	LuizORAS/fft-decomp	src/lib/psyq/libcd/psyq_cd_stream_ready_callback.c	MIT
+Sony SDK	psyq_etc_clear_interrupt_state_words	LuizORAS/fft-decomp	src/lib/psyq/libetc/psyq_etc_clear_interrupt_state_words.c	MIT
+Sony SDK	psyq_etc_clear_vblank_callbacks	LuizORAS/fft-decomp	src/lib/psyq/libetc/psyq_etc_clear_vblank_callbacks.c	MIT
+Sony SDK	psyq_gpu_decode_tim	LuizORAS/fft-decomp	src/lib/psyq/libgpu/psyq_gpu_decode_tim.c	MIT
+Sony SDK	psyq_gpu_decode_tmd_primitive	LuizORAS/fft-decomp	src/lib/psyq/libgpu/psyq_gpu_decode_tmd_primitive.c	MIT
+Sony SDK	psyq_gpu_detect_type	LuizORAS/fft-decomp	src/lib/psyq/libgpu/psyq_gpu_detect_type.c	MIT
+Sony SDK	psyq_gpu_memset	LuizORAS/fft-decomp	src/lib/psyq/libgpu/psyq_gpu_memset.c	MIT
+Sony SDK	psyq_gpu_open_tmd_object	LuizORAS/fft-decomp	src/lib/psyq/libgpu/psyq_gpu_open_tmd_object.c	MIT
+Sony SDK	psyq_gs_init_gpu	LuizORAS/fft-decomp	src/lib/psyq/libgs/psyq_gs_init_gpu.c	MIT
+Sony SDK	psyq_gs_init_gte	LuizORAS/fft-decomp	src/lib/psyq/libgs/psyq_gs_init_gte.c	MIT
+Sony SDK	psyq_gs_reset_screen_state	LuizORAS/fft-decomp	src/lib/psyq/libgs/psyq_gs_reset_screen_state.c	MIT
+Sony SDK	psyq_gs_sort_sprite_bg	LuizORAS/fft-decomp	src/lib/psyq/libgs/psyq_gs_sort_sprite_bg.c	MIT
+Sony SDK	psyq_gte_apply_rotation_ir	LuizORAS/fft-decomp	src/lib/psyq/libgte/psyq_gte_apply_rotation_ir.c	MIT
+Sony SDK	psyq_gte_csqrt_kernel	LuizORAS/fft-decomp	src/lib/psyq/libgte/psyq_gte_csqrt_kernel.c	MIT
+Sony SDK	psyq_gte_normalize_register_vector	LuizORAS/fft-decomp	src/lib/psyq/libgte/psyq_gte_normalize_register_vector.c	MIT
+Sony SDK	psyq_spu_copy_reverb_parameters	LuizORAS/fft-decomp	src/lib/psyq/libspu/SpuSetReverbModeParam.c	MIT
+Sony SDK	puts	LuizORAS/fft-decomp	src/lib/psyq/libapi/puts.c	MIT
+Sony SDK	rand	LuizORAS/fft-decomp	src/lib/psyq/libapi/rand.c	MIT
+Sony SDK	ratan2	LuizORAS/fft-decomp	src/lib/psyq/libgte/ratan2.c	MIT
+Sony SDK	rcos	LuizORAS/fft-decomp	src/lib/psyq/libgte/rcos.c	MIT
+Sony SDK	read	LuizORAS/fft-decomp	src/lib/psyq/libapi/read.c	MIT
+Sony SDK	rename	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	restartIntr	LuizORAS/fft-decomp	src/lib/psyq/libetc/restartIntr.c	MIT
+Sony SDK	rsin	LuizORAS/fft-decomp	src/lib/psyq/libgte/rsin.c	MIT
+Sony SDK	setIntr	LuizORAS/fft-decomp	src/lib/psyq/libetc/setIntr.c	MIT
+Sony SDK	setIntrDMA	LuizORAS/fft-decomp	src/lib/psyq/libetc/setIntrDMA.c	MIT
+Sony SDK	setIntrVSync	LuizORAS/fft-decomp	src/lib/psyq/libetc/setIntrVSync.c	MIT
+Sony SDK	set_alarm	LuizORAS/fft-decomp	src/lib/psyq/libgpu/set_alarm.c	MIT
+Sony SDK	setjmp	LuizORAS/fft-decomp	src/lib/psyq/libapi/setjmp.c	MIT
+Sony SDK	sin_1	LuizORAS/fft-decomp	src/lib/psyq/libgte/sin_1.c	MIT
+Sony SDK	sprintf	LuizORAS/fft-decomp	src/lib/psyq/libc/sprintf.c	MIT
+Sony SDK	srand	LuizORAS/fft-decomp	src/lib/psyq/libapi/srand.c	MIT
+Sony SDK	startIntr	LuizORAS/fft-decomp	src/lib/psyq/libetc/startIntr.c	MIT
+Sony SDK	startIntrDMA	LuizORAS/fft-decomp	src/lib/psyq/libetc/startIntrDMA.c	MIT
+Sony SDK	startIntrVSync	LuizORAS/fft-decomp	src/lib/psyq/libetc/startIntrVSync.c	MIT
+Sony SDK	stopIntr	LuizORAS/fft-decomp	src/lib/psyq/libetc/stopIntr.c	MIT
+Sony SDK	strcat	LuizORAS/fft-decomp	src/lib/psyq/libapi/strcat.c	MIT
+Sony SDK	strcmp	LuizORAS/fft-decomp	src/lib/psyq/libapi/strcmp.c	MIT
+Sony SDK	strcpy	LuizORAS/fft-decomp	src/lib/psyq/libapi/strcpy.c	MIT
+Sony SDK	strlen	LuizORAS/fft-decomp	src/lib/psyq/libc/strlen.c	MIT
+Sony SDK	timeout	LuizORAS/fft-decomp	src/lib/psyq/libpress/timeout.c	MIT
+Sony SDK	trapIntr	LuizORAS/fft-decomp	src/lib/psyq/libetc/trapIntr.c	MIT
+Sony SDK	trapIntrDMA	LuizORAS/fft-decomp	src/lib/psyq/libetc/trapIntrDMA.c	MIT
+Sony SDK	trapIntrVSync	LuizORAS/fft-decomp	src/lib/psyq/libetc/trapIntrVSync.c	MIT
+Sony SDK	undelete	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	v_wait	LuizORAS/fft-decomp	src/lib/psyq/libetc/v_wait.c	MIT
+Sony SDK	vfread	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	vfseek	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	vftell	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	write	LuizORAS/fft-decomp	src/lib/psyq/libapi/write.c	MIT
+libc	__assert_fail	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	abort	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	emit_number	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	exit	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	fclose	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	fgets	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	fmt	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	fopen	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	fread	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	fseek	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	ftell	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	fwrite	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	host_exit	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	host_fclose	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	host_file_size	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	host_fopen	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	host_fread	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	host_fseek	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	host_ftell	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	host_fwrite	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	host_log	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	host_mkdir	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	host_now_us	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	host_write	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	is_space	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	localtime_r	Y0oshi/lain-psx-decompiled	port/external/imgui/imgui.cpp	MIT
+libc	memcmp	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	memcpy	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	memmove	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	memset	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	mkdir	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	pad	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	printf	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	put	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	puts	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	rand	marcovoc/spyro2-decomp	src/o2/func_8005D508.c	CC0-1.0
+libc	read	Wyrelade/Armored-Core-Decomp	tools/m2c/tests/end_to_end/big-stack/orig.c	CC0-1.0
+libc	snprintf	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	sprintf	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	srand	theMagicalKarp/open-spyro	native/gate/gate_wasm.c	CC0-1.0
+libc	sscanf	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	stat	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	strcasecmp	Y0oshi/lain-psx-decompiled	port/psx/src/PsyX_main.cpp	MIT
+libc	strcat	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	strchr	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	strcmp	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	strcpy	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	strlen	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	strncmp	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	strncpy	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	strrchr	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	vprintf	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	vsnprintf	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	vsprintf	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	vsscanf	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	wcslen	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	write	Wyrelade/Armored-Core-Decomp	tools/m2c/tests/end_to_end/big-stack/orig.c	CC0-1.0
+libc	written	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+zlib	adler32	Y0oshi/lain-psx-decompiled	port/client/png.c	MIT
+zlib	crc32_init	Y0oshi/lain-psx-decompiled	port/external/stb/stb_vorbis.c	MIT
+zlib	crc32_update	Y0oshi/lain-psx-decompiled	port/client/png.c	MIT
+zlib	huft_build	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflateEnd	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflateEndInline	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflateInit2_	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflateInit_	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflateReset	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflateResetInline	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflateSetDictionary	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflateSync	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflateSyncPoint	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_blocks	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_blocks_free	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_blocks_new	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_blocks_reset	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_blocks_reset_inline	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_blocks_sync_point	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_codes	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_codes_free	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_codes_new	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_fast	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_flush	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_set_dictionary	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_trees_bits	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_trees_dynamic	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_trees_fixed	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	zError	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	zcalloc	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	zcfree	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	zlibVersion	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	zlib_compress	Y0oshi/lain-psx-decompiled	port/client/png.c	MIT
+zlib	zlib_inflate	Y0oshi/lain-psx-decompiled	port/client/png.c	MIT

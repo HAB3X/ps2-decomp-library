@@ -1,0 +1,866 @@
+library,module,function,compiler,decomps_with_c,status
+CRI,game,sjis_append_number,ASPSX,1,not cross-matched yet
+Sony SDK,libgpu,AddPrim,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,render,AddPrimToOT,gcc 2.7.2,1,not cross-matched yet
+Sony SDK,handasm,AddPrimToOTSlot,gcc 2.7.2,1,not cross-matched yet
+Sony SDK,libgpu,AddPrims,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,psx,ApplyMatrix,ASPSX,3,not cross-matched yet
+Sony SDK,libgte,ApplyMatrixLV,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,psx,ApplyMatrixSV,ASPSX,2,not cross-matched yet
+Sony SDK,psx,ApplyRotMatrix,ASPSX,3,not cross-matched yet
+Sony SDK,psx,ApplyRotMatrixLV,ASPSX,2,not cross-matched yet
+Sony SDK,libgte,AverageZ3,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgte,AverageZ4,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,psx,BreakDraw,ASPSX,1,not cross-matched yet
+Sony SDK,libcd,CD_cw,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,CD_datasync,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,CD_flush,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,CD_getsector,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,CD_init,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,CD_initintr,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,CD_initvol,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,CD_ready,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,CD_set_test_parmnum,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,CD_sync,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,CD_vol,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,psxsdk,COUNTER_OBJ_94,PSYQ41,1,not cross-matched yet
+Sony SDK,psxsdk,COUNTER_OBJ_CC,PSYQ41,1,not cross-matched yet
+Sony SDK,libgpu,CatPrim,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,o2,CdCheckStatusAndRead,gcc2.7.2,1,not cross-matched yet
+Sony SDK,main,CdCmd_UnusedStub1,MASPSX,1,not cross-matched yet
+Sony SDK,main,CdCmd_UnusedStub2,MASPSX,1,not cross-matched yet
+Sony SDK,libcd,CdComstr,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,d4_harness,CdControl,unknown,9,not cross-matched yet
+Sony SDK,libcd,CdControlB,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,wasm,CdControlBlocking,gcc 2.7.2,1,not cross-matched yet
+Sony SDK,libcd,CdControlF,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,wasm,CdControlForce,gcc 2.7.2,1,not cross-matched yet
+Sony SDK,libcd,CdDataCallback,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,psxsdk,CdDataSync,PSYQ41,9,not cross-matched yet
+Sony SDK,psx,CdDiskReady,ASPSX,1,not cross-matched yet
+Sony SDK,psxsdk,CdFlush,PSYQ41,9,not cross-matched yet
+Sony SDK,psxsdk,CdGetSector,PSYQ41,10,not cross-matched yet
+Sony SDK,psxsdk,CdGetSector2,PSYQ41,4,not cross-matched yet
+Sony SDK,libcd,CdInit,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,game,CdInitState,ASPSX,1,not cross-matched yet
+Sony SDK,d4_harness,CdIntToPos,unknown,10,not cross-matched yet
+Sony SDK,libcd,CdIntstr,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,psxsdk,CdLastCom,PSYQ41,8,not cross-matched yet
+Sony SDK,psxsdk,CdLastPos,PSYQ41,8,not cross-matched yet
+Sony SDK,psxsdk,CdMix,PSYQ41,10,not cross-matched yet
+Sony SDK,psxsdk,CdMode,PSYQ41,10,not cross-matched yet
+Sony SDK,game,CdPollStatus,ASPSX,1,not cross-matched yet
+Sony SDK,libcd,CdPosToInt,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,game,CdPurgeInline,ASPSX,1,not cross-matched yet
+Sony SDK,libcd,CdRead,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,lain_press,CdRead2,ASPSX,7,not cross-matched yet
+Sony SDK,libcd,CdReadCallback,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,load,CdReadCompleteCallback,gcc 2.7.2,1,not cross-matched yet
+Sony SDK,psx,CdReadFile,ASPSX,1,not cross-matched yet
+Sony SDK,libcd,CdReadSync,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,load,CdReadSyncSectors,gcc 2.7.2,1,not cross-matched yet
+Sony SDK,psxsdk,CdReady,PSYQ41,9,not cross-matched yet
+Sony SDK,libcd,CdReadyCallback,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,lain_xa,CdReset,ASPSX,8,not cross-matched yet
+Sony SDK,o1,CdResetDrive,gcc2.7.2,1,not cross-matched yet
+Sony SDK,psx,CdSearchFile,ASPSX,3,not cross-matched yet
+Sony SDK,game,CdSearchInline,ASPSX,1,not cross-matched yet
+Sony SDK,game,CdSeekInline,ASPSX,1,not cross-matched yet
+Sony SDK,libcd,CdSetDebug,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,psxsdk,CdStatus,PSYQ41,11,not cross-matched yet
+Sony SDK,o2,CdSubsystemInitializationAndFirstRead,gcc2.7.2,1,not cross-matched yet
+Sony SDK,o2,CdSync,gcc2.7.2,10,not cross-matched yet
+Sony SDK,libcd,CdSyncCallback,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libapi,ChangeClearPAD,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libapi,ChangeClearRCnt,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,psx,ChangeTh,ASPSX,2,not cross-matched yet
+Sony SDK,psxsdk,CheckCallback,PSYQ41,7,not cross-matched yet
+Sony SDK,libgpu,ClearImage,GCC 2.6.3,10,not cross-matched yet
+Sony SDK,psx,ClearImage2,ASPSX,3,not cross-matched yet
+Sony SDK,libgpu,ClearOTag,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libgpu,ClearOTagR,GCC 2.6.3,10,not cross-matched yet
+Sony SDK,psx,ClearTouchesDisplay,ASPSX,1,not cross-matched yet
+Sony SDK,libapi,CloseEvent,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,psx,CloseTh,ASPSX,2,not cross-matched yet
+Sony SDK,psx,ColorCol,ASPSX,1,not cross-matched yet
+Sony SDK,psx,ColorDpq,ASPSX,1,not cross-matched yet
+Sony SDK,libgte,CompMatrix,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,psx,CompMatrixLV,ASPSX,1,not cross-matched yet
+Sony SDK,psxsdk,DMACallback,PSYQ41,7,not cross-matched yet
+Sony SDK,libpress,DecDCTBufSize,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libpress,DecDCTGetEnv,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libpress,DecDCTPutEnv,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,lain_press,DecDCTReset,ASPSX,9,not cross-matched yet
+Sony SDK,lain_press,DecDCTin,ASPSX,9,not cross-matched yet
+Sony SDK,lain_press,DecDCTinCallback,ASPSX,8,not cross-matched yet
+Sony SDK,lain_press,DecDCTinSync,ASPSX,8,not cross-matched yet
+Sony SDK,psxsdk,DecDCTout,PSYQ41,10,not cross-matched yet
+Sony SDK,lain_press,DecDCToutCallback,ASPSX,9,not cross-matched yet
+Sony SDK,lain_press,DecDCToutSync,ASPSX,8,not cross-matched yet
+Sony SDK,libpress,DecDCTvlc,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libpress,DecDCTvlcSize,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libapi,DeliverEvent,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libapi,DisableEvent,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,psx,DisablePAD,ASPSX,2,not cross-matched yet
+Sony SDK,psx,DpqColor,ASPSX,1,not cross-matched yet
+Sony SDK,libgte,DpqColor3,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgte,DpqColorLight,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgpu,DrawOTag,GCC 2.6.3,10,not cross-matched yet
+Sony SDK,libgpu,DrawOTagEnv,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,DrawPrim,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,host,DrawSync,gcc 2.7.2,12,not cross-matched yet
+Sony SDK,libgpu,DrawSyncCallback,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libgpu,DumpClut,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,DumpDispEnv,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,DumpDrawEnv,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,DumpTPage,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,psxsdk,EVENT_OBJ_84,PSYQ41,1,not cross-matched yet
+Sony SDK,psxsdk,EVENT_OBJ_AC,PSYQ41,1,not cross-matched yet
+Sony SDK,libapi,EnableEvent,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,psx,EnablePAD,ASPSX,2,not cross-matched yet
+Sony SDK,libapi,EnterCriticalSection,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,psx,Exception,ASPSX,1,not cross-matched yet
+Sony SDK,psx,Exec,ASPSX,1,not cross-matched yet
+Sony SDK,libapi,ExitCriticalSection,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,libapi,FlushCache,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libgpu,FntFlush,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,FntLoad,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,FntOpen,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,FntPrint,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,psxsdk,GEO_01_OBJ_98,PSYQ41,1,not cross-matched yet
+Sony SDK,libapi,GPU_cw,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgpu,GetClut,GCC 2.6.3,10,not cross-matched yet
+Sony SDK,psx,GetConf,ASPSX,1,not cross-matched yet
+Sony SDK,psx,GetCr,ASPSX,1,not cross-matched yet
+Sony SDK,psx,GetCurrentDirName,ASPSX,1,not cross-matched yet
+Sony SDK,libgpu,GetDispEnv,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libgpu,GetDrawEnv,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,psx,GetGp,ASPSX,2,not cross-matched yet
+Sony SDK,psxsdk,GetGraphDebug,PSYQ41,7,not cross-matched yet
+Sony SDK,libgpu,GetGraphType,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,psxsdk,GetIntrMask,PSYQ41,7,not cross-matched yet
+Sony SDK,libgpu,GetODE,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libapi,GetRCnt,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,psx,GetSp,ASPSX,1,not cross-matched yet
+Sony SDK,psx,GetSr,ASPSX,1,not cross-matched yet
+Sony SDK,psx,GetSysSp,ASPSX,1,not cross-matched yet
+Sony SDK,libgpu,GetTPage,GCC 2.6.3,11,not cross-matched yet
+Sony SDK,libetc,GetVideoMode,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,lain_gs,GsClearOt,ASPSX,4,not cross-matched yet
+Sony SDK,lain_gs,GsDefDispBuff,ASPSX,3,not cross-matched yet
+Sony SDK,lain_gs,GsDefDispBuff2,ASPSX,2,not cross-matched yet
+Sony SDK,lain_gs,GsDrawOt,ASPSX,4,not cross-matched yet
+Sony SDK,lain_gs,GsGetActiveBuff,ASPSX,3,not cross-matched yet
+Sony SDK,lain_gs,GsGetLs,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsGetLw,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsGetLws,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsGetProjection,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsGetTimInfo,ASPSX,5,not cross-matched yet
+Sony SDK,lain_gs,GsGetWorkBase,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsInit3D,ASPSX,3,not cross-matched yet
+Sony SDK,lain_gs,GsInitCoordinate2,ASPSX,2,not cross-matched yet
+Sony SDK,lain_gs,GsInitGraph,ASPSX,2,not cross-matched yet
+Sony SDK,lain_gs,GsInitGraph2,ASPSX,2,not cross-matched yet
+Sony SDK,lain_gs,GsLinkObject4,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsMapModelingData,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsMulCoord2,ASPSX,2,not cross-matched yet
+Sony SDK,lain_gs,GsMulCoord3,ASPSX,2,not cross-matched yet
+Sony SDK,lain_gs,GsSetAmbient,ASPSX,2,not cross-matched yet
+Sony SDK,libgs,GsSetClip2D,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,lain_gs,GsSetDrawBuffClip,ASPSX,3,not cross-matched yet
+Sony SDK,lain_gs,GsSetDrawBuffOffset,ASPSX,3,not cross-matched yet
+Sony SDK,lain_gs,GsSetFarClip,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSetFlatLight,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSetFogParam,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSetLightMatrix,ASPSX,2,not cross-matched yet
+Sony SDK,lain_gs,GsSetLightMode,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSetLsMatrix,ASPSX,2,not cross-matched yet
+Sony SDK,lain_gs,GsSetMapBase,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSetNearClip,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSetOrigin,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSetOrign,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSetProjection,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSetRefView2,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSetWorkBase,ASPSX,3,not cross-matched yet
+Sony SDK,libgs,GsSortBoxFill,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,lain_gs,GsSortClear,ASPSX,2,not cross-matched yet
+Sony SDK,lain_gs,GsSortFastSprite,ASPSX,3,not cross-matched yet
+Sony SDK,libgs,GsSortFlipSprite,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,lain_gs,GsSortGLine,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSortLine,ASPSX,3,not cross-matched yet
+Sony SDK,lain_gs,GsSortObject4,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSortOt,ASPSX,1,not cross-matched yet
+Sony SDK,lain_gs,GsSortPoly,ASPSX,3,not cross-matched yet
+Sony SDK,lain_gs,GsSortSprite,ASPSX,3,not cross-matched yet
+Sony SDK,lain_gs,GsSwapDispBuff,ASPSX,2,not cross-matched yet
+Sony SDK,o2,GteWorldToScreenTransform,gcc2.7.2,1,not cross-matched yet
+Sony SDK,libapi,HookEntryInt,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,psxsdk,INTR_DMA_OBJ_270,PSYQ41,1,not cross-matched yet
+Sony SDK,psxsdk,INTR_VB_OBJ_C4,PSYQ41,1,not cross-matched yet
+Sony SDK,psxsdk,ISO9660_OBJ_2D8,PSYQ41,1,not cross-matched yet
+Sony SDK,libcard,InitCARD,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libapi,InitCARD2,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgte,InitGeom,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libapi,InitHeap,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,psx,InitPAD,ASPSX,4,not cross-matched yet
+Sony SDK,psxsdk,InterruptCallback,PSYQ41,7,not cross-matched yet
+Sony SDK,libgte,Intpl,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgte,InvSquareRoot,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgpu,IsEndPrim,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,psx,KanjiFntFlush,ASPSX,1,not cross-matched yet
+Sony SDK,psx,KanjiFntOpen,ASPSX,1,not cross-matched yet
+Sony SDK,psx,Krom2RawAdd,ASPSX,1,not cross-matched yet
+Sony SDK,psx,Krom2RawAdd2,ASPSX,1,not cross-matched yet
+Sony SDK,psxsdk,LIBPRESS_OBJ_5F4,PSYQ41,1,not cross-matched yet
+Sony SDK,libgte,LightColor,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,psx,Load,ASPSX,1,not cross-matched yet
+Sony SDK,libgpu,LoadClut,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,libgpu,LoadClut2,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,psx,LoadExec,ASPSX,1,not cross-matched yet
+Sony SDK,libgpu,LoadImage,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,psx,LoadImage2,ASPSX,2,not cross-matched yet
+Sony SDK,libgpu,LoadTPage,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,psx,LoadTest,ASPSX,1,not cross-matched yet
+Sony SDK,psx,LocalLight,ASPSX,1,not cross-matched yet
+Sony SDK,libgte,Lzc,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libpress,MDEC_in,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libpress,MDEC_in_sync,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libpress,MDEC_out,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libpress,MDEC_out_sync,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libpress,MDEC_reset,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,MargePrim,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgte,MatrixNormal,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardAccept,ASPSX,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardCallback,ASPSX,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardClose,ASPSX,1,not cross-matched yet
+Sony SDK,wasm,MemCardCloseSession,gcc 2.7.2,1,not cross-matched yet
+Sony SDK,wasm,MemCardCreateFile,gcc 2.7.2,2,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardDeleteFile,ASPSX,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardEnd,ASPSX,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardExist,ASPSX,1,not cross-matched yet
+Sony SDK,wasm,MemCardFormat,gcc 2.7.2,2,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardGetDirentry,ASPSX,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardInit,ASPSX,1,not cross-matched yet
+Sony SDK,wasm,MemCardLoad,gcc 2.7.2,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardOpen,ASPSX,1,not cross-matched yet
+Sony SDK,wasm,MemCardOpenSession,gcc 2.7.2,1,not cross-matched yet
+Sony SDK,wasm,MemCardRead,gcc 2.7.2,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardReadData,ASPSX,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardReadFile,ASPSX,1,not cross-matched yet
+Sony SDK,wasm,MemCardReset,gcc 2.7.2,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardStart,ASPSX,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardStop,ASPSX,1,not cross-matched yet
+Sony SDK,wasm,MemCardSync,gcc 2.7.2,2,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardUnformat,ASPSX,1,not cross-matched yet
+Sony SDK,wasm,MemCardWrite,gcc 2.7.2,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardWriteData,ASPSX,1,not cross-matched yet
+Sony SDK,lain_mcrd,MemCardWriteFile,ASPSX,1,not cross-matched yet
+Sony SDK,libgpu,MoveImage,GCC 2.6.3,10,not cross-matched yet
+Sony SDK,libgte,MulMatrix,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgte,MulMatrix0,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgte,MulMatrix2,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgte,MulRotMatrix,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgte,MulRotMatrix0,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgpu,NextPrim,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgte,NormalClip,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,psx,NormalColor,ASPSX,1,not cross-matched yet
+Sony SDK,psx,NormalColor3,ASPSX,1,not cross-matched yet
+Sony SDK,psx,NormalColorCol,ASPSX,1,not cross-matched yet
+Sony SDK,psx,NormalColorCol3,ASPSX,1,not cross-matched yet
+Sony SDK,psx,NormalColorDpq,ASPSX,1,not cross-matched yet
+Sony SDK,psx,OpenBinaryImageFile,ASPSX,1,not cross-matched yet
+Sony SDK,libapi,OpenEvent,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,OpenTIM,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libgpu,OpenTMD,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,psx,OpenTh,ASPSX,2,not cross-matched yet
+Sony SDK,libgte,OuterProduct0,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgte,OuterProduct12,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libapi,PAD_dr,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libapi,PAD_init2,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,psx,PadChkVsync,ASPSX,3,not cross-matched yet
+Sony SDK,psx,PadEnableCom,ASPSX,2,not cross-matched yet
+Sony SDK,psx,PadEnableGun,ASPSX,1,not cross-matched yet
+Sony SDK,psx,PadGetState,ASPSX,3,not cross-matched yet
+Sony SDK,psx,PadInfoAct,ASPSX,3,not cross-matched yet
+Sony SDK,psx,PadInfoComb,ASPSX,3,not cross-matched yet
+Sony SDK,wasm,PadInfoMode,gcc 2.7.2,4,not cross-matched yet
+Sony SDK,libetc,PadInit,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,wasm,PadInitDirect,gcc 2.7.2,3,not cross-matched yet
+Sony SDK,psx,PadInitGun,ASPSX,1,not cross-matched yet
+Sony SDK,psx,PadInitMtap,ASPSX,1,not cross-matched yet
+Sony SDK,libetc,PadRead,PSYQ41,7,not cross-matched yet
+Sony SDK,psx,PadRemoveGun,ASPSX,1,not cross-matched yet
+Sony SDK,psx,PadSetAct,ASPSX,3,not cross-matched yet
+Sony SDK,psx,PadSetActAlign,ASPSX,3,not cross-matched yet
+Sony SDK,wasm,PadSetMainMode,gcc 2.7.2,4,not cross-matched yet
+Sony SDK,psx,PadStartCom,ASPSX,3,not cross-matched yet
+Sony SDK,libetc,PadStop,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,wasm,PadStopCom,gcc 2.7.2,4,not cross-matched yet
+Sony SDK,psx,ParseCueSheet,ASPSX,1,not cross-matched yet
+Sony SDK,libgte,PopMatrix,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,psx,PsyX_CDFS_Init,ASPSX,1,not cross-matched yet
+Sony SDK,psx,PsyX_CDFS_Init_Mem,ASPSX,1,not cross-matched yet
+Sony SDK,psx,PsyX_CDFS_SwapImage,ASPSX,1,not cross-matched yet
+Sony SDK,psx,PsyX_CD_CheckImageAvailable,ASPSX,1,not cross-matched yet
+Sony SDK,psx,PsyX_CD_GetImageInfo,ASPSX,1,not cross-matched yet
+Sony SDK,psx,PsyX_IsCDImageInit,ASPSX,1,not cross-matched yet
+Sony SDK,libgte,PushMatrix,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgpu,PutDispEnv,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,libgpu,PutDrawEnv,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,libgte,ReadColorMatrix,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgte,ReadGeomScreen,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libetc,ReadInitPadFlag,PSYQ41,3,not cross-matched yet
+Sony SDK,libgte,ReadLightMatrix,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libgte,ReadRotMatrix,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libgpu,ReadTIM,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libgpu,ReadTMD,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,psxsdk,ResetCallback,PSYQ41,11,not cross-matched yet
+Sony SDK,libapi,ResetEntryInt,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgpu,ResetGraph,GCC 2.6.3,10,not cross-matched yet
+Sony SDK,libapi,ResetRCnt,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,psxsdk,RestartCallback,PSYQ41,8,not cross-matched yet
+Sony SDK,libapi,ReturnFromException,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,psx,RotAverageNclip4,ASPSX,2,not cross-matched yet
+Sony SDK,libgte,RotMatrix,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,psx,RotMatrixX,ASPSX,4,not cross-matched yet
+Sony SDK,psx,RotMatrixY,ASPSX,5,not cross-matched yet
+Sony SDK,psx,RotMatrixYXZ,ASPSX,3,not cross-matched yet
+Sony SDK,psx,RotMatrixZ,ASPSX,5,not cross-matched yet
+Sony SDK,psx,RotMatrixZYX_gte,ASPSX,1,not cross-matched yet
+Sony SDK,libgte,RotTrans,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,libgte,RotTransPers,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libgte,RotTransPers3,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgte,RotTransPers4,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgte,RotTransSV,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,psxsdk,SPU_OBJ_948,PSYQ41,1,not cross-matched yet
+Sony SDK,psxsdk,SPU_OBJ_9EC,PSYQ41,1,not cross-matched yet
+Sony SDK,psxsdk,SPU_OBJ_A28,PSYQ41,1,not cross-matched yet
+Sony SDK,psxsdk,SYS_OBJ_108,PSYQ41,1,not cross-matched yet
+Sony SDK,psxsdk,SYS_OBJ_13C,PSYQ41,1,not cross-matched yet
+Sony SDK,psxsdk,SYS_OBJ_18F8,PSYQ41,1,not cross-matched yet
+Sony SDK,psxsdk,SYS_OBJ_21CC,PSYQ41,1,not cross-matched yet
+Sony SDK,psxsdk,SYS_OBJ_2B9C,PSYQ41,1,not cross-matched yet
+Sony SDK,psxsdk,S_M_UTIL_OBJ_78,PSYQ41,1,not cross-matched yet
+Sony SDK,libgte,ScaleMatrix,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgte,ScaleMatrixL,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libgte,SetBackColor,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,SetBlockFill,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgte,SetColorMatrix,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,psx,SetConf,ASPSX,1,not cross-matched yet
+Sony SDK,psx,SetDQA,ASPSX,3,not cross-matched yet
+Sony SDK,psx,SetDQB,ASPSX,3,not cross-matched yet
+Sony SDK,libgpu,SetDefDispEnv,GCC 2.6.3,11,not cross-matched yet
+Sony SDK,libgpu,SetDefDrawEnv,GCC 2.6.3,11,not cross-matched yet
+Sony SDK,libgpu,SetDispMask,GCC 2.6.3,10,not cross-matched yet
+Sony SDK,libgpu,SetDrawArea,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,SetDrawEnv,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libgpu,SetDrawLoad,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,SetDrawMode,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libgpu,SetDrawMove,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgpu,SetDrawOffset,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgpu,SetDrawTPage,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libgpu,SetDumpFnt,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgte,SetFarColor,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,psx,SetFogNear,ASPSX,3,not cross-matched yet
+Sony SDK,psx,SetFogNearFar,ASPSX,3,not cross-matched yet
+Sony SDK,libgte,SetGeomOffset,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgte,SetGeomScreen,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,SetGraphDebug,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libgpu,SetGraphQueue,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgpu,SetGraphReverse,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libetc,SetIntrMask,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgte,SetLightMatrix,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,SetLineF2,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,SetLineF3,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,SetLineF4,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgpu,SetLineG2,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgpu,SetLineG3,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgpu,SetLineG4,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libapi,SetMem,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libgte,SetMulMatrix,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgpu,SetPolyF3,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,SetPolyF4,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,SetPolyFT3,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgpu,SetPolyFT4,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,libgpu,SetPolyG3,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,SetPolyG4,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libgpu,SetPolyGT3,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgpu,SetPolyGT4,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libgpu,SetPriority,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,psx,SetPsyXDebugMarker,ASPSX,1,not cross-matched yet
+Sony SDK,psx,SetPsyXTexture,ASPSX,1,not cross-matched yet
+Sony SDK,libapi,SetRCnt,GCC 2.6.3,10,not cross-matched yet
+Sony SDK,libgte,SetRotMatrix,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,libgpu,SetSemiTrans,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libgpu,SetShadeTex,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,psx,SetSp,ASPSX,2,not cross-matched yet
+Sony SDK,libgpu,SetSprt,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,libgpu,SetSprt16,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,SetSprt8,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,SetTexWindow,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgpu,SetTile,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,libgpu,SetTile1,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,SetTile16,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgpu,SetTile8,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgte,SetTransMatrix,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,libetc,SetVideoMode,GCC 2.6.3,10,not cross-matched yet
+Sony SDK,lain_snd,SpuClearReverbWorkArea,ASPSX,10,not cross-matched yet
+Sony SDK,lain_snd,SpuFlush,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuFree,ASPSX,7,not cross-matched yet
+Sony SDK,lain_snd,SpuGetAllKeysStatus,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SpuGetCommonAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetCommonCDMix,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetCommonCDReverb,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetCommonCDVolume,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetCommonMasterVolume,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetCommonMasterVolumeAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetCommonMasterVolumeX,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetIRQ,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetIRQAddr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetKeyStatus,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SpuGetMute,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetNoiseClock,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetNoiseVoice,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetPitchLFOVoice,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetReverb,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetReverbModeDelayTime,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetReverbModeDepth,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetReverbModeFeedback,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetReverbModeParam,ASPSX,3,not cross-matched yet
+Sony SDK,psxsdk,SpuGetReverbModeType,PSYQ41,3,not cross-matched yet
+Sony SDK,lain_snd,SpuGetReverbVoice,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetTransferMode,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetTransferStartAddr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceADSR,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceADSRAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceAR,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceARAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceAttr,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceDR,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceEnvelope,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceEnvelopeAttr,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceLoopStartAddr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceNote,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoicePitch,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceRR,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceRRAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceSL,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceSR,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceSRAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceSampleNote,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceStartAddr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceVolume,ASPSX,3,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceVolumeAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuGetVoiceVolumeX,ASPSX,1,not cross-matched yet
+Sony SDK,boot,SpuInit,gcc 2.7.2,9,not cross-matched yet
+Sony SDK,lain_snd,SpuInitHot,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuInitMalloc,ASPSX,11,not cross-matched yet
+Sony SDK,o2,SpuInitialize,gcc2.7.2,1,not cross-matched yet
+Sony SDK,lain_snd,SpuIsReverbWorkAreaReserved,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuIsTransferCompleted,ASPSX,8,not cross-matched yet
+Sony SDK,lain_snd,SpuLSetVoiceAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuMalloc,ASPSX,8,not cross-matched yet
+Sony SDK,lain_snd,SpuMallocWithStartAddr,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuNGetVoiceAttr,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuNSetVoiceAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuQuit,ASPSX,8,not cross-matched yet
+Sony SDK,lain_snd,SpuRGetAllKeysStatus,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SpuRSetVoiceAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuRead,ASPSX,6,not cross-matched yet
+Sony SDK,lain_snd,SpuReadDecodedData,ASPSX,3,not cross-matched yet
+Sony SDK,lain_snd,SpuReserveReverbWorkArea,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetCommonAttr,ASPSX,10,not cross-matched yet
+Sony SDK,lain_snd,SpuSetCommonCDMix,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetCommonCDReverb,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetCommonCDVolume,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetCommonMasterVolume,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetCommonMasterVolumeAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetEnv,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetIRQ,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SpuSetIRQAddr,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetIRQCallback,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SpuSetKey,ASPSX,8,not cross-matched yet
+Sony SDK,lain_snd,SpuSetKeyOnWithAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetMute,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetNoiseClock,ASPSX,6,not cross-matched yet
+Sony SDK,lain_snd,SpuSetNoiseVoice,ASPSX,7,not cross-matched yet
+Sony SDK,lain_snd,SpuSetPitchLFOVoice,ASPSX,3,not cross-matched yet
+Sony SDK,lain_snd,SpuSetReverb,ASPSX,10,not cross-matched yet
+Sony SDK,lain_snd,SpuSetReverbDepth,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SpuSetReverbModeDelayTime,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetReverbModeDepth,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetReverbModeFeedback,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetReverbModeParam,ASPSX,8,not cross-matched yet
+Sony SDK,lain_snd,SpuSetReverbModeType,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetReverbVoice,ASPSX,7,not cross-matched yet
+Sony SDK,lain_snd,SpuSetTransferCallback,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SpuSetTransferMode,ASPSX,10,not cross-matched yet
+Sony SDK,lain_snd,SpuSetTransferStartAddr,ASPSX,10,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceADSR,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceADSRAttr,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceAR,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceARAttr,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceAttr,ASPSX,6,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceDR,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceLoopStartAddr,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceNote,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoicePitch,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceRR,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceRRAttr,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceSL,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceSR,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceSRAttr,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceSampleNote,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceStartAddr,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceVolume,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SpuSetVoiceVolumeAttr,ASPSX,3,not cross-matched yet
+Sony SDK,lain_snd,SpuStart,ASPSX,8,not cross-matched yet
+Sony SDK,lain_snd,SpuWrite,ASPSX,10,not cross-matched yet
+Sony SDK,lain_snd,SpuWrite0,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SpuWritePartly,ASPSX,2,not cross-matched yet
+Sony SDK,libgte,Square0,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgte,Square12,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgte,SquareRoot0,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgte,SquareRoot12,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libgte,SquareSL0,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgte,SquareSL12,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgte,SquareSS0,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgte,SquareSS12,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,lain_snd,SsEnd,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SsGetMVol,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SsInit,ASPSX,6,not cross-matched yet
+Sony SDK,lain_snd,SsInitHot,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SsIsEos,ASPSX,3,not cross-matched yet
+Sony SDK,lain_snd,SsPitchFromNote,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SsQuit,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SsSeqCalledTbyT,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SsSeqClose,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SsSeqGetVol,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SsSeqOpen,ASPSX,3,not cross-matched yet
+Sony SDK,lain_snd,SsSeqPause,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SsSeqPlay,ASPSX,6,not cross-matched yet
+Sony SDK,lain_snd,SsSeqReplay,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SsSeqSetCrescendo,ASPSX,2,not cross-matched yet
+Sony SDK,lain_snd,SsSeqSetDecrescendo,ASPSX,3,not cross-matched yet
+Sony SDK,lain_snd,SsSeqSetNext,ASPSX,1,not cross-matched yet
+Sony SDK,lain_snd,SsSeqSetVol,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SsSeqStop,ASPSX,7,not cross-matched yet
+Sony SDK,lain_snd,SsSetMVol,ASPSX,7,not cross-matched yet
+Sony SDK,lain_snd,SsSetReservedVoice,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SsSetSerialAttr,ASPSX,6,not cross-matched yet
+Sony SDK,d4_harness,SsSetSerialVol,unknown,7,not cross-matched yet
+Sony SDK,lain_snd,SsSetTableSize,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SsSetTickMode,ASPSX,6,not cross-matched yet
+Sony SDK,lain_snd,SsStart,ASPSX,6,not cross-matched yet
+Sony SDK,lain_snd,SsStart2,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SsUtAllKeyOff,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SsUtChangePitch,ASPSX,3,not cross-matched yet
+Sony SDK,lain_snd,SsUtGetReverbType,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SsUtGetVVol,ASPSX,6,not cross-matched yet
+Sony SDK,lain_snd,SsUtKeyOff,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SsUtKeyOffV,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SsUtKeyOn,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SsUtKeyOnV,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SsUtReverbOff,ASPSX,6,not cross-matched yet
+Sony SDK,lain_snd,SsUtReverbOn,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SsUtSetReverbDelay,ASPSX,4,not cross-matched yet
+Sony SDK,lain_snd,SsUtSetReverbDepth,ASPSX,7,not cross-matched yet
+Sony SDK,lain_snd,SsUtSetReverbFeedback,ASPSX,3,not cross-matched yet
+Sony SDK,lain_snd,SsUtSetReverbType,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SsUtSetVVol,ASPSX,7,not cross-matched yet
+Sony SDK,ovl_4911,SsUtVibrateOff,MASPSX,3,not cross-matched yet
+Sony SDK,ovl_4911,SsUtVibrateOn,MASPSX,3,not cross-matched yet
+Sony SDK,lain_snd,SsVabClose,ASPSX,8,not cross-matched yet
+Sony SDK,lain_snd,SsVabOpen,ASPSX,3,not cross-matched yet
+Sony SDK,lain_snd,SsVabOpenHead,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SsVabTransBody,ASPSX,5,not cross-matched yet
+Sony SDK,lain_snd,SsVabTransCompleted,ASPSX,5,not cross-matched yet
+Sony SDK,libcd,StCdInterrupt,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libcd,StClearRing,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,StFreeRing,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,StGetBackloc,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libcd,StGetNext,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libcd,StRingStatus,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libcd,StSetMask,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libcd,StSetRing,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,StSetStream,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,StUnSetRing,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcard,StartCARD,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libapi,StartCARD2,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,psx,StartPAD,ASPSX,5,not cross-matched yet
+Sony SDK,libapi,StartRCnt,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,libcard,StopCARD,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libapi,StopCARD2,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,psxsdk,StopCallback,PSYQ41,10,not cross-matched yet
+Sony SDK,libapi,StopPAD,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libapi,StopRCnt,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,host,StoreImage,gcc 2.7.2,10,not cross-matched yet
+Sony SDK,psx,StoreImage2,ASPSX,2,not cross-matched yet
+Sony SDK,psx,SwEnterCriticalSection,ASPSX,2,not cross-matched yet
+Sony SDK,psx,SwExitCriticalSection,ASPSX,2,not cross-matched yet
+Sony SDK,psx,SystemError,ASPSX,1,not cross-matched yet
+Sony SDK,libgpu,TermPrim,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libapi,TestEvent,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgte,TransMatrix,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,psx,UnDeliverEvent,ASPSX,1,not cross-matched yet
+Sony SDK,libetc,VSync,GCC 2.6.3,10,not cross-matched yet
+Sony SDK,libetc,VSyncCallback,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,psxsdk,VSyncCallbacks,PSYQ41,8,not cross-matched yet
+Sony SDK,psx,VSync_HCount,ASPSX,1,not cross-matched yet
+Sony SDK,libgte,VectorNormal,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libgte,VectorNormalS,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgte,VectorNormalSS,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libapi,WaitEvent,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,wasm,_96_init,gcc 2.7.2,2,not cross-matched yet
+Sony SDK,libapi,_96_remove,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libspu,_SpuDataCallback,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libspu,_SpuInit,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libspu,_SpuIsInAllocateArea,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libspu,_SpuIsInAllocateArea_,GCC 2.6.3,8,not cross-matched yet
+Sony SDK,libspu,_SpuSetAnyVoice,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,crt,__SN_ENTRY_POINT,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,crt,__do_global_dtors,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,crt,__main,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgpu,_addque,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,_addque2,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,psx,_boot,ASPSX,1,not cross-matched yet
+Sony SDK,libapi,_bu_init,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libapi,_card_auto,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,psx,_card_chan,ASPSX,1,not cross-matched yet
+Sony SDK,libcard,_card_clear,GCC 2.6.3,9,not cross-matched yet
+Sony SDK,psx,_card_format,ASPSX,1,not cross-matched yet
+Sony SDK,libapi,_card_info,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libapi,_card_load,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,psx,_card_read,ASPSX,2,not cross-matched yet
+Sony SDK,libapi,_card_status,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,psx,_card_wait,ASPSX,1,not cross-matched yet
+Sony SDK,libapi,_card_write,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libgpu,_clr,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,_ctl,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,_cwb,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,_cwc,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,_drs,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,_dws,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,psx,_eCdControlF_Pause,ASPSX,1,not cross-matched yet
+Sony SDK,psx,_eCdControlF_ReadS,ASPSX,1,not cross-matched yet
+Sony SDK,psx,_eCdDataCallback,ASPSX,1,not cross-matched yet
+Sony SDK,psx,_eCdGetSector,ASPSX,1,not cross-matched yet
+Sony SDK,psx,_eCdReadyCallback,ASPSX,1,not cross-matched yet
+Sony SDK,psx,_eCdSpoolerFunc,ASPSX,1,not cross-matched yet
+Sony SDK,psx,_eCdSpoolerThreadFunc,ASPSX,1,not cross-matched yet
+Sony SDK,libgpu,_exeque,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,psx,_get_errno,ASPSX,1,not cross-matched yet
+Sony SDK,libapi,_get_error,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libgpu,_getctl,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libapi,_new_card,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libgpu,_otc,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,_param,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcard,_patch_card,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libcard,_patch_card2,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgte,_patch_gte,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgpu,_reset,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libspu,_spu_FgetRXXa,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libspu,_spu_FiDMA,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libspu,_spu_Fr,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libspu,_spu_Fr_,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libspu,_spu_FsetDelayR,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libspu,_spu_FsetDelayW,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libspu,_spu_FsetPCR,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libspu,_spu_FsetRXX,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libspu,_spu_FsetRXXa,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libspu,_spu_Fw,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libspu,_spu_Fw1ts,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libspu,_spu_gcSPU,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libspu,_spu_init,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libspu,_spu_setReverbAttr,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libspu,_spu_t,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libspu,_spu_writeByIO,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgpu,_status,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libgpu,_sync,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libapi,bcopy,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libapi,bzero,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libcd,callback,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libcd,cb_read,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,psx,cd,ASPSX,1,not cross-matched yet
+Sony SDK,libcd,cd_copy_result,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libcd,cd_read_retry,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,checkRECT,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libapi,close,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libgte,csqrt,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libcd,data_ready_callback,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libcd,def_cbread,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libcd,def_cbready,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libcd,def_cbsync,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libcd,dma_execute,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,psx,emCDSpoolerCallback,ASPSX,1,not cross-matched yet
+Sony SDK,libapi,erase,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libapi,firstfile,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libapi,format,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,main,func_80029118,psyq.,1,not cross-matched yet
+Sony SDK,libgpu,get_alarm,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,get_ce,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,get_cs,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,get_dx,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,get_mode,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,get_ofs,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgpu,get_tw,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libcd,getintr,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libcd,init_ring_status,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,psx,ioctl,ASPSX,1,not cross-matched yet
+Sony SDK,psx,lain_legacy_setloc,ASPSX,1,not cross-matched yet
+Sony SDK,libapi,lseek,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libcd,mem2mem,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libc,memchr,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libapi,memcpy,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libc,memmove,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libapi,memset,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libapi,nextfile,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libapi,open,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libapi,printf,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libcard,psyq_card_interrupt_tail,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libcard,psyq_card_long_delay,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libcard,psyq_card_restore_exception_prefix,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libcard,psyq_card_short_delay,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libcd,psyq_cd_stream_ready_callback,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libetc,psyq_etc_clear_interrupt_state_words,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libetc,psyq_etc_clear_vblank_callbacks,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgpu,psyq_gpu_decode_tim,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgpu,psyq_gpu_decode_tmd_primitive,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgpu,psyq_gpu_detect_type,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgpu,psyq_gpu_memset,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgpu,psyq_gpu_open_tmd_object,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgs,psyq_gs_init_gpu,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgs,psyq_gs_init_gte,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgs,psyq_gs_reset_screen_state,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgs,psyq_gs_sort_sprite_bg,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgte,psyq_gte_apply_rotation_ir,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgte,psyq_gte_csqrt_kernel,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgte,psyq_gte_normalize_register_vector,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libspu,psyq_spu_copy_reverb_parameters,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libapi,puts,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libapi,rand,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libgte,ratan2,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgte,rcos,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libapi,read,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,psx,rename,ASPSX,1,not cross-matched yet
+Sony SDK,libetc,restartIntr,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libgte,rsin,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libetc,setIntr,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libetc,setIntrDMA,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libetc,setIntrVSync,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,libgpu,set_alarm,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libapi,setjmp,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libgte,sin_1,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libc,sprintf,GCC 2.6.3,3,not cross-matched yet
+Sony SDK,libapi,srand,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libetc,startIntr,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libetc,startIntrDMA,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libetc,startIntrVSync,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libetc,stopIntr,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libapi,strcat,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libapi,strcmp,GCC 2.6.3,1,not cross-matched yet
+Sony SDK,libapi,strcpy,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libc,strlen,GCC 2.6.3,2,not cross-matched yet
+Sony SDK,libpress,timeout,GCC 2.6.3,4,not cross-matched yet
+Sony SDK,libetc,trapIntr,GCC 2.6.3,5,not cross-matched yet
+Sony SDK,libetc,trapIntrDMA,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,libetc,trapIntrVSync,GCC 2.6.3,7,not cross-matched yet
+Sony SDK,psx,undelete,ASPSX,1,not cross-matched yet
+Sony SDK,libetc,v_wait,GCC 2.6.3,6,not cross-matched yet
+Sony SDK,psx,vfread,ASPSX,1,not cross-matched yet
+Sony SDK,psx,vfseek,ASPSX,1,not cross-matched yet
+Sony SDK,psx,vftell,ASPSX,1,not cross-matched yet
+Sony SDK,libapi,write,GCC 2.6.3,3,not cross-matched yet
+libc,wasm,__assert_fail,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,abort,gcc 2.7.2,2,not cross-matched yet
+libc,wasm,emit_number,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,exit,gcc 2.7.2,2,not cross-matched yet
+libc,wasm,fclose,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,fgets,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,fmt,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,fopen,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,fread,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,fseek,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,ftell,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,fwrite,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,host_exit,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,host_fclose,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,host_file_size,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,host_fopen,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,host_fread,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,host_fseek,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,host_ftell,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,host_fwrite,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,host_log,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,host_mkdir,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,host_now_us,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,host_write,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,is_space,gcc 2.7.2,1,not cross-matched yet
+libc,imgui,localtime_r,ASPSX,1,not cross-matched yet
+libc,wasm,memcmp,gcc 2.7.2,3,not cross-matched yet
+libc,wasm,memcpy,gcc 2.7.2,6,not cross-matched yet
+libc,wasm,memmove,gcc 2.7.2,5,not cross-matched yet
+libc,wasm,memset,gcc 2.7.2,4,not cross-matched yet
+libc,wasm,mkdir,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,pad,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,printf,gcc 2.7.2,3,not cross-matched yet
+libc,wasm,put,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,puts,gcc 2.7.2,2,not cross-matched yet
+libc,o2,rand,gcc2.7.2,2,not cross-matched yet
+libc,big-stack,read,PsyQ 3.7,6,not cross-matched yet
+libc,wasm,snprintf,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,sprintf,gcc 2.7.2,6,not cross-matched yet
+libc,gate,srand,gcc 2.7.2,2,not cross-matched yet
+libc,wasm,sscanf,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,stat,gcc 2.7.2,1,not cross-matched yet
+libc,psx,strcasecmp,ASPSX,1,not cross-matched yet
+libc,wasm,strcat,gcc 2.7.2,3,not cross-matched yet
+libc,wasm,strchr,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,strcmp,gcc 2.7.2,3,not cross-matched yet
+libc,wasm,strcpy,gcc 2.7.2,5,not cross-matched yet
+libc,wasm,strlen,gcc 2.7.2,4,not cross-matched yet
+libc,wasm,strncmp,gcc 2.7.2,2,not cross-matched yet
+libc,wasm,strncpy,gcc 2.7.2,2,not cross-matched yet
+libc,wasm,strrchr,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,vprintf,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,vsnprintf,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,vsprintf,gcc 2.7.2,3,not cross-matched yet
+libc,wasm,vsscanf,gcc 2.7.2,1,not cross-matched yet
+libc,wasm,wcslen,gcc 2.7.2,1,not cross-matched yet
+libc,big-stack,write,PsyQ 3.7,6,not cross-matched yet
+libc,wasm,written,gcc 2.7.2,1,not cross-matched yet
+zlib,client,adler32,ASPSX,2,not cross-matched yet
+zlib,stb,crc32_init,ASPSX,2,not cross-matched yet
+zlib,client,crc32_update,ASPSX,2,not cross-matched yet
+zlib,engine,huft_build,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflateEnd,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflateEndInline,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflateInit2_,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflateInit_,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflateReset,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflateResetInline,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflateSetDictionary,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflateSync,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflateSyncPoint,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_blocks,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_blocks_free,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_blocks_new,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_blocks_reset,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_blocks_reset_inline,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_blocks_sync_point,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_codes,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_codes_free,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_codes_new,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_fast,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_flush,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_set_dictionary,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_trees_bits,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_trees_dynamic,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,inflate_trees_fixed,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,zError,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,zcalloc,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,zcfree,GCC 2.95.2,1,not cross-matched yet
+zlib,engine,zlibVersion,GCC 2.95.2,1,not cross-matched yet
+zlib,client,zlib_compress,ASPSX,1,not cross-matched yet
+zlib,client,zlib_inflate,ASPSX,1,not cross-matched yet

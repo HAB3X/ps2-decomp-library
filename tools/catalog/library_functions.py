@@ -77,7 +77,24 @@ NONMATCH = re.compile(r"^\s*#\s*if(?:def)?\s+(?:defined\s*\(?\s*)?NON_?MATCHING.
 KEYWORDS = {"if", "while", "for", "switch", "return", "sizeof", "else", "do", "case"}
 
 
-def library_of(name, relpath):
+# PS1: Sony's PsyQ libraries, by folder (libapi, libgpu...) and by their best-known names; used for PS1 decomps only
+PSYQ_PATH = re.compile(r"(^|/)(psyq|libapi|libgpu|libgte|libcd|libspu|libetc|libsnd|libpress|libmcrd|libcard|libsio|"
+                       r"libcomb|libds|libmath|libc2|libgs|libpad|libtap|libgun|libhmd|libmcx|libmcgui)(/|_|\.)", re.I)
+PSYQ_NAME = re.compile(r"^_?(Cd[A-Z]|Spu[A-Z]|Ss[A-Z]|Snd[A-Z]|Gs[A-Z]|Gte|Pad[A-Z]|Mc[A-Z]|MemCard|Card|"
+                       r"ResetGraph$|DrawSync|VSync|PutDrawEnv|PutDispEnv|SetDispMask|LoadImage|StoreImage|MoveImage|"
+                       r"ClearImage|ClearOTag|DrawOTag|SetDefDrawEnv|SetDefDispEnv|SetDrawEnv|InitGeom|RotMatrix|"
+                       r"TransMatrix|ApplyMatrix|SetRotMatrix|SetTransMatrix|ScaleMatrix|MulMatrix|CompMatrix|RotTrans|"
+                       r"ResetCallback|StopCallback|RestartCallback|EnterCriticalSection|ExitCriticalSection|OpenEvent|"
+                       r"CloseEvent|EnableEvent|DisableEvent|WaitEvent|TestEvent|DeliverEvent|SetRCnt|GetRCnt|StartRCnt|"
+                       r"StopRCnt|ResetRCnt|InitHeap|DecDCT|StopPAD|ChangeClearPAD|ChangeClearRCnt|_96_|FlushCache$|"
+                       r"GetTPage|GetClut|LoadTPage|LoadClut|SetPolyF|SetPolyG|SetPolyFT|SetPolyGT|SetSprt|SetTile|"
+                       r"SetLineF|SetLineG|AddPrim|TermPrim|OpenTIM|ReadTIM|OpenTMD|ReadTMD|SetVideoMode|GetVideoMode|"
+                       r"FntLoad|FntOpen|FntPrint|FntFlush|KanjiFnt)")
+
+
+def library_of(name, relpath, group="ps2"):
+    if group == "ps1" and (PSYQ_PATH.search(relpath) or PSYQ_NAME.search(name)):
+        return "Sony SDK"
     if name in LIBC_NAMES or re.fullmatch(r"_?_?[a-z]+_r", name) and name.strip("_")[:-2] in LIBC_NAMES:
         return "libc"
     if name in LIBM_NAMES:
@@ -115,7 +132,7 @@ def scan(decomp, group, game):
             name = m.group(1)
             if name in KEYWORDS or name in seen:
                 continue
-            lib = library_of(name, rel)
+            lib = library_of(name, rel, group)
             if not lib:
                 continue
             seen.add(name)
@@ -123,7 +140,7 @@ def scan(decomp, group, game):
             rows.append((lib, module_of(rel), name, decomp.name.replace("__", "/", 1), group, game, rel, status))
         for m in ASM.finditer(text):
             name = m.group(1) or m.group(2)
-            if name and name not in seen and (lib := library_of(name, rel)):
+            if name and name not in seen and (lib := library_of(name, rel, group)):
                 seen.add(name)
                 rows.append((lib, module_of(rel), name, decomp.name.replace("__", "/", 1), group, game, rel, "asm"))
     return rows

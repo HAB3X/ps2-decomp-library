@@ -18,11 +18,11 @@ Found by `tools/catalog/library_functions.py` in every decomp under `decomps/`: 
 
 | Library | Distinct functions | With C in 1 decomp | With C in 2+ decomps | Only asm or draft | Decomps |
 |---|---|---|---|---|---|
-| CRI | 17 | 15 | 0 | 2 | 3 |
+| CRI | 15 | 15 | 0 | 0 | 2 |
 | RenderWare | 4 | 4 | 0 | 0 | 1 |
-| Sony SDK | 687 | 261 | 147 | 279 | 20 |
-| libc | 167 | 105 | 27 | 35 | 24 |
-| libgcc | 44 | 10 | 0 | 34 | 7 |
+| Sony SDK | 3,236 | 1,458 | 661 | 1,117 | 31 |
+| libc | 160 | 101 | 24 | 35 | 20 |
+| libgcc | 44 | 5 | 0 | 39 | 6 |
 | libm | 2 | 1 | 0 | 1 | 2 |
 | zlib | 36 | 32 | 3 | 1 | 4 |
 
