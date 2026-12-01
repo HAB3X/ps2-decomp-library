@@ -1,65 +1,76 @@
-# ps2-lib-matches
+# PS2 & PS1 Decomp Library
 
-C for PlayStation 2 library functions that compile to the same bytes in two or more retail games. It is meant for
-people decompiling PS2 games: when your game links one of these functions, the C here should rebuild it exactly with
-the compiler and flags listed.
+**Matching C for the libraries every PlayStation 2 and PlayStation 1 game links**: Sony's PS2 SDK (EE kernel, SIF RPC,
+libgraph, libdma, libcdvd, libmc, libpad, libvu0, libipu, libmpeg), CRI ADX and Sofdec, libc (newlib), libgcc
+soft-float, libm and zlib for PS2, and Sony's PsyQ libraries (libapi, libgpu, libgte, libcd, libspu, libetc) for PS1.
 
-**This is an unofficial community collection.** It is not Sony's or CRI Middleware's code or software kit, and it is
-not affiliated with or endorsed by either company. It is C written to rebuild games' code. No game data, binaries, compilers or SDK files are included.
+If you are decompiling a PS2 or PS1 game (splat, ee-gcc, mwccps2, PsyQ, decomp.me), your game probably links dozens of
+these functions. Take them from here instead of decompiling them again.
 
-## What's here
+**[Search all functions →](https://hab3x.github.io/ps2-lib-matches/)** · [Quick start](#quick-start) ·
+[What's inside](#whats-inside) · [Every PS2 and PS1 decomp](data/INDEX.md)
 
-One folder per console, then per library: `src/ps2/<library>/` and `src/ps1/<library>/`. When cross-matching
-identifies which library version a function belongs to, it goes in a version folder below its library
-(`src/ps2/sony/<SDK version>/`), so every version variation is kept.
+> [!NOTE]
+> An unofficial community collection, not affiliated with Sony, CRI Middleware or anyone else. It holds C written to
+> rebuild games' code. No game data, binaries, compilers or SDK files are included.
 
-| Folder | What | Functions |
+## Quick start
+
+1. **Find your function.** Search by name on the [search page](https://hab3x.github.io/ps2-lib-matches/), or in a
+   clone:
+   ```sh
+   git clone https://github.com/HAB3X/ps2-lib-matches
+   grep -rn "sceSifInitRpc" src/
+   ```
+2. **Check the compiler.** The line above each function says what rebuilds it exactly, for example
+   `// cc: ee-gcc2.96 -O2 -G0`. Use the same compiler and flags for that file in your project.
+3. **Copy it in and rename.** The C keeps the names it was written with. Map them to your game's (a `#define` or your
+   symbol list) and replace placeholder addresses such as `D_002C5A30` or `func_002333B4` with your game's.
+4. **Build and compare.** If it matches your game's bytes, it's done. If not, your game may link another version of
+   the library: look for the same function in the other versions.
+
+## What's inside
+
+| What | Where | Functions |
 |---|---|---|
-| `src/ps2/sony/` | Sony's runtime libraries: kernel, DMA, graphics, controller, disc, IPU, VU0, libc | 339 |
-| `src/ps2/cri/` | CRI's ADX audio and Sofdec video libraries, grouped by module prefix (ADXT, ADXF, SFD, MPV...) | 912 |
+| PS2 library C proven against retail games (Sony SDK, CRI ADX/Sofdec) | [`src/ps2/`](src/ps2) | 1,251 |
+| PS2 functions proven identical across decomps (Sony SDK, libc, libgcc, libm, zlib), with every version found | [`data/crossmatch/`](data/crossmatch/SUMMARY.md) | 1,352 in 7,593 versions |
+| Original open-source libgcc (GCC 2.95), newlib 1.8–1.12 and zlib 1.1.3–1.2.3, the versions PS2 games shipped | [`upstream/`](upstream) | whole libraries |
+| PS1 library C (PsyQ, libc, zlib, CRI) from PS1 decomps, not yet cross-matched | [`src/ps1/`](src/ps1) | 4,003 |
+| Every library function found in 334 public decomps, with how many have it as C | [`data/catalog/`](data/catalog/SUMMARY.md) | ~44,800 names |
+| The list of every public PS2 and PS1 decomp, by game | [`data/INDEX.md`](data/INDEX.md) | 315 decomps |
 
-Every function was matched exactly (10 or more instructions, identical once the fields the linker fills in are hidden)
-in at least two games, so it is the library's code rather than one game's. `ps2-functions.csv` lists each one with its
-compiler and flags, its size, and the games it matches in. Each function in `src/` starts with a comment line:
+Indexes for scripts: [`ps2-functions.csv`](ps2-functions.csv), [`ps1-functions.csv`](ps1-functions.csv),
+[`data/crossmatch/matches.tsv`](data/crossmatch/matches.tsv).
 
-```c
-// cc: <compiler> <flags>                   what rebuilds it exactly
-```
+Layout: one folder per console, then per library (`src/ps2/sony/`, `src/ps2/cri/`, `src/ps1/sony_sdk/`...). As
+versions are identified, each gets its own folder below its library, so every version variation is kept.
 
-## Using it
+## Compilers
 
-The C keeps the names and types it was written with, so it won't build on its own. Copy a function into your project, map
-its names to yours, and supply the types from your headers. Some functions refer to variables or other
-functions by placeholder names such as `D_002C5A30` or `func_002333B4`: those are addresses in the game it was written for. Replace
-them with your game's.
+None are included. PS2 libraries were built with Sony's ee-gcc 2.9-991111, 2.9-991111-01 or 2.96 (`-O2 -G0` in most
+games); game code mostly with Metrowerks (mwccps2). PS1 libraries used PsyQ's GCC 2.6–2.95 with ASPSX. decomp.me and
+the decomp toolchain projects provide builds of these.
 
-The compilers are not included. The Sony libraries were built with Sony's ee-gcc (2.9-991111, 2.9-991111-01 or 2.96);
-CRI's with ee-gcc 2.96 in most games.
+## Tools
 
-## PS1 libraries (separate)
+All in Python 3; run from the repository root.
 
-`src/ps1/` starts a sister collection for the PlayStation 1: PS1 library functions, mostly Sony's PsyQ libraries
-(libapi, libgpu, libgte, libcd, libspu, libetc...) plus libc, zlib and CRI, as C taken from PS1 decomps that are CC0
-or MIT licensed or whose authors gave permission (`data/permissions.txt`). Each has the compiler its decomp uses
-(`ps1-functions.csv`). They are not cross-matched yet. MIT notices are in `LICENSES/ps1/`.
+| Tool | Does |
+|---|---|
+| `tools/downloader/ps2_decomps.py all` | Finds every public PS2 and PS1 decomp on GitHub, sorts them and clones their source into `decomps/` (not committed) |
+| `tools/catalog/library_functions.py` | Lists every library function the downloaded decomps contain |
+| `tools/crossmatch/` | Compiles their library C with the PS2 compilers and finds functions identical across games |
+| `tools/build/upstream.py` | Compiles the original libgcc, newlib and zlib with Sony's ee-gcc and matches them against a game's splat asm |
+| `tools/catalog/collect_ps1.py` | Collects the PS1 library C into `src/ps1/` |
 
-## Finding more: the PS2 decomp downloader
+## Contributing
 
-The collection grows by matching library code across every public PS2 decompilation. `tools/downloader/ps2_decomps.py`
-finds them on GitHub, decides which are PS2 game decomps, and clones their source:
-
-```sh
-python3 -I tools/downloader/ps2_decomps.py all      # search, meta, classify, clone, index
-```
-
-It needs the GitHub CLI (`gh`, signed in) and git, and only clones and reads code; it never builds or runs it. The
-decomps go into `decomps/` (not committed: other people's code, several GB): PS2 game decomps at the top, PS1 decomps
-in `decomps/ps1/` (a different SDK, kept for a PS1 library later) and other-console decomps that carry CRI's
-ADX/Sofdec C in `decomps/cri/` (more versions of that middleware). `data/` holds the search hits, every
-candidate's details, the keep or drop verdict with its reason (`classified.tsv`, where hand-written verdicts override
-the script's), and `INDEX.md`, the list of what was downloaded. Each step only adds to what earlier runs found.
+Matched a library function in your decomp? Open an issue or pull request with the function, the C, and the compiler
+and flags that match. Know a PS2 or PS1 decomp missing from [the index](data/INDEX.md)? Say so, or rerun the downloader.
 
 ## Licences
 
-The functions were gathered with permission. Two files in `LICENSES/` are MIT licence notices that must travel with
-code they cover.
+The functions were gathered from public decomps under permissive licences or with their authors' permission. The MIT
+notices in [`LICENSES/`](LICENSES) must travel with the code they cover. The upstream libraries keep their own
+licences (GPL with the libgcc exception, newlib's BSD-style licences, the zlib licence), beside their code.
