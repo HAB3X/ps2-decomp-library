@@ -306,16 +306,6 @@ s32 _get_error(s32 fd) {
     PSYQ_BIOS_TAIL_CALL(PSYQ_BIOS_TABLE_B, PSYQ_BIOS_B_FILE_GET_ERROR);
 }
 
-// cc: GCC 2.6.3
-void* bcopy(const void* source, void* destination, int size) {
-    PSYQ_BIOS_TAIL_CALL(PSYQ_BIOS_TABLE_A, PSYQ_BIOS_A_BCOPY);
-}
-
-// cc: GCC 2.6.3
-void* bzero(void* destination, s32 size) {
-    PSYQ_BIOS_TAIL_CALL(PSYQ_BIOS_TABLE_A, PSYQ_BIOS_A_BZERO);
-}
-
 // cc: gcc-2.5.7
 void dma_memclr(Callback *table, s32 count) {
     while (--count != -1) {
@@ -397,11 +387,6 @@ void intr_memclr(s32 *table, s32 count)
 // cc: GCC 2.6.3
 s32 lseek(s32 fd, s32 offset, s32 origin) {
     PSYQ_BIOS_TAIL_CALL(PSYQ_BIOS_TABLE_B, PSYQ_BIOS_B_FILE_SEEK);
-}
-
-// cc: GCC 2.6.3
-void* memset(void* destination, u8 value, int size) {
-    PSYQ_BIOS_TAIL_CALL(PSYQ_BIOS_TABLE_A, PSYQ_BIOS_A_MEMSET);
 }
 
 // cc: gcc-2.5.7
@@ -530,16 +515,6 @@ void *stopIntr(void)
         result = NULL;
     }
     return result;
-}
-
-// cc: GCC 2.6.3
-char* strcat(char* destination, const char* source) {
-    PSYQ_BIOS_TAIL_CALL(PSYQ_BIOS_TABLE_A, PSYQ_BIOS_A_STRCAT);
-}
-
-// cc: GCC 2.6.3
-s32 strcmp(const char* left, const char* right) {
-    PSYQ_BIOS_TAIL_CALL(PSYQ_BIOS_TABLE_A, PSYQ_BIOS_A_STRCMP);
 }
 
 // cc: gcc-2.5.7

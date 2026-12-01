@@ -1952,6 +1952,12 @@ void CdEnablePlaybackAndSetVolume(void) {
     CdSetMixVolume(gCdVolume);
 }
 
+// cc: psyq.
+char *CdLastPos_slps01144(void)
+{
+    return &D_8009BBEC;
+}
+
 // cc: psyq-3.6
 void CdLoadFileByIndex(s32 buffer, s32 fileId) {
     u8 pad[0x40];
@@ -2094,6 +2100,12 @@ void CdSetMixVolume(s32 arg) {
     vol.val2 = value;
     vol.val3 = value;
     CdMix(&vol);
+}
+
+// cc: psyq.
+unsigned char CdStatus_slps01144(void)
+{
+    return D_8009BBE0;
 }
 
 // cc: psyq-3.6
@@ -2676,6 +2688,12 @@ void CdUpdateStream(void) {
             }
         }
     }
+}
+
+// cc: psyq.
+int GetVideoMode_slps01144(void)
+{
+    return D_8009D0F4;
 }
 
 // cc: gcc-2.7.2-psx
@@ -3768,6 +3786,13 @@ void MEMCHR_OBJ_48(void) {
 void MEMSET_OBJ_28(void) {
 }
 
+// cc: psyq.
+int OpenTIM_slps01144(int a)
+{
+    D_8009DD60 = a;
+    return 0;
+}
+
 // cc: gcc-2.7.2-psx
 void PRIM_OBJ_52C(void) {
 }
@@ -4304,4 +4329,114 @@ void STRLEN_OBJ_28(void) {
 
 // cc: gcc-2.7.2-psx
 void STRNCMP_OBJ_78(void) {
+}
+
+// cc: psyq.
+void SpuQuitWrap(void)
+{
+    SpuQuit();
+}
+
+// cc: psyq.
+void SsSetAutoKeyOffMode_slps01144(unsigned char a)
+{
+    D_800A1378 = a;
+}
+
+// cc: psyq.
+void SsSetStereo_slps01144(void)
+{
+    D_8009F1A4 = 0;
+}
+
+// cc: psyq.
+short SsUtGetReverbType_slps01144(void)
+{
+    return D_8009E4A4;
+}
+
+// cc: psyq.
+void _SsVmDamperOff_slps01144(void)
+{
+    D_8009F13C = 0;
+}
+
+// cc: psyq.
+static inline s32 hook_find(void)
+{
+    DevEntry* dev;
+    DevEntry* end;
+    DevEntry* tmp;
+
+    dev = DEV_TABLE;
+    tmp = dev + DEV_SIZE / sizeof(DevEntry);
+    if (dev < tmp) {
+        end = tmp;
+        do {
+            if (dev->name != NULL && strcmp(dev->name, D_8009BDA8) == 0) {
+                D_8009BDA0 = dev->firstfile;
+                return 1;
+            }
+            dev++;
+        } while (dev < end);
+    }
+    return 0;
+}
+
+// cc: psyq.
+s32 psyq_8005ba74(signed char* name, void* entry)
+{
+    DevEntry* dev;
+    DevEntry* end;
+    DevEntry* tmp;
+    signed char* s = name;
+    char* d = D_8009BDA8;
+
+    while (*s >= 0x3B) {
+        *d++ = *s++;
+    }
+    *d = 0;
+    if (hook_find() == 0) {
+        return 0;
+    }
+    dev = DEV_TABLE;
+    tmp = dev + DEV_SIZE / sizeof(DevEntry);
+    if (dev < tmp) {
+        end = tmp;
+        do {
+            if (dev->name != NULL && strcmp(dev->name, D_8009BDA8) == 0) {
+                dev->firstfile = psyq_8005bc10;
+                break;
+            }
+            dev++;
+        } while (dev < end);
+    }
+    return firstfile(name, entry);
+}
+
+// cc: psyq.
+s32 psyq_8005bc10(s32* fd, void* a1, void* a2)
+{
+    DevEntry* dev;
+    DevEntry* end;
+    DevEntry* tmp;
+    s32 (*saved)();
+
+    if (*fd == 0) {
+        *fd = 1;
+    }
+    saved = D_8009BDA0;
+    dev = DEV_TABLE;
+    tmp = dev + DEV_SIZE / sizeof(DevEntry);
+    if (dev < tmp) {
+        end = tmp;
+        do {
+            if (dev->name != NULL && strcmp(dev->name, D_8009BDA8) == 0) {
+                dev->firstfile = saved;
+                break;
+            }
+            dev++;
+        } while (dev < end);
+    }
+    return D_8009BDA0(fd, a1, a2);
 }

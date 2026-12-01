@@ -330,6 +330,39 @@ static int NameEquals(const char *a, const char *b)
     return i == 20;
 }
 
+// cc: unknown
+void NormalColor(SVECTOR *v0, CVECTOR *v1) {
+    lwc2(0, v0, 0);
+    lwc2(1, v0, 4);
+    cop2(NCS);
+    swc2(22, v1, 0);
+}
+
+// cc: unknown
+void NormalColor3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, CVECTOR *v3, CVECTOR *v4, CVECTOR *v5) {
+    load_v0_v1_v2(v0, v1, v2);
+    cop2(NCT);
+    store_rgb_fifo(v3, v4, v5);
+}
+
+// cc: unknown
+void NormalColorCol(SVECTOR *v0, CVECTOR *v1, CVECTOR *v2) {
+    lwc2(0, v0, 0);
+    lwc2(1, v0, 4);
+    lwc2(6, v1, 0);
+    cop2(NCCS);
+    swc2(22, v2, 0);
+}
+
+// cc: unknown
+void NormalColorCol3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, CVECTOR *v3, CVECTOR *v4, CVECTOR *v5,
+                     CVECTOR *v6) {
+    load_v0_v1_v2(v0, v1, v2);
+    lwc2(6, v3, 0);
+    cop2(NCCT);
+    store_rgb_fifo(v4, v5, v6);
+}
+
 // cc: psyq-3.6
 static void Normalise(s32 v[3])
 {
@@ -603,6 +636,23 @@ static u32 Read32(const u8 *p)
     return (u32)p[0] | (u32)p[1] << 8 | (u32)p[2] << 16 | (u32)p[3] << 24;
 }
 
+// cc: unknown
+void ReadGeomOffset(long *ofx, long *ofy) {
+    int x = (int)cfc2(24) >> 16;
+    int y = (int)cfc2(25) >> 16;
+
+    *ofx = x;
+    *ofy = y;
+}
+
+// cc: unknown
+long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1,
+                 long *sxy2, long *sxy3, long *p, long *flag) {
+    *flag = (long)project_quad(v0, v1, v2, v3, sxy0, sxy1, sxy2, sxy3, p);
+    cop2(AVSZ4);
+    return (long)mfc2(7);
+}
+
 // cc: psyq-3.6
 s32 RotTransPers3_nom(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2)
 {
@@ -771,6 +821,17 @@ static int TrackOf(int sector)
     return k;
 }
 
+// cc: unknown
+void UnDeliverEvent(unsigned long class, unsigned long spec) {
+    s32 i;
+
+    for (i = 0; i < XEM_EVENT_COUNT; i++) {
+        if (xem_events[i].open && xem_events[i].class == class && (xem_events[i].spec & spec)) {
+            xem_events[i].ready = 0;
+        }
+    }
+}
+
 // cc: psyq-3.6
 static void UpdateIrq(void)
 {
@@ -910,12 +971,21 @@ void _new_card(void)
     PORT_TRACE(_new_card);
 }
 
+// cc: unknown
+static unsigned int cfc2(int reg) { return xem_gte_read_control(reg); }
+
 // cc: psyq-3.6
 int close(int fd)
 {
     PORT_TRACE(close);
     return fd;
 }
+
+// cc: unknown
+static void cop2(unsigned int command) { xem_gte_execute(command); }
+
+// cc: unknown
+static void ctc2(int reg, unsigned int value) { xem_gte_write_control(reg, value); }
 
 // cc: psyq-3.6
 s32 delete(char *path)
@@ -936,6 +1006,17 @@ s32 delete(char *path)
         b = next;
     }
     return 1;
+}
+
+// cc: unknown
+static int divide(int n, int d) {
+    if (d == 0) {
+        return n < 0 ? 1 : -1;
+    }
+    if (d == -1 && n == (int)0x80000000) {
+        return n;
+    }
+    return n / d;
 }
 
 // cc: psyq-3.6
@@ -994,11 +1075,688 @@ void func_80082B70(void)
     PORT_STUB(func_80082B70);
 }
 
+// cc: unknown
+int get_tim_addr(u_long *tim, TIM_IMAGE *image) {
+    s32 clut_words = 0;
+
+    if (*tim++ != 0x10) {
+        return -1;
+    }
+    image->mode = *tim++;
+    if (image->mode & 8) {
+        image->crect = (RECT *)(tim + 1);
+        image->caddr = tim + 3;
+        clut_words = *tim >> 2;
+        tim += clut_words;
+    } else {
+        image->crect = NULL;
+        image->caddr = NULL;
+    }
+    image->prect = (RECT *)(tim + 1);
+    image->paddr = tim + 3;
+    return clut_words + (*tim >> 2) + 2;
+}
+
+// cc: unknown
+MATRIX *gpu_build_rotation_matrix(SVECTOR *angles, MATRIX *m) {
+    unsigned int xy = WORD(angles, 0);
+    unsigned int x = xy & 0xFFF;
+    unsigned int y = xy >> 16 & 0xFFF;
+    unsigned int z = HALF(angles, 4) & 0xFFF;
+    unsigned int ypair = WORD(rcossin_tbl, y * 4);
+    unsigned int zpair = WORD(rcossin_tbl, z * 4);
+    unsigned int xpair = WORD(rcossin_tbl, x * 4);
+    int sx = sign16(xpair), cx = (int)xpair >> 16;
+    int sy = sign16(ypair), cy = (int)ypair >> 16;
+    int sz = sign16(zpair), cz = (int)zpair >> 16;
+    int a = mul12(cz, -sy);
+    int b = mul12(sz, -sy);
+
+    SHALF(m, 0) = (short)mul12(cz, cy);
+    SHALF(m, 6) = (short)(mul12(sz, cx) - mul12(a, sx));
+    SHALF(m, 12) = (short)(mul12(a, cx) + mul12(sz, sx));
+    SHALF(m, 2) = (short)(-mul(sz, cy) >> 12);
+    SHALF(m, 8) = (short)(mul12(cz, cx) + mul12(b, sx));
+    SHALF(m, 14) = (short)(mul12(cz, sx) - mul12(b, cx));
+    SHALF(m, 4) = (short)sy;
+    SHALF(m, 10) = (short)(-mul(cy, sx) >> 12);
+    SHALF(m, 16) = (short)mul12(cy, cx);
+    return m;
+}
+
+// cc: unknown
+int gpu_get_cos(int angle) { return rcossin_tbl[angle & 0xFFF][1]; }
+
+// cc: unknown
+int gpu_get_sin(int angle) { return rcossin_tbl[angle & 0xFFF][0]; }
+
+// cc: unknown
+void libapi_register_pad_send_buffers(unsigned char *data0, long size0, unsigned char *data1, long size1) {
+    xem_pad_send_buffers[0] = data0;
+    xem_pad_send_buffers[1] = data1;
+}
+
+// cc: unknown
+static s32 libcd_control(u8 com, u8 *param, u8 *result, s32 async) {
+    CdlCB saved = libcd_sync_callback;
+    s32 tries;
+
+    for (tries = 4; tries > 0; tries--) {
+        libcd_sync_callback = NULL;
+        if (com != CdlNop && (libcd_last_status & 0x10)) {
+            CD_cw(CdlNop, NULL, NULL, 0);
+        }
+        if (param == NULL || libcd_command_needs_setloc_table[com] == 0 ||
+            CD_cw(CdlSetloc, param, async ? NULL : result, 0) == 0) {
+            libcd_sync_callback = saved;
+            if (CD_cw(com, param, async ? NULL : result, async) == 0) {
+                return 1;
+            }
+        }
+    }
+    libcd_sync_callback = saved;
+    return 0;
+}
+
+// cc: unknown
+static void libcd_copy_result(u8 *to, u8 *from) {
+    s32 i;
+
+    if (to != NULL) {
+        for (i = 0; i < 8; i++) {
+            to[i] = from[i];
+        }
+    }
+}
+
+// cc: unknown
+static void libcd_dispatch(void) {
+    s32 kind;
+
+    while ((kind = getintr()) != 0) {
+        if ((kind & 4) && libcd_ready_callback != NULL) {
+            libcd_ready_callback(libcd_ready_status, libcd_ready_result);
+        }
+        if ((kind & 2) && libcd_sync_callback != NULL) {
+            libcd_sync_callback(libcd_sync_status, libcd_sync_result);
+        }
+    }
+}
+
+// cc: unknown
+static void libcd_dma_interrupt(void) {
+    s32 in_interrupt = xem_in_interrupt;
+
+    xem_interrupt(XEM_IRQ_DMA, 3);
+    xem_in_interrupt = in_interrupt;
+}
+
+// cc: unknown
+static void libcd_start_timeout(char *name) {
+    libcd_timeout_deadline = libetc_vsync_count + 960;
+    libcd_timeout_poll_count = 0;
+    libcd_timeout_name = name;
+}
+
+// cc: unknown
+static s32 libcd_timed_out(void) {
+    if (libetc_vsync_count > libcd_timeout_deadline) {
+        CD_flush();
+        return 1;
+    }
+    return 0;
+}
+
+// cc: unknown
+static s32 libcd_wait(void) {
+    if (xem_in_interrupt) {
+        if (!xem_host_cd_poll_now()) {
+            return 0;
+        }
+        libcd_dispatch();
+        return 1;
+    }
+    xem_wait(XEM_YIELD_POLL);
+    return 1;
+}
+
+// cc: unknown
+void libgpu_dump_disp_env(DISPENV *env) {
+}
+
+// cc: unknown
+void libgpu_dump_draw_env(DRAWENV *env) {
+}
+
+// cc: unknown
+void libgpu_dump_tpage(u_short tpage) {
+}
+
+// cc: unknown
+void libgpu_fill_bytes(void *p, int value, int count) {
+    u8 *bytes = p;
+
+    while (count-- > 0) {
+        *bytes++ = value;
+    }
+}
+
+// cc: unknown
+void libgte_apply_color_matrix(VECTOR *v0, VECTOR *v1) {
+    load_ir_vector(v0);
+    cop2(MVMVA_LCM_IR_BK);
+    swc2(9, v1, 0);
+    swc2(10, v1, 4);
+    swc2(11, v1, 8);
+}
+
+// cc: unknown
+void libgte_apply_light_matrix(SVECTOR *v0, VECTOR *v1) {
+    lwc2(0, v0, 0);
+    lwc2(1, v0, 4);
+    cop2(MVMVA_LLM_V0);
+    swc2(9, v1, 0);
+    swc2(10, v1, 4);
+    swc2(11, v1, 8);
+}
+
+// cc: unknown
+long libgte_average_stored_z3(void) {
+    cop2(AVSZ3);
+    return (long)mfc2(7);
+}
+
+// cc: unknown
+long libgte_average_stored_z4(void) {
+    cop2(AVSZ4);
+    return (long)mfc2(7);
+}
+
+// cc: unknown
+long libgte_average_z3(long sz0, long sz1, long sz2) {
+    mtc2(17, (unsigned int)sz0);
+    mtc2(18, (unsigned int)sz1);
+    mtc2(19, (unsigned int)sz2);
+    cop2(AVSZ3);
+    return (long)mfc2(7);
+}
+
+// cc: unknown
+long libgte_average_z4(long sz0, long sz1, long sz2, long sz3) {
+    mtc2(16, (unsigned int)sz0);
+    mtc2(17, (unsigned int)sz1);
+    mtc2(18, (unsigned int)sz2);
+    mtc2(19, (unsigned int)sz3);
+    cop2(AVSZ4);
+    return (long)mfc2(7);
+}
+
+// cc: unknown
+void libgte_color_by_light_vector(VECTOR *v0, CVECTOR *v1, CVECTOR *v2) {
+    load_ir_vector(v0);
+    lwc2(6, v1, 0);
+    cop2(CC);
+    swc2(22, v2, 0);
+}
+
+// cc: unknown
+void libgte_color_depth_cue(VECTOR *v0, CVECTOR *v1, long p, CVECTOR *v2) {
+    load_ir_vector(v0);
+    lwc2(6, v1, 0);
+    mtc2(8, (unsigned int)p);
+    cop2(CDP);
+    swc2(22, v2, 0);
+}
+
+// cc: unknown
+long libgte_count_leading_zeros(long a) {
+    mtc2(30, (unsigned int)a);
+    return (long)mfc2(31);
+}
+
+// cc: unknown
+void libgte_depth_cue_color(CVECTOR *v0, long p, CVECTOR *v1) {
+    lwc2(6, v0, 0);
+    mtc2(8, (unsigned int)p);
+    cop2(DPCS);
+    swc2(22, v1, 0);
+}
+
+// cc: unknown
+void libgte_depth_cue_color3(CVECTOR *v0, CVECTOR *v1, CVECTOR *v2, long p, CVECTOR *v3,
+                             CVECTOR *v4, CVECTOR *v5) {
+    lwc2(20, v0, 0);
+    lwc2(21, v1, 0);
+    lwc2(22, v2, 0);
+    lwc2(6, v2, 0);
+    mtc2(8, (unsigned int)p);
+    cop2(DPCT);
+    store_rgb_fifo(v3, v4, v5);
+}
+
+// cc: unknown
+void libgte_depth_cue_light_color(VECTOR *v0, CVECTOR *v1, long p, CVECTOR *v2) {
+    load_ir_vector(v0);
+    lwc2(6, v1, 0);
+    mtc2(8, (unsigned int)p);
+    cop2(DCPL);
+    swc2(22, v2, 0);
+}
+
+// cc: unknown
+void libgte_interpolate_far_color(VECTOR *v0, long p, CVECTOR *v1) {
+    load_ir_vector(v0);
+    mtc2(8, (unsigned int)p);
+    cop2(INTPL);
+    swc2(22, v1, 0);
+}
+
+// cc: unknown
+long libgte_inverse_square_root(long a, long *mantissa, long *shift) {
+    int zeros;
+    int even;
+    int value;
+
+    mtc2(30, (unsigned int)a);
+    zeros = (int)mfc2(31);
+    if (zeros == 32 || zeros == 0) {
+        return -1;
+    }
+    even = zeros & ~1;
+    value = even - 24 >= 0 ? sllv((int)a, even - 24) : srav((int)a, 24 - even);
+    *shift = (31 - even) >> 1;
+    *mantissa = table_half(libgte_inverse_square_root_table, value - 0x40);
+    return 1;
+}
+
+// cc: unknown
+void libgte_load_rgb_fifo(CVECTOR *c0, CVECTOR *c1, CVECTOR *c2) {
+    lwc2(20, c0, 0);
+    lwc2(21, c1, 0);
+    lwc2(22, c2, 0);
+}
+
+// cc: unknown
+void libgte_load_v0(SVECTOR *v0) {
+    lwc2(0, v0, 0);
+    lwc2(1, v0, 4);
+}
+
+// cc: unknown
+void libgte_load_v0_v1_v2(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2) {
+    libgte_load_v0(v0);
+    libgte_load_v1(v1);
+    libgte_load_v2(v2);
+}
+
+// cc: unknown
+void libgte_load_v1(SVECTOR *v1) {
+    lwc2(2, v1, 0);
+    lwc2(3, v1, 4);
+}
+
+// cc: unknown
+void libgte_load_v2(SVECTOR *v2) {
+    lwc2(4, v2, 0);
+    lwc2(5, v2, 4);
+}
+
+// cc: unknown
+MATRIX *libgte_multiply_matrix_in_place(MATRIX *m0, MATRIX *m1) {
+    unsigned int words[5];
+
+    multiply_columns(m0, m1, words);
+    store_product(m0, words);
+    return m0;
+}
+
+// cc: unknown
+void libgte_normal_color_depth_cue(SVECTOR *v0, CVECTOR *v1, long p, CVECTOR *v2) {
+    lwc2(0, v0, 0);
+    lwc2(1, v0, 4);
+    lwc2(6, v1, 0);
+    mtc2(8, (unsigned int)p);
+    cop2(NCDS);
+    swc2(22, v2, 0);
+}
+
+// cc: unknown
+void libgte_normal_color_depth_cue3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, CVECTOR *v3, long p,
+                                    CVECTOR *v4, CVECTOR *v5, CVECTOR *v6) {
+    load_v0_v1_v2(v0, v1, v2);
+    lwc2(6, v3, 0);
+    mtc2(8, (unsigned int)p);
+    cop2(NCDT);
+    store_rgb_fifo(v4, v5, v6);
+}
+
+// cc: unknown
+void libgte_orthonormalize_matrix(MATRIX *m, MATRIX *out) {
+    int a0 = SHALF(m, 0), a1 = SHALF(m, 2), a2 = SHALF(m, 4);
+    int b0 = SHALF(m, 6), b1 = SHALF(m, 8), b2 = SHALF(m, 10);
+    unsigned int d0 = cfc2(0), d1 = cfc2(2), d2 = cfc2(4);
+    int c[3];
+    int v[3];
+
+    ctc2(0, (unsigned int)a0);
+    ctc2(2, (unsigned int)a1);
+    ctc2(4, (unsigned int)a2);
+    mtc2(11, (unsigned int)b2);
+    mtc2(9, (unsigned int)b0);
+    mtc2(10, (unsigned int)b1);
+    cop2(OP12);
+    c[0] = (int)mfc2(25);
+    c[1] = (int)mfc2(26);
+    c[2] = (int)mfc2(27);
+    ctc2(0, (unsigned int)b0);
+    ctc2(2, (unsigned int)b1);
+    ctc2(4, (unsigned int)b2);
+    cop2(OP12);
+    mtc2(0, (unsigned int)b0);
+    mtc2(1, (unsigned int)b1);
+    mtc2(2, (unsigned int)b2);
+    v[0] = (int)mfc2(25);
+    v[1] = (int)mfc2(26);
+    v[2] = (int)mfc2(27);
+    ctc2(0, d0);
+    ctc2(2, d1);
+    ctc2(4, d2);
+    normalize_vector(v);
+    HALF(out, 0) = (unsigned short)v[0];
+    HALF(out, 2) = (unsigned short)v[1];
+    HALF(out, 4) = (unsigned short)v[2];
+    v[0] = (int)mfc2(0);
+    v[1] = (int)mfc2(1);
+    v[2] = (int)mfc2(2);
+    normalize_vector(v);
+    HALF(out, 6) = (unsigned short)v[0];
+    HALF(out, 8) = (unsigned short)v[1];
+    HALF(out, 10) = (unsigned short)v[2];
+    normalize_vector(c);
+    HALF(out, 12) = (unsigned short)c[0];
+    HALF(out, 14) = (unsigned short)c[1];
+    HALF(out, 16) = (unsigned short)c[2];
+}
+
+// cc: unknown
+long libgte_project_front_quad(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0,
+                               long *sxy1, long *sxy2, long *sxy3, long *p, long *otz, long *flag) {
+    unsigned int f;
+    int clip;
+
+    load_v0_v1_v2(v0, v1, v2);
+    cop2(RTPT);
+    f = cfc2(31);
+    *flag = (long)f;
+    cop2(NCLIP);
+    clip = (int)mfc2(24);
+    if (clip <= 0) {
+        return clip;
+    }
+    swc2(12, sxy0, 0);
+    swc2(13, sxy1, 0);
+    swc2(14, sxy2, 0);
+    lwc2(0, v3, 0);
+    lwc2(1, v3, 4);
+    cop2(RTPS);
+    swc2(14, sxy3, 0);
+    f |= cfc2(31);
+    swc2(8, p, 0);
+    *flag = (long)f;
+    cop2(AVSZ4);
+    *otz = (long)mfc2(7);
+    return clip;
+}
+
+// cc: unknown
+void libgte_rotate_svector(SVECTOR *v0, VECTOR *v1) {
+    lwc2(0, v0, 0);
+    lwc2(1, v0, 4);
+    cop2(MVMVA_RT_V0);
+    swc2(9, v1, 0);
+    swc2(10, v1, 4);
+    swc2(11, v1, 8);
+}
+
+// cc: unknown
+void libgte_rotate_vector(VECTOR *v0, VECTOR *v1) { rotate_long_vector(v0, v1); }
+
+// cc: unknown
+void libgte_set_ir0(long ir0) { mtc2(8, (unsigned int)ir0); }
+
+// cc: unknown
+void libgte_set_ir1_ir2_ir3(long ir1, long ir2, long ir3) {
+    mtc2(9, (unsigned int)ir1);
+    mtc2(10, (unsigned int)ir2);
+    mtc2(11, (unsigned int)ir3);
+}
+
+// cc: unknown
+void libgte_set_lzcs(long lzcs) { mtc2(30, (unsigned int)lzcs); }
+
+// cc: unknown
+void libgte_set_mac1_mac2_mac3(long mac1, long mac2, long mac3) {
+    mtc2(25, (unsigned int)mac1);
+    mtc2(26, (unsigned int)mac2);
+    mtc2(27, (unsigned int)mac3);
+}
+
+// cc: unknown
+void libgte_set_rotation_diagonal(long d1, long d2, long d3) {
+    ctc2(0, (unsigned int)d1);
+    ctc2(2, (unsigned int)d2);
+    ctc2(4, (unsigned int)d3);
+}
+
+// cc: unknown
+void libgte_set_sxy0_sxy1_sxy2(long sxy0, long sxy1, long sxy2) {
+    mtc2(12, (unsigned int)sxy0);
+    mtc2(13, (unsigned int)sxy1);
+    mtc2(14, (unsigned int)sxy2);
+}
+
+// cc: unknown
+void libgte_set_sz0_sz1_sz2_sz3(long sz0, long sz1, long sz2, long sz3) {
+    mtc2(16, (unsigned int)sz0);
+    mtc2(17, (unsigned int)sz1);
+    mtc2(18, (unsigned int)sz2);
+    mtc2(19, (unsigned int)sz3);
+}
+
+// cc: unknown
+void libgte_set_sz1_sz2_sz3(long sz1, long sz2, long sz3) {
+    mtc2(17, (unsigned int)sz1);
+    mtc2(18, (unsigned int)sz2);
+    mtc2(19, (unsigned int)sz3);
+}
+
+// cc: unknown
+SVECTOR *libgte_square_svector0(SVECTOR *v0, SVECTOR *v1) { return square_svector(v0, v1, SQR0); }
+
+// cc: unknown
+VECTOR *libgte_square_svector0_to_vector(SVECTOR *v0, VECTOR *v1) {
+    return square_svector_to_vector(v0, v1, SQR0);
+}
+
+// cc: unknown
+SVECTOR *libgte_square_svector12(SVECTOR *v0, SVECTOR *v1) { return square_svector(v0, v1, SQR12); }
+
+// cc: unknown
+VECTOR *libgte_square_svector12_to_vector(SVECTOR *v0, VECTOR *v1) {
+    return square_svector_to_vector(v0, v1, SQR12);
+}
+
+// cc: unknown
+VECTOR *libgte_square_vector12(VECTOR *v0, VECTOR *v1) {
+    load_ir_vector(v0);
+    cop2(SQR12);
+    swc2(25, v1, 0);
+    swc2(26, v1, 4);
+    swc2(27, v1, 8);
+    return v1;
+}
+
+// cc: unknown
+void libgte_transpose_matrix(MATRIX *m, MATRIX *out) {
+    unsigned int a = WORD(m, 0);
+    unsigned int b = WORD(m, 4);
+    unsigned int c;
+    unsigned int d;
+    unsigned short e;
+
+    WORD(out, 4) = a;
+    WORD(out, 0) = b;
+    HALF(out, 0) = (unsigned short)a;
+    c = WORD(m, 8);
+    d = WORD(m, 12);
+    WORD(out, 12) = c;
+    WORD(out, 8) = d;
+    HALF(out, 12) = (unsigned short)b;
+    HALF(out, 8) = (unsigned short)c;
+    e = HALF(m, 16);
+    HALF(out, 4) = (unsigned short)d;
+    HALF(out, 16) = e;
+}
+
+// cc: unknown
+long libgte_weighted_sum_2_bytes(unsigned char *v0, unsigned char *v1, long p0, long p1,
+                                 unsigned char *v2) {
+    return weighted_sum_bytes(v0, v1, p0, p1, v2, 2);
+}
+
+// cc: unknown
+long libgte_weighted_sum_3_bytes(unsigned char *v0, unsigned char *v1, long p0, long p1,
+                                 unsigned char *v2) {
+    return weighted_sum_bytes(v0, v1, p0, p1, v2, 3);
+}
+
+// cc: unknown
+long libgte_weighted_sum_svector0(SVECTOR *v0, SVECTOR *v1, long p0, long p1, SVECTOR *v2) {
+    return weighted_sum_svector(v0, v1, p0, p1, v2, GPF0, GPL0);
+}
+
+// cc: unknown
+long libgte_weighted_sum_vector0(VECTOR *v0, VECTOR *v1, long p0, long p1, VECTOR *v2) {
+    return weighted_sum_vector(v0, v1, p0, p1, v2, GPF0, GPL0);
+}
+
+// cc: unknown
+long libgte_weighted_sum_vector12(VECTOR *v0, VECTOR *v1, long p0, long p1, VECTOR *v2) {
+    return weighted_sum_vector(v0, v1, p0, p1, v2, GPF12, GPL12);
+}
+
+// cc: unknown
+static void load_ir_vector(VECTOR *v) {
+    lwc2(9, v, 0);
+    lwc2(10, v, 4);
+    lwc2(11, v, 8);
+}
+
+// cc: unknown
+static void load_square_svector(SVECTOR *v0, unsigned int sqr) {
+    mtc2(9, (unsigned int)SHALF(v0, 0));
+    mtc2(10, (unsigned int)SHALF(v0, 2));
+    lwc2(11, v0, 4);
+    cop2(sqr);
+}
+
+// cc: unknown
+static void load_svector_ir(SVECTOR *v) {
+    unsigned int xy = WORD(v, 0);
+    unsigned int z = WORD(v, 4) & 0xFFFF;
+
+    mtc2(9, xy & 0xFFFF);
+    mtc2(10, (unsigned int)((int)xy >> 16));
+    mtc2(11, z);
+}
+
+// cc: unknown
+static void load_v0_v1_v2(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2) {
+    lwc2(0, v0, 0);
+    lwc2(1, v0, 4);
+    lwc2(2, v1, 0);
+    lwc2(3, v1, 4);
+    lwc2(4, v2, 0);
+    lwc2(5, v2, 4);
+}
+
+// cc: unknown
+static void lwc2(int reg, void *p, int offset) { mtc2(reg, WORD(p, offset)); }
+
+// cc: unknown
+static unsigned int mfc2(int reg) { return xem_gte_read_data(reg); }
+
+// cc: unknown
+static void mtc2(int reg, unsigned int value) { xem_gte_write_data(reg, value); }
+
+// cc: unknown
+static int mul(int a, int b) { return (int)((unsigned int)a * (unsigned int)b); }
+
+// cc: unknown
+static int mul12(int a, int b) { return mul(a, b) >> 12; }
+
+// cc: unknown
+static void multiply_columns(MATRIX *m0, MATRIX *m1, unsigned int *words) {
+    unsigned int c0[3];
+    unsigned int c1[3];
+
+    set_rotation(m0);
+    mtc2(0, HALF(m1, 0) | (WORD(m1, 4) & 0xFFFF0000u));
+    mtc2(1, WORD(m1, 12));
+    cop2(MVMVA_RT_V0);
+    c0[0] = mfc2(9);
+    c0[1] = mfc2(10);
+    c0[2] = mfc2(11);
+    mtc2(0, HALF(m1, 2) | WORD(m1, 8) << 16);
+    mtc2(1, (unsigned int)SHALF(m1, 14));
+    cop2(MVMVA_RT_V0);
+    c1[0] = mfc2(9);
+    c1[1] = mfc2(10);
+    c1[2] = mfc2(11);
+    mtc2(0, HALF(m1, 4) | (WORD(m1, 8) & 0xFFFF0000u));
+    mtc2(1, WORD(m1, 16));
+    cop2(MVMVA_RT_V0);
+    words[0] = (c0[0] & 0xFFFF) | c1[0] << 16;
+    words[3] = (c0[2] & 0xFFFF) | c1[2] << 16;
+    words[1] = (mfc2(9) & 0xFFFF) | c0[1] << 16;
+    words[2] = (c1[1] & 0xFFFF) | mfc2(10) << 16;
+    words[4] = mfc2(11);
+}
+
 // cc: psyq-3.6
 struct DIRENTRY *nextfile(struct DIRENTRY *entry)
 {
     PORT_TRACE(nextfile);
     return sScanBlock < BLOCKS ? Scan(sScanBlock, entry) : 0;
+}
+
+// cc: unknown
+static int normalize_vector(int *v) {
+    int length;
+    int zeros;
+    int shift;
+    int mantissa;
+
+    mtc2(9, (unsigned int)v[0]);
+    mtc2(10, (unsigned int)v[1]);
+    mtc2(11, (unsigned int)v[2]);
+    cop2(SQR0);
+    /* The original sums with trapping adds: a squared length past 31 bits
+     * raises an overflow exception there, and wraps here. */
+    length = (int)(mfc2(25) + mfc2(26) + mfc2(27));
+    mtc2(30, (unsigned int)length);
+    zeros = (int)mfc2(31) & ~1;
+    shift = (31 - zeros) >> 1;
+    mantissa = zeros - 24 >= 0 ? sllv(length, zeros - 24) : srav(length, 24 - zeros);
+    mtc2(8, (unsigned int)table_half(libgte_inverse_square_root_table, mantissa - 0x40));
+    mtc2(9, (unsigned int)v[0]);
+    mtc2(10, (unsigned int)v[1]);
+    mtc2(11, (unsigned int)v[2]);
+    cop2(GPF0);
+    v[0] = srav((int)mfc2(25), shift);
+    v[1] = srav((int)mfc2(26), shift);
+    v[2] = srav((int)mfc2(27), shift);
+    return length;
 }
 
 // cc: psyq-3.6
@@ -1050,4 +1808,655 @@ int open(const char *path, int flag)
         WriteFrame(slot, b, f);
     }
     return 3;
+}
+
+// cc: unknown
+static void outer_product(VECTOR *v0, VECTOR *v1, VECTOR *v2, unsigned int op) {
+    unsigned int d0 = cfc2(0), d1 = cfc2(2), d2 = cfc2(4);
+
+    ctc2(0, WORD(v0, 0));
+    ctc2(2, WORD(v0, 4));
+    ctc2(4, WORD(v0, 8));
+    lwc2(11, v1, 8);
+    lwc2(9, v1, 0);
+    lwc2(10, v1, 4);
+    cop2(op);
+    swc2(25, v2, 0);
+    swc2(26, v2, 4);
+    swc2(27, v2, 8);
+    ctc2(0, d0);
+    ctc2(2, d1);
+    ctc2(4, d2);
+}
+
+// cc: unknown
+static unsigned int project_quad(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0,
+                                 long *sxy1, long *sxy2, long *sxy3, long *p) {
+    unsigned int f;
+
+    load_v0_v1_v2(v0, v1, v2);
+    cop2(RTPT);
+    swc2(12, sxy0, 0);
+    swc2(13, sxy1, 0);
+    swc2(14, sxy2, 0);
+    f = cfc2(31);
+    lwc2(0, v3, 0);
+    lwc2(1, v3, 4);
+    cop2(RTPS);
+    swc2(14, sxy3, 0);
+    f |= cfc2(31);
+    swc2(8, p, 0);
+    return f;
+}
+
+// cc: unknown
+static void rotate_long_vector(void *v0, void *v1) {
+    int high[3];
+    int low[3];
+    int product[3];
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        split_component((int)WORD(v0, i * 4), &high[i], &low[i]);
+    }
+    for (i = 0; i < 3; i++) {
+        mtc2(9 + i, (unsigned int)high[i]);
+    }
+    cop2(MVMVA_RT_IR_SF0);
+    for (i = 0; i < 3; i++) {
+        product[i] = (int)mfc2(25 + i);
+    }
+    for (i = 0; i < 3; i++) {
+        mtc2(9 + i, (unsigned int)low[i]);
+    }
+    cop2(MVMVA_RT_IR);
+    for (i = 0; i < 3; i++) {
+        WORD(v1, i * 4) = mfc2(25 + i) + ((unsigned int)product[i] << 3);
+    }
+}
+
+// cc: unknown
+static MATRIX *rotate_rows(MATRIX *m, int s, int c, int a, int b) {
+    int ra[3];
+    int rb[3];
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        ra[i] = SHALF(m, a + i * 2);
+        rb[i] = SHALF(m, b + i * 2);
+    }
+    for (i = 0; i < 3; i++) {
+        SHALF(m, a + i * 2) =
+            (short)((int)((unsigned int)mul(c, ra[i]) - (unsigned int)mul(s, rb[i])) >> 12);
+    }
+    for (i = 0; i < 3; i++) {
+        SHALF(m, b + i * 2) =
+            (short)((int)((unsigned int)mul(s, ra[i]) + (unsigned int)mul(c, rb[i])) >> 12);
+    }
+    return m;
+}
+
+// cc: unknown
+static MATRIX *scale_matrix(MATRIX *m, VECTOR *v, const int *scale) {
+    int factor[3];
+    unsigned int word;
+    int i;
+
+    factor[0] = (int)WORD(v, 0);
+    factor[1] = (int)WORD(v, 4);
+    factor[2] = (int)WORD(v, 8);
+    for (i = 0; i < 4; i++) {
+        word = WORD(m, i * 4);
+        WORD(m, i * 4) = ((unsigned int)(mul(sign16(word), factor[scale[i * 2]]) >> 12) & 0xFFFF) |
+                         (unsigned int)(mul((int)word >> 16, factor[scale[i * 2 + 1]]) >> 12) << 16;
+    }
+    WORD(m, 16) = (unsigned int)(mul(sign16(WORD(m, 16)), factor[scale[8]]) >> 12);
+    return m;
+}
+
+// cc: unknown
+static void set_rotation(MATRIX *m) {
+    ctc2(0, WORD(m, 0));
+    ctc2(1, WORD(m, 4));
+    ctc2(2, WORD(m, 8));
+    ctc2(3, WORD(m, 12));
+    ctc2(4, WORD(m, 16));
+}
+
+// cc: unknown
+static int sign16(unsigned int value) { return (int)((value & 0xFFFF) ^ 0x8000) - 0x8000; }
+
+// cc: unknown
+static void sin_cos(int angle, int *sine, int *cosine) {
+    unsigned int pair = sin_cos_pair(angle);
+
+    *sine = angle < 0 ? -sign16(pair) : sign16(pair);
+    *cosine = (int)pair >> 16;
+}
+
+// cc: unknown
+static unsigned int sin_cos_pair(int angle) {
+    unsigned int index = (angle < 0 ? 0u - (unsigned int)angle : (unsigned int)angle) & 0xFFF;
+
+    return WORD(rcossin_tbl, index * 4);
+}
+
+// cc: unknown
+static int sllv(int value, int shift) { return (int)((unsigned int)value << (shift & 31)); }
+
+// cc: unknown
+static void split_component(int c, int *high, int *low) {
+    unsigned int magnitude;
+
+    if (c >= 0) {
+        *high = c >> 15;
+        *low = c & 0x7FFF;
+    } else {
+        magnitude = 0u - (unsigned int)c;
+        *high = -((int)magnitude >> 15);
+        *low = -((int)magnitude & 0x7FFF);
+    }
+}
+
+// cc: unknown
+static SVECTOR *square_svector(SVECTOR *v0, SVECTOR *v1, unsigned int sqr) {
+    unsigned int x;
+    unsigned int y;
+
+    load_square_svector(v0, sqr);
+    x = mfc2(9);
+    y = mfc2(10);
+    swc2(11, v1, 4);
+    HALF(v1, 0) = (unsigned short)x;
+    HALF(v1, 2) = (unsigned short)y;
+    return v1;
+}
+
+// cc: unknown
+static VECTOR *square_svector_to_vector(SVECTOR *v0, VECTOR *v1, unsigned int sqr) {
+    load_square_svector(v0, sqr);
+    swc2(9, v1, 0);
+    swc2(10, v1, 4);
+    swc2(11, v1, 8);
+    return v1;
+}
+
+// cc: unknown
+static int srav(int value, int shift) { return value >> (shift & 31); }
+
+// cc: unknown
+static u8 *st_data(u32 index) {
+    return (u8 *)&libcd_stream_ring_address[libcd_stream_ring_size] + index * ST_DATA_BYTES;
+}
+
+// cc: unknown
+static void st_drop_frame(void) {
+    libcd_stream_frame_number = 0;
+    libcd_stream_sector_offset = 0;
+    init_ring_status(libcd_stream_frame_start_index,
+                     libcd_stream_ring_write_index - libcd_stream_frame_start_index);
+    libcd_stream_ring_write_index = libcd_stream_frame_start_index;
+    libcd_stream_current_slot->state = 0;
+}
+
+// cc: unknown
+static void store_product(void *out, unsigned int *words) {
+    WORD(out, 0) = words[0];
+    WORD(out, 12) = words[3];
+    WORD(out, 4) = words[1];
+    WORD(out, 8) = words[2];
+    WORD(out, 16) = words[4];
+}
+
+// cc: unknown
+static void store_rgb_fifo(CVECTOR *c0, CVECTOR *c1, CVECTOR *c2) {
+    swc2(20, c0, 0);
+    swc2(21, c1, 0);
+    swc2(22, c2, 0);
+}
+
+// cc: unknown
+static void swc2(int reg, void *p, int offset) {
+    WORD(p, offset) = mfc2(reg);
+    if (reg >= 12 && reg <= 15) {
+        /* Presentation (xem/gte.h): where a screen point went. */
+        xem_present_store_at((char *)p + offset, WORD(p, offset), xem_present_sxy_source(reg));
+    }
+}
+
+// cc: unknown
+static int table_half(short *table, int index) { return SHALF(table, index * 2); }
+
+// cc: unknown
+static long weighted_sum_bytes(unsigned char *v0, unsigned char *v1, long p0, long p1,
+                               unsigned char *v2, int count) {
+    unsigned int result;
+    int i;
+
+    mtc2(8, (unsigned int)p0);
+    for (i = 0; i < count; i++) {
+        mtc2(9 + i, BYTE(v0, i));
+    }
+    cop2(GPF0);
+    result = mfc2(31);
+    mtc2(8, (unsigned int)p1);
+    for (i = 0; i < count; i++) {
+        mtc2(9 + i, BYTE(v1, i));
+    }
+    cop2(GPL0);
+    for (i = 0; i < count; i++) {
+        BYTE(v2, i) = (unsigned char)srav((int)mfc2(25 + i), 12);
+    }
+    return (long)result;
+}
+
+// cc: unknown
+static long weighted_sum_svector(SVECTOR *v0, SVECTOR *v1, long p0, long p1, SVECTOR *v2,
+                                 unsigned int gpf, unsigned int gpl) {
+    unsigned int result;
+    unsigned int xy;
+
+    mtc2(8, (unsigned int)p0);
+    load_svector_ir(v0);
+    cop2(gpf);
+    result = mfc2(31);
+    mtc2(8, (unsigned int)p1);
+    load_svector_ir(v1);
+    cop2(gpl);
+    xy = (mfc2(9) & 0xFFFF) | mfc2(10) << 16;
+    WORD(v2, 0) = xy;
+    WORD(v2, 4) = mfc2(11);
+    return (long)result;
+}
+
+// cc: unknown
+static long weighted_sum_vector(VECTOR *v0, VECTOR *v1, long p0, long p1, VECTOR *v2,
+                                unsigned int gpf, unsigned int gpl) {
+    unsigned int result;
+
+    mtc2(8, (unsigned int)p0);
+    lwc2(9, v0, 0);
+    lwc2(10, v0, 4);
+    lwc2(11, v0, 8);
+    cop2(gpf);
+    result = mfc2(31);
+    mtc2(8, (unsigned int)p1);
+    lwc2(9, v1, 0);
+    lwc2(10, v1, 4);
+    lwc2(11, v1, 8);
+    cop2(gpl);
+    swc2(9, v2, 0);
+    swc2(10, v2, 4);
+    swc2(11, v2, 8);
+    return (long)result;
+}
+
+// cc: unknown
+void xem_card_interrupt(unsigned int spec) {
+    DeliverEvent(XEM_CARD_SW_CLASS, spec);
+    DeliverEvent(XEM_CARD_HW_CLASS, spec);
+}
+
+// cc: unknown
+void xem_cd_transfer(void *madr, s32 words, s32 interrupt) {
+    xem_host_cd_get_sector(madr, words);
+    if (!interrupt) {
+        return;
+    }
+    if (libcd_interrupt_depth > 0) {
+        libcd_dma_done = 1;
+    } else {
+        libcd_dma_interrupt();
+    }
+}
+
+// cc: unknown
+static void xem_dispatch(u32 irq, u32 detail) {
+    s32 nested = xem_in_interrupt;
+
+    xem_in_interrupt = 1;
+    switch (irq) {
+    case XEM_IRQ_VBLANK:
+        libetc_vsync_count++;
+        xem_pad_vblank();
+        if (xem_interrupt_callbacks[XEM_IRQ_VBLANK] != NULL) {
+            xem_interrupt_callbacks[XEM_IRQ_VBLANK]();
+        }
+        if (xem_vsync_callback != NULL) {
+            xem_vsync_callback();
+        }
+        break;
+    case XEM_IRQ_DMA:
+        if (detail == 4 && xem_dma_callbacks[4] == (void (*)(void))XEM_LIBSPU_TRANSFER_WAIT_ENTRY) {
+            /* libspu's own entry, which the port implements. */
+            xem_spu_transfer_done();
+        } else if (detail < 7 && xem_dma_callbacks[detail] != NULL) {
+            xem_dma_callbacks[detail]();
+        }
+        break;
+    case XEM_IRQ_PAD:
+        /* The memory card shares the controller port's interrupt. */
+        xem_card_interrupt(detail);
+        if (xem_interrupt_callbacks[irq] != NULL) {
+            xem_interrupt_callbacks[irq]();
+        }
+        break;
+    case XEM_IRQ_RCNT0:
+    case XEM_IRQ_RCNT1:
+    case XEM_IRQ_RCNT2:
+        /* The BIOS delivers root counter interrupts as events. */
+        xem_event_deliver(0xF2000000 | (irq - XEM_IRQ_RCNT0), 0x2);
+        if (xem_interrupt_callbacks[irq] != NULL) {
+            xem_interrupt_callbacks[irq]();
+        }
+        break;
+    default:
+        if (irq < 11 && xem_interrupt_callbacks[irq] != NULL) {
+            xem_interrupt_callbacks[irq]();
+        }
+        break;
+    }
+    xem_in_interrupt = nested;
+}
+
+// cc: unknown
+static XemEvent *xem_event(long event) {
+    u32 index = (u32)event & 0xFFFF;
+
+    if (((u32)event & 0xFFFF0000) != 0xF1000000 || index >= XEM_EVENT_COUNT || !xem_events[index].open) {
+        return NULL;
+    }
+    return &xem_events[index];
+}
+
+// cc: unknown
+void xem_event_deliver(u32 class, u32 spec) {
+    s32 i;
+
+    for (i = 0; i < XEM_EVENT_COUNT; i++) {
+        XemEvent *e = &xem_events[i];
+
+        if (!e->open || !e->enabled || e->class != class || !(e->spec & spec)) {
+            continue;
+        }
+        if (e->mode == 0x2000) {
+            e->ready = 1;
+        } else if (e->handler != NULL) {
+            e->handler();
+        }
+    }
+}
+
+// cc: unknown
+static s16 xem_gpu_clamp(s16 value, s16 limit) {
+    if (value < 0) {
+        return 0;
+    }
+    return value > limit ? limit : value;
+}
+
+// cc: unknown
+static void xem_gpu_copy_words(u_long *dst, u_long *src, s32 count) {
+    while (count-- > 0) {
+        *dst++ = *src++;
+    }
+}
+
+// cc: unknown
+static u_long xem_gpu_corner(u_long command, s32 x, s32 y) {
+    s16 cx = x;
+    s16 cy = y;
+
+    if (cx < 0) {
+        cx = 0;
+    } else if (cx > libgpu_graph_type.vram_width - 1) {
+        cx = libgpu_graph_type.vram_width - 1;
+    }
+    if (cy < 0) {
+        cy = 0;
+    } else if (cy > libgpu_graph_type.vram_height - 1) {
+        cy = libgpu_graph_type.vram_height - 1;
+    }
+    if (libgpu_graph_type.graph_type == 1 || libgpu_graph_type.graph_type == 2) {
+        return command | (cy & 0xFFF) << 12 | (cx & 0xFFF);
+    }
+    return command | (cy & 0x3FF) << 10 | (cx & 0x3FF);
+}
+
+// cc: unknown
+static s32 xem_gpu_dma_busy(void) {
+    return (xem_host_gpu_dma_control() & XEM_GPU_DMA_BUSY) != 0;
+}
+
+// cc: unknown
+static s32 xem_gpu_dma_reaches(void *p) {
+    u8 here;
+
+    return (u32)(unsigned long)p - (u32)(unsigned long)&here >= 0x100000;
+}
+
+// cc: unknown
+static void xem_gpu_draw_env(DR_ENV *dr_env, DRAWENV *env, s32 fill_aligned) {
+    RECT area;
+    s32 words = 7;
+
+    dr_env->code[0] = get_cs(env->clip.x, env->clip.y);
+    dr_env->code[1] = get_ce(env->clip.x + env->clip.w - 1, env->clip.y + env->clip.h - 1);
+    dr_env->code[2] = get_ofs(env->ofs[0], env->ofs[1]);
+    dr_env->code[3] = get_mode(env->dfe, env->dtd, env->tpage);
+    dr_env->code[4] = get_tw(&env->tw);
+    dr_env->code[5] = 0xE6000000;
+    if (env->isbg) {
+        area = env->clip;
+        area.w = xem_gpu_clamp(area.w, libgpu_graph_type.vram_width - 1);
+        area.h = xem_gpu_clamp(area.h, libgpu_graph_type.vram_height - 1);
+        if (fill_aligned && !(area.x & 0x3F) && !(area.w & 0x3F)) {
+            dr_env->code[6] = 0x02000000 | env->b0 << 16 | env->g0 << 8 | env->r0;
+        } else {
+            area.x -= env->ofs[0];
+            area.y -= env->ofs[1];
+            dr_env->code[6] = 0x60000000 | env->b0 << 16 | env->g0 << 8 | env->r0;
+        }
+        dr_env->code[7] = *(u_long *)&area.x;
+        dr_env->code[8] = *(u_long *)&area.w;
+        words += 3;
+    }
+    ((P_TAG *)dr_env)->len = words - 1;
+}
+
+// cc: unknown
+static void xem_gpu_hand_projections(void) {
+    xem_host_gpu_projections((u32)xem_gte_ring, (u32)xem_present_stores, (u32)xem_present_reveals);
+}
+
+// cc: unknown
+static void xem_gpu_ot_link(u_long *ot, void *packet, u32 words) {
+    u_long previous = *ot;
+
+    *ot = (u32)packet & 0xFFFFFF;
+    *(u_long *)packet = previous | words << 24;
+}
+
+// cc: unknown
+static s32 xem_gpu_queue_empty(void) {
+    return libgpu_queue_write_index == libgpu_queue_read_index;
+}
+
+// cc: unknown
+static s32 xem_gpu_transfer_words(RECT *rect, s32 *blocks) {
+    s32 doubled;
+
+    rect->w = xem_gpu_clamp(rect->w, libgpu_graph_type.vram_width);
+    rect->h = xem_gpu_clamp(rect->h, libgpu_graph_type.vram_height);
+    doubled = rect->w * rect->h + 1;
+    *blocks = doubled >> 5;
+    return doubled / 2;
+}
+
+// cc: unknown
+static void xem_gpu_wait_ready(void) {
+    while (!(xem_host_gpu_status() & XEM_GPU_READY)) {
+        xem_wait(XEM_YIELD_DRAWSYNC);
+    }
+}
+
+// cc: unknown
+static u32 xem_hblank_counter(void) {
+    return xem_host_rcnt_read(1);
+}
+
+// cc: unknown
+s32 xem_in_critical_section(void) {
+    return xem_critical;
+}
+
+// cc: unknown
+void xem_interrupt(u32 irq, u32 detail) {
+    if (!(xem_interrupt_mask & (1 << irq))) {
+        xem_pending_interrupts |= 1 << irq;
+        if (irq == XEM_IRQ_DMA) {
+            xem_pending_dma_channels |= 1 << detail;
+        }
+        return;
+    }
+    xem_dispatch(irq, detail);
+}
+
+// cc: unknown
+void xem_libapi_power_on(void) {
+    s32 i;
+
+    for (i = 0; i < XEM_EVENT_COUNT; i++) {
+        xem_events[i].open = 0;
+        xem_events[i].enabled = 0;
+        xem_events[i].ready = 0;
+    }
+    xem_critical = 0;
+    xem_pad_power_on();
+}
+
+// cc: unknown
+void xem_libcd_power_on(void) {
+    libcd_interrupt_depth = 0;
+    libcd_dma_done = 0;
+}
+
+// cc: unknown
+void xem_libetc_power_on(void) {
+    s32 i;
+
+    xem_vsync_callback = NULL;
+    for (i = 0; i < 11; i++) {
+        xem_interrupt_callbacks[i] = NULL;
+    }
+    for (i = 0; i < 7; i++) {
+        xem_dma_callbacks[i] = NULL;
+    }
+    xem_interrupt_mask = 0xFFFFFFFF;
+    xem_pending_interrupts = 0;
+    xem_pending_dma_channels = 0;
+    xem_in_interrupt = 0;
+}
+
+// cc: unknown
+void xem_pad_power_on(void) {
+    s32 port;
+
+    for (port = 0; port < 2; port++) {
+        xem_pad_buffers[port] = NULL;
+        xem_pad_lengths[port] = 0;
+        xem_pad_send_buffers[port] = NULL;
+    }
+    xem_pad_started = 0;
+}
+
+// cc: unknown
+void xem_pad_vblank(void) {
+    s32 port;
+
+    if (!xem_pad_started) {
+        return;
+    }
+    for (port = 0; port < 2; port++) {
+        if (xem_pad_buffers[port] != NULL) {
+            xem_host_pad_read(port, xem_pad_buffers[port], xem_pad_lengths[port]);
+        }
+    }
+}
+
+// cc: unknown
+static void xem_run_pending(void) {
+    u32 irq, channel;
+
+    for (irq = 0; irq < 11; irq++) {
+        if (!(xem_pending_interrupts & xem_interrupt_mask & (1 << irq))) {
+            continue;
+        }
+        xem_pending_interrupts &= ~(1 << irq);
+        if (irq == XEM_IRQ_DMA) {
+            for (channel = 0; channel < 7; channel++) {
+                if (xem_pending_dma_channels & (1 << channel)) {
+                    xem_pending_dma_channels &= ~(1 << channel);
+                    xem_dispatch(irq, channel);
+                }
+            }
+        } else {
+            xem_dispatch(irq, 0);
+        }
+    }
+}
+
+// cc: unknown
+static void xem_spu_control_bit(u16 bit, long on) {
+    if (on) {
+        R(SPU_CONTROL) |= bit;
+    } else {
+        R(SPU_CONTROL) &= ~bit;
+    }
+}
+
+// cc: unknown
+static u16 xem_spu_main_volume(s16 volume, s16 mode, s32 use_mode) {
+    u16 sweep = 0;
+    s32 v;
+
+    if (use_mode && (u16)mode < 8 && mode != 0) {
+        sweep = 0x8000 + (mode - 1) * 0x1000;
+    }
+    if (sweep == 0) {
+        return volume & 0x7FFF;
+    }
+    v = volume;
+    if (v >= 0x80) {
+        v = 0x7F;
+    } else if (v < 0) {
+        v = 0;
+    }
+    return (v & 0x7FFF) | sweep;
+}
+
+// cc: unknown
+static s32 xem_spu_reads(u32 offset, u16 mask, u16 value) {
+    xem_host_spu_sync();
+    return (R(offset) & mask) == value;
+}
+
+// cc: unknown
+void xem_spu_transfer_done(void) {
+    if (!libspu_transfer_is_read) {
+        _spu_Fw1ts();
+    }
+    R(SPU_CONTROL) &= ~SPU_CONTROL_TRANSFER;
+    if (libspu_transfer_callback != NULL) {
+        libspu_transfer_callback();
+    } else {
+        DeliverEvent(SPU_TRANSFER_EVENT_CLASS, SPU_TRANSFER_EVENT_SPEC);
+    }
+}
+
+// cc: unknown
+static void xem_vsync_wait(s32 target) {
+    while (libetc_vsync_count < target) {
+        xem_wait(XEM_YIELD_VSYNC);
+    }
 }

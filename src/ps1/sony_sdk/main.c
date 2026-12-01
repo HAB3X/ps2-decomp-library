@@ -76,3 +76,27 @@ s32 func_8001E698(char *a, char *b) {
 // cc: psyq.
 void func_80029118(void) {
 }
+
+// cc: MASPSX
+void handleSoftFloatTrap(void) {
+}
+
+// cc: MASPSX
+double sqrtDouble(double x) {
+    double r;
+    double s;
+
+    if (x <= 0) {
+        return 0;
+    }
+    if (x > 1.0) {
+        r = x;
+    } else {
+        r = 1.0;
+    }
+    do {
+        s = r;
+        r = (x / s + s) * 0.5;
+    } while (r < s);
+    return s;
+}

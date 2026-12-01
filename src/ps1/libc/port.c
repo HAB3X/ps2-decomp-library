@@ -49,6 +49,14 @@ s32 memcmp(const void *first, const void *second, u32 count) {
     return 0;
 }
 
+// cc: unknown
+long rename(char *from, char *to) {
+    if (!XEM_CARD_DEVICE(from) || !XEM_CARD_DEVICE(to)) {
+        return 0;
+    }
+    return xem_card_result(xem_host_card_rename(from, to));
+}
+
 // cc: psyq-3.6
 char *strtok(char *s, char *delims)
 {
@@ -75,4 +83,26 @@ char *strtok(char *s, char *delims)
     next = *s ? s + 1 : 0;
     *s = 0;
     return start;
+}
+
+// cc: unknown
+int tolower(int c) {
+    return c >= 'A' && c <= 'Z' ? c - 'A' + 'a' : c;
+}
+
+// cc: unknown
+int toupper(int c) {
+    return c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c;
+}
+
+// cc: unknown
+static s32 xem_format_digits(char *out, u32 value, u32 base, s32 upper) {
+    const char *digits = upper ? "0123456789ABCDEF" : "0123456789abcdef";
+    s32 n = 0;
+
+    do {
+        out[n++] = digits[value % base];
+        value /= base;
+    } while (value != 0);
+    return n;
 }

@@ -65,9 +65,6 @@ int SpuGetMute(void)
 int SpuGetNoiseClock(void) { return s_noise_clock; }
 
 // cc: ASPSX
-unsigned int SpuGetNoiseVoice(void) { return s_noise_voices; }
-
-// cc: ASPSX
 unsigned int SpuGetPitchLFOVoice(void) { return s_lfo_voices; }
 
 // cc: ASPSX
@@ -84,12 +81,6 @@ void SpuGetReverbModeDepth(short *l, short *r) { *l = g_lspu.reverb_depth_l; *r 
 
 // cc: ASPSX
 void SpuGetReverbModeFeedback(int *feedback) { *feedback = g_lspu.reverb_feedback; }
-
-// cc: ASPSX
-unsigned int SpuGetReverbVoice(void)
-{
-    return g_lspu.reverb_voices;
-}
 
 // cc: ASPSX
 int SpuGetTransferMode(void)
@@ -252,24 +243,6 @@ int SpuRSetVoiceAttr(int min_, int max_, SpuVoiceAttr *arg)
 }
 
 // cc: ASPSX
-void SpuSetCommonCDMix(int cd_mix) { LSpu_Lock(); g_lspu.cd_mix = cd_mix == SPU_ON; LSpu_Unlock(); }
-
-// cc: ASPSX
-void SpuSetCommonCDReverb(int cd_reverb) { LSpu_Lock(); g_lspu.cd_reverb = cd_reverb == SPU_ON; LSpu_Unlock(); }
-
-// cc: ASPSX
-void SpuSetCommonCDVolume(short cd_left, short cd_right) { LSpu_Lock(); g_lspu.cd_vol_l = cd_left; g_lspu.cd_vol_r = cd_right; LSpu_Unlock(); }
-
-// cc: ASPSX
-void SpuSetCommonMasterVolume(short mvol_left, short mvol_right)
-{
-    LSpu_Lock();
-    g_lspu.mvol_l = (uint16_t)mvol_left & 0x7FFF;
-    g_lspu.mvol_r = (uint16_t)mvol_right & 0x7FFF;
-    LSpu_Unlock();
-}
-
-// cc: ASPSX
 void SpuSetCommonMasterVolumeAttr(short mvol_left, short mvol_right, short mvolmode_left, short mvolmode_right)
 {
     LSpu_Lock();
@@ -282,15 +255,6 @@ void SpuSetCommonMasterVolumeAttr(short mvol_left, short mvol_right, short mvolm
 void SpuSetEnv(SpuEnv *env)
 {
     (void)env;
-}
-
-// cc: ASPSX
-void SpuSetKeyOnWithAttr(SpuVoiceAttr *attr)
-{
-    LSpu_Lock();
-    SpuSetVoiceAttr(attr);
-    LSpu_KeyOn(attr->voice & 0xFFFFFF);
-    LSpu_Unlock();
 }
 
 // cc: ASPSX
@@ -429,12 +393,6 @@ void SsGetMVol(short *voll, short *volr)
 {
     *voll = g_snd.mvol_l;
     *volr = g_snd.mvol_r;
-}
-
-// cc: ASPSX
-short SsPitchFromNote(short note, short fine, unsigned char center, unsigned char shift)
-{
-    return (short)Snd_Pitch(note, fine, center, shift);
 }
 
 // cc: ASPSX

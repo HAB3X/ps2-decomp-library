@@ -5,6 +5,7 @@ CRI	sfx_follow_done	sozud/mmx4	tests/main/visuals/visual_34_split_mushroom_fx.c	
 CRI	sfx_follows	sozud/mmx4	tests/main/visuals/visual_34_split_mushroom_fx.c	permission
 CRI	sfx_hide_show	sozud/mmx4	tests/main/mains/main_74_sigma_final.c	permission
 CRI	sfx_init	sozud/mmx4	tests/main/mains/main_74_sigma_final.c	permission
+CRI	sfx_load	afsenovilla/Tombi-Decomp	port2/runtime/launcher_game.c	MIT
 CRI	sfx_owner_split	sozud/mmx4	tests/main/visuals/visual_34_split_mushroom_fx.c	permission
 CRI	sfx_pick	sozud/mmx4	tests/main/mains/main_74_sigma_final.c	permission
 CRI	sfx_run	sozud/mmx4	tests/main/mains/main_74_sigma_final.c	permission
@@ -59,8 +60,8 @@ Sony SDK	CD_setAlarm	shohamc1/nascar98	src/psxsdk/libcd.c	permission
 Sony SDK	CD_set_test_parmnum	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/bios.c	permission
 Sony SDK	CD_sync	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/bios.c	permission
 Sony SDK	CD_vol	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/bios.c	permission
-Sony SDK	COUNTER_OBJ_94	roengstrom/ff8-decomp	src/psxsdk/libapi.c	CC0-1.0
-Sony SDK	COUNTER_OBJ_CC	roengstrom/ff8-decomp	src/psxsdk/libapi.c	CC0-1.0
+Sony SDK	COUNTER_OBJ_94	jamescoward/ff8-decomp	src/psxsdk/libapi.c	CC0-1.0
+Sony SDK	COUNTER_OBJ_CC	jamescoward/ff8-decomp	src/psxsdk/libapi.c	CC0-1.0
 Sony SDK	CQ_add_result	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dssys_2.c	permission
 Sony SDK	CQ_clear_queue	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dssys_2.c	permission
 Sony SDK	CQ_delete_command	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dssys_2.c	permission
@@ -225,6 +226,7 @@ Sony SDK	Card_clear	MeganGrass/bio2-ds	Bio2/prog/MEM_CARD.C	permission
 Sony SDK	Card_event_set	MeganGrass/bio2-ds	Bio2/prog/MAIN.C	permission
 Sony SDK	Card_format	MeganGrass/bio2-ds	Bio2/prog/MEM_CARD.C	permission
 Sony SDK	Card_format_check	MeganGrass/bio2-ds	Bio2/prog/MEM_CARD.C	permission
+Sony SDK	Card_init	rickdgray/MegaManLegendsDecomp	src/rock_neo.exe/code_8006430C.c	MIT
 Sony SDK	Card_mess_disp	MeganGrass/bio2-ds	Bio2/prog/MEM_CARD.C	permission
 Sony SDK	Card_mess_make	MeganGrass/bio2-ds	Bio2/prog/MEM_CARD.C	permission
 Sony SDK	Card_poll	MeganGrass/bio2-ds	Bio2/prog/MEM_CARD.C	permission
@@ -260,16 +262,21 @@ Sony SDK	CdEnablePlaybackAndSetVolume	shohamc1/nascar98	src/scene.c	permission
 Sony SDK	CdFadeOut1	Xeeynamo/sotn-decomp	src/dra/sound.c	permission
 Sony SDK	CdFadeOut2	Xeeynamo/sotn-decomp	src/dra/sound.c	permission
 Sony SDK	CdFlush	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	CdGetHeader	sozud/psy-q-decomp	src/cd/sys.c	MIT
+Sony SDK	CdGetPos	sozud/psy-q-decomp	src/cd/sys.c	MIT
 Sony SDK	CdGetSector	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	CdGetSector2	khasinski/parasite-eve-decomp	src-jp/main/psyq/libcd/sys_2.c	permission
+Sony SDK	CdGetStatus	sozud/psy-q-decomp	src/cd/sys.c	MIT
 Sony SDK	CdGetToc	shohamc1/nascar98	port/sdk/libcd.c	permission
 Sony SDK	CdGetToc2	shohamc1/nascar98	src/psxsdk/libcd.c	permission
 Sony SDK	CdInit	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	CdInitFileSystem	sozud/psy-q-decomp	src/cd/event.c	MIT
 Sony SDK	CdInitState	Y0oshi/lain-psx-decompiled	port/game/80039734.c	MIT
 Sony SDK	CdIntToPos	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	CdIntstr	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	CdLastCom	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	CdLastPos	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	CdLastPos_slps01144	afsenovilla/Tombi-Decomp	src/CdLastPos_slps01144.c	MIT
 Sony SDK	CdLoadFileByIndex	shohamc1/nascar98	src/cd.c	permission
 Sony SDK	CdMix	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	CdMode	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
@@ -290,6 +297,7 @@ Sony SDK	CdReadSync	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	CdReadSyncSectors	theMagicalKarp/open-spyro	src/main/load/cd_stream.c	CC0-1.0
 Sony SDK	CdReady	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	CdReadyCallback	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	CdRemove	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	CdReset	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	CdReset2	MeganGrass/bio2-ds	Bio2/prog/MOVIE.C	permission
 Sony SDK	CdResetDrive	marcovoc/spyro2-decomp	src/o1/cdrom.c	CC0-1.0
@@ -315,7 +323,9 @@ Sony SDK	CdSeek	Xeeynamo/sotn-decomp	src/saturn/zero.c	permission
 Sony SDK	CdSeekInline	Y0oshi/lain-psx-decompiled	port/game/80013138.c	MIT
 Sony SDK	CdSeekToSector	shohamc1/nascar98	src/game.c	permission
 Sony SDK	CdSetDebug	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	CdSetFilter	sozud/psy-q-decomp	src/cd/sys.c	MIT
 Sony SDK	CdSetMixVolume	shohamc1/nascar98	src/scene.c	permission
+Sony SDK	CdSetMode	sozud/psy-q-decomp	src/cd/sys.c	MIT
 Sony SDK	CdSoundCommand10	Xeeynamo/sotn-decomp	src/dra/sound.c	permission
 Sony SDK	CdSoundCommand12	Xeeynamo/sotn-decomp	src/dra/sound.c	permission
 Sony SDK	CdSoundCommand4	Xeeynamo/sotn-decomp	src/dra_psp/63C08.c	permission
@@ -324,6 +334,7 @@ Sony SDK	CdSoundCommand8	Xeeynamo/sotn-decomp	src/dra/sound.c	permission
 Sony SDK	CdSoundCommandQueueEmpty	Xeeynamo/sotn-decomp	src/dra/sound.c	permission
 Sony SDK	CdSoundStartXaPlayback	Xeeynamo/sotn-decomp	src/dra/sound.c	permission
 Sony SDK	CdStatus	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	CdStatus_slps01144	afsenovilla/Tombi-Decomp	src/CdStatus_slps01144.c	MIT
 Sony SDK	CdStop	shohamc1/nascar98	src/cd.c	permission
 Sony SDK	CdStopIfPlaybackChanged	shohamc1/nascar98	src/cd.c	permission
 Sony SDK	CdStreamAvailable	shohamc1/nascar98	src/media.c	permission
@@ -396,6 +407,7 @@ Sony SDK	DecDCTout	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	DecDCToutCallback	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	DecDCToutSync	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	DecDCTvlc	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	DecDCTvlcBuild	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_3.c	MIT
 Sony SDK	DecDCTvlcSize	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	DecodeBlock	shohamc1/nascar98	port/sdk/libpress.c	permission
 Sony SDK	DecodeMacroblock	shohamc1/nascar98	port/sdk/libpress.c	permission
@@ -463,8 +475,8 @@ Sony SDK	ER_cbready	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dsready
 Sony SDK	ER_cbsync	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dsready_2.c	permission
 Sony SDK	ER_clear	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dsready_2.c	permission
 Sony SDK	ER_retry	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dsready_2.c	permission
-Sony SDK	EVENT_OBJ_84	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
-Sony SDK	EVENT_OBJ_AC	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	EVENT_OBJ_84	jamescoward/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	EVENT_OBJ_AC	jamescoward/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
 Sony SDK	EnableEvent	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	EnablePAD	khasinski/parasite-eve-decomp	src-jp/main/psyq/libapi/patch.c	permission
 Sony SDK	EnterCriticalSection	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
@@ -472,6 +484,7 @@ Sony SDK	EvalpSio	tgg12321/ReBushido	src/main/psxsdk/libcomb/comb.c	permission
 Sony SDK	Exception	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
 Sony SDK	Exec	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
 Sony SDK	ExitCriticalSection	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	FUN_8006bac4	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	FindFile	shohamc1/nascar98	port/sdk/libcard.c	permission
 Sony SDK	Floor_check	MeganGrass/bio2-ds	Bio2/prog/SCE_AT.C	permission
 Sony SDK	FlushCache	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
@@ -483,7 +496,7 @@ Sony SDK	Formatted	shohamc1/nascar98	port/sdk/libcard.c	permission
 Sony SDK	FromBcd	shohamc1/nascar98	port/sdk/libcd.c	permission
 Sony SDK	GD_cbready	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dstype.c	permission
 Sony SDK	GD_cbsync	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dstype.c	permission
-Sony SDK	GEO_01_OBJ_98	roengstrom/ff8-decomp	src/psxsdk/libgte.c	CC0-1.0
+Sony SDK	GEO_01_OBJ_98	jamescoward/ff8-decomp	src/psxsdk/libgte.c	CC0-1.0
 Sony SDK	GPU_cw	LuizORAS/fft-decomp	src/lib/psyq/libapi/GPU_cw.c	MIT
 Sony SDK	GPU_memset	khasinski/parasite-eve-decomp	src-jp/main/psyq/libgpu/sys_11.c	permission
 Sony SDK	GetClut	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
@@ -503,6 +516,7 @@ Sony SDK	GetSr	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
 Sony SDK	GetSysSp	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
 Sony SDK	GetTPage	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	GetVideoMode	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	GetVideoMode_slps01144	afsenovilla/Tombi-Decomp	src/GetVideoMode_slps01144.c	MIT
 Sony SDK	Gpu_BuildDrawAreaBottomRightCmd	khasinski/parasite-eve-decomp	src-jp/main/psyq/libgpu/sys_5.c	permission
 Sony SDK	Gpu_BuildDrawAreaCmd	khasinski/parasite-eve-decomp	src-jp/main/psyq/libgpu/sys_5.c	permission
 Sony SDK	Gpu_BuildDrawAreaTopLeftCmd	khasinski/parasite-eve-decomp	src-jp/main/psyq/libgpu/sys_5.c	permission
@@ -544,8 +558,8 @@ Sony SDK	GsGetWorkBase	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c
 Sony SDK	GsInit3D	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	GsInitCoord2param	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/matrix.c	permission
 Sony SDK	GsInitCoordinate2	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/matrix.c	permission
-Sony SDK	GsInitGraph	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
-Sony SDK	GsInitGraph2	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsInitGraph	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgs_gs_001_1.c	MIT
+Sony SDK	GsInitGraph2	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgs_gs_001_2.c	MIT
 Sony SDK	GsInitVcount	Xeeynamo/sotn-decomp	src/main/psxsdk/libgs/gs_007.c	permission
 Sony SDK	GsLinkObject4	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_tmd.c	MIT
 Sony SDK	GsMapModelingData	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_tmd.c	MIT
@@ -553,11 +567,11 @@ Sony SDK	GsMulCoord0	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/matrix.c	
 Sony SDK	GsMulCoord2	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/matrix.c	permission
 Sony SDK	GsMulCoord3	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/matrix.c	permission
 Sony SDK	GsSetAmbient	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/gs_110.c	permission
-Sony SDK	GsSetClip2D	LuizORAS/fft-decomp	src/lib/psyq/libgs/GsSetClip2D.c	MIT
+Sony SDK	GsSetClip2D	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgs_gs_006.c	MIT
 Sony SDK	GsSetDrawBuffClip	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	GsSetDrawBuffOffset	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	GsSetFarClip	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
-Sony SDK	GsSetFlatLight	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
+Sony SDK	GsSetFlatLight	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgs_gs_107_1.c	MIT
 Sony SDK	GsSetFogParam	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
 Sony SDK	GsSetLightMatrix	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/matrix.c	permission
 Sony SDK	GsSetLightMatrix2	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/matrix.c	permission
@@ -571,7 +585,7 @@ Sony SDK	GsSetProjection	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coor
 Sony SDK	GsSetRefView2	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_coord.c	MIT
 Sony SDK	GsSetWorkBase	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/gs_101.c	permission
 Sony SDK	GsSortBoxFill	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
-Sony SDK	GsSortClear	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsSortClear	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgs_gs_001_3.c	MIT
 Sony SDK	GsSortFastSprite	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	GsSortFlipSprite	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	GsSortGLine	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_2d.c	MIT
@@ -580,7 +594,16 @@ Sony SDK	GsSortObject4	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_tmd.c	
 Sony SDK	GsSortOt	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
 Sony SDK	GsSortPoly	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	GsSortSprite	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
-Sony SDK	GsSwapDispBuff	Y0oshi/lain-psx-decompiled	port/psx/src/lain_gs/gs_core.c	MIT
+Sony SDK	GsSwapDispBuff	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgs_gs_010.c	MIT
+Sony SDK	GsTMDdivTF3NL	ReGame-Labs/dcb_decomp	src/main/psyq/libgte_fgo_00.c	MIT
+Sony SDK	GsTMDdivTF4L	ReGame-Labs/dcb_decomp	src/main/psyq/libgte_fgo_00.c	MIT
+Sony SDK	GsTMDdivTF4NL	ReGame-Labs/dcb_decomp	src/main/psyq/libgte_fgo_00.c	MIT
+Sony SDK	GsTMDdivTG3NL	ReGame-Labs/dcb_decomp	src/main/psyq/libgte_fgo_00.c	MIT
+Sony SDK	GsTMDdivTG4NL	ReGame-Labs/dcb_decomp	src/main/psyq/libgte_fgo_00.c	MIT
+Sony SDK	GsTMDdivTNF3	ReGame-Labs/dcb_decomp	src/main/psyq/libgte_fgo_00.c	MIT
+Sony SDK	GsTMDdivTNF4	ReGame-Labs/dcb_decomp	src/main/psyq/libgte_fgo_00.c	MIT
+Sony SDK	GsTMDdivTNG3	ReGame-Labs/dcb_decomp	src/main/psyq/libgte_fgo_00.c	MIT
+Sony SDK	GsTMDdivTNG4	ReGame-Labs/dcb_decomp	src/main/psyq/libgte_fgo_00.c	MIT
 Sony SDK	GsTMDfastF3GL	Druthulu/BFM-decomp	src/800b2.c	permission
 Sony SDK	GsTMDfastF3GNL	Druthulu/BFM-decomp	src/800b2.c	permission
 Sony SDK	GsTMDfastF4GL	Druthulu/BFM-decomp	src/800b2.c	permission
@@ -589,20 +612,22 @@ Sony SDK	GsTMDfastG3GL	Druthulu/BFM-decomp	src/800b2.c	permission
 Sony SDK	GsTMDfastG3GNL	Druthulu/BFM-decomp	src/800b2.c	permission
 Sony SDK	GsTMDfastG4GL	Druthulu/BFM-decomp	src/800b2.c	permission
 Sony SDK	GsTMDfastG4GNL	Druthulu/BFM-decomp	src/800b2.c	permission
+Sony SDK	Gssub_make_matrix	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgs_gs_123.c	MIT
 Sony SDK	GteStoreDepthAndScreenCoordinates	shohamc1/nascar98	src/objects.c	permission
 Sony SDK	GteStoreScreenCoordinates	shohamc1/nascar98	src/objects.c	permission
 Sony SDK	GteWorldToScreenTransform	marcovoc/spyro2-decomp	src/o2/func_8001E0EC.c	CC0-1.0
 Sony SDK	HandleSio	tgg12321/ReBushido	src/main/psxsdk/libcomb/comb.c	permission
 Sony SDK	Hikidashi_entrance	MeganGrass/bio2-ds	Bio2/prog/SCE_AT.C	permission
 Sony SDK	HookEntryInt	LuizORAS/fft-decomp	src/lib/psyq/libapi/HookEntryInt.c	MIT
-Sony SDK	INTR_DMA_OBJ_270	roengstrom/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
-Sony SDK	INTR_VB_OBJ_C4	roengstrom/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
-Sony SDK	ISO9660_OBJ_2D8	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	INTR_DMA_OBJ_270	jamescoward/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
+Sony SDK	INTR_VB_OBJ_C4	jamescoward/ff8-decomp	src/psxsdk/libetc.c	CC0-1.0
+Sony SDK	ISO9660_OBJ_2D8	jamescoward/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
 Sony SDK	InitCARD	cdlewis/snowboardkidsplus-decomp	src/syslib/libcard/init.c	permission
 Sony SDK	InitCARD2	LuizORAS/fft-decomp	src/lib/psyq/libapi/InitCARD2.c	MIT
 Sony SDK	InitGeom	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	InitGeom_func	MeganGrass/bio2-ds	Bio2/prog/MAIN.C	permission
 Sony SDK	InitHeap	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	InitHeap2	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libapi_i_heap2.c	MIT
 Sony SDK	InitPAD	tgg12321/ReBushido	src/main/psxsdk/libapi/pad.c	permission
 Sony SDK	InterruptCallback	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/callback_dispatch.c	permission
 Sony SDK	Intpl	khasinski/parasite-eve-decomp	src-jp/main/psyq/libgte/smp_00.c	permission
@@ -634,7 +659,7 @@ Sony SDK	LIBPAD_PADIF_text_26C	khasinski/parasite-eve-decomp	src-jp/main/psyq/li
 Sony SDK	LIBPAD_PADPORTD_text_388	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padportd.c	permission
 Sony SDK	LIBPAD_PADSEQD_text_108	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padseqd.c	permission
 Sony SDK	LIBPAD_PADSEQD_text_34	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padseqd.c	permission
-Sony SDK	LIBPRESS_OBJ_5F4	roengstrom/ff8-decomp	src/psxsdk/libpress.c	CC0-1.0
+Sony SDK	LIBPRESS_OBJ_5F4	jamescoward/ff8-decomp	src/psxsdk/libpress.c	CC0-1.0
 Sony SDK	LightColor	khasinski/parasite-eve-decomp	src-jp/main/psyq/libgte/smp_00.c	permission
 Sony SDK	Load	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
 Sony SDK	LoadAverage0	khasinski/parasite-eve-decomp	src-jp/main/psyq/libgte/msc06.c	permission
@@ -660,40 +685,42 @@ Sony SDK	MDEC_in	cdlewis/snowboardkidsplus-decomp	src/syslib/libpress/libpress.c
 Sony SDK	MDEC_in_sync	cdlewis/snowboardkidsplus-decomp	src/syslib/libpress/libpress.c	permission
 Sony SDK	MDEC_out	cdlewis/snowboardkidsplus-decomp	src/syslib/libpress/libpress.c	permission
 Sony SDK	MDEC_out_sync	cdlewis/snowboardkidsplus-decomp	src/syslib/libpress/libpress.c	permission
+Sony SDK	MDEC_report	sozud/psy-q-decomp	src/press/libpress.c	MIT
 Sony SDK	MDEC_reset	cdlewis/snowboardkidsplus-decomp	src/syslib/libpress/libpress.c	permission
+Sony SDK	MDEC_rest	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28-MENU/src/libpress_libpress.c	MIT
 Sony SDK	MDEC_status	cdlewis/snowboardkidsplus-decomp	src/syslib/libpress/libpress.c	permission
 Sony SDK	MEMCHR_OBJ_48	Druthulu/BFM-decomp	src/libc2_1.c	permission
 Sony SDK	MEMSET_OBJ_28	Druthulu/BFM-decomp	src/libc2_1.c	permission
 Sony SDK	MargePrim	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/prim.c	permission
 Sony SDK	Matches	shohamc1/nascar98	port/sdk/libcard.c	permission
 Sony SDK	MatrixNormal	LuizORAS/fft-decomp	src/lib/psyq/libgte/MatrixNormal.c	MIT
-Sony SDK	MemCardAccept	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
-Sony SDK	MemCardCallback	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
-Sony SDK	MemCardClose	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardAccept	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_4.c	MIT
+Sony SDK	MemCardCallback	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_9.c	MIT
+Sony SDK	MemCardClose	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_5.c	MIT
 Sony SDK	MemCardCloseSession	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
 Sony SDK	MemCardCreateFile	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
-Sony SDK	MemCardDeleteFile	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
-Sony SDK	MemCardEnd	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
-Sony SDK	MemCardExist	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardDeleteFile	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_9.c	MIT
+Sony SDK	MemCardEnd	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_init.c	MIT
+Sony SDK	MemCardExist	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_2.c	MIT
 Sony SDK	MemCardFormat	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
-Sony SDK	MemCardGetDirentry	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
-Sony SDK	MemCardInit	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardGetDirentry	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_9.c	MIT
+Sony SDK	MemCardInit	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_init.c	MIT
 Sony SDK	MemCardInitAndFormat	Xeeynamo/sotn-decomp	src/dra/62DEC.c	permission
 Sony SDK	MemCardLoad	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
-Sony SDK	MemCardOpen	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardOpen	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_5.c	MIT
 Sony SDK	MemCardOpenSession	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
 Sony SDK	MemCardRead	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
-Sony SDK	MemCardReadData	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
-Sony SDK	MemCardReadFile	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardReadData	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_6.c	MIT
+Sony SDK	MemCardReadFile	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_9.c	MIT
 Sony SDK	MemCardReset	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
 Sony SDK	MemCardSetPort	Xeeynamo/sotn-decomp	src/dra/62DEC.c	permission
-Sony SDK	MemCardStart	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
-Sony SDK	MemCardStop	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardStart	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_1.c	MIT
+Sony SDK	MemCardStop	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_2.c	MIT
 Sony SDK	MemCardSync	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
-Sony SDK	MemCardUnformat	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardUnformat	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_11.c	MIT
 Sony SDK	MemCardWrite	theMagicalKarp/open-spyro	src/native/wasm/memcard.c	CC0-1.0
-Sony SDK	MemCardWriteData	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
-Sony SDK	MemCardWriteFile	Y0oshi/lain-psx-decompiled	port/psx/src/lain_mcrd/lain_mcrd.c	MIT
+Sony SDK	MemCardWriteData	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_8.c	MIT
+Sony SDK	MemCardWriteFile	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_9.c	MIT
 Sony SDK	MemCard_AbortActiveOperation	khasinski/parasite-eve-decomp	src-jp/main/memcard/save_flow.c	permission
 Sony SDK	MemCard_AllMemCardsStatusGet	shdecompilations/silent-hill-decomp	src/bodyprog/sys/memcard.c	permission
 Sony SDK	MemCard_ApplySavePreview	khasinski/parasite-eve-decomp	src-jp/main/memcard/save_flow.c	permission
@@ -839,11 +866,11 @@ Sony SDK	MulRotMatrix0	LuizORAS/fft-decomp	src/lib/psyq/libgte/MulRotMatrix0.c	M
 Sony SDK	NameEquals	shohamc1/nascar98	port/sdk/libcard.c	permission
 Sony SDK	NextPrim	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/prim.c	permission
 Sony SDK	NormalClip	LuizORAS/fft-decomp	src/lib/psyq/libgte/NormalClip.c	MIT
-Sony SDK	NormalColor	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
-Sony SDK	NormalColor3	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	NormalColor	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	NormalColor3	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	NormalColor3_nom	shohamc1/nascar98	src/psxsdk/libgte.c	permission
-Sony SDK	NormalColorCol	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
-Sony SDK	NormalColorCol3	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
+Sony SDK	NormalColorCol	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	NormalColorCol3	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	NormalColorCol_nom	shohamc1/nascar98	src/psxsdk/libgte.c	permission
 Sony SDK	NormalColorDpq	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBGTE.C	MIT
 Sony SDK	NormalColorDpq3_nom	shohamc1/nascar98	src/psxsdk/libgte.c	permission
@@ -856,6 +883,7 @@ Sony SDK	OpaqueHalfPointer	khasinski/parasite-eve-decomp	src-jp/main/psyq/libgpu
 Sony SDK	OpenBinaryImageFile	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
 Sony SDK	OpenEvent	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	OpenTIM	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	OpenTIM_slps01144	afsenovilla/Tombi-Decomp	src/OpenTIM_slps01144.c	MIT
 Sony SDK	OpenTMD	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	OpenTh	sozud/mmx4	src/gc/libapi.c	permission
 Sony SDK	OuterProduct	tgg12321/ReBushido	src/main/psxsdk/libgte/smp_00.c	permission
@@ -941,6 +969,7 @@ Sony SDK	PutDrawEnv	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	Read16	shohamc1/nascar98	port/sdk/libsnd.c	permission
 Sony SDK	Read32	shohamc1/nascar98	port/sdk/libcard.c	permission
 Sony SDK	ReadColorMatrix	LuizORAS/fft-decomp	src/lib/psyq/libgte/ReadColorMatrix.c	MIT
+Sony SDK	ReadGeomOffset	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	ReadGeomScreen	tgg12321/ReBushido	src/main/psxsdk/libgte/reg09.c	permission
 Sony SDK	ReadInitPadFlag	khasinski/parasite-eve-decomp	src-jp/main/psyq/libapi/pad.c	permission
 Sony SDK	ReadLightMatrix	shohamc1/nascar98	src/psxsdk/libgte.c	permission
@@ -959,6 +988,7 @@ Sony SDK	RestartCallback	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	ReturnFromException	LuizORAS/fft-decomp	src/lib/psyq/libapi/ReturnFromException.c	MIT
 Sony SDK	RootEntry	tgg12321/ReBushido	src/main/psxsdk/libgte/msc01.c	permission
 Sony SDK	RotAverage3_nom	shohamc1/nascar98	src/psxsdk/libgte.c	permission
+Sony SDK	RotAverage4	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	RotAverageNclip3	khasinski/parasite-eve-decomp	src-jp/main/psyq/libgte/cmb_06.c	permission
 Sony SDK	RotAverageNclip3_nom	shohamc1/nascar98	src/psxsdk/libgte.c	permission
 Sony SDK	RotAverageNclip4	khasinski/parasite-eve-decomp	src-jp/main/psyq/libgte/cmb_07.c	permission
@@ -984,18 +1014,18 @@ Sony SDK	RotTransPers_nom	shohamc1/nascar98	port/sdk/libgte.c	permission
 Sony SDK	RotTransSV	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	RotTrans_nom	shohamc1/nascar98	src/psxsdk/libgte.c	permission
 Sony SDK	Run	shohamc1/nascar98	port/sdk/libspu.c	permission
-Sony SDK	SPU_OBJ_948	roengstrom/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
-Sony SDK	SPU_OBJ_9EC	roengstrom/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
-Sony SDK	SPU_OBJ_A28	roengstrom/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
+Sony SDK	SPU_OBJ_948	jamescoward/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
+Sony SDK	SPU_OBJ_9EC	jamescoward/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
+Sony SDK	SPU_OBJ_A28	jamescoward/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
 Sony SDK	STRCMP_OBJ_5C	Druthulu/BFM-decomp	src/libc2_1.c	permission
 Sony SDK	STRLEN_OBJ_28	Druthulu/BFM-decomp	src/libc2_1.c	permission
 Sony SDK	STRNCMP_OBJ_78	Druthulu/BFM-decomp	src/libc2_1.c	permission
-Sony SDK	SYS_OBJ_108	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
-Sony SDK	SYS_OBJ_13C	roengstrom/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
-Sony SDK	SYS_OBJ_18F8	roengstrom/ff8-decomp	src/psxsdk/libgpu.c	CC0-1.0
-Sony SDK	SYS_OBJ_21CC	roengstrom/ff8-decomp	src/psxsdk/libgpu.c	CC0-1.0
-Sony SDK	SYS_OBJ_2B9C	roengstrom/ff8-decomp	src/psxsdk/libgpu.c	CC0-1.0
-Sony SDK	S_M_UTIL_OBJ_78	roengstrom/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
+Sony SDK	SYS_OBJ_108	jamescoward/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	SYS_OBJ_13C	jamescoward/ff8-decomp	src/psxsdk/libcd.c	CC0-1.0
+Sony SDK	SYS_OBJ_18F8	jamescoward/ff8-decomp	src/psxsdk/libgpu.c	CC0-1.0
+Sony SDK	SYS_OBJ_21CC	jamescoward/ff8-decomp	src/psxsdk/libgpu.c	CC0-1.0
+Sony SDK	SYS_OBJ_2B9C	jamescoward/ff8-decomp	src/psxsdk/libgpu.c	CC0-1.0
+Sony SDK	S_M_UTIL_OBJ_78	jamescoward/ff8-decomp	src/psxsdk/libspu.c	CC0-1.0
 Sony SDK	Saturate	shohamc1/nascar98	port/sdk/libcd.c	permission
 Sony SDK	Save_entrance	MeganGrass/bio2-ds	Bio2/prog/SCE_AT.C	permission
 Sony SDK	ScaleMatrix	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
@@ -1130,7 +1160,7 @@ Sony SDK	SpuGetIRQAddr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.
 Sony SDK	SpuGetKeyStatus	tgg12321/ReBushido	src/main/psxsdk/libspu/s_gks.c	permission
 Sony SDK	SpuGetMute	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
 Sony SDK	SpuGetNoiseClock	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
-Sony SDK	SpuGetNoiseVoice	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetNoiseVoice	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libspu_s_gnv.c	MIT
 Sony SDK	SpuGetPitchLFOVoice	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
 Sony SDK	SpuGetReverb	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
 Sony SDK	SpuGetReverbModeDelayTime	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
@@ -1138,7 +1168,7 @@ Sony SDK	SpuGetReverbModeDepth	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/
 Sony SDK	SpuGetReverbModeFeedback	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
 Sony SDK	SpuGetReverbModeParam	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	SpuGetReverbModeType	maurizi/ff9-decomp	src/main/psyq_80016BB8.c	permission
-Sony SDK	SpuGetReverbVoice	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuGetReverbVoice	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libspu_s_grv.c	MIT
 Sony SDK	SpuGetTransferMode	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
 Sony SDK	SpuGetTransferStartAddr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
 Sony SDK	SpuGetVoiceADSR	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
@@ -1174,6 +1204,7 @@ Sony SDK	SpuMallocWithStartAddr	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_m_
 Sony SDK	SpuNGetVoiceAttr	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_gva.c	permission
 Sony SDK	SpuNSetVoiceAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
 Sony SDK	SpuQuit	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_q.c	permission
+Sony SDK	SpuQuitWrap	afsenovilla/Tombi-Decomp	src/SpuQuitWrap.c	MIT
 Sony SDK	SpuRGetAllKeysStatus	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/sr_gaks.c	permission
 Sony SDK	SpuRSetVoiceAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
 Sony SDK	SpuRead	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
@@ -1182,17 +1213,17 @@ Sony SDK	SpuReserveReverbWorkArea	thingstuffs/azure-dreams-decomp	src/engine/aud
 Sony SDK	SpuSetAnyVoice	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_sav.c	permission
 Sony SDK	SpuSetCommonAttr	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	SpuSetCommonAttrDraft	shohamc1/nascar98	src/psxsdk/libspu.c	permission
-Sony SDK	SpuSetCommonCDMix	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
-Sony SDK	SpuSetCommonCDReverb	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
-Sony SDK	SpuSetCommonCDVolume	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
-Sony SDK	SpuSetCommonMasterVolume	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetCommonCDMix	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libspu_s_sccm.c	MIT
+Sony SDK	SpuSetCommonCDReverb	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libspu_s_sccr.c	MIT
+Sony SDK	SpuSetCommonCDVolume	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libspu_s_sccv.c	MIT
+Sony SDK	SpuSetCommonMasterVolume	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libspu_s_scmv.c	MIT
 Sony SDK	SpuSetCommonMasterVolumeAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
 Sony SDK	SpuSetEnv	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
 Sony SDK	SpuSetIRQ	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_si.c	permission
 Sony SDK	SpuSetIRQAddr	shohamc1/nascar98	port/sdk/libspu.c	permission
 Sony SDK	SpuSetIRQCallback	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_sic.c	permission
 Sony SDK	SpuSetKey	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_sk.c	permission
-Sony SDK	SpuSetKeyOnWithAttr	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/spu_api.c	MIT
+Sony SDK	SpuSetKeyOnWithAttr	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libspu_s_skowa.c	MIT
 Sony SDK	SpuSetMute	shohamc1/nascar98	src/psxsdk/libspu.c	permission
 Sony SDK	SpuSetNoiseClock	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	SpuSetNoiseVoice	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
@@ -1280,7 +1311,8 @@ Sony SDK	SsGetMute	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	SsInit	sozud/mmx4	src/gc/libsnd.c	permission
 Sony SDK	SsInitHot	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/ssinit_h.c	permission
 Sony SDK	SsIsEos	sozud/mmx4	src/gc/libsnd.c	permission
-Sony SDK	SsPitchFromNote	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_voice.c	MIT
+Sony SDK	SsPitchFromNote	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_vm_n2p.c	MIT
+Sony SDK	SsPlayBack	sozud/psy-q-decomp	src/snd/ssplay.c	MIT
 Sony SDK	SsQuit	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/ssquit.c	permission
 Sony SDK	SsSepClose	sozud/mmx4	src/gc/libsnd.c	permission
 Sony SDK	SsSepOpen	khasinski/crash-bandicoot-decomp	src/main/sdk/libspu/sequence_open.c	permission
@@ -1305,6 +1337,7 @@ Sony SDK	SsSeqSetNext	Y0oshi/lain-psx-decompiled	port/psx/src/lain_snd/snd_seq.c
 Sony SDK	SsSeqSetVol	MeganGrass/bio2-ds	Bio2/lib/SSVOL.C	permission
 Sony SDK	SsSeqStop	sozud/mmx4	src/gc/libsnd.c	permission
 Sony SDK	SsSetAutoKeyOffMode	tgg12321/ReBushido	src/main/psxsdk/libsnd/vs_auto.c	permission
+Sony SDK	SsSetAutoKeyOffMode_slps01144	afsenovilla/Tombi-Decomp	src/SsSetAutoKeyOffMode_slps01144.c	MIT
 Sony SDK	SsSetLoop	shohamc1/nascar98	port/sdk/libsnd.c	permission
 Sony SDK	SsSetMVol	sozud/mmx4	src/gc/libsnd.c	permission
 Sony SDK	SsSetMarkCallback	shohamc1/nascar98	src/psxsdk/libsnd.c	permission
@@ -1314,6 +1347,7 @@ Sony SDK	SsSetReservedVoice	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/vs_srv.c
 Sony SDK	SsSetSerialAttr	sozud/mmx4	src/gc/libsnd.c	permission
 Sony SDK	SsSetSerialVol	sozud/mmx4	src/gc/libsnd.c	permission
 Sony SDK	SsSetStereo	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/vs_mono.c	permission
+Sony SDK	SsSetStereo_slps01144	afsenovilla/Tombi-Decomp	src/SsSetStereo_slps01144.c	MIT
 Sony SDK	SsSetTableSize	sozud/mmx4	src/gc/libsnd.c	permission
 Sony SDK	SsSetTempo	shohamc1/nascar98	src/psxsdk/libsnd.c	permission
 Sony SDK	SsSetTickMode	sozud/mmx4	src/gc/libsnd.c	permission
@@ -1327,6 +1361,7 @@ Sony SDK	SsUtChangePitch	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/vmanager.c	
 Sony SDK	SsUtGetDetVVol	MeganGrass/bio2-ds	Bio2/lib/UT_VVOL.C	permission
 Sony SDK	SsUtGetProgAtr	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/ut_gpa.c	permission
 Sony SDK	SsUtGetReverbType	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/ut_rev.c	permission
+Sony SDK	SsUtGetReverbType_slps01144	afsenovilla/Tombi-Decomp	src/SsUtGetReverbType_slps01144.c	MIT
 Sony SDK	SsUtGetVBaddrInSB	tgg12321/ReBushido	src/main/psxsdk/libsnd/ut_gvba.c	permission
 Sony SDK	SsUtGetVVol	MeganGrass/bio2-ds	Bio2/lib/UT_VVOL.C	permission
 Sony SDK	SsUtGetVagAtr	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/ut_gva.c	permission
@@ -1386,6 +1421,8 @@ Sony SDK	StoreImage	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	StoreImage2	khasinski/parasite-eve-decomp	src-jp/main/psyq/libgpu/sys_10.c	permission
 Sony SDK	SwEnterCriticalSection	shohamc1/nascar98	port/sdk/libapi.c	permission
 Sony SDK	SwExitCriticalSection	shohamc1/nascar98	port/sdk/libapi.c	permission
+Sony SDK	SysDeqIntRP	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	SysEnqIntRP	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	Sys_ClearWordBuf	khasinski/parasite-eve-decomp	src-jp/main/psyq/libetc/intr_2.c	permission
 Sony SDK	Sys_FirstFileHookCallback	khasinski/parasite-eve-decomp	src-jp/main/psyq/libapi/first.c	permission
 Sony SDK	Sys_InitIntrManager	khasinski/parasite-eve-decomp	src-jp/main/psyq/libetc/intr_2.c	permission
@@ -1399,8 +1436,12 @@ Sony SDK	TestEvent	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	Tone	shohamc1/nascar98	port/sdk/libsnd.c	permission
 Sony SDK	TrackOf	shohamc1/nascar98	port/sdk/libcd.c	permission
 Sony SDK	TransMatrix	khasinski/parasite-eve-decomp	src-jp/main/psyq/libgte/mtx_07.c	permission
-Sony SDK	UnDeliverEvent	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	UnDeliverEvent	brianblakely/xenogears-ex-machina	src/port/libapi.c	MIT
 Sony SDK	UpdateIrq	shohamc1/nascar98	port/sdk/libspu.c	permission
+Sony SDK	UserFuncComplete	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_userfunc_3.c	MIT
+Sony SDK	UserFuncExecute	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_userfunc_2.c	MIT
+Sony SDK	UserFuncInit	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_userfunc_1.c	MIT
+Sony SDK	UserFuncOpen	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_userfunc_2.c	MIT
 Sony SDK	VSync	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	VSyncCallback	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 Sony SDK	VSyncCallbacks	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
@@ -1420,10 +1461,13 @@ Sony SDK	WriteFrame	shohamc1/nascar98	port/sdk/libcard.c	permission
 Sony SDK	WriteProgramFields	shohamc1/nascar98	port/sdk/libsnd.c	permission
 Sony SDK	_96_init	theMagicalKarp/open-spyro	src/native/wasm/sdk_shim.c	CC0-1.0
 Sony SDK	_96_remove	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	_ExpAndAlloc	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libapi_malloc2.c	MIT
+Sony SDK	_GPU_ResetCallback	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_6.c	MIT
 Sony SDK	_IsVSync	tgg12321/ReBushido	src/main/psxsdk/libapi/pad.c	permission
 Sony SDK	_Pad1	tgg12321/ReBushido	src/main/psxsdk/libapi/pad.c	permission
 Sony SDK	_SpuCallback	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/callback_slot4.c	permission
 Sony SDK	_SpuDataCallback	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+Sony SDK	_SpuGetAnyVoice	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libspu_s_gav.c	MIT
 Sony SDK	_SpuInit	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_ini.c	permission
 Sony SDK	_SpuIsInAllocateArea	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_m_util.c	permission
 Sony SDK	_SpuIsInAllocateArea_	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_m_util.c	permission
@@ -1431,6 +1475,7 @@ Sony SDK	_SpuMallocSeparateTo3	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_m_w
 Sony SDK	_SpuSetAnyVoice	MeganGrass/bio2-ds	Bio2/lib/S_SAV.C	permission
 Sony SDK	_SpuSetVoiceAttr	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_sva.c	permission
 Sony SDK	_SpuVmSetNoiseVoice	khasinski/crash-bandicoot-decomp	src/main/sdk/libspu/vm_noise_voice.c	permission
+Sony SDK	_SsCheckDataEntry	sozud/psy-q-decomp	src/snd/seqread.c	MIT
 Sony SDK	_SsClose	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/ssclose.c	permission
 Sony SDK	_SsContBankChange	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/cc_0.c	permission
 Sony SDK	_SsContDamper	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/cc_64.c	permission
@@ -1441,6 +1486,7 @@ Sony SDK	_SsContMainVol	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/cc_7.
 Sony SDK	_SsContModulation	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/seqread.c	permission
 Sony SDK	_SsContNrpn1	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/seqread.c	permission
 Sony SDK	_SsContNrpn2	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/seqread.c	permission
+Sony SDK	_SsContPanpot	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_cc_10.c	MIT
 Sony SDK	_SsContPortaTime	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/seqread.c	permission
 Sony SDK	_SsContPortamento	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/seqread.c	permission
 Sony SDK	_SsContResetAll	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/seqread.c	permission
@@ -1467,6 +1513,9 @@ Sony SDK	_SsSetNrpnVabAttr13	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/
 Sony SDK	_SsSetNrpnVabAttr14	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/de_14.c	permission
 Sony SDK	_SsSetNrpnVabAttr15	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/de_15.c	permission
 Sony SDK	_SsSetNrpnVabAttr16	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/de_16.c	permission
+Sony SDK	_SsSetNrpnVabAttr17	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_de_17.c	MIT
+Sony SDK	_SsSetNrpnVabAttr18	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_de_18.c	MIT
+Sony SDK	_SsSetNrpnVabAttr19	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_de_19.c	MIT
 Sony SDK	_SsSetNrpnVabAttr2	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/de_2.c	permission
 Sony SDK	_SsSetNrpnVabAttr3	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/de_3.c	permission
 Sony SDK	_SsSetNrpnVabAttr4	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/de_4.c	permission
@@ -1497,8 +1546,10 @@ Sony SDK	_SsStart	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/ssstart.c	permissi
 Sony SDK	_SsTrapIntrVSync	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/ssstart.c	permission
 Sony SDK	_SsUtBuildADSR	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/adsr.c	permission
 Sony SDK	_SsUtResolveADSR	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/adsr.c	permission
+Sony SDK	_SsVabOpenHeadWithMode	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_vs_vh.c	MIT
 Sony SDK	_SsVmAlloc	MeganGrass/bio2-ds	Bio2/lib/VM_ALOC1.C	permission
 Sony SDK	_SsVmDamperOff	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/vm_doff.c	permission
+Sony SDK	_SsVmDamperOff_slps01144	afsenovilla/Tombi-Decomp	src/_SsVmDamperOff_slps01144.c	MIT
 Sony SDK	_SsVmDamperOn	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/vm_don.c	permission
 Sony SDK	_SsVmDoAllocate	MeganGrass/bio2-ds	Bio2/lib/VM_ALOC2.C	permission
 Sony SDK	_SsVmFlush	MeganGrass/bio2-ds	Bio2/lib/VM_F.C	permission
@@ -1521,6 +1572,7 @@ Sony SDK	_SsVmSeqKeyOff	tgg12321/ReBushido	src/main/psxsdk/libsnd/vm_seq.c	permi
 Sony SDK	_SsVmSetProgPan	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/vm_prog.c	permission
 Sony SDK	_SsVmSetProgVol	cdlewis/snowboardkidsplus-decomp	src/syslib/libsnd/vm_prog.c	permission
 Sony SDK	_SsVmSetSeqVol	tgg12321/ReBushido	src/main/psxsdk/libsnd/vm_seq.c	permission
+Sony SDK	_SsVmSetVol	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_vm_vol.c	MIT
 Sony SDK	_SsVmVSetUp	tgg12321/ReBushido	src/main/psxsdk/libsnd/vm_vsu.c	permission
 Sony SDK	__SN_ENTRY_POINT	LuizORAS/fft-decomp	src/lib/psyq/crt/__SN_ENTRY_POINT.c	MIT
 Sony SDK	__adddf3	khasinski/parasite-eve-decomp	src-jp/main/psyq/libmath/adddf3.c	permission
@@ -1532,6 +1584,7 @@ Sony SDK	__floatsidf	khasinski/parasite-eve-decomp	src-jp/main/psyq/libmath/flts
 Sony SDK	__main	LuizORAS/fft-decomp	src/lib/psyq/crt/__main.c	MIT
 Sony SDK	__muldf3	khasinski/parasite-eve-decomp	src-jp/main/psyq/libmath/muldf3.c	permission
 Sony SDK	__nulldev	tgg12321/ReBushido	src/main/psxsdk/libcomb/comb.c	permission
+Sony SDK	__sn_cpp_structors	ReGame-Labs/dcb_decomp	src/main/psyq/libspu_s_itc.c	MIT
 Sony SDK	_add_mant_d	khasinski/parasite-eve-decomp	src-jp/main/psyq/libmath/addmant.c	permission
 Sony SDK	_addque	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
 Sony SDK	_addque2	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
@@ -1540,14 +1593,23 @@ Sony SDK	_bu_init	shohamc1/nascar98	port/sdk/libapi.c	permission
 Sony SDK	_card_auto	shohamc1/nascar98	port/sdk/libcard.c	permission
 Sony SDK	_card_chan	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
 Sony SDK	_card_clear	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/bios_service_pair.c	permission
+Sony SDK	_card_close	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_4.c	MIT
+Sony SDK	_card_create2	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_low.c	MIT
 Sony SDK	_card_format	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	_card_format2	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_low.c	MIT
 Sony SDK	_card_info	shohamc1/nascar98	port/sdk/libcard.c	permission
 Sony SDK	_card_load	shohamc1/nascar98	port/sdk/libcard.c	permission
+Sony SDK	_card_open	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_2.c	MIT
 Sony SDK	_card_read	shohamc1/nascar98	port/sdk/libcard.c	permission
+Sony SDK	_card_start	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_3.c	MIT
 Sony SDK	_card_status	LuizORAS/fft-decomp	src/lib/psyq/libapi/_card_status.c	MIT
+Sony SDK	_card_stop	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_5.c	MIT
 Sony SDK	_card_wait	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
 Sony SDK	_card_write	shohamc1/nascar98	port/sdk/libcard.c	permission
+Sony SDK	_chk_card_event	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_7.c	MIT
+Sony SDK	_chk_card_event_x	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_7.c	MIT
 Sony SDK	_clr	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
+Sony SDK	_clr_card_event	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_6.c	MIT
 Sony SDK	_cmp	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/iso9660.c	permission
 Sony SDK	_comb_control	tgg12321/ReBushido	src/main/psxsdk/libcomb/comb.c	permission
 Sony SDK	_comp_mant	khasinski/parasite-eve-decomp	src-jp/main/psyq/libmath/divdf3.c	permission
@@ -1569,19 +1631,26 @@ Sony SDK	_eCdSpoolerFunc	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
 Sony SDK	_eCdSpoolerThreadFunc	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
 Sony SDK	_err_math	cdlewis/snowboardkidsplus-decomp	src/syslib/libmath/ferr.c	permission
 Sony SDK	_exeque	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
+Sony SDK	_get_card_event	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_7.c	MIT
+Sony SDK	_get_card_event_x	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_7.c	MIT
 Sony SDK	_get_errno	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
 Sony SDK	_get_error	LuizORAS/fft-decomp	src/lib/psyq/libapi/_get_error.c	MIT
 Sony SDK	_getctl	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
 Sony SDK	_mainasu	khasinski/parasite-eve-decomp	src-jp/main/psyq/libmath/mainasu.c	permission
+Sony SDK	_make_file_discrpt	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_13.c	MIT
 Sony SDK	_memcpy	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/bios.c	permission
 Sony SDK	_mul_mant_d	khasinski/parasite-eve-decomp	src-jp/main/psyq/libmath/muldf3.c	permission
 Sony SDK	_new_card	shohamc1/nascar98	port/sdk/libcard.c	permission
 Sony SDK	_otc	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
 Sony SDK	_padChkVsync	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padmain.c	permission
+Sony SDK	_padClrIntSio0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padmain.c	MIT
 Sony SDK	_padCmdParaMode	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padcmd.c	permission
 Sony SDK	_padGetActSize	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padcmd.c	permission
+Sony SDK	_padInitDirPort	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pddirres.c	MIT
 Sony SDK	_padInitDirSeq	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padseqd.c	permission
 Sony SDK	_padInitSioMode	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padmain.c	permission
+Sony SDK	_padIntPad	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padmain.c	MIT
+Sony SDK	_padIsVsync	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padmain.c	MIT
 Sony SDK	_padLoadActInfo	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padcmd.c	permission
 Sony SDK	_padRecvAtLoadInfo	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padcmd.c	permission
 Sony SDK	_padSendAtLoadInfo	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padcmd.c	permission
@@ -1591,12 +1660,16 @@ Sony SDK	_padSetCmd	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padcmd
 Sony SDK	_padSetMainMode	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padcmd.c	permission
 Sony SDK	_padSetVsyncParam	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padmain.c	permission
 Sony SDK	_padSioRW	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padmain.c	permission
+Sony SDK	_padSioRW2	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padmain.c	MIT
 Sony SDK	_padStartCom	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padmain.c	permission
 Sony SDK	_padStopCom	khasinski/parasite-eve-decomp	src-jp/main/psyq/libpad/padmain.c	permission
+Sony SDK	_padWaitRXready	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padmain.c	MIT
 Sony SDK	_param	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
 Sony SDK	_patch_card	LuizORAS/fft-decomp	src/lib/psyq/libcard/_patch_card.c	MIT
 Sony SDK	_patch_card2	LuizORAS/fft-decomp	src/lib/psyq/libcard/_patch_card2.c	MIT
 Sony SDK	_patch_gte	LuizORAS/fft-decomp	src/lib/psyq/libgte/_patch_gte.c	MIT
+Sony SDK	_putchar	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_putchar.c	MIT
+Sony SDK	_putchar_flash	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_putchar.c	MIT
 Sony SDK	_reset	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
 Sony SDK	_spu_2pitch	tgg12321/ReBushido	src/main/psxsdk/libspu/s_n2p.c	permission
 Sony SDK	_spu_FgetRXXa	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/spu.c	permission
@@ -1621,6 +1694,8 @@ Sony SDK	_spu_read	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/spu.c	permission
 Sony SDK	_spu_reset	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/spu.c	permission
 Sony SDK	_spu_setInTransfer	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_it.c	permission
 Sony SDK	_spu_setReverbAttr	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_srmp.c	permission
+Sony SDK	_spu_srmp_memcpy	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libspu_s_sra.c	MIT
+Sony SDK	_spu_srmt_memcpy	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libspu_s_srmd.c	MIT
 Sony SDK	_spu_t	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/spu.c	permission
 Sony SDK	_spu_write	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/spu.c	permission
 Sony SDK	_spu_writeByIO	khasinski/crash-bandicoot-decomp	src/main/sdk/libspu/fifo_write.c	permission
@@ -1633,13 +1708,14 @@ Sony SDK	asset_name	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	assign	cdlewis/snowboardkidsplus-decomp	src/syslib/libspu/s_gvv.c	permission
 Sony SDK	audio_track_at	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	bcd	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
-Sony SDK	bcopy	LuizORAS/fft-decomp	src/lib/psyq/libapi/bcopy.c	MIT
+Sony SDK	bcopy	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_bcopy.c	MIT
 Sony SDK	bits_fill	wardboumans/dd2-psx-decomp	src/psx/libpress.c	permission
 Sony SDK	bits_peek	wardboumans/dd2-psx-decomp	src/psx/libpress.c	permission
 Sony SDK	bits_read	wardboumans/dd2-psx-decomp	src/psx/libpress.c	permission
 Sony SDK	block_at	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
-Sony SDK	bzero	LuizORAS/fft-decomp	src/lib/psyq/libapi/bzero.c	MIT
+Sony SDK	bzero	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_bzero.c	MIT
 Sony SDK	calculate_x	thingstuffs/azure-dreams-decomp	src/frontend/libcard/message/card_boot_measure_dialog_choice_word_g01029.c	permission
+Sony SDK	call_psx	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	callback	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/bios.c	permission
 Sony SDK	card_boot_activate_message_dialog	thingstuffs/azure-dreams-decomp	src/frontend/libcard/message_dialog_lifecycle_g00381.c	permission
 Sony SDK	card_boot_animate_command_panel_selection	thingstuffs/azure-dreams-decomp	src/frontend/libcard/card_boot_animate_command_panel_selection.c	permission
@@ -1783,26 +1859,49 @@ Sony SDK	card_boot_update_save_slot_menu_input	thingstuffs/azure-dreams-decomp	s
 Sony SDK	card_boot_wait_before_formatting_card	thingstuffs/azure-dreams-decomp	src/frontend/libcard/card_boot_wait_before_formatting_card.c	permission
 Sony SDK	card_boot_wait_before_loading_slot	thingstuffs/azure-dreams-decomp	src/frontend/libcard/card_boot_wait_before_loading_slot.c	permission
 Sony SDK	card_dev_render_panel_hierarchy	thingstuffs/azure-dreams-decomp	src/frontend/libcard/libcard_query_status.c	permission
+Sony SDK	card_frame_read	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_strncpy.c	MIT
+Sony SDK	card_frame_write	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_strncpy.c	MIT
 Sony SDK	card_of_chan	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
 Sony SDK	card_of_name	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
+Sony SDK	card_read_sync	ReGame-Labs/dcb_decomp	src/main/psyq/libcard_end.c	MIT
 Sony SDK	card_set_image_paths	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
+Sony SDK	catan	ReGame-Labs/dcb_decomp	src/main/psyq/libgte_geo_01.c	MIT
 Sony SDK	cb_data	tgg12321/ReBushido	src/main/psxsdk/libcd/cdread.c	permission
 Sony SDK	cb_read	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/cdread.c	permission
 Sony SDK	cd	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	cd_after_read	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
 Sony SDK	cd_audio_read	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	cd_callback	khasinski/crash-bandicoot-decomp	src/main/sdk/libcd/interrupt_callbacks.c	permission
+Sony SDK	cd_check_loc	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	cd_check_timeout	khasinski/crash-bandicoot-decomp	src/main/sdk/libcd/bios_com.c	permission
 Sony SDK	cd_copy_result	LuizORAS/fft-decomp	src/lib/psyq/libcd/getintr.c	MIT
+Sony SDK	cd_cue_fallback	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
 Sony SDK	cd_cw	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/sys.c	permission
+Sony SDK	cd_data_read_sector	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	cd_dir_find	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	cd_get_alarm	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_putchar.c	MIT
+Sony SDK	cd_iends	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	cd_ieq	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
 Sony SDK	cd_init_callbacks	khasinski/crash-bandicoot-decomp	src/main/sdk/libcd/bios_init.c	permission
+Sony SDK	cd_itob	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_s_002.c	MIT
+Sony SDK	cd_memcpy	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_bios_1.c	MIT
 Sony SDK	cd_open_assets	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	cd_poll_interrupts	khasinski/crash-bandicoot-decomp	src/main/sdk/libcd/bios_com.c	permission
 Sony SDK	cd_publish_response	khasinski/crash-bandicoot-decomp	src/main/sdk/libcd/bios_com.c	permission
+Sony SDK	cd_range_file	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	cd_range_of	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
 Sony SDK	cd_read	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/iso9660.c	permission
+Sony SDK	cd_read_end	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_cdread.c	MIT
 Sony SDK	cd_read_retry	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/cdread.c	permission
+Sony SDK	cd_read_sectors_base	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	cd_read_wait	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_cdread2_1.c	MIT
+Sony SDK	cd_readn	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
 Sony SDK	cd_reset_hw	khasinski/crash-bandicoot-decomp	src/main/sdk/libcd/bios_init.c	permission
+Sony SDK	cd_resolve_cue	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	cd_set_alarm	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_putchar.c	MIT
 Sony SDK	cd_set_timeout	khasinski/crash-bandicoot-decomp	src/main/sdk/libcd/bios_com.c	permission
 Sony SDK	cd_sync_disc	khasinski/crash-bandicoot-decomp	src/main/sdk/libcd/bios_init.c	permission
+Sony SDK	cfc2	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	chan_press	shdecompilations/silent-hill-decomp	src/bodyprog/libsd/smf_io.c	permission
 Sony SDK	checkRECT	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
 Sony SDK	checksum	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
@@ -1816,6 +1915,7 @@ Sony SDK	configure_card_file_list_windows	thingstuffs/azure-dreams-decomp	src/fr
 Sony SDK	configure_decoder_command_flags	thingstuffs/azure-dreams-decomp	src/movie/playback/libpress.c	permission
 Sony SDK	control_change	shdecompilations/silent-hill-decomp	src/bodyprog/libsd/smf_io.c	permission
 Sony SDK	control_code_set	shdecompilations/silent-hill-decomp	src/bodyprog/libsd/smf_io.c	permission
+Sony SDK	cop2	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	copy_decoder_blocks_to_globals	thingstuffs/azure-dreams-decomp	src/movie/playback/libpress.c	permission
 Sony SDK	copy_decoder_tables_to_buffer	thingstuffs/azure-dreams-decomp	src/movie/playback/libpress.c	permission
 Sony SDK	copy_words	tgg12321/ReBushido	movovl/sdk/libpress/libpress.c	permission
@@ -1825,6 +1925,7 @@ Sony SDK	create_next_card_slot_window	thingstuffs/azure-dreams-decomp	src/fronte
 Sony SDK	create_next_save_slot_window	thingstuffs/azure-dreams-decomp	src/frontend/libcard/create_next_save_slot_window.c	permission
 Sony SDK	create_save_heading	thingstuffs/azure-dreams-decomp	src/frontend/libcard/create_save_heading.c	permission
 Sony SDK	csqrt	LuizORAS/fft-decomp	src/lib/psyq/libgte/csqrt.c	MIT
+Sony SDK	ctc2	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	data_ready_callback	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/c_004.c	permission
 Sony SDK	data_timed_out	khasinski/parasite-eve-decomp	src-jp/main/psyq/libcd/bios_6.c	permission
 Sony SDK	decode_block	wardboumans/dd2-psx-decomp	src/psx/libspu.c	permission
@@ -1834,10 +1935,15 @@ Sony SDK	def_cbready	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/event.c	permissi
 Sony SDK	def_cbsync	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/event.c	permission
 Sony SDK	delete	shohamc1/nascar98	port/sdk/libcard.c	permission
 Sony SDK	display_area	wardboumans/dd2-psx-decomp	src/psx/libgpu.c	permission
+Sony SDK	divide	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	dma_execute	khasinski/parasite-eve-decomp	src-jp/main/psyq/libcd/c_011_2.c	permission
 Sony SDK	dma_memclr	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/dma_callback_dispatch.c	permission
+Sony SDK	do_libsnd	sozud/psy-q-decomp	libsnd_linked/main.c	MIT
 Sony SDK	draw_mode	wardboumans/dd2-psx-decomp	src/psx/libgpu.c	permission
 Sony SDK	ds_read	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dsfile_2.c	permission
+Sony SDK	dt_get_firstfile	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libapi_a66.c	MIT
+Sony SDK	dt_set_firstfile	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libapi_a66.c	MIT
+Sony SDK	dump_ram	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	emCDSpoolerCallback	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
 Sony SDK	encode_attack	khasinski/crash-bandicoot-decomp	src/main/sdk/libspu/voice_attributes_set.c	permission
 Sony SDK	encode_release	khasinski/crash-bandicoot-decomp	src/main/sdk/libspu/voice_attributes_set.c	permission
@@ -1851,6 +1957,7 @@ Sony SDK	etc_idle	wardboumans/dd2-psx-decomp	src/psx/libetc.c	permission
 Sony SDK	etc_service	wardboumans/dd2-psx-decomp	src/psx/libetc.c	permission
 Sony SDK	event_index	wardboumans/dd2-psx-decomp	src/psx/libapi.c	permission
 Sony SDK	file_size	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
+Sony SDK	find_device	ReGame-Labs/dcb_decomp	src/main/psyq/libapi_first.c	MIT
 Sony SDK	find_file	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
 Sony SDK	find_sector	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	finish_chunk	khasinski/crash-bandicoot-decomp	src/main/sdk/libspu/region_transfer.c	permission
@@ -1901,7 +2008,16 @@ Sony SDK	format_image	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
 Sony SDK	format_save_heading_text	thingstuffs/azure-dreams-decomp	src/frontend/libcard/message/format_save_heading_text.c	permission
 Sony SDK	formatted	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
 Sony SDK	frame	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
+Sony SDK	free2	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libapi_free2.c	MIT
 Sony SDK	free_frame	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
+Sony SDK	funcEvSpError	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_1.c	MIT
+Sony SDK	funcEvSpErrorx	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_1.c	MIT
+Sony SDK	funcEvSpIOE	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_1.c	MIT
+Sony SDK	funcEvSpIOEx	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_1.c	MIT
+Sony SDK	funcEvSpNewcard	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_1.c	MIT
+Sony SDK	funcEvSpNewcardx	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_1.c	MIT
+Sony SDK	funcEvSpTimeout	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_1.c	MIT
+Sony SDK	funcEvSpTimeoutx	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_bios_1.c	MIT
 Sony SDK	func_80014544	maurizi/ff9-decomp	src/main/psyq_80012B68.c	permission
 Sony SDK	func_80014D3C	maurizi/ff9-decomp	src/main/psyq_80012B68.c	permission
 Sony SDK	func_8001A084	maurizi/ff9-decomp	src/main/psyq_80019798.c	permission
@@ -1912,6 +2028,147 @@ Sony SDK	func_8001BD20	maurizi/ff9-decomp	src/main/psyq_80019798.c	permission
 Sony SDK	func_8001BD40	maurizi/ff9-decomp	src/main/psyq_80019798.c	permission
 Sony SDK	func_8001E698	maurizi/ff9-decomp	src/main/psyq_8001E3C0.c	permission
 Sony SDK	func_80029118	Wyrelade/Digimon-World-2-Decomp	src/main/psyq.c	CC0-1.0
+Sony SDK	func_8004AC20	ReGame-Labs/dcb_decomp	src/main/psyq/libspu_spu.c	MIT
+Sony SDK	func_8004B428	ReGame-Labs/dcb_decomp	src/main/psyq/libspu_spu.c	MIT
+Sony SDK	func_8004B450	ReGame-Labs/dcb_decomp	src/main/psyq/libspu_spu.c	MIT
+Sony SDK	func_8004C300	ReGame-Labs/dcb_decomp	src/main/psyq/libsnd_ssclose.c	MIT
+Sony SDK	func_8004C5B0	ReGame-Labs/dcb_decomp	src/main/psyq/libsnd_ssinit_c.c	MIT
+Sony SDK	func_8004DF40	ReGame-Labs/dcb_decomp	src/main/psyq/libsnd_de_14.c	MIT
+Sony SDK	func_8004DFA0	ReGame-Labs/dcb_decomp	src/main/psyq/libsnd_de_16.c	MIT
+Sony SDK	func_8004DFD0	ReGame-Labs/dcb_decomp	src/main/psyq/libsnd_de_16.c	MIT
+Sony SDK	func_8004E000	ReGame-Labs/dcb_decomp	src/main/psyq/libsnd_de_16.c	MIT
+Sony SDK	func_8004ECA0	ReGame-Labs/dcb_decomp	src/main/psyq/libsnd_ssstart.c	MIT
+Sony SDK	func_8004EF10	ReGame-Labs/dcb_decomp	src/main/psyq/libsnd_ssstart.c	MIT
+Sony SDK	func_8004EF5C	ReGame-Labs/dcb_decomp	src/main/psyq/libsnd_ssstart.c	MIT
+Sony SDK	func_80052050	ReGame-Labs/dcb_decomp	src/main/psyq/libsnd_func_80034be8.c	MIT
+Sony SDK	func_80052060	ReGame-Labs/dcb_decomp	src/main/psyq/libsnd_func_80034bf8.c	MIT
+Sony SDK	func_80052AB0	ReGame-Labs/dcb_decomp	src/main/psyq/libspu_s_gvex.c	MIT
+Sony SDK	func_80055BE8	ReGame-Labs/dcb_decomp	src/main/psyq/libsnd_vs_vh.c	MIT
+Sony SDK	func_8005655C	ReGame-Labs/dcb_decomp	src/main/psyq/libetc_vsync.c	MIT
+Sony SDK	func_80056788	ReGame-Labs/dcb_decomp	src/main/psyq/libetc_intr.c	MIT
+Sony SDK	func_80056860	ReGame-Labs/dcb_decomp	src/main/psyq/libetc_intr.c	MIT
+Sony SDK	func_80056A30	ReGame-Labs/dcb_decomp	src/main/psyq/libetc_intr.c	MIT
+Sony SDK	func_80056B78	ReGame-Labs/dcb_decomp	src/main/psyq/libetc_intr.c	MIT
+Sony SDK	func_80056C18	ReGame-Labs/dcb_decomp	src/main/psyq/libetc_intr.c	MIT
+Sony SDK	func_80056C90	ReGame-Labs/dcb_decomp	src/main/psyq/libetc_intr.c	MIT
+Sony SDK	func_80056D0C	ReGame-Labs/dcb_decomp	src/main/psyq/libetc_intr_vb.c	MIT
+Sony SDK	func_80056D78	ReGame-Labs/dcb_decomp	src/main/psyq/libetc_intr_vb.c	MIT
+Sony SDK	func_80056DA4	ReGame-Labs/dcb_decomp	src/main/psyq/libetc_intr_vb.c	MIT
+Sony SDK	func_80056E20	ReGame-Labs/dcb_decomp	src/main/psyq/libetc_intr_dma.c	MIT
+Sony SDK	func_8005704C	ReGame-Labs/dcb_decomp	src/main/psyq/libetc_intr_dma.c	MIT
+Sony SDK	func_80057164	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_event.c	MIT
+Sony SDK	func_800571A0	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_event.c	MIT
+Sony SDK	func_800571C8	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_event.c	MIT
+Sony SDK	func_800571F0	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_event.c	MIT
+Sony SDK	func_8005757C	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_sys.c	MIT
+Sony SDK	func_8005759C	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_sys.c	MIT
+Sony SDK	func_80057860	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_sys.c	MIT
+Sony SDK	func_80057904	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_sys.c	MIT
+Sony SDK	func_80057BA0	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_sys.c	MIT
+Sony SDK	func_80057C98	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_cdread2.c	MIT
+Sony SDK	func_800580D4	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_c_010.c	MIT
+Sony SDK	func_80058A10	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_c_011.c	MIT
+Sony SDK	func_80058BE4	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_bios_1.c	MIT
+Sony SDK	func_8005A088	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_bios_1.c	MIT
+Sony SDK	func_8005A384	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_s_002.c	MIT
+Sony SDK	func_8005A3A4	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_s_002.c	MIT
+Sony SDK	func_8005A7A4	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_s_016.c	MIT
+Sony SDK	func_8005A7D4	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_cdread.c	MIT
+Sony SDK	func_8005A808	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_cdread.c	MIT
+Sony SDK	func_8005AA7C	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_cdread.c	MIT
+Sony SDK	func_8005AB4C	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_cdread.c	MIT
+Sony SDK	func_8005B174	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys.c	MIT
+Sony SDK	func_8005B184	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys.c	MIT
+Sony SDK	func_8005B194	ReGame-Labs/dcb_decomp	src/main/psyq/libmcrd_libmcrd.c	MIT
+Sony SDK	func_8005B1A4	ReGame-Labs/dcb_decomp	src/main/psyq/libmcrd_libmcrd.c	MIT
+Sony SDK	func_8005B1C4	ReGame-Labs/dcb_decomp	src/main/psyq/libmcrd_libmcrd.c	MIT
+Sony SDK	func_8005B1E4	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_s_021.c	MIT
+Sony SDK	func_8005B304	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_s_021_2.c	MIT
+Sony SDK	func_8005B414	ReGame-Labs/dcb_decomp	src/main/psyq/libcd_s_021_2.c	MIT
+Sony SDK	func_80061958	ReGame-Labs/dcb_decomp	src/main/psyq/libgs_gs_001.c	MIT
+Sony SDK	func_80061ADC	ReGame-Labs/dcb_decomp	src/main/psyq/libgs_gs_001.c	MIT
+Sony SDK	func_8006295C	ReGame-Labs/dcb_decomp	src/main/psyq/libgs_gs_107.c	MIT
+Sony SDK	func_800629C0	ReGame-Labs/dcb_decomp	src/main/psyq/libgs_gs_107.c	MIT
+Sony SDK	func_80063024	ReGame-Labs/dcb_decomp	src/main/psyq/libgs_gs_131.c	MIT
+Sony SDK	func_80063110	ReGame-Labs/dcb_decomp	src/main/psyq/libgs_gs_131.c	MIT
+Sony SDK	func_800631D8	ReGame-Labs/dcb_decomp	src/main/psyq/libgs_gs_131.c	MIT
+Sony SDK	func_800649E8	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_800659C4	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80065C34	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80065C54	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80065CEC	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80065D84	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80065DA0	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80065E20	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80065E38	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80065F18	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80066148	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80066384	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80066604	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80066618	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80066620	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80066660	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_800666A8	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_800666D8	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_800666FC	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_800669AC	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80066C0C	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80066D48	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80066E84	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80066EB8	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80066FFC	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_800674DC	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_2.c	MIT
+Sony SDK	func_80067BE8	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_p33.c	MIT
+Sony SDK	func_80067FC4	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_p33.c	MIT
+Sony SDK	func_800680B4	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_p33.c	MIT
+Sony SDK	func_80068144	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_p33.c	MIT
+Sony SDK	func_800681D0	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_p33.c	MIT
+Sony SDK	func_80068264	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_p33.c	MIT
+Sony SDK	func_800682F8	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_3.c	MIT
+Sony SDK	func_80068310	ReGame-Labs/dcb_decomp	src/main/psyq/libgpu_sys_3.c	MIT
+Sony SDK	func_80068C64	ReGame-Labs/dcb_decomp	src/main/psyq/libcard_end.c	MIT
+Sony SDK	func_8006ABB0	ReGame-Labs/dcb_decomp	src/main/psyq/libapi_first.c	MIT
+Sony SDK	func_8006AE30	ReGame-Labs/dcb_decomp	src/main/psyq/libapi_pad.c	MIT
+Sony SDK	func_8006AEA8	ReGame-Labs/dcb_decomp	src/main/psyq/libapi_pad.c	MIT
+Sony SDK	func_8006AF10	ReGame-Labs/dcb_decomp	src/main/psyq/libapi_pad.c	MIT
+Sony SDK	func_8006B0B4	ReGame-Labs/dcb_decomp	src/main/psyq/libapi_chclrpad.c	MIT
+Sony SDK	func_8006B0D4	ReGame-Labs/dcb_decomp	src/main/psyq/libapi_chclrpad.c	MIT
+Sony SDK	func_8006B584	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pddirres.c	MIT
+Sony SDK	func_8006B5EC	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pddirres.c	MIT
+Sony SDK	func_8006B6E0	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pddirres.c	MIT
+Sony SDK	func_8006B6F0	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pddirres.c	MIT
+Sony SDK	func_8006B7AC	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pddirres.c	MIT
+Sony SDK	func_8006BA28	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pddirres.c	MIT
+Sony SDK	func_8006BA48	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pddirres.c	MIT
+Sony SDK	func_8006BB58	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pddirres.c	MIT
+Sony SDK	func_8006BEA4	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pddirres.c	MIT
+Sony SDK	func_8006BED4	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres.c	MIT
+Sony SDK	func_8006BF3C	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres.c	MIT
+Sony SDK	func_8006C0CC	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres.c	MIT
+Sony SDK	func_8006C400	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006C4F0	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006C714	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006C990	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006CA20	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006CA48	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006CA58	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006CADC	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006CD4C	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006CD84	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006CE58	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006CF00	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006D2F8	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006D318	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006D32C	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006D34C	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006D36C	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006D38C	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006D3A0	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006D3C0	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006D460	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006D4A8	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006D580	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
+Sony SDK	func_8006D62C	ReGame-Labs/dcb_decomp	src/main/psyq/libpad_pdresres_2.c	MIT
 Sony SDK	func_80074C98	shohamc1/nascar98	src/psxsdk/libcd.c	permission
 Sony SDK	func_80074CC0	shohamc1/nascar98	src/psxsdk/libcd.c	permission
 Sony SDK	func_80074CE8	shohamc1/nascar98	src/psxsdk/libcd.c	permission
@@ -1920,7 +2177,124 @@ Sony SDK	func_80080758	shohamc1/nascar98	port/sdk/libsnd.c	permission
 Sony SDK	func_80082B50	shohamc1/nascar98	port/sdk/libsnd.c	permission
 Sony SDK	func_80082B70	shohamc1/nascar98	port/sdk/libsnd.c	permission
 Sony SDK	func_80087CC0	shohamc1/nascar98	src/psxsdk/libspu.c	permission
+Sony SDK	func_8008BC6C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008CC48	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008CEB8	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008CED8	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008CF70	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008D008	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008D024	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008D0A4	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008D0BC	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008D19C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008D3CC	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008D608	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008D888	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008D8AC	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008D8C0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008D900	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_1.c	MIT
+Sony SDK	func_8008D99C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_3.c	MIT
+Sony SDK	func_8008DC4C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_3.c	MIT
+Sony SDK	func_8008DEAC	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_3.c	MIT
+Sony SDK	func_8008DFFC	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_3.c	MIT
+Sony SDK	func_8008E16C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_4.c	MIT
+Sony SDK	func_8008E2B0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_4.c	MIT
+Sony SDK	func_8008E790	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_6.c	MIT
+Sony SDK	func_8008EB6C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgs_gs_001_1.c	MIT
+Sony SDK	func_8008ECF0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgs_gs_001_3.c	MIT
+Sony SDK	func_8008FAB0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgs_gs_107_2.c	MIT
+Sony SDK	func_8008FB14	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgs_gs_107_3.c	MIT
+Sony SDK	func_80090388	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_event_2.c	MIT
+Sony SDK	func_800903EC	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_event_2.c	MIT
+Sony SDK	func_80090414	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_event_2.c	MIT
+Sony SDK	func_80090A68	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_bios_1.c	MIT
+Sony SDK	func_800920F8	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_bios_3.c	MIT
+Sony SDK	func_80092AC4	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_iso9660.c	MIT
+Sony SDK	func_80092EF8	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_cdread_1.c	MIT
+Sony SDK	func_80092F2C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_cdread_1.c	MIT
+Sony SDK	func_800931A0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_cdread_2.c	MIT
+Sony SDK	func_80093270	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_cdread_2.c	MIT
+Sony SDK	func_8009394C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_cdread2_2.c	MIT
+Sony SDK	func_80094644	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_c_011_1.c	MIT
+Sony SDK	func_80094670	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libcd_c_011_2.c	MIT
+Sony SDK	func_80094B20	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libetc_vsync_2.c	MIT
+Sony SDK	func_80094D6C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libetc_intr_2.c	MIT
+Sony SDK	func_80094E44	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libetc_intr_2.c	MIT
+Sony SDK	func_80095014	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libetc_intr_2.c	MIT
+Sony SDK	func_8009515C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libetc_intr_2.c	MIT
+Sony SDK	func_800951FC	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libetc_intr_2.c	MIT
+Sony SDK	func_80095274	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libetc_intr_2.c	MIT
+Sony SDK	func_800953C0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libetc_intr_vb_2.c	MIT
+Sony SDK	func_80095458	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libetc_intr_vb_2.c	MIT
+Sony SDK	func_800954D4	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libetc_intr_dma_2.c	MIT
+Sony SDK	func_80095654	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libetc_intr_dma_2.c	MIT
+Sony SDK	func_80095700	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libetc_intr_dma_2.c	MIT
+Sony SDK	func_80095758	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_ssclose_1.c	MIT
+Sony SDK	func_80098138	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_ssstart_1.c	MIT
+Sony SDK	func_800983A8	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_ssstart_3.c	MIT
+Sony SDK	func_800983F4	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_ssstart_4.c	MIT
+Sony SDK	func_8009D71C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_vs_vh2.c	MIT
+Sony SDK	func_8009D7F0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libsnd_vs_vh.c	MIT
+Sony SDK	func_8009E0F8	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libspu_spu_1.c	MIT
+Sony SDK	func_8009E900	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libspu_spu_3.c	MIT
+Sony SDK	func_8009E928	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libspu_spu_3.c	MIT
+Sony SDK	func_800A135C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libapi_pad_3.c	MIT
+Sony SDK	func_800A1A10	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_3.c	MIT
+Sony SDK	func_800A1D94	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_5.c	MIT
+Sony SDK	func_800A22C0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_7.c	MIT
+Sony SDK	func_800A24B4	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_9.c	MIT
+Sony SDK	func_800A2708	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_9.c	MIT
+Sony SDK	func_800A2960	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_9.c	MIT
+Sony SDK	func_800A34BC	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_11.c	MIT
+Sony SDK	func_800A3510	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_12.c	MIT
+Sony SDK	func_800A37D4	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libapi_first.c	MIT
+Sony SDK	func_800A594C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padmain.c	MIT
+Sony SDK	func_800A63A4	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padcmd.c	MIT
+Sony SDK	func_800A644C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padcmd.c	MIT
+Sony SDK	func_800A68AC	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padcmd.c	MIT
+Sony SDK	func_800A68C8	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padcmd.c	MIT
+Sony SDK	func_800A6A28	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padcmd.c	MIT
+Sony SDK	func_800A6A7C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padcmd.c	MIT
+Sony SDK	func_800A6AFC	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padcmd.c	MIT
+Sony SDK	func_800A6B10	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padcmd.c	MIT
+Sony SDK	func_800A6B30	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padcmd.c	MIT
+Sony SDK	func_800A6B50	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padcmd.c	MIT
+Sony SDK	func_800A6B70	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padcmd.c	MIT
+Sony SDK	func_800A6B88	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padif.c	MIT
+Sony SDK	func_800A6BD0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padif.c	MIT
+Sony SDK	func_800A6CA8	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padif.c	MIT
+Sony SDK	func_800A6D54	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padif.c	MIT
+Sony SDK	func_800A6E18	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padif.c	MIT
+Sony SDK	func_800A7318	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padportd.c	MIT
+Sony SDK	func_800A7380	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padportd.c	MIT
+Sony SDK	func_800A7474	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padportd.c	MIT
+Sony SDK	func_800A7484	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padportd.c	MIT
+Sony SDK	func_800A7540	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padportd.c	MIT
+Sony SDK	func_800A77BC	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padportd.c	MIT
+Sony SDK	func_800A77F4	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padportd.c	MIT
+Sony SDK	func_800A784C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padseqd.c	MIT
+Sony SDK	func_800A795C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padseqd.c	MIT
+Sony SDK	func_800A7CA0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libpad_padseqd.c	MIT
 Sony SDK	func_800B5730	cdlewis/snowboardkidsplus-decomp	src/syslib/libetc/vsync.c	permission
+Sony SDK	func_8011FA6C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libetc_intr_3.c	MIT
+Sony SDK	func_8011FE28	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libetc_intr_dma_2.c	MIT
+Sony SDK	func_80122B40	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libgpu_sys_1.c	MIT
+Sony SDK	func_801242C8	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libgpu_sys_7.c	MIT
+Sony SDK	func_801250A0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libcd_event.c	MIT
+Sony SDK	func_80125104	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libcd_event.c	MIT
+Sony SDK	func_8012512C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libcd_event.c	MIT
+Sony SDK	func_801282B4	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libcd_cdread2.c	MIT
+Sony SDK	func_8012902C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libcd_c_011_2.c	MIT
+Sony SDK	func_8012E094	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libpad_padcmd_5.c	MIT
+Sony SDK	func_8012E2E4	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libpad_padcmd_7.c	MIT
+Sony SDK	func_8012E2F8	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libpad_padcmd_7.c	MIT
+Sony SDK	func_8012E318	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libpad_padcmd_7.c	MIT
+Sony SDK	func_8012E338	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libpad_padcmd_7.c	MIT
+Sony SDK	func_8012E358	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_009.21/src/libpad_padcmd_7.c	MIT
+Sony SDK	func_80196F8C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28-MENU/src/libpress_libpress.c	MIT
+Sony SDK	func_8019701C	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28-MENU/src/libpress_libpress.c	MIT
+Sony SDK	func_801971D0	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28-MENU/src/libpress_libpress.c	MIT
+Sony SDK	func_801971E8	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28-MENU/src/libpress_libpress.c	MIT
 Sony SDK	get20	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/ssstart.c	permission
 Sony SDK	get32	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
 Sony SDK	get_alarm	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/bios.c	permission
@@ -1931,16 +2305,26 @@ Sony SDK	get_field_0x1a	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/vmanager.c	p
 Sony SDK	get_le32	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	get_mode	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
 Sony SDK	get_ofs	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
+Sony SDK	get_tim_addr	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
 Sony SDK	get_tw	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
 Sony SDK	getintr	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/bios.c	permission
+Sony SDK	gpu_build_rotation_matrix	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	gpu_get_cos	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	gpu_get_sin	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	gpu_present	wardboumans/dd2-psx-decomp	src/psx/libgpu.c	permission
+Sony SDK	gpu_reset	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_4.c	MIT
 Sony SDK	gpu_save_display	wardboumans/dd2-psx-decomp	src/psx/libgpu.c	permission
 Sony SDK	gpu_save_vram	wardboumans/dd2-psx-decomp	src/psx/libgpu.c	permission
+Sony SDK	gpu_set_alarm	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libgpu_sys_5.c	MIT
 Sony SDK	gpu_vram	wardboumans/dd2-psx-decomp	src/psx/libgpu.c	permission
 Sony SDK	gteMIMefunc	wardboumans/dd2-psx-decomp	src/psx/libgte.c	permission
 Sony SDK	gte_init	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/gs_121.c	permission
 Sony SDK	gte_rotate_z_matrix	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/gs_119.c	permission
+Sony SDK	handleSoftFloatTrap	ReGame-Labs/dcb_decomp	src/main/libmath.c	MIT
 Sony SDK	has_suffix	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
+Sony SDK	hexval	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	hook_device	ReGame-Labs/dcb_decomp	src/main/psyq/libapi_first.c	MIT
+Sony SDK	hook_find	afsenovilla/Tombi-Decomp	src/psyq_8005ba74.c	MIT
 Sony SDK	idct_block	wardboumans/dd2-psx-decomp	src/psx/libpress.c	permission
 Sony SDK	init_card_boot_request_object	thingstuffs/azure-dreams-decomp	src/frontend/libcard/init_card_boot_request_object.c	permission
 Sony SDK	init_card_choice_nodes	thingstuffs/azure-dreams-decomp	src/frontend/libcard/message/init_card_choice_nodes.c	permission
@@ -1955,20 +2339,89 @@ Sony SDK	initialize_save_heading_draw_state	thingstuffs/azure-dreams-decomp	src/
 Sony SDK	inline_fn	Xeeynamo/sotn-decomp	src/main/psxsdk/libspu/s_sva.c	permission
 Sony SDK	intr_memclr	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/resume.c	permission
 Sony SDK	ioctl	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
+Sony SDK	isqrt	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	key_off	shdecompilations/silent-hill-decomp	src/bodyprog/libsd/smf_io.c	permission
 Sony SDK	key_press	shdecompilations/silent-hill-decomp	src/bodyprog/libsd/smf_io.c	permission
 Sony SDK	lain_legacy_setloc	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
+Sony SDK	libapi_register_pad_send_buffers	brianblakely/xenogears-ex-machina	src/port/libapi.c	MIT
 Sony SDK	libcard_init	thingstuffs/azure-dreams-decomp	src/frontend/libcard/libcard_init.c	permission
 Sony SDK	libcard_select_slot	thingstuffs/azure-dreams-decomp	src/frontend/libcard/libcard_select_slot.c	permission
 Sony SDK	libcard_start	thingstuffs/azure-dreams-decomp	src/frontend/libcard/libcard_start.c	permission
 Sony SDK	libcard_stop	thingstuffs/azure-dreams-decomp	src/frontend/libcard/libcard_stop.c	permission
+Sony SDK	libcd_control	brianblakely/xenogears-ex-machina	src/port/libcd.c	MIT
+Sony SDK	libcd_copy_result	brianblakely/xenogears-ex-machina	src/port/libcd.c	MIT
+Sony SDK	libcd_dispatch	brianblakely/xenogears-ex-machina	src/port/libcd.c	MIT
+Sony SDK	libcd_dma_interrupt	brianblakely/xenogears-ex-machina	src/port/libcd.c	MIT
+Sony SDK	libcd_start_timeout	brianblakely/xenogears-ex-machina	src/port/libcd.c	MIT
+Sony SDK	libcd_timed_out	brianblakely/xenogears-ex-machina	src/port/libcd.c	MIT
+Sony SDK	libcd_wait	brianblakely/xenogears-ex-machina	src/port/libcd.c	MIT
+Sony SDK	libgpu_dump_disp_env	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	libgpu_dump_draw_env	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	libgpu_dump_tpage	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	libgpu_fill_bytes	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
 Sony SDK	libgte_Root	tgg12321/ReBushido	tests/stubs/libgte.c	permission
 Sony SDK	libgte_Saturate16	tgg12321/ReBushido	tests/stubs/libgte.c	permission
+Sony SDK	libgte_apply_color_matrix	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_apply_light_matrix	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_average_stored_z3	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_average_stored_z4	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_average_z3	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_average_z4	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_color_by_light_vector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_color_depth_cue	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_count_leading_zeros	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_depth_cue_color	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_depth_cue_color3	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_depth_cue_light_color	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_interpolate_far_color	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_inverse_square_root	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_load_rgb_fifo	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_load_v0	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_load_v0_v1_v2	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_load_v1	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_load_v2	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_multiply_matrix_in_place	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_normal_color_depth_cue	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_normal_color_depth_cue3	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_orthonormalize_matrix	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_project_front_quad	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_rotate_svector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_rotate_vector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_set_ir0	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_set_ir1_ir2_ir3	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_set_lzcs	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_set_mac1_mac2_mac3	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_set_rotation_diagonal	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_set_sxy0_sxy1_sxy2	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_set_sz0_sz1_sz2_sz3	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_set_sz1_sz2_sz3	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_square_svector0	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_square_svector0_to_vector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_square_svector12	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_square_svector12_to_vector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_square_vector12	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_transpose_matrix	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_weighted_sum_2_bytes	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_weighted_sum_3_bytes	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_weighted_sum_svector0	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_weighted_sum_vector0	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	libgte_weighted_sum_vector12	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	link_file_list_node_pointers	thingstuffs/azure-dreams-decomp	src/frontend/libcard/link_file_list_node_pointers.c	permission
 Sony SDK	link_save_heading_draw_nodes	thingstuffs/azure-dreams-decomp	src/frontend/libcard/link_save_heading_draw_nodes.c	permission
 Sony SDK	list_from	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
+Sony SDK	load_ir_vector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	load_matrix	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	load_rotation	wardboumans/dd2-psx-decomp	src/psx/libgte.c	permission
+Sony SDK	load_square_svector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	load_svector_ir	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	load_v0_v1_v2	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	loc_to_lba	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	lseek	LuizORAS/fft-decomp	src/lib/psyq/libapi/lseek.c	MIT
+Sony SDK	lwc2	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	main	sozud/psy-q-decomp	libsnd_linked/main.c	MIT
+Sony SDK	malloc2	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libapi_malloc2.c	MIT
+Sony SDK	mcrd_accept	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_5.c	MIT
+Sony SDK	mcrd_sync	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libmcrd_libmcrd_9.c	MIT
 Sony SDK	mdecTimeout	cdlewis/snowboardkidsplus-decomp	src/syslib/libpress/libpress.c	permission
 Sony SDK	mdec_getStatus	maurizi/ff9-decomp	src/ovl_64/psyq_8019CD60.c	permission
 Sony SDK	mem2mem	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/c_011.c	permission
@@ -1983,29 +2436,75 @@ Sony SDK	memclr_vb	tgg12321/ReBushido	src/main/psxsdk/libetc/intr_vb.c	permissio
 Sony SDK	memcpy	tgg12321/ReBushido	src/main/psxsdk/libc2/memcpy.c	permission
 Sony SDK	memcpy2	Xeeynamo/sotn-decomp	src/main/psxsdk/libcd/iso9660.c	permission
 Sony SDK	memmove	khasinski/parasite-eve-decomp	src-jp/main/psyq/libc/memmove.c	permission
-Sony SDK	memset	LuizORAS/fft-decomp	src/lib/psyq/libapi/memset.c	MIT
+Sony SDK	memset	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_memset.c	MIT
 Sony SDK	memset2	Xeeynamo/sotn-decomp	src/main/psxsdk/libgpu/sys.c	permission
+Sony SDK	menu_open	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	metaevent	shdecompilations/silent-hill-decomp	src/bodyprog/libsd/smf_mid.c	permission
+Sony SDK	mfc2	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	msf_to_int	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
+Sony SDK	mtc2	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	mul	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	mul12	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	multiply_columns	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	negcon_service	wardboumans/dd2-psx-decomp	src/psx/libpad.c	permission
 Sony SDK	next_code	wardboumans/dd2-psx-decomp	src/psx/libpress.c	permission
 Sony SDK	nextfile	shohamc1/nascar98	port/sdk/libcard.c	permission
+Sony SDK	normalize_vector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	note2pitch	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/vmanager.c	permission
 Sony SDK	note2pitch2	Xeeynamo/sotn-decomp	src/main/psxsdk/libsnd/vmanager.c	permission
 Sony SDK	open	shohamc1/nascar98	port/sdk/libcard.c	permission
 Sony SDK	open_cards	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
 Sony SDK	open_track	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
+Sony SDK	outer_product	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	pad_script	wardboumans/dd2-psx-decomp	src/psx/libpad.c	permission
 Sony SDK	pad_service	wardboumans/dd2-psx-decomp	src/psx/libpad.c	permission
 Sony SDK	pad_set_negcon	wardboumans/dd2-psx-decomp	src/psx/libpad.c	permission
+Sony SDK	pad_set_vsync	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libapi_pad_3.c	MIT
+Sony SDK	pad_wait	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libapi_a18.c	MIT
 Sony SDK	parcpy	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dssys_1_9.c	permission
 Sony SDK	pitch_bend	shdecompilations/silent-hill-decomp	src/bodyprog/libsd/smf_io.c	permission
+Sony SDK	poke_addr	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_addr_of_name	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_cd_close	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_cd_fd_get	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	port_cd_fd_set	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	port_cd_open	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	port_cd_open_data	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_cd_read_named	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_cd_read_sectors	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	port_cd_stats	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	port_civ_title	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_data_fullpath	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_dump_ram_add	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	port_last_error	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_menu_add	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	port_movie_add	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_pacing_report	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_play_time_tick	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_poke_add	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	port_poke_add_every	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	port_poke_reset	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	port_pread	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_quit	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	port_realtime_reset	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	port_st_frame_dims	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_st_stop	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_st_vblank	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_test_item_add	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_test_message_add	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_title_add	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_title_layout	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_title_tick	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	port_vblank	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	position_paired_choice_items	thingstuffs/azure-dreams-decomp	src/frontend/libcard/set_entry_destination_and_value.c	permission
 Sony SDK	prepare_save_heading_layout	thingstuffs/azure-dreams-decomp	src/frontend/libcard/prepare_save_heading_layout.c	permission
 Sony SDK	print_matrix	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/matrix.c	permission
 Sony SDK	print_vector	cdlewis/snowboardkidsplus-decomp	src/syslib/libgs/matrix.c	permission
 Sony SDK	printf	tgg12321/ReBushido	src/main/psxsdk/libc2/printf.c	permission
 Sony SDK	prnt	tgg12321/ReBushido	src/main/psxsdk/libc2/prnt.c	permission
+Sony SDK	project_quad	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	psyq_8005ba74	afsenovilla/Tombi-Decomp	src/psyq_8005ba74.c	MIT
+Sony SDK	psyq_8005bc10	afsenovilla/Tombi-Decomp	src/psyq_8005bc10.c	MIT
 Sony SDK	psyq_card_interrupt_tail	LuizORAS/fft-decomp	src/lib/psyq/libcard/psyq_card_interrupt_tail.c	MIT
 Sony SDK	psyq_card_long_delay	LuizORAS/fft-decomp	src/lib/psyq/libcard/psyq_card_long_delay.c	MIT
 Sony SDK	psyq_card_restore_exception_prefix	LuizORAS/fft-decomp	src/lib/psyq/libcard/psyq_card_restore_exception_prefix.c	MIT
@@ -2056,13 +2555,17 @@ Sony SDK	request_decoder_output_dma	thingstuffs/azure-dreams-decomp	src/movie/pl
 Sony SDK	rescpy	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dssys_1_9.c	permission
 Sony SDK	reset_decoder_and_load_tables	thingstuffs/azure-dreams-decomp	src/movie/playback/libpress.c	permission
 Sony SDK	restartIntr	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/resume.c	permission
+Sony SDK	restore_device	ReGame-Labs/dcb_decomp	src/main/psyq/libapi_first.c	MIT
 Sony SDK	ring_used	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	rl_decode_block	wardboumans/dd2-psx-decomp	src/psx/libpress.c	permission
+Sony SDK	rotate_long_vector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	rotate_rows	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	route_save_slot_validation	thingstuffs/azure-dreams-decomp	src/frontend/libcard/route_save_slot_validation.c	permission
 Sony SDK	rsin	Xeeynamo/sotn-decomp	src/main/psxsdk/libgte/geo_00.c	permission
 Sony SDK	run_packet	wardboumans/dd2-psx-decomp	src/psx/libgpu.c	permission
 Sony SDK	saturate	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	save_image	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
+Sony SDK	scale_matrix	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	scripted_buttons	wardboumans/dd2-psx-decomp	src/psx/libpad.c	permission
 Sony SDK	send_report	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	setIntr	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/root_interrupt.c	permission
@@ -2074,17 +2577,36 @@ Sony SDK	set_file_list_selection	thingstuffs/azure-dreams-decomp	src/frontend/li
 Sony SDK	set_handler	thingstuffs/azure-dreams-decomp	src/frontend/libcard/message_dialog_lifecycle_g00381.c	permission
 Sony SDK	set_movie_decode_mode	thingstuffs/azure-dreams-decomp	src/movie/playback/libpress.c	permission
 Sony SDK	set_record_pair_to_one	thingstuffs/azure-dreams-decomp	src/frontend/libcard/set_record_pair_to_one.c	permission
+Sony SDK	set_rotation	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	setjmp	LuizORAS/fft-decomp	src/lib/psyq/libapi/setjmp.c	MIT
+Sony SDK	sign16	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	signed10	wardboumans/dd2-psx-decomp	src/psx/libpress.c	permission
 Sony SDK	sin_1	Xeeynamo/sotn-decomp	src/main/psxsdk/libgte/geo_00.c	permission
+Sony SDK	sin_cos	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	sin_cos_pair	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	sin_init	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	sin_quadrants	wardboumans/dd2-psx-decomp	src/psx/libgte.c	permission
+Sony SDK	sllv	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	smf_data_entry	shdecompilations/silent-hill-decomp	src/bodyprog/libsd/smf_io.c	permission
+Sony SDK	split_component	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	sprintf	khasinski/parasite-eve-decomp	src-jp/main/psyq/libc/sprintf.c	permission
 Sony SDK	spuMemcpy	shohamc1/nascar98	src/psxsdk/libspu.c	permission
 Sony SDK	spu_mix	wardboumans/dd2-psx-decomp	src/psx/libspu.c	permission
 Sony SDK	spu_ram	wardboumans/dd2-psx-decomp	src/psx/libspu.c	permission
 Sony SDK	spu_service	wardboumans/dd2-psx-decomp	src/psx/libspu.c	permission
+Sony SDK	sqrtDouble	ReGame-Labs/dcb_decomp	src/main/libmath.c	MIT
+Sony SDK	square_svector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	square_svector_to_vector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	srand	tgg12321/ReBushido	src/main/psxsdk/libc2/rand.c	permission
+Sony SDK	srav	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	st_data	brianblakely/xenogears-ex-machina	src/port/libcd_stream.c	MIT
+Sony SDK	st_deliver	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	st_drop_frame	brianblakely/xenogears-ex-machina	src/port/libcd_stream.c	MIT
+Sony SDK	st_end_header	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	st_log_sector	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	st_skipped	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	st_slot	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	st_stop	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
 Sony SDK	startIntr	Xeeynamo/sotn-decomp	src/main/psxsdk/libetc/intr.c	permission
 Sony SDK	startIntrDMA	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/interrupt_callback_init.c	permission
 Sony SDK	startIntrVSync	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/timer_callback_init.c	permission
@@ -2093,14 +2615,20 @@ Sony SDK	start_decoder_output_dma	thingstuffs/azure-dreams-decomp	src/movie/play
 Sony SDK	start_settings_after_transition	thingstuffs/azure-dreams-decomp	src/frontend/libcard/assign_object_descriptor_check.c	permission
 Sony SDK	stopIntr	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/root_interrupt.c	permission
 Sony SDK	stop_streaming	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
-Sony SDK	strcat	LuizORAS/fft-decomp	src/lib/psyq/libapi/strcat.c	MIT
-Sony SDK	strcmp	LuizORAS/fft-decomp	src/lib/psyq/libapi/strcmp.c	MIT
+Sony SDK	store_product	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	store_rgb_fifo	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	strcat	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_strcat.c	MIT
+Sony SDK	strcmp	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_strcmp.c	MIT
 Sony SDK	strcpy	tgg12321/ReBushido	src/main/psxsdk/libc2/strcpy.c	permission
 Sony SDK	stream_advance	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	stream_read_sector	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	stream_video_sector	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	strlen	tgg12321/ReBushido	src/main/psxsdk/libc2/strlen.c	permission
+Sony SDK	strncmp	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_strncmp.c	MIT
+Sony SDK	strncpy	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/libc2_strncpy.c	MIT
 Sony SDK	strtok	shohamc1/nascar98	src/psxsdk/libcard.c	permission
+Sony SDK	swc2	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	table_half	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	texture_window	wardboumans/dd2-psx-decomp	src/psx/libgpu.c	permission
 Sony SDK	timeout	tgg12321/ReBushido	movovl/sdk/libpress/libpress.c	permission
 Sony SDK	tipDsSystem	khasinski/parasite-eve-decomp	src-jp/main/psyq/libds/dssys_1_10.c	permission
@@ -2111,9 +2639,14 @@ Sony SDK	transfer	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
 Sony SDK	trapIntr	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/root_interrupt.c	permission
 Sony SDK	trapIntrDMA	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/dma_callback_dispatch.c	permission
 Sony SDK	trapIntrVSync	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/timer_callback_dispatch.c	permission
+Sony SDK	tt_place	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	tt_tail	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
+Sony SDK	tt_words	afsenovilla/Tombi-Decomp	port2/shims/psyq.c	MIT
 Sony SDK	unbcd	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	undelete	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBAPI.C	MIT
 Sony SDK	v_wait	khasinski/crash-bandicoot-decomp	src/main/sdk/libapi/vsync.c	permission
+Sony SDK	vb_bucket	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
+Sony SDK	vb_hist_print	afsenovilla/Tombi-Decomp	port/shims/psyq.c	MIT
 Sony SDK	vblank_now	wardboumans/dd2-psx-decomp	src/psx/libetc.c	permission
 Sony SDK	vblank_time_ns	wardboumans/dd2-psx-decomp	src/psx/libetc.c	permission
 Sony SDK	vfread	Y0oshi/lain-psx-decompiled	port/psx/src/psx/LIBCD.C	MIT
@@ -2132,10 +2665,43 @@ Sony SDK	volume_register	wardboumans/dd2-psx-decomp	src/psx/libspu.c	permission
 Sony SDK	wait_for_decoder_input_dma	thingstuffs/azure-dreams-decomp	src/movie/playback/libpress.c	permission
 Sony SDK	wait_for_decoder_output_dma	thingstuffs/azure-dreams-decomp	src/movie/playback/libpress.c	permission
 Sony SDK	wait_for_vblank	wardboumans/dd2-psx-decomp	src/psx/libetc.c	permission
+Sony SDK	weighted_sum_bytes	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	weighted_sum_svector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
+Sony SDK	weighted_sum_vector	brianblakely/xenogears-ex-machina	src/port/libgte.c	MIT
 Sony SDK	write	wardboumans/dd2-psx-decomp	src/psx/libcard.c	permission
 Sony SDK	xa_decode_sector	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	xa_mix	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
 Sony SDK	xa_reset	wardboumans/dd2-psx-decomp	src/psx/libcd.c	permission
+Sony SDK	xem_card_interrupt	brianblakely/xenogears-ex-machina	src/port/libcard.c	MIT
+Sony SDK	xem_cd_transfer	brianblakely/xenogears-ex-machina	src/port/libcd.c	MIT
+Sony SDK	xem_dispatch	brianblakely/xenogears-ex-machina	src/port/libetc.c	MIT
+Sony SDK	xem_event	brianblakely/xenogears-ex-machina	src/port/libapi.c	MIT
+Sony SDK	xem_event_deliver	brianblakely/xenogears-ex-machina	src/port/libapi.c	MIT
+Sony SDK	xem_gpu_clamp	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	xem_gpu_copy_words	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	xem_gpu_corner	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	xem_gpu_dma_busy	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	xem_gpu_dma_reaches	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	xem_gpu_draw_env	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	xem_gpu_hand_projections	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	xem_gpu_ot_link	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	xem_gpu_queue_empty	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	xem_gpu_transfer_words	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	xem_gpu_wait_ready	brianblakely/xenogears-ex-machina	src/port/libgpu.c	MIT
+Sony SDK	xem_hblank_counter	brianblakely/xenogears-ex-machina	src/port/libetc.c	MIT
+Sony SDK	xem_in_critical_section	brianblakely/xenogears-ex-machina	src/port/libapi.c	MIT
+Sony SDK	xem_interrupt	brianblakely/xenogears-ex-machina	src/port/libetc.c	MIT
+Sony SDK	xem_libapi_power_on	brianblakely/xenogears-ex-machina	src/port/libapi.c	MIT
+Sony SDK	xem_libcd_power_on	brianblakely/xenogears-ex-machina	src/port/libcd.c	MIT
+Sony SDK	xem_libetc_power_on	brianblakely/xenogears-ex-machina	src/port/libetc.c	MIT
+Sony SDK	xem_pad_power_on	brianblakely/xenogears-ex-machina	src/port/libapi.c	MIT
+Sony SDK	xem_pad_vblank	brianblakely/xenogears-ex-machina	src/port/libapi.c	MIT
+Sony SDK	xem_run_pending	brianblakely/xenogears-ex-machina	src/port/libetc.c	MIT
+Sony SDK	xem_spu_control_bit	brianblakely/xenogears-ex-machina	src/port/libspu.c	MIT
+Sony SDK	xem_spu_main_volume	brianblakely/xenogears-ex-machina	src/port/libspu.c	MIT
+Sony SDK	xem_spu_reads	brianblakely/xenogears-ex-machina	src/port/libspu.c	MIT
+Sony SDK	xem_spu_transfer_done	brianblakely/xenogears-ex-machina	src/port/libspu.c	MIT
+Sony SDK	xem_vsync_wait	brianblakely/xenogears-ex-machina	src/port/libetc.c	MIT
 libc	ActiveCatchBlock	Xeeynamo/sotn-decomp	src/main_psp/MSL/Runtime/ExceptionHandler.c	permission
 libc	BinarySearch	Xeeynamo/sotn-decomp	src/main_psp/MSL/Runtime/ExceptionHandler.c	permission
 libc	Branch	Xeeynamo/sotn-decomp	src/main_psp/MSL/Runtime/ExceptionHandler.c	permission
@@ -2155,6 +2721,7 @@ libc	DestroyMember	Xeeynamo/sotn-decomp	src/main_psp/MSL/Runtime/ExceptionHandle
 libc	DestroyMemberArray	Xeeynamo/sotn-decomp	src/main_psp/MSL/Runtime/ExceptionHandler.c	permission
 libc	DestroyMemberCond	Xeeynamo/sotn-decomp	src/main_psp/MSL/Runtime/ExceptionHandler.c	permission
 libc	Digits	shohamc1/nascar98	port/sdk/libc.c	permission
+libc	FUN_8005bd24	afsenovilla/Tombi-Decomp	port2/shims/libc.c	MIT
 libc	FindExceptionHandler	Xeeynamo/sotn-decomp	src/main_psp/MSL/Runtime/ExceptionHandler.c	permission
 libc	FindExceptionRecord	Xeeynamo/sotn-decomp	src/main_psp/MSL/Runtime/ExceptionHandler.c	permission
 libc	FindMostRecentException	Xeeynamo/sotn-decomp	src/main_psp/MSL/Runtime/ExceptionHandler.c	permission
@@ -2219,21 +2786,27 @@ libc	index	2ez4gcx/ff7-ps1-decomp	tools/gcc-win32/win32-compat.c	permission
 libc	is_space	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
 libc	localtime_r	Y0oshi/lain-psx-decompiled	port/external/imgui/imgui.cpp	MIT
 libc	lseek	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+libc	mcpy	afsenovilla/Tombi-Decomp	port/shims/libc.c	MIT
 libc	memchr	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 libc	memcmp	tgg12321/ReBushido	src/port/api.c	permission
 libc	memcpy	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+libc	memfill	afsenovilla/Tombi-Decomp	port2/shims/libc.c	MIT
 libc	memmove	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 libc	memset	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+libc	memset_	afsenovilla/Tombi-Decomp	port/shims/libc.c	MIT
 libc	mkdir	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
 libc	open	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 libc	pad	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
 libc	printf	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+libc	psx_bcopy	afsenovilla/Tombi-Decomp	port2/shims/libc.c	MIT
 libc	psx_rand	wardboumans/dd2-psx-decomp	src/psx/libc.c	permission
 libc	psx_srand	wardboumans/dd2-psx-decomp	src/psx/libc.c	permission
 libc	put	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	putchar	afsenovilla/Tombi-Decomp	port/shims/libc.c	MIT
 libc	puts	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 libc	rand	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 libc	read	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+libc	rename	brianblakely/xenogears-ex-machina	src/port/bios.c	MIT
 libc	rindex	2ez4gcx/ff7-ps1-decomp	tools/gcc-win32/win32-compat.c	permission
 libc	setjmp	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 libc	snprintf	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
@@ -2248,11 +2821,15 @@ libc	strchr	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
 libc	strcmp	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 libc	strcpy	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 libc	strlen	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
+libc	strncat	afsenovilla/Tombi-Decomp	port/shims/libc.c	MIT
 libc	strncmp	sozud/mmx4	src/saturn/saturn_sdk_libc.c	permission
 libc	strncpy	sozud/mmx4	src/saturn/saturn_sdk_libc.c	permission
 libc	strrchr	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
+libc	strstr	afsenovilla/Tombi-Decomp	port/shims/libc.c	MIT
 libc	strtok	shohamc1/nascar98	port/sdk/libc.c	permission
 libc	terminate	Xeeynamo/sotn-decomp	src/main_psp/MSL/Runtime/MWException.c	permission
+libc	tolower	brianblakely/xenogears-ex-machina	src/port/libc.c	MIT
+libc	toupper	brianblakely/xenogears-ex-machina	src/port/libc.c	MIT
 libc	unexpected	Xeeynamo/sotn-decomp	src/main_psp/MSL/Runtime/MWException.c	permission
 libc	vprintf	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
 libc	vsnprintf	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
@@ -2261,16 +2838,22 @@ libc	vsscanf	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
 libc	wcslen	theMagicalKarp/open-spyro	src/native/wasm/libc.c	CC0-1.0
 libc	write	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 libc	written	theMagicalKarp/open-spyro	src/native/wasm/libc_test.c	CC0-1.0
+libc	xem_format_digits	brianblakely/xenogears-ex-machina	src/port/libc.c	MIT
 libgcc	__builtin_delete	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 libgcc	__builtin_delete_a	FFT-RE/FFT-1997-Decomp	SCUS_942.21.c	permission
 libgcc	__divdi3	shohamc1/nascar98	src/psxsdk/libgcc.c	permission
+libgcc	__moddi3	afsenovilla/Tombi-Decomp	port/runtime/sys_common.c	MIT
+libgcc	__udivdi3	afsenovilla/Tombi-Decomp	port/runtime/sys_common.c	MIT
 libgcc	__udivmoddi4	shohamc1/nascar98	src/psxsdk/libgcc.c	permission
 libgcc	__umoddi3	tgg12321/ReBushido	src/port/api.c	permission
 libm	floor	sozud/mmx4	tests/saturn/game_slash_beast.c	permission
 zlib	adler32	Y0oshi/lain-psx-decompiled	port/client/png.c	MIT
+zlib	crc32	afsenovilla/Tombi-Decomp	port/shims/gpu.c	MIT
 zlib	crc32_init	tgg12321/ReBushido	src/port/vendor/stb_vorbis.c	permission
 zlib	crc32_update	tgg12321/ReBushido	src/port/vendor/stb_vorbis.c	permission
-zlib	huft_build	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	deflate_fixed	afsenovilla/Tombi-Decomp	port2/shims/texpack.c	MIT
+zlib	huft_build	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/inflate.c	MIT
+zlib	huft_pool_reset	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/inflate.c	MIT
 zlib	inflate	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflateEnd	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflateEndInline	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
@@ -2281,24 +2864,35 @@ zlib	inflateResetInline	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflateSetDictionary	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflateSync	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflateSyncPoint	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_block_dynamic	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/inflate.c	MIT
 zlib	inflate_blocks	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflate_blocks_free	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflate_blocks_new	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflate_blocks_reset	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflate_blocks_reset_inline	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflate_blocks_sync_point	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
-zlib	inflate_codes	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_buffer	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/inflate.c	MIT
+zlib	inflate_codes	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/inflate.c	MIT
 zlib	inflate_codes_free	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflate_codes_new	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_copy	bashalarmistdecomp/eternal-silver-sssc-decomp	decomp/SLUS_006.28/src/inflate.c	MIT
 zlib	inflate_fast	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflate_flush	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflate_set_dictionary	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflate_trees_bits	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflate_trees_dynamic	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	inflate_trees_fixed	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	inflate_z	afsenovilla/Tombi-Decomp	port2/shims/texpack.c	MIT
 zlib	zError	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	zcalloc	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	zcfree	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
 zlib	zlibVersion	ReGame-Labs/dtbe_decomp	src/engine/lib/inflate.c	MIT
+zlib	zlib_allocator_free	afsenovilla/Tombi-Decomp	port2/third_party/libchdr/src/libchdr_codec_zlib.c	MIT
+zlib	zlib_codec_decompress	afsenovilla/Tombi-Decomp	port2/third_party/libchdr/src/libchdr_codec_zlib.c	MIT
+zlib	zlib_codec_free	afsenovilla/Tombi-Decomp	port2/third_party/libchdr/src/libchdr_codec_zlib.c	MIT
+zlib	zlib_codec_init	afsenovilla/Tombi-Decomp	port2/third_party/libchdr/src/libchdr_codec_zlib.c	MIT
+zlib	zlib_codec_lend	afsenovilla/Tombi-Decomp	port2/third_party/libchdr/src/libchdr_codec_zlib.c	MIT
 zlib	zlib_compress	Y0oshi/lain-psx-decompiled	port/client/png.c	MIT
+zlib	zlib_fast_alloc	afsenovilla/Tombi-Decomp	port2/third_party/libchdr/src/libchdr_codec_zlib.c	MIT
+zlib	zlib_fast_free	afsenovilla/Tombi-Decomp	port2/third_party/libchdr/src/libchdr_codec_zlib.c	MIT
 zlib	zlib_inflate	Y0oshi/lain-psx-decompiled	port/client/png.c	MIT

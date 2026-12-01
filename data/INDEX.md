@@ -1,6 +1,6 @@
 # PS2 decomps
 
-219 public PlayStation 2 decompilations, cloned as source only (shallow; files over 2 MB and Git LFS skipped), 7.5 GB on disk in `decomps/`. `classified.tsv` gives the verdict and reason for each of the 1723 candidates. Regenerate with `tools/downloader/ps2_decomps.py all`.
+219 public PlayStation 2 decompilations, cloned as source only (shallow; files over 2 MB and Git LFS skipped), 7.5 GB on disk in `decomps/`. `classified.tsv` gives the verdict and reason for each of the 1729 candidates. Regenerate with `tools/downloader/ps2_decomps.py all`.
 
 Library code = C files under Sony SDK, CRI or libc/libgcc folders: a hint for the shared library collection, not a match.
 
@@ -234,6 +234,9 @@ Kept apart: PS1 games use Sony's PsyQ libraries, not the PS2's, so these seed a 
 |---|---|---|
 | **Dragon Ball Z: Legends** (SLPS-00355) for the Sony PlayStation | [xcasadio/dbz-legends-decomp](https://github.com/xcasadio/dbz-legends-decomp) | 137 MB |
 | 100%  BattleTanx: Global Assault for PlayStation (SLUS-01044) | [TheGh0stShip/BattleTanx-Global-Assault-PS1](https://github.com/TheGh0stShip/BattleTanx-Global-Assault-PS1) | 4 MB |
+| 100% byte  Wipeout 2097 / XL (US, EU, JP) | [Yash-Singh1/wipeout-xl-decomp](https://github.com/Yash-Singh1/wipeout-xl-decomp) | 6 MB |
+| A 100% matching Chrono Cross , based on the Radical Dreamers version | [jdperos/chrono-cross-decomp](https://github.com/jdperos/chrono-cross-decomp) | 36 MB |
+| A vibe  crash bash, disk 2 disk. also Windows, Linux and Android port | [jake-r-r-w/crash_bash_decomp](https://github.com/jake-r-r-w/crash_bash_decomp) | 46 MB |
 | A WIP  Mega Man X4 for the PS1 | [sozud/mmx4](https://github.com/sozud/mmx4) | 19 MB |
 | Alien Trilogy (PS1, SLUS_000.07) | [lemiur/alien-trilogy-decomp](https://github.com/lemiur/alien-trilogy-decomp) | 19 MB |
 | An attempt to decompile Persona 2: Innocent Sin for the PSX | [kaikecarlos/philemon](https://github.com/kaikecarlos/philemon) | 10 MB |
@@ -242,8 +245,10 @@ Kept apart: PS1 games use Sony's PsyQ libraries, not the PS2's, so these seed a 
 | attempt at a decompile for final fantasy tactics, starting with SCUS_942.21 | [FFT-RE/FFT-1997-Decomp](https://github.com/FFT-RE/FFT-1997-Decomp) | 17 MB |
 | Azure Dreams (PlayStation, SLUS-006.14): readable, byte-exact C for the whole ga | [thingstuffs/azure-dreams-decomp](https://github.com/thingstuffs/azure-dreams-decomp) | 270 MB |
 | Brave Fencer Musashi (PS1, SLUS-00726): 218 binaries rebuild byte-identical from | [Druthulu/BFM-decomp](https://github.com/Druthulu/BFM-decomp) | 760 MB |
+| Breath of Fire III | [raulcorreia7/bof3-decomp](https://github.com/raulcorreia7/bof3-decomp) | 19 MB |
 | Byte- Resident Evil: Director's Cut (US, PS1, SLUS-00551). Bring your own disc;  | [the-recreationist/re1-decomp](https://github.com/the-recreationist/re1-decomp) | 2 MB |
 | Castlevania: Symphony of the Night (PSX, PSP, Saturn) | [Xeeynamo/sotn-decomp](https://github.com/Xeeynamo/sotn-decomp) | 25 MB |
+| Chrono Cross (second project) | [TheSaltsmith69/chronocross_decomp](https://github.com/TheSaltsmith69/chronocross_decomp) | 2 MB |
 | Civilization II (PS1, SLUS-00792) | [nikitastaf1996/civ2_decomp](https://github.com/nikitastaf1996/civ2_decomp) | 30 MB |
 | Clean-room MIPS  research, binary format specifications, and portable . bundle f | [StreamResearch/CrownDepths-ForsakenIsle-SlateOne-02-Decomp](https://github.com/StreamResearch/CrownDepths-ForsakenIsle-SlateOne-02-Decomp) | 5 MB |
 | Clean-room MIPS  research, binary format specifications, and portable . bundle f | [StreamResearch/MeadowValley-BackToEarth-SlateOne-04-Decomp](https://github.com/StreamResearch/MeadowValley-BackToEarth-SlateOne-04-Decomp) | 14 MB |
@@ -252,44 +257,77 @@ Kept apart: PS1 games use Sony's PsyQ libraries, not the PS2's, so these seed a 
 | Crash Bandicoot (PlayStation, USA SCUS-94900) | [khasinski/crash-bandicoot-decomp](https://github.com/khasinski/crash-bandicoot-decomp) | 3 MB |
 | crash bandicoot 2 for the ps1, C code that compiles back to the original game by | [Gabriel-TwoBits/crash2-decomp](https://github.com/Gabriel-TwoBits/crash2-decomp) | 3 MB |
 | Crash Team Racing (USA) : splat configs for SCUS_944.26 and overlays 221-233, sy | [SomeoneIsWorking/ctr-decomp](https://github.com/SomeoneIsWorking/ctr-decomp) | 0 MB |
+| dcb_decomp | [ReGame-Labs/dcb_decomp](https://github.com/ReGame-Labs/dcb_decomp) | 5 MB |
 | Decompiled and Deconstructed Source Code of Harvest Moon:  Back to Nature SLUS_0 | [beruanglaut-com/backtonature-decompiled](https://github.com/beruanglaut-com/backtonature-decompiled) | 4 MB |
 | Digimon Rumble Arena (Digimon Tamers: Battle Evolution, PS1, Japan) | [ReGame-Labs/dtbe_decomp](https://github.com/ReGame-Labs/dtbe_decomp) | 4 MB |
+| Digimon World 3 (2003) | [ReGame-Labs/dw3_decomp](https://github.com/ReGame-Labs/dw3_decomp) | 14 MB |
+| Digimon-Rumble-Arena-Decomp-USA | [Ashar2shahid/Digimon-Rumble-Arena-Decomp-USA](https://github.com/Ashar2shahid/Digimon-Rumble-Arena-Decomp-USA) | 15 MB |
 | disasm/ Azumanga Donjara Daioh (PSX) | [someone2639/azumanga](https://github.com/someone2639/azumanga) | 18 MB |
+| Driver: You Are the Wheelman (PS1, 1999) - 71% of functions byte-exact, link-ver | [olink9/driver1-decomp](https://github.com/olink9/driver1-decomp) | 5 MB |
+| dw_decomp | [jype0/dw_decomp](https://github.com/jype0/dw_decomp) | 19 MB |
+| eternal-silver-sssc-decomp | [bashalarmistdecomp/eternal-silver-sssc-decomp](https://github.com/bashalarmistdecomp/eternal-silver-sssc-decomp) | 11 MB |
 | Faithfull  Destruction Derby 2 on the PSX | [wardboumans/dd2-psx-decomp](https://github.com/wardboumans/dd2-psx-decomp) | 2 MB |
+| ff7-decomp | [jpnodev/ff7-decomp](https://github.com/jpnodev/ff7-decomp) | 41 MB |
+| FFTDecompPlayaround | [DoctorGoat/FFTDecompPlayaround](https://github.com/DoctorGoat/FFTDecompPlayaround) | 62 MB |
 | Final Fantasy IX (PS1, NTSC-U) | [maurizi/ff9-decomp](https://github.com/maurizi/ff9-decomp) | 21 MB |
 | Final Fantasy Tactics (PS1, SCUS-94221) : C source that rebuilds the original di | [LuizORAS/fft-decomp](https://github.com/LuizORAS/fft-decomp) | 14 MB |
 | Final Fantasy VII (PS1, USA) . No game data: bring your own disc | [2ez4gcx/ff7-ps1-decomp](https://github.com/2ez4gcx/ff7-ps1-decomp) | 9 MB |
+| Final Fantasy VIII (second project) | [jamescoward/ff8-decomp](https://github.com/jamescoward/ff8-decomp) | 23 MB |
 | Germs: Nerawareta Machi (PS1, SLPS-02107) | [klNuno/germs-decomp](https://github.com/klNuno/germs-decomp) | 5 MB |
 | King's Field III (US, SLUS-00255) | [Voicedrew11/kings-field-3-decomp](https://github.com/Voicedrew11/kings-field-3-decomp) | 7 MB |
 | King's Field US (SLUS-00158) | [Voicedrew11/kings-field-2-decomp](https://github.com/Voicedrew11/kings-field-2-decomp) | 9 MB |
 | Legend of Mana / 聖剣伝説 LEGEND OF MANA (PS1) - NTSC-U / NTSC-J | [celophi/lom-decomp](https://github.com/celophi/lom-decomp) | 11 MB |
+| lsddecomp | [Br1skyy/lsddecomp](https://github.com/Br1skyy/lsddecomp) | 7 MB |
 | Lunar 2: Eternal Blue Complete on PSX | [Zackmon/lunar2-psx-decomp](https://github.com/Zackmon/lunar2-psx-decomp) | 41 MB |
 | Matching PS1  and faithful English text and artwork patch for Tokimeki Memorial. | [CosmicScribe64/tokimemo-ps1-decomp](https://github.com/CosmicScribe64/tokimemo-ps1-decomp) | 264 MB |
+| MediEvil 1 | [MediEvilDecompilation/medievil-decomp](https://github.com/MediEvilDecompilation/medievil-decomp) | 13 MB |
+| Mega Man Legends | [rickdgray/MegaManLegendsDecomp](https://github.com/rickdgray/MegaManLegendsDecomp) | 9 MB |
+| MotoRacerWorldTour-decomp | [Almamu/MotoRacerWorldTour-decomp](https://github.com/Almamu/MotoRacerWorldTour-decomp) | 19 MB |
 | NASCAR 98 (PSX) | [shohamc1/nascar98](https://github.com/shohamc1/nascar98) | 4 MB |
+| Need for Speed: High Stakes | [Caesar0007/NFSHS-PSX-decomp](https://github.com/Caesar0007/NFSHS-PSX-decomp) | 81 MB |
 | Partial  Valkyrie Profile (PS1, JP Rev 1) | [waterrr1389/valkyrie-profile-decomp](https://github.com/waterrr1389/valkyrie-profile-decomp) | 0 MB |
+| PlayStation BIOS (all 25 images) | [gage-marshall/psx-bios-decomp](https://github.com/gage-marshall/psx-bios-decomp) | 23 MB |
 | pop'n music CS1 PSX | [Erizur/slpm86183](https://github.com/Erizur/slpm86183) | 19 MB |
+| PsyQ SDK libraries | [sozud/psy-q-decomp](https://github.com/sozud/psy-q-decomp) | 1 MB |
+| Rage Racer byte | [khasinski/rage-racer-decomp](https://github.com/khasinski/rage-racer-decomp) | 5 MB |
 | ReBushido: a modded Bushido Blade 2 (PS1) on main, built on a byte- on  branch | [tgg12321/ReBushido](https://github.com/tgg12321/ReBushido) | 40 MB |
 | Resident Evil 2 Dual Shock Version (PS1/1998) Complete | [MeganGrass/bio2-ds](https://github.com/MeganGrass/bio2-ds) | 10 MB |
+| Resident-Evil-Directors-Cut-Dualshock-Decompilation | [ThePerfectVale/Resident-Evil-Directors-Cut-Dualshock-Decompilation](https://github.com/ThePerfectVale/Resident-Evil-Directors-Cut-Dualshock-Decompilation) | 5 MB |
+| ridge-racer-type-4-decomp | [khasinski/ridge-racer-type-4-decomp](https://github.com/khasinski/ridge-racer-type-4-decomp) | 11 MB |
 | Serial Experiments Lain (PlayStation) and a native Windows, macOS and Linux clie | [Y0oshi/lain-psx-decompiled](https://github.com/Y0oshi/lain-psx-decompiled) | 9 MB |
 | Shadow Tower (US, SLUS-00863) | [verdite-project/shadow-tower-decomp](https://github.com/verdite-project/shadow-tower-decomp) | 10 MB |
+| sled-storm-decomp | [Dosalock/sled-storm-decomp](https://github.com/Dosalock/sled-storm-decomp) | 25 MB |
 | Snowboard Kids Plus (PSX) | [cdlewis/snowboardkidsplus-decomp](https://github.com/cdlewis/snowboardkidsplus-decomp) | 4 MB |
 | Source-only Parasite Eve PS1 | [khasinski/parasite-eve-decomp](https://github.com/khasinski/parasite-eve-decomp) | 61 MB |
+| Spyro 2 | [TheMobyCollective/spyro-2](https://github.com/TheMobyCollective/spyro-2) | 54 MB |
 | Spyro 2: Gateway to Glimmer (PS1, SCES-021.04) | [marcovoc/spyro2-decomp](https://github.com/marcovoc/spyro2-decomp) | 3 MB |
 | Spyro the Dragon (PS1, NTSC, SCUS_942.28) | [theMagicalKarp/open-spyro](https://github.com/theMagicalKarp/open-spyro) | 50 MB |
+| Spyro: Year of the Dragon | [TheMobyCollective/spyro-3](https://github.com/TheMobyCollective/spyro-3) | 83 MB |
 | SYPHON-FILTER-2-PSX-SCUS_944.51---MAD-SKILLZ-DECOMP | [BrothaOnAcid/SYPHON-FILTER-2-PSX-SCUS_944.51---MAD-SKILLZ-DECOMP](https://github.com/BrothaOnAcid/SYPHON-FILTER-2-PSX-SCUS_944.51---MAD-SKILLZ-DECOMP) | 1 MB |
 | Team Buddies (SLUS-008.69) | [hcbt/tbuddies-decomp](https://github.com/hcbt/tbuddies-decomp) | 19 MB |
+| Tenchu 1 (Shinobi Gaisen) | [Fuuzetsu/tenchu-decomp](https://github.com/Fuuzetsu/tenchu-decomp) | 11 MB |
 | the WCW Nitro video game on PlayStation | [martinbean/nitro](https://github.com/martinbean/nitro) | 9 MB |
 | the WCW/nWo Thunder video game on PlayStation | [martinbean/thunder](https://github.com/martinbean/thunder) | 9 MB |
+| This is a WIP  the Tomba! game (known as Ore! Tomba in Japan and Tombi! in Europ | [hansbonini/psx_tomba](https://github.com/hansbonini/psx_tomba) | 24 MB |
 | Thrasher: Skate and Destroy (PS1) : C that rebuilds SLUS_009.35 byte for byte. D | [andrewnakas/thrasher-skate-decomp](https://github.com/andrewnakas/thrasher-skate-decomp) | 2 MB |
 | Tomba! (USA, SCUS-94236) : splat configs, symbol map and RE notes. Bring your ow | [SomeoneIsWorking/tomba1-decomp](https://github.com/SomeoneIsWorking/tomba1-decomp) | 0 MB |
 | Tomba! 2: The Evil Swine Return (USA, SCUS-94454): build-matched splat config, s | [SomeoneIsWorking/tomba2-decomp](https://github.com/SomeoneIsWorking/tomba2-decomp) | 1 MB |
+| Tombi! (known as Tomba! in North America and Ore! Tomba in Japan) for the origin | [afsenovilla/Tombi-Decomp](https://github.com/afsenovilla/Tombi-Decomp) | 49 MB |
 | Toy Story 2 (USA, SLUS-00893) : splat config, symbol map and RE notes. Bring you | [SomeoneIsWorking/toystory2-decomp](https://github.com/SomeoneIsWorking/toystory2-decomp) | 0 MB |
+| Vandal Hearts | [shao113/vh](https://github.com/shao113/vh) | 3 MB |
+| Wild 9 | [plinkr/Wild9-Decompilation](https://github.com/plinkr/Wild9-Decompilation) | 2 MB |
+| winning-eleven-3-final-ver-decomp | [coffeeconleche/winning-eleven-3-final-ver-decomp](https://github.com/coffeeconleche/winning-eleven-3-final-ver-decomp) | 23 MB |
+| WIP  Azure Dreams | [forestbelton/azure](https://github.com/forestbelton/azure) | 24 MB |
 | WIP  Megaman Legends (aka Rockman Dash) for the PlayStation 1 | [ChrisNonyminus/mml1](https://github.com/ChrisNonyminus/mml1) | 8 MB |
 | WIP byte matched  Flintstones: Bedrock Bowling for the Playstation 1 | [thearchivalone/YabaDaba-Bowling-Decomp](https://github.com/thearchivalone/YabaDaba-Bowling-Decomp) | 0 MB |
 | Work in progress  Armored Core (PSX, SCUS-94182) | [Wyrelade/Armored-Core-Decomp](https://github.com/Wyrelade/Armored-Core-Decomp) | 156 MB |
 | Work in progress  Digimon World 2 (PSX, SLUS-01193) | [Wyrelade/Digimon-World-2-Decomp](https://github.com/Wyrelade/Digimon-World-2-Decomp) | 115 MB |
 | Work-in-progress Final Fantasy VIII  the PS1 | [roengstrom/ff8-decomp](https://github.com/roengstrom/ff8-decomp) | 23 MB |
 | WWF SmackDown! 2: Know Your Role video game on PlayStation | [martinbean/smackdown2](https://github.com/martinbean/smackdown2) | 0 MB |
+| Xenogears | [frioux/xenogears-decomp](https://github.com/frioux/xenogears-decomp) | 47 MB |
+| Xenogears , enhanced native client, and modding tools | [brianblakely/xenogears-ex-machina](https://github.com/brianblakely/xenogears-ex-machina) | 46 MB |
+| Yu-Gi-Oh! Forbidden Memories | [MaChInEgUn3/ygofm-decomp](https://github.com/MaChInEgUn3/ygofm-decomp) | 14 MB |
+| Yu-Gi-Oh! Foribidden Memories  (all regions) | [krystalgamer/memories-decomp](https://github.com/krystalgamer/memories-decomp) | 258 MB |
 
 ## Other consoles with CRI code
 

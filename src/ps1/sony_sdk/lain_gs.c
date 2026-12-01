@@ -77,43 +77,6 @@ PACKET *GsGetWorkBase(void) {
 }
 
 // cc: ASPSX
-void GsInitGraph(u_short x_res, u_short y_res, u_short intmode, u_short dith, u_short varmmode) {
-    /* libgs orders everything, 2D and 3D, through the ordering tables. The
-     * PGXP depth buffer would let opaque 2D primitives (GsSortClear, sprites
-     * and lines sorted behind models) hide 3D polygons that the OT puts in
-     * front of them, so draw in OT order only (PGXP precision stays on).
-     * A client that wants the depth buffer can turn it back on after this. */
-    g_cfg_pgxpZBuffer = 0;
-
-    ResetGraph(((intmode >> 4) & 3) == 3 ? 3 : 0);
-
-    memset(&GsDRAWENV, 0, sizeof(GsDRAWENV));
-    memset(&GsDISPENV, 0, sizeof(GsDISPENV));
-    gs_init_common(x_res, y_res, intmode, dith, varmmode);
-    PutDrawEnv(&GsDRAWENV);
-    PutDispEnv(&GsDISPENV);
-
-    /* GTE defaults. */
-    InitGeom();
-    SetFarColor(0, 0, 0);
-    SetGeomOffset(0, 0);
-    gs_gte_ofs_x = gs_gte_ofs_y = 0;
-
-    PSDIDX = 0;
-    if (GsOUT_PACKET_P == NULL) {
-        GsSetWorkBase(NULL);
-    }
-    GsSetDrawBuffClip();
-    GsSetDrawBuffOffset();
-}
-
-// cc: ASPSX
-void GsInitGraph2(u_short x_res, u_short y_res, u_short intmode, u_short dith, u_short varmmode) {
-    /* Same settings as GsInitGraph, applied at the next buffer swap. */
-    gs_init_common(x_res, y_res, intmode, dith, varmmode);
-}
-
-// cc: ASPSX
 void GsLinkObject4(u_int *tmd_base, GsDOBJ2 *objp, int n) {
     objp->tmd = tmd_base + n * OBJ_WORDS;
 }
@@ -150,26 +113,6 @@ void GsMapModelingData(u_int *p) {
 // cc: ASPSX
 void GsSetFarClip(int farz) {
     gs_far_clip = farz;
-}
-
-// cc: ASPSX
-int GsSetFlatLight(int id, GsF_LIGHT *lt) {
-    int64_t len2 = (int64_t)lt->vx * lt->vx + (int64_t)lt->vy * lt->vy + (int64_t)lt->vz * lt->vz;
-    int len = isqrt64(len2);
-
-    if (len == 0 || id < 0 || id > 2) {
-        return -1;
-    }
-    /* Row id: the direction light travels towards, negated and normalised. */
-    GsLIGHTWSMATRIX.m[id][0] = (short)(((int64_t)-lt->vx << 12) / len);
-    GsLIGHTWSMATRIX.m[id][1] = (short)(((int64_t)-lt->vy << 12) / len);
-    GsLIGHTWSMATRIX.m[id][2] = (short)(((int64_t)-lt->vz << 12) / len);
-    /* Column id: the colour, 255 -> 4096. */
-    GsLIGHTCOLOR.m[0][id] = (short)((lt->r << 12) / 255);
-    GsLIGHTCOLOR.m[1][id] = (short)((lt->g << 12) / 255);
-    GsLIGHTCOLOR.m[2][id] = (short)((lt->b << 12) / 255);
-    SetColorMatrix(&GsLIGHTCOLOR);
-    return 0;
 }
 
 // cc: ASPSX
@@ -299,27 +242,6 @@ int GsSetRefView2(GsRVIEW2 *pv) {
 
     GsWSMATRIX = ws;
     return 0;
-}
-
-// cc: ASPSX
-void GsSortClear(u_char r, u_char g, u_char b, GsOT *otp) {
-    TILE *t;
-
-    gs_set_tag(0, 0);
-    t = (TILE *)gs_alloc_packet(sizeof(TILE));
-    int w = gs_disp_w;
-
-    if (GsDISPENV.isrgb24) {
-        w = w * 3 / 2;
-    }
-    setTile(t);
-    setRGB0(t, r, g, b);
-    /* A fill of the whole drawing buffer: relative to the drawing offset. */
-    setXY0(t, _HF(GsDRAWENV.clip.x - gs_clip.x - GsDRAWENV.ofs[0]),
-              _HF(GsDRAWENV.clip.y - gs_clip.y - GsDRAWENV.ofs[1]));
-    setWH(t, _HF(w), _HF(gs_disp_h));
-    /* At the head of the list, so it is drawn before everything else. */
-    gs_link(otp->tag, t, 3);
 }
 
 // cc: ASPSX
@@ -594,35 +516,4 @@ GsOT *GsSortOt(GsOT *ot_src, GsOT *ot_dest) {
     setaddr(last, getaddr(entry));
     setaddr(entry, ot_src->tag);
     return ot_dest;
-}
-
-// cc: ASPSX
-void GsSwapDispBuff(void) {
-    static unsigned int presented_at_last_swap;
-
-    /* Present the frame drawn into the current buffer (a no-op when the game
-     * already did so, e.g. through ResetGraph(1)). A frame with no drawing at
-     * all (a movie frame uploaded with LoadImage) still has to be shown: open
-     * an empty scene, which starts from the display area of VRAM. */
-    if (g_lain_scenesPresented == presented_at_last_swap) {
-        PsyX_BeginScene();
-    }
-    PsyX_EndScene();
-    presented_at_last_swap = g_lain_scenesPresented;
-    gs_frame++; /* new frame: source occurrence counts restart */
-
-    GsDISPENV.disp.x = gs_buf_x[PSDIDX];
-    GsDISPENV.disp.y = gs_buf_y[PSDIDX];
-    GsDISPENV.disp.w = gs_disp_w;
-    GsDISPENV.disp.h = gs_disp_h;
-    PutDispEnv(&GsDISPENV);
-    SetDispMask(1);
-
-    PSDCNT++;
-    if (PSDCNT == 0) {
-        PSDCNT = 1;
-    }
-    PSDIDX ^= 1;
-    GsSetDrawBuffClip();
-    GsSetDrawBuffOffset();
 }

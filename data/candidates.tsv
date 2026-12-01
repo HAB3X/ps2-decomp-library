@@ -200,6 +200,7 @@ c-gbl/p3fes-decompilation	C-GBL/P3FES-Decompilation	false		16098	36	2026-10-31	f
 "code: ""ee-as"" filename:Makefile"	C00pster/PokeGame	false		323	0	2023-11-27	false		master	C	
 C0mposer/C-Game-Modding-Utility	C0mposer/C-Game-Modding-Utility	false		363289	71	2026-08-14	false	GPL-3.0	master	Python	A game modding utility that makes injecting C/C++ code easier.
 "code: ""-march=r5900"""	c834606877/padavan-arm	false		971421	51	2026-11-03	false		main	C	Porting padavan to arm based devices.
+web: Reverse Engineering Atlas or web search	Caesar0007/NFSHS-PSX-decomp	false		68527	67	2026-11-20	false	NOASSERTION	main	Assembly	Byte-matching decompilation of Need for Speed High Stakes (PSX) - splat + maspsx + objdiff
 cakehonolulu/Bullseye	cakehonolulu/Bullseye	false		157	25	2026-11-29	false		main	Python	A work-in-progress decompilation of Capcom's Sony PlayStation 2 game, Resident Evil: Dead Aim
 calmsacibis995/crash-ps2	calmsacibis995/crash-ps2	false		26	15	2025-10-05	false	GPL-3.0	master	C	Decompilation project for Crash Bandicoot: The Wrath of Cortex (PS2)
 Campfirecrucifix/sly2-bevy-of-thieves	Campfirecrucifix/sly2-bevy-of-thieves	false		5862	7	2026-10-24	true	NOASSERTION	main	Rust	⛔ ABANDONED (Oct 2026) - Sly 2: Bevy of Thieves, an unfinished Rust + Bevy rewrite of Sly 2: Band of Thieves. Archived as-is; bring your own disc, no game data included.
@@ -522,6 +523,7 @@ g-guthrie/mvc2-ps2-decomp	g-guthrie/mvc2-port-and-decomp	false		31251	28	2026-11
 GabeRealB/parasite-eve-2-decomp	GabeRealB/parasite-eve-2-decomp	false		253944	79	2026-11-17	false	CC0-1.0	main	C	Completed decompilation of the US release of Parasite Eve 2 on the Playstation 1. 
 "code: ""SCUS_"" ""target_path"" extension:yaml"	Gabriel-TwoBits/crash2-decomp	false		2747	0	2026-10-25	false	GPL-3.0	main	C	decomp of crash bandicoot 2 for the ps1, C code that compiles back to the original game byte for byte where it can, and behaves just like it where it can't.
 gabrielmoreira/agent-skills-mirror	gabrielmoreira/agent-skills-mirror	false		3017738	23	2026-12-01	false	MIT	main	Python	Periodically refreshed mirror of agents, skills, prompts and instruction files from public repositories.
+web: Reverse Engineering Atlas or web search	gage-marshall/psx-bios-decomp	false		12985	74	2026-12-01	false		main	Assembly	Matching decompilation of every PlayStation (PS1) BIOS: 25 images built byte-exact from one source tree with Sony's own compiler
 Gageformer/Open-Source-Pops	Gageformer/Open-Source-Pops	false		1743	20	2026-04-13	false		main	C	An attempt to create an open source PS1 emulator for the PS2
 "code: ""ee-as"" filename:Makefile"	gajgeospatial/fltk-1.3.2	false		4490	0	2022-11-14	false	NOASSERTION	main	C	
 GalaxyNostalgia/Outbreak-decomp	GalaxyNostalgia/Outbreak-decomp	false		1317	19	2026-11-13	false	CC0-1.0	main	C	Biohazard: outbreak decomp
@@ -678,6 +680,7 @@ Jai-JAP/re-GTA	Jai-JAP/re-GTA	false		33721	155	2021-12-29	true		re3	C++	rEVERSE 
 "code: ""SCUS_"" ""target_path"" extension:yaml"	jake-r-r-w/crash_bash_decomp	false		33104	34	2026-11-30	false	NOASSERTION	main	C	A vibe decomp of crash bash, disk 2 disk. also Windows, Linux and Android port
 "code: ""-march=r5900"""	jameelkaisar/binutils-gdb	false		67843	0	2023-12-07	false	GPL-2.0	binutils-2_40-branch	C	gdb and binutils with new assembly instructions added for RISCV
 "code: ""-march=r5900"""	jamesbraid/qemu-sgi-origami	false		495766	3	2026-11-30	false	NOASSERTION	sgi-origami	C	QEMU fork emulating SGI Origin, Onyx, Octane, Fuel and Tezro machines. Boots the stock PROM and IRIX 6.5.
+web: Reverse Engineering Atlas or web search	jamescoward/ff8-decomp	false		14856	0	2026-12-01	false	CC0-1.0	main	C	Work-in-progress Final Fantasy VIII decompilation project for the PS1
 jammyfu/reverse-engineering-atlas	jammyfu/reverse-engineering-atlas	false		21153	24	2026-12-01	false	CC0-1.0	main	Python	Find existing work before reversing your own: a cross-platform map of game decompilations, app reimplementations, firmware and analysis tools.
 "code: ""-march=r5900"""	janwilmans/cpp4z80	false		244546	5	2026-10-25	false		main	C	C++4Z80 — A modern C++ compiler backend targeting the Z80 family of 8-bit processors, built on GCC. The project explores bringing contemporary C++ language and compiler capabilities to resource-constrained Z80-based systems such as the MSX2.
 "code: ""ee-gcc"" filename:Makefile"	jarhead888/libretro-mame2003plus	false		29525	0	2025-06-03	false		main	C	
@@ -867,7 +870,7 @@ LM2481/traod-decomp	LM2481/traod-decomp	false		32	0	2026-11-28	false		main	Pytho
 "code: ""-march=r5900"""	lmcad-unicamp/NativeKit	false		165655	1	2020-03-11	false	GPL-3.0	master		Support for development of native virtual machines.
 "code: ""ee-as"" filename:Makefile"	lnds/kaikai	false		104652	2	2026-12-01	false	NOASSERTION	main	C	KaiKai programming language
 PlayStation 2 decompilation in:readme	loicreynier/awesome-modding.bak	false		371	56	2025-11-24	false	CC0-1.0	main	Nix	A curated list of video game modding projects and resources.
-mateuszklysz/lombyte	lombyte-project/Lombyte	false		49769	52	2026-11-21	false	GPL-3.0	main	C	Preserving Ratchet & Clank (2002) through decompilation
+web: Reverse Engineering Atlas or web search	lombyte-project/Lombyte	false		49769	52	2026-11-21	false	GPL-3.0	main	C	Preserving Ratchet & Clank (2002) through decompilation
 lombyte-project/lombyte-project.github.io	lombyte-project/lombyte-project.github.io	false		10268	0	2026-11-01	false	MIT	main	HTML	Website of Lombyte, the Ratchet & Clank (2002) decompilation project
 lombyte-project/toolchain-mirror	lombyte-project/toolchain-mirror	false		108589	0	2026-11-02	false		main	Python	Copies of the open-source tools Lombyte needs to build, with their licenses.
 "code: ""-march=r5900"""	loongson-community/binutils-gdb	false		318274	4	2020-06-18	false	GPL-2.0	binutils-2.31.1	C	The binutils and gdb source tree for Loongson
@@ -1280,6 +1283,7 @@ ramaaonly/nfs-most-wanted-mac	ramaaonly/nfs-most-wanted-mac	false		0	0	2025-12-1
 ran-j/PS2Recomp	ran-j/PS2Recomp	false		6006	3934	2026-11-24	false	GPL-3.0	main	C++	Playstation 2 Static Recompiler & Runtime Tool to make native PC ports
 PlayStation 2 decompilation in:readme	Randomno/pinballcore	false		5790	0	2026-09-01	false	MIT	master	C++	
 "code: ""-march=r5900"""	ranj063/gdb	false		280637	0	2019-04-12	false	GPL-2.0	gdb-8.1	C	
+web: Reverse Engineering Atlas or web search	raulcorreia7/bof3-decomp	false		49410	7	2026-12-01	false	CC0-1.0	main	C	Matching decompilation of Breath of Fire III (US, PlayStation)
 "code: ""ee-gcc"" filename:Makefile"	Ravenslofty/biostation	false		60	26	2019-06-14	false	GPL-3.0	master	Assembly	Clean-room PS2 BIOS
 "code: ""-march=r5900"""	Ravenslofty/prussia	false		468	135	2025-05-16	false	NOASSERTION	master	Rust	Prussia - a Rust PS2 SDK.
 code: CRI ADX/Sofdec C	rayanht/fzgx	false		30362	10	2026-09-16	false	CC0-1.0	main	C	
@@ -1447,6 +1451,7 @@ SomeoneIsWorking/toystory2-decomp	SomeoneIsWorking/toystory2-decomp	false		60	1	
 Soutzzx/Downhill-Port	Soutzzx/Downhill-Port	false		6319	0	2026-10-27	false	GPL-3.0	main	C	
 "code: ""SLUS_"" ""target_path"" extension:yaml"	sozud/mmx4	false		10412	41	2026-11-30	false	AGPL-3.0	main	C	A WIP decompilation of Mega Man X4 for the PS1.
 sozud/mwcc-decomp	sozud/mwcc-decomp	false		6984	1	2026-11-30	false	CC0-1.0	main	C	WIP decompilations of Metrowerks Codewarrior mwccps2 and mwccpsp compilers for ps2 and psp. Based on doldecomp/mweppc
+web: Reverse Engineering Atlas or web search	sozud/psy-q-decomp	false		445	32	2026-11-14	false	MIT	master	C	A WIP decompilation of the PS1 PSY-Q SDK.
 sp00nznet/reo	sp00nznet/reo	false		3975	38	2026-10-21	false	GPL-3.0	main	C++	A static recompilation of Resident Evil Outbreak for modern Windows.
 "code: ""ee-gcc"" filename:Makefile"	spacemanspiff/uLoader	false		7578	9	2010-12-09	false		master	C	Hermes' famous loader for the Wii
 spack/spack-packages	spack/spack-packages	false		232007	160	2026-12-01	false	Apache-2.0	develop	Python	Spack's community package recipes
@@ -1551,6 +1556,7 @@ TheochemUI/gpr_sella_repro	TheochemUI/gpr_sella_repro	false		225756	0	2025-07-08
 TheOnlyZac/sly1	TheOnlyZac/sly1	false		107038	290	2026-10-26	false	CC0-1.0	main	C++	Decompilation of Sly Cooper and the Thievius Raccoonus for PS2
 "code: ""SLUS_"" ""target_path"" extension:yaml"	ThePerfectVale/Resident-Evil-Directors-Cut-Dualshock-Decompilation	false		1149	11	2026-10-17	false		main	C	
 TheRealestNwah/sotc-decomp	TheRealestNwah/sotc-decomp	false		9179	59	2026-12-01	false	CC0-1.0	main	C	Matching decompilation of Shadow of the Colossus (PS2, NTSC-U) aiming for a native PC port
+web: Reverse Engineering Atlas or web search	TheSaltsmith69/chronocross_decomp	false		1615	1	2026-11-28	false		main	C	WIP byte-matching decompilation of Chrono Cross (USA, PS1)
 "code: ""ee-as"" filename:Makefile"	TheSaltyLiquorice/MasterThesisNoelV	false		44978	4	2022-05-28	false		main	VHDL	Master Thesis work at Cobham Gaisler. RISC-V verification of the NOEL-V processor
 thesmokesession-bit/frequency-remaster	thesmokesession-bit/frequency-remaster	false		80472	1	2026-11-29	false	MIT	main	C++	FreQuency (PS2, 2001) rebuilt natively for PS5 homebrew and Linux from the resonance decompilation. 4K, 120 fps, 5.1 spatial sound, DualSense, free online play, practice mode, replays, and signed auto-updates. No game files.
 TheSoraHD/DrivePlando	TheSoraHD/DrivePlando	false		16020	0	2025-10-25	false		main	HTML	Created by Svenchu. Made thanks to the KH2 Randomizer Seed Generator, and the Custom Seed Generator for KH2FM tool.
@@ -1608,9 +1614,9 @@ VelocityRa/awesome-game-file-format-reversing	VelocityRa/awesome-game-file-forma
 Veradictus/Thief3-Decomp	Veradictus/Thief3-Decomp	false		29421	19	2026-11-30	false	MIT	main	C++	Decompilation, modding, and map editing for Thief: Deadly Shadows.
 verdite-project/eternal-ring-decomp	verdite-project/eternal-ring-decomp	false		1385	0	2026-11-30	false	MIT	main	C	Matching decompilation of Eternal Ring (PS2, SLUS_200.15)
 verdite-project/shadow-tower-decomp	verdite-project/shadow-tower-decomp	false		12849	0	2026-12-01	false	CC0-1.0	main	C	Matching decompilation of Shadow Tower (US, SLUS-00863)
-PlayStation 2 decompilation in:readme	verdite-project/sta-decomp	false		9210	6	2026-11-30	false	MIT	main	C	
+web: Reverse Engineering Atlas or web search	verdite-project/sta-decomp	false		9210	6	2026-11-30	false	MIT	main	C	
 vetusmagnus/project-solana	vetusmagnus/project-solana	false		173850	5	2026-10-20	false	GPL-3.0	main	C	
-vetusmagnus/ratchet-uya-decomp	vetusmagnus/rac3-uya-decomp	false		4835	37	2026-10-22	false	NOASSERTION	main	C	Ratchet & Clank 3: Up Your Arsenal PS2 C Source Code Decompilation Project
+web: Reverse Engineering Atlas or web search	vetusmagnus/rac3-uya-decomp	false		4835	37	2026-10-22	false	NOASSERTION	main	C	Ratchet & Clank 3: Up Your Arsenal PS2 C Source Code Decompilation Project
 "code: ""ee-as"" filename:Makefile"	vfp2/fltk	false		28025	0	2021-08-21	false	NOASSERTION	main	C	Windows binary release builds for fltk (Fast Light Tool Kit) 1.3.7 (in the lib/ folder)
 "code: ""ee-as"" filename:Makefile"	VHDL-Coding/GHDL	false		8372	2	2015-06-02	false	GPL-2.0	master	VHDL	Not updated. Use - https://github.com/hanzer/gVHDL instead.
 "code: ""-march=r5900"""	vidsinghal/Cornucopia	false		203576	7	2023-12-03	false	MIT	main		A Framework for Feedback Guided Generation of Binaries

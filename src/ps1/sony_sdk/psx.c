@@ -267,30 +267,6 @@ void LocalLight(SVECTOR* v0, VECTOR* v1)
 }
 
 // cc: ASPSX
-void NormalColor(SVECTOR* v0, CVECTOR* v1)
-{
-	gte_NormalColor(v0, v1);
-}
-
-// cc: ASPSX
-void NormalColor3(SVECTOR* v0, SVECTOR* v1, SVECTOR* v2, CVECTOR* v3, CVECTOR* v4, CVECTOR* v5)
-{
-	gte_NormalColor3(v0, v1, v2, v3, v4, v5);
-}
-
-// cc: ASPSX
-void NormalColorCol(SVECTOR* v0, CVECTOR* v1, CVECTOR* v2)
-{
-	gte_NormalColorCol(v0, v1, v2);
-}
-
-// cc: ASPSX
-void NormalColorCol3(SVECTOR* v0, SVECTOR* v1, SVECTOR* v2, CVECTOR* v3, CVECTOR* v4, CVECTOR* v5, CVECTOR* v6)
-{
-	gte_NormalColorCol3(v0,v1,v2,v3,v4,v5,v6);
-}
-
-// cc: ASPSX
 void NormalColorDpq(SVECTOR* v0, CVECTOR* v1, int p, CVECTOR* v2)
 {
 	gte_NormalColorDpq(v0, v1, p, v2);
@@ -604,12 +580,6 @@ long SetSp(long sp)
 
 // cc: ASPSX
 void SystemError(char unk00, int unk01)
-{
-	PSYX_UNIMPLEMENTED();
-}
-
-// cc: ASPSX
-void UnDeliverEvent(unsigned int ev1, int ev2)
 {
 	PSYX_UNIMPLEMENTED();
 }

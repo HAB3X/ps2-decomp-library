@@ -116,11 +116,6 @@ void GsSetAmbient(s32 red, s32 green, s32 blue) {
     SetBackColor(red >> 4, green >> 4, blue >> 4);
 }
 
-// cc: GCC 2.6.3
-void GsSetClip2D(RECT* rectp) {
-    setRECT(&CLIP2, rectp->x, rectp->y, rectp->w, rectp->h);
-}
-
 // cc: gcc-2.8.1-psx
 void GsSetLightMatrix(MATRIX *m) {
     MATRIX light = GsLIGHTWSMATRIX;
