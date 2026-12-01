@@ -1,0 +1,38 @@
+# ps2-lib-matches
+
+C for PlayStation 2 library functions that compile to the same bytes in two or more retail games. It is meant for
+people decompiling PS2 games: when your game links one of these functions, the C here should rebuild it exactly with
+the compiler and flags listed.
+
+**This is an unofficial community collection.** It is not Sony's or CRI Middleware's code or software kit, and it is
+not affiliated with or endorsed by either company. It is C written to rebuild games' code. No game data, binaries, compilers or SDK files are included.
+
+## What's here
+
+| Folder | What | Functions |
+|---|---|---|
+| `src/sony/` | Sony's runtime libraries: kernel, DMA, graphics, controller, disc, IPU, VU0, libc | 339 |
+| `src/cri/` | CRI's ADX audio and Sofdec video libraries, grouped by module prefix (ADXT, ADXF, SFD, MPV...) | 912 |
+
+Every function was matched exactly (10 or more instructions, identical once the fields the linker fills in are hidden)
+in at least two games, so it is the library's code rather than one game's. `functions.csv` lists each one with its
+compiler and flags, its size, and the games it matches in. Each function in `src/` starts with a comment line:
+
+```c
+// cc: <compiler> <flags>                   what rebuilds it exactly
+```
+
+## Using it
+
+The C keeps the names and types it was written with, so it won't build on its own. Copy a function into your project, map
+its names to yours, and supply the types from your headers. Some functions refer to variables or other
+functions by placeholder names such as `D_002C5A30` or `func_002333B4`: those are addresses in the game it was written for. Replace
+them with your game's.
+
+The compilers are not included. The Sony libraries were built with Sony's ee-gcc (2.9-991111, 2.9-991111-01 or 2.96);
+CRI's with ee-gcc 2.96 in most games.
+
+## Licences
+
+The functions were gathered with permission. Two files in `LICENSES/` are MIT licence notices that must travel with
+code they cover.

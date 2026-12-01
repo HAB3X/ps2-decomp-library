@@ -1,0 +1,1252 @@
+library,unit,function,compiler,instructions,games
+cri,adx,ADX_CalcHdrInfoLen,ee-gcc2.96 -O2 -G0,21,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adx,ADX_DecodeFooter,ee-gcc2.96 -O2 -G0,23,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adx,ADX_DecodeInfoAiff,ee-gcc2.96 -O2 -G0,68,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adx,ADX_DecodeInfoAu,ee-gcc2.96 -O2 -G0,68,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adx,ADX_DecodeInfoExADPCM2,ee-gcc2.96 -O2 -G0,32,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adx,ADX_DecodeInfoExIdly,ee-gcc2.96 -O2 -G0,77,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adx,ADX_DecodeInfoExLoop,ee-gcc2.96 -O2 -G0,152,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adx,ADX_DecodeInfoExVer,ee-gcc2.96 -O2 -G0,30,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adx,ADX_DecodeInfoSpsd,ee-gcc2.96 -O2 -G0,72,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adx,ADX_DecodeInfoWav,ee-gcc2.96 -O2 -G0,140,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adx,ADX_DecodeMono4,ee-gcc2.96 -O2 -G0,119,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adx,ADX_DecodeSte4,ee-gcc2.96 -O2 -G0,28,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adx,ADX_DecodeSte4AsMono,ee-gcc2.96 -O2 -G0,241,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adx,ADX_DecodeSte4AsSte,ee-gcc2.96 -O2 -G0,210,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adx,ADX_GetCoefficient,ee-gcc2.96 -O2 -G0,87,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adx,ADX_IsAdxFmt,ee-gcc2.96 -O2 -G0,41,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxalloc,AdxAlloc_Forward,ee-gcc2.96 -O2 -G0,17,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxamp,ADXAMP_Create,ee-gcc2.96 -O2 -G0,75,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxamp,ADXAMP_Destroy,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxamp,ADXAMP_ExecHndl,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxamp,ADXAMP_ExecServer,ee-gcc2.96 -O2 -G0,24,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxamp,ADXAMP_Finish,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxamp,ADXAMP_Init,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxamp,ADXAMP_Start,ee-gcc2.96 -O2 -G0,103,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxamp,adxamp_extract,ee-gcc2.96 -O2 -G0,163,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxb,ADXB_CheckAu,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxb,ADXB_CopyExtraBufSte,ee-gcc2.96 -O2 -G0,27,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxb,ADXB_DecodeHeader,ee-gcc2.96 -O2 -G0,89,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxb,ADXB_EvokeExpandSte,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxb,ADXB_ExecOneAuUlaw,ee-gcc2.96 -O2 -G0,106,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxb,ADXB_ExecOneWav4,ee-gcc2.96 -O2 -G0,103,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxb,ADXB_ExecOneWav8,ee-gcc2.96 -O2 -G0,101,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxb,ADXB_Reset,ee-gcc2.96 -O2 -G0,16,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxb,adxb_DefGetWr,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxerr,ADXERR_CallErrFunc1,ee-gcc2.96 -O2 -G0,21,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxerr,ADXERR_CallErrFunc2,ee-gcc2.96 -O2 -G0,28,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxerr,ADXERR_ItoA,ee-gcc2.96 -O2 -G0,65,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxerr,ADXERR_ItoA2,ee-gcc2.96 -O2 -G0,34,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,ADXF_CALC_BYTE2SCT,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,ADXF_GetFnameRange,ee-gcc2.96 -O2 -G0,10,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,ADXF_GetFnameRangeEx,ee-gcc2.96 -O2 -G0,86,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxf,ADXF_GetNumReadSct,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxf,ADXF_GetNumReqSct,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxf,ADXF_GetStatRead,ee-gcc2.96 -O2 -G0,13,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxf,ADXF_LoadPartitionEx,ee-gcc2.96 -O2 -G0,31,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxf,ADXF_LoadPtFmgLongNwEx,ee-gcc2.96 -O2 -G0,18,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,adxf,ADXF_LoadPtFromAfsFmgLongNwEx,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,adxf,ADXF_LoadPtFromAfsNwEx,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,adxf,ADXF_LoadPtNwEx,ee-gcc2.96 -O2 -G0,17,Devil May Cry 3; Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,ADXF_ReadNw,ee-gcc2.96 -O2 -G0,15,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,ADXF_ReadSj32,ee-gcc2.96 -O2 -G0,35,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxf,ADXF_SetReqRdSct,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxf,ADXF_StopPtLd,ee-gcc2.96 -O2 -G0,26,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,ADXF_Tell,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,adxf_AllocAdxFs,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,adxf_ChkPrmGfr,ee-gcc2.96 -O2 -G0,30,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,adxf_ChkPrmPt,ee-gcc2.96 -O2 -G0,18,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,adxf_CloseSjStm,ee-gcc2.96 -O2 -G0,28,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,adxf_ExecOne,ee-gcc2.96 -O2 -G0,50,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,adxf_SetAfsFileInfo,ee-gcc2.96 -O2 -G0,53,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,adxf_SetCmdHstry,ee-gcc2.96 -O2 -G0,43,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,adxf_read_sj32,ee-gcc2.96 -O2 -G0,64,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxf,adxf_wait_1ms,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxkey,ADXKEY_CallErrFunc,ee-gcc2.96 -O2 -G0,13,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxkey,ADXKEY_CallErrFunc,ee-gcc2.96 -O2 -G0,13,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxkey,ADXKEY_GetDefKey,ee-gcc2.96 -O2 -G0,27,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxkey,ADXKEY_GetDefKey,ee-gcc2.96 -O2 -G0,27,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxm,ADXM_ExecSvrAll,ee-gcc2.96 -O2 -G0,16,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Resident Evil Outbreak
+cri,adxm,ADXM_ShutdownThrd,ee-gcc2.96 -O2 -G0,37,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,ADXM_ShutdownThrdEx,ee-gcc2.96 -O2 -G0,43,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxm,adxm_ResumeThread,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_SetupSafeThrd,ee-gcc2.96 -O2 -G0,41,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_ShutdownFsThrd,ee-gcc2.96 -O2 -G0,51,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_ShutdownFsThrd,ee-gcc2.96 -O2 -G0,51,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_ShutdownFsThrd,ee-gcc2.96 -O2 -G0,51,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_ShutdownFsThrd,ee-gcc2.96 -O2 -G0,51,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_ShutdownFsThrd,ee-gcc2.96 -O2 -G0,51,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_ShutdownFsThrd,ee-gcc2.96 -O2 -G0,51,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_ShutdownPreProcedure,ee-gcc2.96 -O2 -G0,20,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_SuspendThread,ee-gcc2.96 -O2 -G0,24,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_fs_proc,ee-gcc2.96 -O2 -G0,55,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_safe_proc,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_unlock,ee-gcc2.96 -O2 -G0,28,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxm,adxm_usridle_thrd,ee-gcc2.96 -O2 -G0,53,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxm,adxm_usrvsync_proc,ee-gcc2.96 -O2 -G0,38,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxpd,ADXPD_Create,ee-gcc2.96 -O2 -G0,51,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxpd,ADXPD_EntrySte,ee-gcc2.96 -O2 -G0,12,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxpd,ADXPD_ExecHndl,ee-gcc2.96 -O2 -G0,61,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxpd,ADXPD_ExecServer,ee-gcc2.96 -O2 -G0,24,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxps2,ADXPS2_ExecServerEx,ee-gcc2.96 -O2 -G0,18,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxps2,ADXPS2_ExecServerLocked,ee-gcc2.96 -O2 -G0,25,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxps2,ADXPS2_ExecVint,ee-gcc2.96 -O2 -G0,74,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxps2,ADXPS2_GetNumDataSjiop,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxps2,ADXPS2_GetNumDataSjtmp,ee-gcc2.96 -O2 -G0,15,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxps2,ADXPS2_GetNumRoomSjiop,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxps2,ADXPS2_GetNumRoomSjtmp,ee-gcc2.96 -O2 -G0,15,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxps2,ADXPS2_LoadFcacheDvd,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxps2,ADXPS2_LoadFcacheDvdMem,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxps2,ADXPS2_LoadFcacheHost,ee-gcc2.96 -O2 -G0,19,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxps2,ADXPS2_ResumeIdleThrd,ee-gcc2.96 -O2 -G0,34,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxps2,ADXPS2_SetRdModeDvd,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxps2,ADXPS2_SetRdModeHost,ee-gcc2.96 -O2 -G0,19,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxps2,ADXPS2_SetupThrd,ee-gcc2.96 -O2 -G0,24,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxps2,ADXPS2_WakeupMainThrd,ee-gcc2.96 -O2 -G0,31,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxrna,ADXRNA_GetStat,ee-gcc2.96 -O2 -G0,13,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxsjd,ADXSJD_GetDataId,ee-gcc2.96 -O2 -G0,22,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxsjd,ADXSJD_GetDefOutVol,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxsjd,ADXSJD_GetDefPan,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxsjd,ADXSJD_GetLpStartOfst,ee-gcc2.96 -O2 -G0,11,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxsjd,ADXSJD_Start,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxsjd,ADXSJD_Stop,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxsjd,ADXSJD_TermSupply,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxsjd,adxsjd_decexec_end,ee-gcc2.96 -O2 -G0,113,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxsjd,adxsjd_get_wr,ee-gcc2.96 -O2 -G0,72,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxsje,ADXSJE_Destroy,ee-gcc2.96 -O2 -G0,26,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,adxsje,ADXSJE_SetAinfOutputPan,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,adxsje,ADXSJE_SetAinfOutputVol,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,adxsje,ADXSJE_SetBlkSmpl,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,adxstm,ADXSTM_GetCurSct,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxstm,ADXSTM_GetCurSct,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxstm,ADXSTM_GetCvdfsStat,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxstm,ADXSTM_GetFsizeSct,ee-gcc2.96 -O2 -G0,22,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_ClearErrCode,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_DestroyAll,ee-gcc2.96 -O2 -G0,24,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,adxt,ADXT_EntryAfs,ee-gcc2.96 -O2 -G0,50,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,ADXT_EntryDecFunc,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_ExecErrChk,ee-gcc2.96 -O2 -G0,147,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_ExecRdCompChk,ee-gcc2.96 -O2 -G0,38,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,ADXT_ExecRdErrChk,ee-gcc2.96 -O2 -G0,32,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,ADXT_GetInputSj,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_GetLpCnt,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_GetNumFiles,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,ADXT_GetNumSctIbuf,ee-gcc2.96 -O2 -G0,24,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_GetNumSmplObuf,ee-gcc2.96 -O2 -G0,26,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,ADXT_GetOutPan,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_GetStatPause,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,ADXT_GetTimeReal,ee-gcc2.96 -O2 -G0,20,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_GetTimeSfreq,ee-gcc2.96 -O2 -G0,50,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_InsertSilence,ee-gcc2.96 -O2 -G0,105,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_IsCompleted,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_IsEndcode,ee-gcc2.96 -O2 -G0,16,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_IsHeader,ee-gcc2.96 -O2 -G0,38,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_IsIbufSafety,ee-gcc2.96 -O2 -G0,27,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_IsReadyPlayStart,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_ResetEntry,ee-gcc2.96 -O2 -G0,16,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,ADXT_SetLpFlg,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,adxt,ADXT_SetOutVol,ee-gcc2.96 -O2 -G0,26,Devil May Cry 3; Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,ADXT_SetSeamlessLp,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,ADXT_SetTimeMode,ee-gcc2.96 -O2 -G0,14,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_SetWaitPlayStart,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,ADXT_VsyncProc,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,adxt_GetTime,ee-gcc2.96 -O2 -G0,189,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,adxt_RcvrReplay,ee-gcc2.96 -O2 -G0,59,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,adxt_disp_rna_stat,ee-gcc2.96 -O2 -G0,63,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,adxt_exec_main_nothrd,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,adxt_start_sj,ee-gcc2.96 -O2 -G0,59,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,adxt_stat_decend,ee-gcc2.96 -O2 -G0,129,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,adxt,adxt_stat_prep,ee-gcc2.96 -O2 -G0,93,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,adxt,adxt_trap_entry_lps,ee-gcc2.96 -O2 -G0,46,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,analysis,analysis_flist,ee-gcc2.96 -O2 -G0,101,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,cft,CFT_MakeArgb8888ColAdjTbl,ee-gcc2.96 -O2 -G0,45,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,cri,cri_InitEntryPool,ee-gcc2.96 -O2 -G0,36,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,cristm,CriStm_allocEntry,ee-gcc2.96 -O2 -G0,29,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,decode,_decode_motion_vector,ee-gcc2.9-991111-01 -O2 -G0,34,Bokura no Kazoku; Digimon World 4; ICO; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,dtr,DTR_Create,ee-gcc2.96 -O2 -G0,59,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,dtr,DTR_Destroy,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,dtr,DTR_Init,ee-gcc2.96 -O2 -G0,26,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,dtr,DTR_Stop,ee-gcc2.96 -O2 -G0,44,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,dtx,DTX_CallUrpc,ee-gcc2.96 -O2 -G0,66,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,dtx,DTX_Destroy,ee-gcc2.96 -O2 -G0,25,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,dtx,DTX_ExecHndl,ee-gcc2.96 -O2 -G0,88,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,dtx,DTX_Init,ee-gcc2.96 -O2 -G0,60,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,dtx,dtx_create_rmt,ee-gcc2.96 -O2 -G0,27,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,dtx,dtx_def_sndcbf,ee-gcc2.96 -O2 -G0,28,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,dtx,dtx_destroy_rmt,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,dvci,DVCI_GetInterface,ee-gcc2.96 -O2 -G0,12,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,dvci,dvci_alloc,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,dvci,dvci_is_exec_hn,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,dvci,dvci_to_large_to_yen,ee-gcc2.96 -O2 -G0,30,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,forward322bd8,Forward322BD8_322AD0,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,forward322bd8,Forward322BD8_322AD0,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,forward322bd8,Forward322BD8_322AD0,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,forward322bd8,Forward322BD8_322AD0,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,forward324d88,Forward324D88_324E70,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,forward324d88,Forward324D88_324E70,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,forward33c548,Forward33C548_33D040,ee-gcc2.96 -O2 -G0,17,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_00323660,ee-gcc2.96 -O2 -G0,40,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00323960,ee-gcc2.96 -O2 -G0,40,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00323AA0,ee-gcc2.96 -O2 -G0,45,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00323B80,ee-gcc2.96 -O2 -G0,24,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00323CF0,ee-gcc2.96 -O2 -G0,99,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00324040,ee-gcc2.96 -O2 -G0,49,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_003241F8,ee-gcc2.96 -O2 -G0,24,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_003242B0,ee-gcc2.96 -O2 -G0,69,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_00324500,ee-gcc2.9-991111 -O2 -G0,12,Devil May Cry 3; Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00324C90,ee-gcc2.96 -O2 -G0,33,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00325240,ee-gcc2.96 -O2 -G0,20,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00325240,ee-gcc2.96 -O2 -G0,20,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00325468,ee-gcc2.96 -O2 -G0,34,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00325468,ee-gcc2.96 -O2 -G0,34,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00325468,ee-gcc2.96 -O2 -G0,34,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00325578,ee-gcc2.96 -O2 -G0,38,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00327230,ee-gcc2.96 -O2 -G0,35,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_00329E08,ee-gcc2.96 -O2 -G0,40,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00329ED8,ee-gcc2.96 -O2 -G0,48,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_0032A4E0,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0032A4E0,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0032A4E0,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0032A4E0,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0032A4E0,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0032A9C0,ee-gcc2.9-991111 -O2 -G0,12,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0032AAD8,ee-gcc2.9-991111 -O2 -G0,12,Devil May Cry 3; Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0032AE50,ee-gcc2.96 -O2 -G0,57,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0032B0E8,ee-gcc2.9-991111 -O2 -G0,12,Devil May Cry 3; Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0032B340,ee-gcc2.96 -O2 -G0,75,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_0032B530,ee-gcc2.96 -O2 -G0,57,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0032B718,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0032D0F8,ee-gcc2.96 -O2 -G0,27,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0032DC90,ee-gcc2.9-991111 -O2 -G0,12,Devil May Cry 3; Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_0032DC90,ee-gcc2.9-991111 -O2 -G0,12,Devil May Cry 3; Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_003302B0,ee-gcc2.96 -O2 -G0,11,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00330318,ee-gcc2.96 -O2 -G0,36,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00330AD0,ee-gcc2.96 -O2 -G0,29,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00330B48,ee-gcc2.96 -O2 -G0,26,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00330BB0,ee-gcc2.96 -O2 -G0,26,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00330C18,ee-gcc2.96 -O2 -G0,26,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00330CF0,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00330E70,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00330E70,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00331570,ee-gcc2.96 -O2 -G0,26,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_00331BF0,ee-gcc2.96 -O2 -G0,26,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_00331D40,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00331D40,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00331E70,ee-gcc2.96 -O2 -G0,29,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00331E70,ee-gcc2.96 -O2 -G0,29,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00332E68,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00332EA0,ee-gcc2.96 -O2 -G0,105,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00333130,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00333130,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00333170,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_003332C8,ee-gcc2.96 -O2 -G0,49,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_003332C8,ee-gcc2.96 -O2 -G0,49,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00333390,ee-gcc2.96 -O2 -G0,41,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00333438,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00333470,ee-gcc2.96 -O2 -G0,21,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00333470,ee-gcc2.96 -O2 -G0,21,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_003334C8,ee-gcc2.96 -O2 -G0,37,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_003334C8,ee-gcc2.96 -O2 -G0,37,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00333A10,ee-gcc2.96 -O2 -G0,50,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00333A10,ee-gcc2.96 -O2 -G0,50,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_003347D0,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_00334AD0,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_003353F8,ee-gcc2.96 -O2 -G0,66,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00335530,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_003358E8,ee-gcc2.96 -O2 -G0,26,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00335980,ee-gcc2.96 -O2 -G0,33,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00335C30,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_00335CA8,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00335D40,ee-gcc2.96 -O2 -G0,35,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00336330,ee-gcc2.96 -O2 -G0,12,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00336330,ee-gcc2.96 -O2 -G0,12,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00336F48,ee-gcc2.96 -O2 -G0,190,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00338B40,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_0033A140,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_0033B010,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_0033B0F0,ee-gcc2.96 -O2 -G0,68,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_0033B0F0,ee-gcc2.96 -O2 -G0,68,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_0033B218,ee-gcc2.96 -O2 -G0,102,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_0033C548,ee-gcc2.96 -O2 -G0,109,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0033C548,ee-gcc2.96 -O2 -G0,109,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0033DBD8,ee-gcc2.96 -O2 -G0,93,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0033DBD8,ee-gcc2.96 -O2 -G0,93,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0033E558,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0033E558,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0033E8A0,ee-gcc2.96 -O2 -G0,64,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_0033F0B8,ee-gcc2.96 -O2 -G0,14,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_0033F0B8,ee-gcc2.96 -O2 -G0,14,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,func,func_00340B00,ee-gcc2.96 -O2 -G0,227,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_003412D8,ee-gcc2.96 -O2 -G0,96,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_003412D8,ee-gcc2.96 -O2 -G0,96,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_00341480,ee-gcc2.96 -O2 -G0,198,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_00341A00,ee-gcc2.96 -O2 -G0,102,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_00341A00,ee-gcc2.96 -O2 -G0,102,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_00344BF0,ee-gcc2.96 -O2 -G0,15,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00344BF0,ee-gcc2.96 -O2 -G0,15,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00344C30,ee-gcc2.96 -O2 -G0,26,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00344C30,ee-gcc2.96 -O2 -G0,26,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00347160,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0034CAD0,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0034CAD0,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0034D2D8,ee-gcc2.96 -O2 -G0,16,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0034D318,ee-gcc2.96 -O2 -G0,52,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0034E140,ee-gcc2.96 -O2 -G0,28,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_003505F8,ee-gcc2.96 -O2 -G0,55,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00355E88,ee-gcc2.96 -O2 -G0,64,Digimon World 4; God Hand; Ratchet & Clank; Resident Evil Outbreak
+cri,func,func_00357068,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0035BB60,ee-gcc2.96 -O2 -G0,15,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0035BB60,ee-gcc2.96 -O2 -G0,15,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0035C480,ee-gcc2.96 -O2 -G0,16,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0035CA08,ee-gcc2.96 -O2 -G0,24,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0035FE20,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0035FEF0,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0035FEF0,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00360D28,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00368EE0,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00368EE0,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00368EE0,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00369130,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00369130,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00369FB8,ee-gcc2.96 -O2 -G0,46,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_00369FB8,ee-gcc2.96 -O2 -G0,46,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0036BF60,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0036BFB0,ee-gcc2.96 -O2 -G0,34,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,func,func_0036CD18,ee-gcc2.96 -O2 -G0,11,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0036CD18,ee-gcc2.96 -O2 -G0,11,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,func,func_0039AAD8,ee-gcc2.9-991111 -O2 -G0,13,Bokura no Kazoku; Digimon World 4; God Hand; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,func,func_0039C140,ee-gcc2.9-991111 -O2 -G0,53,Digimon World 4; God Hand; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,func,func_0039DF50,ee-gcc2.9-991111 -O2 -G0,103,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,func,func_003B7380,ee-gcc2.9-991111 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,func,func_003B7380,ee-gcc2.9-991111 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,func,func_003B7380,ee-gcc2.9-991111 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,func,func_003B7380,ee-gcc2.9-991111 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,func,func_003B7380,ee-gcc2.9-991111 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,func,func_003B7768,ee-gcc2.9-991111 -O2 -G0,75,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,func,func_003B7898,ee-gcc2.9-991111 -O2 -G0,60,Digimon World 4; God Hand; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,func,func_003B79C0,ee-gcc2.9-991111 -O2 -G0,42,Digimon World 4; God Hand; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A2410,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Shadow of the Colossus; Resident Evil Outbreak
+cri,func,func_088A53A4,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; God Hand; Monster Hunter Freedom Unite (PSP); Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,gameutil,GAMEUTIL_get_parent_object,ee-gcc2.96 -O2 -G0,13,Bokura no Kazoku; Devil May Cry 3; Digimon World 4; God Hand; Devil Summoner: Raidou; Shadow of the Colossus; Resident Evil Outbreak
+cri,gameutil,GAMEUTIL_get_parent_object,ee-gcc2.96 -O2 -G0,13,Bokura no Kazoku; Devil May Cry 3; Digimon World 4; God Hand; Devil Summoner: Raidou; Shadow of the Colossus; Resident Evil Outbreak
+cri,htci,htci_alloc,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,htci,htci_analysis_flist,ee-gcc2.96 -O2 -G0,103,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,htci,htci_conv_fname,ee-gcc2.96 -O2 -G0,69,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,htci,htci_filesize_lower,ee-gcc2.96 -O2 -G0,12,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,htci,htci_get_finf,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,htci,htci_get_fsize_opened,ee-gcc2.96 -O2 -G0,34,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,htci,htci_getnumtr_lower,ee-gcc2.96 -O2 -G0,11,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,htci,htci_is_bgn_host,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,htci,htci_is_exec_hn,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,htci,htci_is_exec_hn_one,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,htci,htci_is_inc_colon,ee-gcc2.96 -O2 -G0,28,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,htci,htci_load_flist,ee-gcc2.96 -O2 -G0,88,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,htci,htci_wait,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,htci,htci_zero_padding,ee-gcc2.96 -O2 -G0,24,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,ieee754,__ieee754_acosf,ee-gcc2.96 -O2 -G0,265,Digimon World 4; ICO; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,ieee754,__ieee754_atan2f,ee-gcc2.96 -O2 -G0 -g -fno-builtin,120,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,ieee754,__ieee754_rem_pio2f,ee-gcc2.96 -O2 -G0 -g -fno-builtin,236,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,ieee754,__ieee754_sqrtf,ee-gcc2.96 -O2 -G0,51,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,iirflt,iirflt_destroy,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,iirflt,iirflt_put_sig,ee-gcc2.96 -O2 -G0,30,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,kernel,__kernel_cosf,ee-gcc2.96 -O2 -G0,84,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,kernel,__kernel_rem_pio2f,ee-gcc2.96 -O2 -G0,537,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,kernel,__kernel_sinf,ee-gcc2.96 -O2 -G0,65,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,load,load_flist,ee-gcc2.96 -O2 -G0,98,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,lsc,LSC_EntryChgStatFunc,ee-gcc2.96 -O2 -G0,16,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,lsc,LSC_EntryFileRange,ee-gcc2.96 -O2 -G0,102,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,lsc,LSC_GetFlowLimit,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,lsc,LSC_GetNumStm,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,lsc,LSC_GetStmFname,ee-gcc2.96 -O2 -G0,37,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,lsc,LSC_GetStmId,ee-gcc2.96 -O2 -G0,36,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,lsc,LSC_GetStmRdSct,ee-gcc2.96 -O2 -G0,37,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,lsc,LSC_GetStmStat,ee-gcc2.96 -O2 -G0,37,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,lsc,LSC_Pause,ee-gcc2.96 -O2 -G0,15,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,lsc,LSC_ResetEntry,ee-gcc2.96 -O2 -G0,16,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,lsc,LSC_SetFlowLimit,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,lsc,lsc_StatEnd,ee-gcc2.96 -O2 -G0,65,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,lsc,lsc_StatWait,ee-gcc2.96 -O2 -G0,74,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,m2v,M2V_Destroy,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,m2v,M2V_GetErrInf,ee-gcc2.96 -O2 -G0,31,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,m2v,M2V_SetCond,ee-gcc2.96 -O2 -G0,44,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,m2v,M2V_SetErrFunc,ee-gcc2.96 -O2 -G0,28,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,m2verr,M2VERR_SetCode,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,m2vhdec,M2VHDEC_Init,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,m2vlib,m2vlib_InitWork,ee-gcc2.96 -O2 -G0,40,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,AlarmHandler,ee-gcc2.9-991111 -O2 -G0,23,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,AllocTimerCounter,ee-gcc2.9-991111 -O2 -G0,18,Digimon World 4; God Hand; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,GetTimerSystemTime,ee-gcc2.9-991111-01+as210 -O2 -G0,31,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,GetTimerUsedUnusedCounters,ee-gcc2.9-991111-01+as210 -O2 -G0,23,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,InsertAlarm,ee-gcc2.9-991111 -O2 -G0,33,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,OpenStreamHandle,ee-gcc2.96 -O2 -G0,59,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,PrintfErrorReport,ee-gcc2.96 -O2 -G0,42,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,ReleaseTimerAlarm,ee-gcc2.9-991111-01+as210 -O2 -G0,42,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,ResetBufferOnFirstEnterA,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,ResetBufferOnFirstEnterC,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,ResetObject,ee-gcc2.96 -O2 -G0,12,Bokura no Kazoku; Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Shadow of the Colossus; Resident Evil Outbreak
+cri,misc,SCRDeleteAllActiveScriptAnimationObj,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; God Hand; Shadow of the Colossus; Resident Evil Outbreak
+cri,misc,SCRFuncSetCreateTempAttain,ee-gcc2.96 -O2 -G0,11,Bokura no Kazoku; Devil May Cry 3; Digimon World 4; God Hand; Shadow of the Colossus; Resident Evil Outbreak
+cri,misc,SetTimerCount,ee-gcc2.9-991111-01+as210 -O2 -G0,51,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,SetTimerHandler,ee-gcc2.9-991111 -O2 -G0,31,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,StoreArgAndUpdateChildA,ee-gcc2.96 -O2 -G0,16,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,StoreArgAndUpdateChildB,ee-gcc2.96 -O2 -G0,16,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,TimerBusClock2USec,ee-gcc2.9-991111 -O2 -G0,42,Digimon World 4; God Hand; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,TimerUSec2BusClock,ee-gcc2.9-991111 -O2 -G0,28,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,UnlinkAlarm,ee-gcc2.9-991111-01+as210 -O2 -G0,14,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_InitAlarm,ee-gcc2.9-991111 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_ch3dmaCSC,ee-gcc2.9-991111 -O2 -G0,82,Digimon World 4; God Hand; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_checkImageBuffer,ee-gcc2.9-991111-01+as210 -O2 -G0,40,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_clearEach,ee-gcc2.9-991111-01+as210 -O2 -G0,50,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_copyAddRefImage,ee-gcc2.9-991111-01 -O2 -G0,23,Digimon World 4; ICO; Resident Evil Outbreak
+cri,misc,_copyrightExtension,ee-gcc2.9-991111-01+as210 -O2 -G0,36,Digimon World 4; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_cpr8,ee-gcc2.9-991111-01+as210 -O2 -G0,164,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_cscStoreImage,ee-gcc2.9-991111-01+as210 -O2 -G0,162,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_decMB0,ee-gcc2.9-991111-01+as210 -O2 -G0,298,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_decPicture,ee-gcc2.9-991111-01+as210 -O2 -G0,51,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_decodeOrSkip,ee-gcc2.9-991111-01+as210 -O2 -G0,17,Bokura no Kazoku; Digimon World 4; Resident Evil Outbreak
+cri,misc,_decodeOrSkipField,ee-gcc2.9-991111-01+as210 -O2 -G0,93,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_decodeOrSkipFrame,ee-gcc2.9-991111-01+as210 -O2 -G0,72,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_doCSC,ee-gcc2.9-991111-01+as210 -O2 -G0,74,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_doCSC2,ee-gcc2.9-991111-01+as210 -O2 -G0,112,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_doMC,ee-gcc2.9-991111-01+as210 -O2 -G0,135,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_dualPrimeVector,ee-gcc2.9-991111-01+as210 -O2 -G0,97,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_endPicture,ee-gcc2.9-991111-01+as210 -O2 -G0,10,Devil May Cry 3; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_extensionAndUserData,ee-gcc2.9-991111-01+as210 -O2 -G0,74,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_extraBitInformation,ee-gcc2.9-991111-01+as210 -O2 -G0,18,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_flushLastPicture,ee-gcc2.9-991111-01+as210 -O2 -G0,31,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_getAllRefs,ee-gcc2.9-991111-01+as210 -O2 -G0,449,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_getMacroblockAddressIncrement,ee-gcc2.9-991111-01+as210 -O2 -G0,68,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_getRef0,ee-gcc2.9-991111-01+as210 -O2 -G0,263,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_getpic,ee-gcc2.9-991111-01+as210 -O2 -G0,109,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_groupOfPicturesHeader,ee-gcc2.9-991111-01+as210 -O2 -G0,40,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_initSpr,ee-gcc2.9-991111-01+as210 -O2 -G0,24,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_ipuCommand,ee-gcc2.9-991111-01+as210 -O2 -G0,11,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_ipuFlushBits,ee-gcc2.9-991111-01+as210 -O2 -G0,67,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_ipuGetBits,ee-gcc2.9-991111-01+as210 -O2 -G0,91,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_ipuSetMPEG1,ee-gcc2.9-991111-01 -O2 -G0,10,Bokura no Kazoku; Devil May Cry 3; Digimon World 4; ICO; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_ipuShowBits,ee-gcc2.9-991111-01+as210 -O2 -G0,71,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_ipuVdec,ee-gcc2.9-991111-01+as210 -O2 -G0,155,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_ipuWaitResult,ee-gcc2.9-991111-01+as210 -O2 -G0,97,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_loadQuantMatrix,ee-gcc2.9-991111-01+as210 -O2 -G0,56,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_motionCompensation,ee-gcc2.9-991111-01+as210 -O2 -G0,148,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_motionVector,ee-gcc2.9-991111-01+as210 -O2 -G0,83,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_nextStartCode,ee-gcc2.9-991111-01+as210 -O2 -G0,32,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_outputFieldPair,ee-gcc2.9-991111-01+as210 -O2 -G0,110,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_outputFrame,ee-gcc2.9-991111-01+as210 -O2 -G0,68,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_pictureCodingExtension,ee-gcc2.9-991111-01+as210 -O2 -G0,124,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_pictureData,ee-gcc2.9-991111-01+as210 -O2 -G0,70,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_pictureDisplayExtension,ee-gcc2.9-991111-01+as210 -O2 -G0,61,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_pictureHeader,ee-gcc2.9-991111-01+as210 -O2 -G0,49,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_pictureTimeStamp,ee-gcc2.9-991111-01+as210 -O2 -G0,93,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_quantMatrixExtension,ee-gcc2.9-991111-01+as210 -O2 -G0,49,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sceMpegAlalcAlloc,ee-gcc2.9-991111-01+as210 -O2 -G0,27,Bokura no Kazoku; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,_sceMpegDispatchMpegCallback,ee-gcc2.9-991111-01+as210 -O2 -G0,29,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sceMpegDispatchMpegCbNodata,ee-gcc2.9-991111-01+as210 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sceMpegError,ee-gcc2.9-991111-01+as210 -O2 -G0,21,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sceMpegError1,ee-gcc2.9-991111-01+as210 -O2 -G0,13,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sceMpegFlush,ee-gcc2.9-991111-01+as210 -O2 -G0,26,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sceMpegNextHeader,ee-gcc2.9-991111-01+as210 -O2 -G0,71,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sceMpegOutputFrame,ee-gcc2.9-991111-01+as210 -O2 -G0,36,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sceMpegWaitIpuIdle,ee-gcc2.9-991111-01+as210 -O2 -G0,90,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sendDataToIPU,ee-gcc2.9-991111-01+as210 -O2 -G0,64,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sequenceDisplayExtension,ee-gcc2.9-991111-01+as210 -O2 -G0,35,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sequenceExtension,ee-gcc2.9-991111-01+as210 -O2 -G0,76,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sequenceHeader,ee-gcc2.9-991111-01+as210 -O2 -G0,73,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_setFieldPointers,ee-gcc2.9-991111-01+as210 -O2 -G0,56,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_skipMB0,ee-gcc2.9-991111-01+as210 -O2 -G0,47,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_slice0,ee-gcc2.9-991111-01+as210 -O2 -G0,127,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sliceA0,ee-gcc2.9-991111-01+as210 -O2 -G0,75,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sliceHeader,ee-gcc2.9-991111-01+as210 -O2 -G0,25,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sprClear,ee-gcc2.9-991111-01+as210 -O2 -G0,33,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_temporalOrder,ee-gcc2.9-991111-01+as210 -O2 -G0,29,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_updateRefImage,ee-gcc2.9-991111-01+as210 -O2 -G0,173,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_waitBdec,ee-gcc2.9-991111-01+as210 -O2 -G0,165,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,addDevName,ee-gcc2.96 -O2 -G0,38,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,addDevice,ee-gcc2.96 -O2 -G0,53,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,allocCvFsHn,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,atanf,ee-gcc2.96 -O2 -G0 -g -fno-builtin,163,Bokura no Kazoku; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,calcNumberOfFrameCentreOffsets,ee-gcc2.96 -O2 -G0,20,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,chkStmId,ee-gcc2.96 -O2 -G0,17,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,convAsciiToDigit,ee-gcc2.96 -O2 -G0,34,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,copy2area,ee-gcc2.96 -O2 -G0,75,Digimon World 4; God Hand; ICO; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Resident Evil Outbreak
+cri,misc,cosf,ee-gcc2.96 -O2 -G0,53,Bokura no Kazoku; Digimon World 4; Pro Evolution Soccer 6; Devil Summoner: Raidou; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,cvFsDelDev,ee-gcc2.96 -O2 -G0,53,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsExecServer,ee-gcc2.96 -O2 -G0,23,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,cvFsFinish,ee-gcc2.96 -O2 -G0,65,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsGetDevName,ee-gcc2.96 -O2 -G0,33,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsGetFileSize64,ee-gcc2.96 -O2 -G0,45,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsGetFileSizeByHndl,ee-gcc2.96 -O2 -G0,23,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsGetFileSizeEx64,ee-gcc2.96 -O2 -G0,48,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsGetFsys64Info,ee-gcc2.96 -O2 -G0,23,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsGetMaxByteRate,ee-gcc2.96 -O2 -G0,22,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsGetNumTr,ee-gcc2.96 -O2 -G0,25,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsGetNumTr64,ee-gcc2.96 -O2 -G0,38,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsGetSctLen,ee-gcc2.96 -O2 -G0,25,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsInit,ee-gcc2.96 -O2 -G0,49,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsIsExistFile,ee-gcc2.96 -O2 -G0,41,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsLoadDirInfo,ee-gcc2.96 -O2 -G0,53,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsOpen,ee-gcc2.96 -O2 -G0,74,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,cvFsOptFn1,ee-gcc2.96 -O2 -G0,25,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsOptFn2,ee-gcc2.96 -O2 -G0,25,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsReqWr,ee-gcc2.96 -O2 -G0,25,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsSetDefDev,ee-gcc2.96 -O2 -G0,49,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,cvFsSetSctLen,ee-gcc2.96 -O2 -G0,22,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,cvFsStopTr,ee-gcc2.96 -O2 -G0,22,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,dvCiCdSearchFile,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,dvCiClose,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,dvCiExecHndl,ee-gcc2.96 -O2 -G0,49,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,dvCiExecServer,ee-gcc2.96 -O2 -G0,30,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,dvCiIsExistFile,ee-gcc2.96 -O2 -G0,34,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,dvCiSeek,ee-gcc2.96 -O2 -G0,37,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,dvCiSetRootDir,ee-gcc2.96 -O2 -G0,50,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,fabs,ee-gcc2.96 -O2 -G0 -g -fno-builtin,13,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,fabsf,ee-gcc2.96 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,floor,ee-gcc2.96 -O2 -G0 -g -fno-builtin,133,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,floorf,ee-gcc2.96 -O2 -G0,54,Digimon World 4; Pro Evolution Soccer 6; Devil Summoner: Raidou; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,getDefDev,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,getDevName,ee-gcc2.96 -O2 -G0,81,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,getDevice,ee-gcc2.96 -O2 -G0,38,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,getElemInfPtr,ee-gcc2.96 -O2 -G0,21,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,getFIFOindex,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,getPicRate,ee-gcc2.96 -O2 -G0,28,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,getToolVer,ee-gcc2.96 -O2 -G0,24,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,htCiExecHndl,ee-gcc2.96 -O2 -G0,49,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,htCiExecServer,ee-gcc2.96 -O2 -G0,30,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,htCiGetInterface,ee-gcc2.96 -O2 -G0,14,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,htCiIsExistFile,ee-gcc2.96 -O2 -G0,40,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,htCiReqRd,ee-gcc2.96 -O2 -G0,100,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,htCiSeek,ee-gcc2.96 -O2 -G0,37,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,htCiSetOpenMode,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,htCiSetRootDir,ee-gcc2.96 -O2 -G0,32,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,iAllocTimerCounter,ee-gcc2.9-991111-01+as210 -O2 -G0,28,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,iFreeTimerCounter,ee-gcc2.9-991111-01+as210 -O2 -G0,40,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,iGetTimerCount,ee-gcc2.9-991111-01+as210 -O2 -G0,27,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,iGetTimerSystemTime,ee-gcc2.9-991111-01+as210 -O2 -G0,19,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,iGetTimerUsedUnusedCounters,ee-gcc2.9-991111-01+as210 -O2 -G0,20,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,iReleaseTimerAlarm,ee-gcc2.9-991111-01+as210 -O2 -G0,30,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,iSetTimerHandler,ee-gcc2.9-991111-01+as210 -O2 -G0,61,Digimon World 4; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,iStartTimerCounter,ee-gcc2.9-991111 -O2 -G0,43,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,iStopTimerCounter,ee-gcc2.9-991111-01+as210 -O2 -G0,49,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,initLibWork,ee-gcc2.96 -O2 -G0,20,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,iosDeleteSema,ee-gcc2.96 -O2 -G0,10,"Bokura no Kazoku; Devil May Cry 3; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Shadow the Hedgehog (GameCube CRI, rebuilt for PS2); Sly 2: Band of Thieves; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak"
+cri,misc,iosDeleteSema,ee-gcc2.96 -O2 -G0,10,"Bokura no Kazoku; Devil May Cry 3; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Shadow the Hedgehog (GameCube CRI, rebuilt for PS2); Sly 2: Band of Thieves; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak"
+cri,misc,iosDeleteSema,ee-gcc2.96 -O2 -G0,10,"Bokura no Kazoku; Devil May Cry 3; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Shadow the Hedgehog (GameCube CRI, rebuilt for PS2); Sly 2: Band of Thieves; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak"
+cri,misc,iosDeleteSema,ee-gcc2.96 -O2 -G0,10,"Bokura no Kazoku; Devil May Cry 3; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Shadow the Hedgehog (GameCube CRI, rebuilt for PS2); Sly 2: Band of Thieves; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak"
+cri,misc,isEffectiveObj,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,isEffectiveVer,ee-gcc2.96 -O2 -G0,17,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,isEnableAudFtr,ee-gcc2.96 -O2 -G0,16,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,isEnableVidFtr,ee-gcc2.96 -O2 -G0,16,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,isExistDev,ee-gcc2.96 -O2 -G0,31,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,isNeedDevName,ee-gcc2.96 -O2 -G0,20,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,isceTimerGetBaseTime,ee-gcc2.9-991111-01+as210 -O2 -G0,18,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,memcpy2,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,mwPlyCalcWorkCompo,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,mwPlyCalcWorkCprmSfd,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,mwPlyCalcYccPlane,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,mwPlyChkSupply,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyEntryDecExecCb,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyEntryDecSkipCb,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyFxGetOutBufPitchHeight,ee-gcc2.96 -O2 -G0,31,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyFxSetLumiPrm,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,mwPlyGetAdxtHn,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyGetAdxtHn,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyGetAdxtHn,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyGetNumDropFrm,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyGetNumIbufRoom,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyGetNumRemainFrm,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyGetNumRemainFrm,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyGetNumRemainFrm,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyGetNumRemainFrm,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyGetNumRemainFrm,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyGetSlFname,ee-gcc2.96 -O2 -G0,41,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyReleaseLp,ee-gcc2.96 -O2 -G0,21,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyReleaseSeamless,ee-gcc2.96 -O2 -G0,18,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyResetSfdFx,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlySetAsync,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlySetEmptyBpicSkip,ee-gcc2.96 -O2 -G0,27,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlySetMallocFn,ee-gcc2.96 -O2 -G0,18,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,mwPlySetNeverSkip,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlySetSpeed,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlySetSpeed,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlySetSpeed,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlySetSpeed,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlySfdAddWritePtr,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlySfdStandby,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlySfdStart,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwPlyStartAfsLp,ee-gcc2.96 -O2 -G0,34,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwSfdGetOutPan,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,misc,mwlSfdSleepDecSvr,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,sceMpegAddBs,ee-gcc2.9-991111-01+as210 -O2 -G0,15,Bokura no Kazoku; Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,sceMpegClearRefBuff,ee-gcc2.96 -O2 -G0,21,Bokura no Kazoku; Devil May Cry 3; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,sceMpegCreate,ee-gcc2.9-991111-01+as210 -O2 -G0,131,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,sceMpegGetPicture,ee-gcc2.9-991111-01+as210 -O2 -G0,18,Bokura no Kazoku; Digimon World 4; Resident Evil Outbreak
+cri,misc,sceMpegGetPictureRAW8,ee-gcc2.9-991111-01+as210 -O2 -G0,17,Bokura no Kazoku; Digimon World 4; Resident Evil Outbreak
+cri,misc,sceMpegGetPictureRAW8xy,ee-gcc2.9-991111-01+as210 -O2 -G0,20,Bokura no Kazoku; Digimon World 4; Resident Evil Outbreak
+cri,misc,sceMpegInit,ee-gcc2.9-991111-01+as210 -O2 -G0,44,Bokura no Kazoku; Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,sceMpegReset,ee-gcc2.9-991111-01+as210 -O2 -G0,23,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,sceSifAddRebootNotifyHandler,ee-gcc2.9-991111-01+as210 -O2 -G0,46,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,sceSifRemoveRebootNotifyHandler,ee-gcc2.9-991111-01+as210 -O2 -G0,21,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,sceSifSetRebootNotifyBuffer,ee-gcc2.9-991111-01+as210 -O2 -G0,31,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,sceTimerBusClock2Freq,ee-gcc2.9-991111-01+as210 -O2 -G0,21,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,sceTimerFreq2BusClock,ee-gcc2.96 -O2 -G0,13,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,sceVu0CameraMatrix,ee-gcc2.9-991111-01+as210 -O2 -G0,44,God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,sceVu0NormalLightMatrix,ee-gcc2.9-991111-01+as210 -O2 -G0,48,God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,sceVu0RotMatrix,ee-gcc2.9-991111-01+as210 -O2 -G0,20,God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,searchStmId,ee-gcc2.96 -O2 -G0,18,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,setDevName,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,sinf,ee-gcc2.96 -O2 -G0,58,Digimon World 4; Pro Evolution Soccer 6; Devil Summoner: Raidou; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,toUpperStr,ee-gcc2.96 -O2 -G0,24,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,variousProc,ee-gcc2.96 -O2 -G0,42,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,misc,viBufAddDMA,ee-gcc2.96 -O2 -G0,127,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,viBufBeginPut,ee-gcc2.96 -O2 -G0,59,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,viBufDelete,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,viBufEndPut,ee-gcc2.96 -O2 -G0,20,Digimon World 4; God Hand; ICO; Ratchet & Clank; Resident Evil Outbreak
+cri,misc,viBufFlush,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,viBufReset,ee-gcc2.96 -O2 -G0,79,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,viBufRestartDMA,ee-gcc2.96 -O2 -G0,197,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,misc,viBufUnput,ee-gcc2.96 -O2 -G0,32,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mps,MPS_Destroy,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mps,MPS_SetErrFn,ee-gcc2.96 -O2 -G0,37,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mpslib,MPSLIB_SetErr,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mpv,MPV_BsearchDelim,ee-gcc2.96 -O2 -G0,64,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mpv,MPV_CheckDelim,ee-gcc2.96 -O2 -G0,37,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mpv,MPV_DecodePicAtr,ee-gcc2.96 -O2 -G0,40,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mpv,MPV_GoNextDelimSj,ee-gcc2.96 -O2 -G0,86,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mpv,MPV_SkipFrm,ee-gcc2.96 -O2 -G0,43,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mpvhdec,mpvhdec_GetCurDelim,ee-gcc2.96 -O2 -G0,27,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mpvm2v,MPVM2V_Init,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwdma,MWDMA_GetStat,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwdma,MWDMA_WaitEnd,ee-gcc2.96 -O2 -G0,17,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwply,mwply_GetMuxKind1,ee-gcc2.96 -O2 -G0,12,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,mwsfcre,MWSFCRE_DestroySfd,ee-gcc2.96 -O2 -G0,17,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsfcre,mwsfcre_CalcFrmRes,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsfcre,mwsfcre_CalcWorkStmBuf,ee-gcc2.96 -O2 -G0,57,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsfcre,mwsfcre_CheckCprm,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsfcre,mwsfcre_ConvBufFmtFromMwsfd,ee-gcc2.96 -O2 -G0,20,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsfcre,mwsfcre_UsrFree,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsfcre,mwsfcre_UsrMalloc,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsfd,MWSFD_SetFlowLimit,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsfd,MWSFD_SetUsePicUsr,ee-gcc2.96 -O2 -G0,10,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,mwsflib,MWSFLIB_SetSeekFlg,ee-gcc2.96 -O2 -G0,10,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,mwsflib,mwsflib_SetDefCond,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsflsc,MWSFLSC_GetFlowLimit,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsflsc,MWSFLSC_SetFlowLimit,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsfsfx,MWSFSFX_Init,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsfsfx,MWSFSFX_SetOutBufSize,ee-gcc2.96 -O2 -G0,38,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsfsfx,mwsfsfx_CnvFrmFmtTypeToSfx,ee-gcc2.96 -O2 -G0,23,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsfsfx,mwsfsfx_CnvFrmInfToSfx,ee-gcc2.96 -O2 -G0,29,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsfsvm,MWSFSVM_EntryIdVfunc,ee-gcc2.96 -O2 -G0,16,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsfsvm,MWSFSVM_EntryIdleFunc,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsfsvm,MWSFSVM_EntryMainFunc,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsfsvm,MWSFSVM_EntryVfunc,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsfsvm,MWSFSVM_EntryVint,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsfsvm,MWSFSVM_Error,ee-gcc2.96 -O2 -G0,37,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsfsvm,MWSFSVM_Init,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsfsvr,MWSFSVR_IsSvrBdrHndl,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsfsvr,mwsfsvr_ExecCbFnDecSvrEnd,ee-gcc2.96 -O2 -G0,12,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsfsvr,mwsfsvr_ExecCbFnDecSvrTop,ee-gcc2.96 -O2 -G0,12,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwsfsvr,mwsfsvr_IdleSvr,ee-gcc2.96 -O2 -G0,26,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwsfsvr,mwsfsvr_SetSvrHooks,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwspr,MWSPR_RestoreSprMem,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwspr,MWSPR_SaveSprMem,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,mwstm,MWSTM_GetFsizeByte,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,mwstm,MWSTM_SetFileRange,ee-gcc2.96 -O2 -G0,29,"Digimon World 4; God Hand; Shadow the Hedgehog (GameCube CRI, rebuilt for PS2); Resident Evil Outbreak"
+cri,mwstm,MWSTM_SetFname,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,obj0000,Obj0000_Call_Vtbl6_Vtbl8_Field_1_0034C680,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,obj0000,Obj0000_Call_Vtbl6_Vtbl8_Field_1_0034C680,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,obj0000,Obj0000_Check_D_0045A460_Magic_And_D_0045A470_Val,ee-gcc2.96 -O2 -G0,29,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,obj0000,Obj0000_Memset_Backward_366B80,ee-gcc2.96 -O2 -G0,52,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,obj3260,Obj3260_TrampChain_D2D8,ee-gcc2.96 -O2 -G0,14,"Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil 4 (GameCube CRI, rebuilt for PS2); Street Fighter III: 3rd Strike; Shadow the Hedgehog (GameCube CRI, rebuilt for PS2); Resident Evil Outbreak"
+cri,obj33f8,Obj33F8_InitIfNonNull_FA30,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,obj34d8,Obj34D8_GetTri78_Times100,ee-gcc2.96 -O2 -G0,14,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,pflt,pflt_calc_coef,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,pflt,pflt_destroy,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,ps2rna,PS2RNA_SetupVoice,ee-gcc2.96 -O2 -G0,47,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,ps2rna,ps2rna_finish_psj,ee-gcc2.96 -O2 -G0,56,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,ps2rna,ps2rna_rcvcbf,ee-gcc2.96 -O2 -G0,23,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,setd3,setD3_CHCR,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; ICO; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Resident Evil Outbreak
+cri,setd4,setD4_CHCR,ee-gcc2.96 -O2 -G0,25,Bokura no Kazoku; Digimon World 4; God Hand; ICO; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Resident Evil Outbreak
+cri,sfadxt,SFADXT_Init,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfadxt,sfadxt_AdjDiscard,ee-gcc2.96 -O2 -G0,34,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfadxt,sfadxt_CreateEx,ee-gcc2.96 -O2 -G0,27,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfadxt,sfadxt_GetFreeChunk,ee-gcc2.96 -O2 -G0,11,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfadxt,sfadxt_GetNchSfreq,ee-gcc2.96 -O2 -G0,20,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfadxt,sfadxt_GetTimeOneFrmAudio,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfadxt,sfadxt_GetTimeTst,ee-gcc2.96 -O2 -G0,42,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfadxt,sfadxt_PutDataChunk,ee-gcc2.96 -O2 -G0,34,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfadxt,sfadxt_SearchAlign,ee-gcc2.96 -O2 -G0,71,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfadxt,sfadxt_SetTimeFn,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfadxt,sfadxt_WtPause,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfaoap,SFAOAP_ExecServer,ee-gcc2.96 -O2 -G0,16,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfaoap,SFAOAP_Pause,ee-gcc2.96 -O2 -G0,21,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfaoap,SFAOAP_Standby,ee-gcc2.96 -O2 -G0,18,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,sfaoap,SFAOAP_Start,ee-gcc2.96 -O2 -G0,18,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfaoap,SFAOAP_Stop,ee-gcc2.96 -O2 -G0,18,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfaoap,sfaoap_OutputServer,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfbuf,SFBUF_DestroySj,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfbuf,SFBUF_SetSupplySj,ee-gcc2.96 -O2 -G0,42,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfbuf,sfbuf_InitAringBuf,ee-gcc2.96 -O2 -G0,40,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfbuf,sfbuf_InitUoSj,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfbuf,sfbuf_InitUoSjBuf,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfbuf,sfbuf_MakeBufPtr,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfbuf,sfbuf_PeekChunk,ee-gcc2.96 -O2 -G0,61,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfbuf,sfbuf_ResetConti,ee-gcc2.96 -O2 -G0,35,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfbuf,sfbuf_SetSupSj,ee-gcc2.96 -O2 -G0,40,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfcon,SFCON_IsSystemEndcodeSkip,ee-gcc2.96 -O2 -G0,18,"Digimon World 4; God Hand; Shadow the Hedgehog (GameCube CRI, rebuilt for PS2); Resident Evil Outbreak"
+cri,sfcon,SFCON_IsVideoEndcodeSkip,ee-gcc2.96 -O2 -G0,18,"Digimon World 4; God Hand; Shadow the Hedgehog (GameCube CRI, rebuilt for PS2); Resident Evil Outbreak"
+cri,sfcre,sfcre_ProcessHdr,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,sfd,SFD_AddWritePtr,ee-gcc2.96 -O2 -G0,31,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_CalcYccPlane,ee-gcc2.96 -O2 -G0,36,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_Destroy,ee-gcc2.96 -O2 -G0,40,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_ExecServer,ee-gcc2.96 -O2 -G0,21,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,sfd,SFD_GetCond,ee-gcc2.96 -O2 -G0,39,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_GetFps,ee-gcc2.96 -O2 -G0,30,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_GetHnStat,ee-gcc2.96 -O2 -G0,16,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_GetPaStat,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_GetTime,ee-gcc2.96 -O2 -G0,29,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_GetTrHn,ee-gcc2.96 -O2 -G0,31,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_GetWritePtr,ee-gcc2.96 -O2 -G0,27,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_IsSvrDone,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,sfd,SFD_SetAudioCh,ee-gcc2.96 -O2 -G0,27,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,sfd,SFD_SetConcatPlay,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_SetCond,ee-gcc2.96 -O2 -G0,45,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_SetMpvParaTbl,ee-gcc2.96 -O2 -G0,60,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_SetSpeed,ee-gcc2.96 -O2 -G0,28,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_SetSupplySj,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_SetVideoCh,ee-gcc2.96 -O2 -G0,27,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,sfd,SFD_Standby,ee-gcc2.96 -O2 -G0,18,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_Start,ee-gcc2.96 -O2 -G0,32,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,SFD_StartHeadAnaly,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,sfd,SFD_Stop,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,sfd_ReleaseHn,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfd,sfd_ReleaseHn,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfdlib,SfdLib_init,ee-gcc2.96 -O2 -G0,41,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfdsys,SfdSys_init,ee-gcc2.96 -O2 -G0,48,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfh,SFH_Create,ee-gcc2.96 -O2 -G0,50,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfh,SFH_Destroy,ee-gcc2.96 -O2 -G0,12,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfh,SFH_Finish,ee-gcc2.96 -O2 -G0,17,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfh,SFH_Init,ee-gcc2.96 -O2 -G0,36,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfh,SFH_IsEffFtrInf,ee-gcc2.96 -O2 -G0,52,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfh,SFH_IsExistStmId,ee-gcc2.96 -O2 -G0,27,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfh,SFH_IsSfdHeader,ee-gcc2.96 -O2 -G0,60,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,SFHDS_IsSfdHeader,ee-gcc2.96 -O2 -G0,21,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,SFHDS_ProcessHdr,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,SFHDS_ReprocessHdr,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,SFHDS_SetHdr,ee-gcc2.96 -O2 -G0,46,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,sfhds_AnlyAudio,ee-gcc2.96 -O2 -G0,37,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,sfhds_AnlyHead,ee-gcc2.96 -O2 -G0,35,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,sfhds_AnlySys,ee-gcc2.96 -O2 -G0,45,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,sfhds_AnlyUsedStmid,ee-gcc2.96 -O2 -G0,30,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,sfhds_AnlyVideo,ee-gcc2.96 -O2 -G0,102,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,sfhds_CallN,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,sfhds_CallS,ee-gcc2.96 -O2 -G0,14,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,sfhds_DoProcessHdr,ee-gcc2.96 -O2 -G0,86,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfhds,sfhds_ReadLong,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmps,sfmps_AutoVchPlay,ee-gcc2.96 -O2 -G0,33,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmps,sfmps_CopyElemOutSj,ee-gcc2.96 -O2 -G0,28,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmps,sfmps_CopyPrvate,ee-gcc2.96 -O2 -G0,39,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmps,sfmps_CopySj,ee-gcc2.96 -O2 -G0,42,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmps,sfmps_ExecCopySj,ee-gcc2.96 -O2 -G0,27,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmps,sfmps_IsEffectiveEndcode,ee-gcc2.96 -O2 -G0,20,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmps,sfmps_IsEndOfRingBuf,ee-gcc2.96 -O2 -G0,24,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmps,sfmps_IsZero,ee-gcc2.96 -O2 -G0,16,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmps,sfmps_SkipNext,ee-gcc2.96 -O2 -G0,55,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmpv,sfmpv_CalcDistance,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmpv,sfmpv_CheckMpvPara,ee-gcc2.96 -O2 -G0,49,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmpv,sfmpv_Concat,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmpv,sfmpv_CopyPicUsrInf,ee-gcc2.96 -O2 -G0,17,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmpv,sfmpv_DiscardSec,ee-gcc2.96 -O2 -G0,47,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmpv,sfmpv_IsPrepEnd,ee-gcc2.96 -O2 -G0,23,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmpv,sfmpv_IsTerm,ee-gcc2.96 -O2 -G0,17,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmpv,sfmpv_SetCondY16,ee-gcc2.96 -O2 -G0,28,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmpv,sfmpv_SetMvInf,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmpvf,SFMPVF_EndRefFrm,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmpvp,SFMPVP_Init,ee-gcc2.96 -O2 -G0,17,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfmpvp,sfmpvp_PutVibuf,ee-gcc2.96 -O2 -G0,40,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfpl2,SFPL2_Pause,ee-gcc2.96 -O2 -G0,35,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfpl2,sfpl2_TrPause,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfply,sfply_ChkCondDfl,ee-gcc2.96 -O2 -G0,17,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfply,sfply_Fin,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,sfply,sfply_InitMvInf,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfply,sfply_IsAnyoneTerm,ee-gcc2.96 -O2 -G0,39,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfply,sfply_SearchFreeHn,ee-gcc2.96 -O2 -G0,16,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfply,sfply_StatPlay,ee-gcc2.96 -O2 -G0,28,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfply,sfply_StatPrep,ee-gcc2.96 -O2 -G0,48,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfply,sfply_StatStby,ee-gcc2.96 -O2 -G0,40,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfply,sfply_StatStop,ee-gcc2.96 -O2 -G0,12,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfply,sfply_TrStart,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfply,sfply_TrStop,ee-gcc2.96 -O2 -G0,23,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfsee,sfsee_IsAudioAnalyzing,ee-gcc2.96 -O2 -G0,32,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfsee,sfsee_IsVideoAnalyzing,ee-gcc2.96 -O2 -G0,32,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfset,sfset_IsCondValid,ee-gcc2.96 -O2 -G0,34,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfset,sfset_SetCondAll,ee-gcc2.96 -O2 -G0,28,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,sftim,SFTIM_GetTimeOneFrmVideo,ee-gcc2.96 -O2 -G0,15,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftim,SFTIM_IsGetFrmTime,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftim,SFTIM_IsStagnant,ee-gcc2.96 -O2 -G0,15,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftim,SFTIM_Pause,ee-gcc2.96 -O2 -G0,24,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftim,SFTIM_Tc2Time,ee-gcc2.96 -O2 -G0,40,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftim,sftim_GetTimeNone,ee-gcc2.96 -O2 -G0,18,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftim,sftim_HnVbIn,ee-gcc2.96 -O2 -G0,20,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftim,sftim_Tc2Time23N,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftim,sftim_Tc2Time29N,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftim,sftim_Tc2Time59N,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftrn,SFTRN_Init,ee-gcc2.96 -O2 -G0,38,"Digimon World 4; God Hand; Shadow the Hedgehog (GameCube CRI, rebuilt for PS2); Resident Evil Outbreak"
+cri,sftrn,SFTRN_InitHn,ee-gcc2.96 -O2 -G0,46,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftrn,sftrn_BuildAudio,ee-gcc2.96 -O2 -G0,39,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftrn,sftrn_BuildVideo,ee-gcc2.96 -O2 -G0,39,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftrn,sftrn_CallTrEntry,ee-gcc2.96 -O2 -G0,32,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftrn,sftrn_InitTrData,ee-gcc2.96 -O2 -G0,18,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftrnhn,SftrnHn_init,ee-gcc2.96 -O2 -G0,55,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftst,SFTST_GoNextFrame,ee-gcc2.96 -O2 -G0,22,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftst,sftst_CalcMovAve,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftst,sftst_DebInit,ee-gcc2.96 -O2 -G0,87,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sftst,sftst_ModifyHist,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfuo,SFUO_ExecServer,ee-gcc2.96 -O2 -G0,17,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfuo,sfuo_InitInf,ee-gcc2.96 -O2 -G0,30,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfvom,SFVOM_ExecServer,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfvom,sfvom_IsTerm,ee-gcc2.96 -O2 -G0,17,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfx,SFX_Finish,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfx,SFX_Init,ee-gcc2.96 -O2 -G0,28,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfx,SFX_ShiftYccPtrByPix,ee-gcc2.96 -O2 -G0,33,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfxcnv,SFXCNV_MakeCcirFromY,ee-gcc2.96 -O2 -G0,45,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfxlib,SFXLIB_Error,ee-gcc2.96 -O2 -G0,16,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfxz,SFXZ_IsSetZclip,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,sfxz,SFXZ_SetTagInf,ee-gcc2.96 -O2 -G0,10,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfxzmv,sfxzmv_IsOkZclip,ee-gcc2.96 -O2 -G0,12,Devil May Cry 3; Digimon World 4; Resident Evil Outbreak
+cri,sfxzmv,sfxzmv_MakeOrgZ32TblByDirect,ee-gcc2.96 -O2 -G0,79,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfxzmv,sfxzmv_MakeZ32TblFromOrgZ32,ee-gcc2.96 -O2 -G0,81,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sfxzmv,sfxzmv_SetTagGrp,ee-gcc2.96 -O2 -G0,58,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sj,SJ_GetTagContent,ee-gcc2.96 -O2 -G0,13,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sj,SJ_MakeTag,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sj,SJ_SearchTag,ee-gcc2.96 -O2 -G0,52,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sj,SJ_SplitChunk,ee-gcc2.96 -O2 -G0,23,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,sj,sj_hexstr_to_val,ee-gcc2.96 -O2 -G0,43,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sj,sj_val_to_hexstr,ee-gcc2.96 -O2 -G0,37,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sjmem,SJMEM_Create,ee-gcc2.96 -O2 -G0,50,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,sjmem,SJMEM_CreateRmt,ee-gcc2.96 -O2 -G0,20,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sjmem,SJMEM_GetNumData,ee-gcc2.9-991111-01+as210 -O2 -G0,18,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,sjrbf,SJRBF_CreateRmt,ee-gcc2.96 -O2 -G0,21,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sjrbf,SJRBF_GetNumData,ee-gcc2.9-991111-01+as210 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,sjrmt,SJRMT_Destroy,ee-gcc2.96 -O2 -G0,12,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,sjrmt,SJRMT_GetChunk,ee-gcc2.96 -O2 -G0,27,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sjrmt,SJRMT_GetNumData,ee-gcc2.96 -O2 -G0,20,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sjrmt,SJRMT_GetUuid,ee-gcc2.96 -O2 -G0,28,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sjrmt,SJRMT_Init,ee-gcc2.96 -O2 -G0,20,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,sjrmt,SJRMT_IsGetChunk,ee-gcc2.96 -O2 -G0,26,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sjrmt,SJRMT_PutChunk,ee-gcc2.96 -O2 -G0,19,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sjrmt,SJRMT_Reset,ee-gcc2.96 -O2 -G0,12,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sjrmt,SJRMT_UngetChunk,ee-gcc2.96 -O2 -G0,19,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,sjuni,SJUNI_Create,ee-gcc2.96 -O2 -G0,57,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,sjuni,SJUNI_CreateRmt,ee-gcc2.96 -O2 -G0,21,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,sjx,SJX_Create,ee-gcc2.96 -O2 -G0,62,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,sjx,SJX_Destroy,ee-gcc2.96 -O2 -G0,17,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,sjx,SJX_Finish,ee-gcc2.96 -O2 -G0,30,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,sjx,sjx_rcvcbf,ee-gcc2.96 -O2 -G0,39,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,srd,SRD_CallForGetError,ee-gcc2.96 -O2 -G0,14,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,SRD_CallForGetError,ee-gcc2.96 -O2 -G0,14,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,SRD_CallForGetError,ee-gcc2.96 -O2 -G0,14,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,SRD_CallForGetError,ee-gcc2.96 -O2 -G0,14,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,SRD_Create,ee-gcc2.96 -O2 -G0,33,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,srd,SRD_DebugPrint,ee-gcc2.96 -O2 -G0,51,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,SRD_Destroy,ee-gcc2.96 -O2 -G0,40,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,srd,SRD_ExecServer,ee-gcc2.96 -O2 -G0,59,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,srd,SRD_GetReadStatus,ee-gcc2.96 -O2 -G0,19,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,SRD_GetReadStatusDvd,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,SRD_GetReadStatusHost,ee-gcc2.96 -O2 -G0,39,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,SRD_ReqRdDvd,ee-gcc2.96 -O2 -G0,59,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,srd,SRD_ReqRdHst,ee-gcc2.96 -O2 -G0,44,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,SRD_SceClose,ee-gcc2.96 -O2 -G0,21,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,srd,SRD_SceLseek,ee-gcc2.96 -O2 -G0,46,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,srd,SRD_SceOpen,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,srd,SRD_SetDvdSeekPos,ee-gcc2.96 -O2 -G0,33,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,SRD_SetFilesystem64,ee-gcc2.96 -O2 -G0,15,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,SRD_SetLockHost,ee-gcc2.96 -O2 -G0,21,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,SRD_WaitComplete,ee-gcc2.96 -O2 -G0,67,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,srd_exec_hst,ee-gcc2.96 -O2 -G0,115,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,srd,srd_reset_obj,ee-gcc2.96 -O2 -G0,12,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,srd,srd_wait,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,srd,srd_wait_dvd,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,srd,srd_wait_hst,ee-gcc2.96 -O2 -G0,51,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,sud,SUD_AnalyTypeCcs,ee-gcc2.96 -O2 -G0,16,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sud,SUD_AnalyTypeDivField,ee-gcc2.96 -O2 -G0,16,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sud,SUD_Init,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,sud,SUD_SearchSudDat,ee-gcc2.96 -O2 -G0,50,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,svm,SVM_CallErr1,ee-gcc2.96 -O2 -G0,20,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,svm,SVM_CallErr2,ee-gcc2.96 -O2 -G0,27,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,svm,SVM_DelCbSvr,ee-gcc2.96 -O2 -G0,29,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,svm,SVM_ExecSvrFunc,ee-gcc2.96 -O2 -G0,49,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,svm,SVM_Finish,ee-gcc2.96 -O2 -G0,22,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,svm,SVM_GetExecCount,ee-gcc2.96 -O2 -G0,10,Devil May Cry 3; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,svm,SVM_GotoSvrBorder,ee-gcc2.96 -O2 -G0,15,Digimon World 4; God Hand; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,svm,SVM_Init,ee-gcc2.96 -O2 -G0,16,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,svm,SVM_ItoA,ee-gcc2.96 -O2 -G0,68,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,svm,SVM_ItoA2,ee-gcc2.96 -O2 -G0,38,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,svm,SVM_SetCbBdr,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,svm,SVM_SetCbErr,ee-gcc2.96 -O2 -G0,16,Digimon World 4; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,svm,SVM_SetCbSvr,ee-gcc2.96 -O2 -G0,51,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,svm,SVM_SetCbSvrId,ee-gcc2.96 -O2 -G0,47,Digimon World 4; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,svm,SVM_TestAndSet,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,svm,svm_lock,ee-gcc2.96 -O2 -G0,24,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,svm,svm_unlock,ee-gcc2.96 -O2 -G0,35,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
+cri,uty,UTY_CmpTime,ee-gcc2.96 -O2 -G0,17,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,uty,UTY_MemcpyByte,ee-gcc2.96 -O2 -G0,116,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,uty,UTY_MemcpyDword,ee-gcc2.96 -O2 -G0,67,Digimon World 4; God Hand; Resident Evil Outbreak
+cri,uty,UTY_MemsetDword,ee-gcc2.96 -O2 -G0,50,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
+cri,uty,UTY_MulDiv,ee-gcc2.96 -O2 -G0,27,Digimon World 4; God Hand; Resident Evil Outbreak
+sony,libc,Libc_Fclose,ee-gcc2.96 -O2 -G0,64,Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,Libc_Fgets,ee-gcc2.96 -O2 -G0,78,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,Libc_Fseek,ee-gcc2.96 -O2 -G0,299,Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,Libc_Ftell,ee-gcc2.96 -O2 -G0,65,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,Newlib_FindenvR,ee-gcc2.96 -O2 -G0,82,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,Newlib_MemalignR,ee-gcc2.96 -O2 -G0,114,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,Newlib_Ratio,ee-gcc2.96 -O2 -G0,51,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,Newlib_Sflags,ee-gcc2.96 -O2 -G0,46,Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,Newlib_Ulp,ee-gcc2.96 -O2 -G0,52,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_Balloc,ee-gcc2.96 -O2 -G0,41,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_Bfree,ee-gcc2.9-991111-01 -O2 -G0,11,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__mcmp,ee-gcc2.96 -O2 -G0,26,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__mdiff,ee-gcc2.96 -O2 -G0,100,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__sbprintf,ee-gcc2.96 -O2 -G0,45,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__sccl,ee-gcc2.96 -O2 -G0,64,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__sfmoreglue,ee-gcc2.96 -O2 -G0,30,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__sfp,ee-gcc2.96 -O2 -G0,62,Digimon World 4; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__sfvwrite,ee-gcc2.96 -O2 -G0,248,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__smakebuf,ee-gcc2.96 -O2 -G0,85,Digimon World 4; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__sprint,ee-gcc2.96 -O2 -G0,18,Devil May Cry 3; Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__sread,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__srefill,ee-gcc2.96 -O2 -G0,95,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__sseek,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__submore,ee-gcc2.96 -O2 -G0,58,Digimon World 4; ICO; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__swrite,ee-gcc2.96 -O2 -G0,32,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__swsetup,ee-gcc2.96 -O2 -G0,67,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_b2d,ee-gcc2.96 -O2 -G0,102,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_calloc_r,ee-gcc2.96 -O2 -G0,45,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_close_r,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_close_r,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_d2b,ee-gcc2.96 -O2 -G0,97,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_free_r,ee-gcc2.96 -O2 -G0,189,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_fstat_r,ee-gcc2.96 -O2 -G0,23,Devil May Cry 3; Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_fwalk,ee-gcc2.96 -O2 -G0,37,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_i2b,ee-gcc2.96 -O2 -G0,14,Devil May Cry 3; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_lo0bits,ee-gcc2.96 -O2 -G0,47,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_lseek_r,ee-gcc2.96 -O2 -G0,24,Devil May Cry 3; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_lseek_r,ee-gcc2.96 -O2 -G0,24,Devil May Cry 3; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_lshift,ee-gcc2.96 -O2 -G0,86,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_malloc_r,ee-gcc2.96 -O2 -G0,458,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_malloc_trim_r,ee-gcc2.96 -O2 -G0,91,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_mbtowc_r,ee-gcc2.96 -O2 -G0,13,Digimon World 4; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_mprec_log10,ee-gcc2.96 -O2 -G0,28,Digimon World 4; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_multadd,ee-gcc2.96 -O2 -G0,66,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_multiply,ee-gcc2.96 -O2 -G0,131,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_pow5mult,ee-gcc2.96 -O2 -G0,63,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_printf_r,ee-gcc2.96 -O2 -G0,23,Digimon World 4; ICO; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_read_r,ee-gcc2.96 -O2 -G0,24,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_read_r,ee-gcc2.96 -O2 -G0,24,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_realloc_r,ee-gcc2.96 -O2 -G0,360,Digimon World 4; ICO; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_s2b,ee-gcc2.96 -O2 -G0,76,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_setlocale_r,ee-gcc2.96 -O2 -G0,35,Digimon World 4; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_sprintf_r,ee-gcc2.96 -O2 -G0,34,Digimon World 4; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_strtol_r,ee-gcc2.96 -O2 -G0,142,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,_strtoul_r,ee-gcc2.96 -O2 -G0,139,Digimon World 4; ICO; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,atoi,ee-gcc2.9-991111-01 -O2 -G0,10,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,fflush,ee-gcc2.96 -O2 -G0,69,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,fread,ee-gcc2.96 -O2 -G0,71,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,isinf,ee-gcc2.96 -O2 -G0,18,Digimon World 4; ICO; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,isnan,ee-gcc2.96 -O2 -G0,15,Digimon World 4; ICO; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,malloc_extend_top,ee-gcc2.96 -O2 -G0,150,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,printf,ee-gcc2.96 -O2 -G0,28,Digimon World 4; ICO; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,quorem,ee-gcc2.96 -O2 -G0,139,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,sprintf,ee-gcc2.96 -O2 -G0,36,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,sscanf,ee-gcc2.96 -O2 -G0,42,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,strrchr,ee-gcc2.9-991111-01 -O2 -G0,20,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,strtok_r,ee-gcc2.96 -O2 -G0,50,ICO; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,strtol,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,strtol,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,ungetc,ee-gcc2.96 -O2 -G0,98,Digimon World 4; ICO; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,vfiprintf,ee-gcc2.96 -O2 -G0,29,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,vsprintf,ee-gcc2.96 -O2 -G0,21,Devil May Cry 3; Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libcdvd,_sceCdSC,ee-gcc2.9-991111-01+as210 -O2 -G0,44,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libcdvd,_sceCd_cd_callback,ee-gcc2.9-991111-01 -O2 -G0,40,Bokura no Kazoku; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libcdvd,cmd_sem_init,ee-gcc2.9-991111-01+as210 -O2 -G0,46,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libcdvd,sceCdBreak,ee-gcc2.9-991111-01 -O2 -G0,46,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libcdvd,sceCdGetError,ee-gcc2.9-991111-01 -O2 -G0,38,Bokura no Kazoku; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Ratchet & Clank; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libcdvd,sceCdNcmdDiskReady,ee-gcc2.9-991111-01 -O2 -G0,38,Bokura no Kazoku; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libcdvd,sceCdPOffCallback,ee-gcc2.9-991111-01+as210 -O2 -G0,32,Bokura no Kazoku; Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libcdvd,sceCdPowerOff,ee-gcc2.9-991111-01 -O2 -G0,45,Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libcdvd,sceCdRead,ee-gcc2.9-991111-01+as210 -O2 -G0,120,Bokura no Kazoku; Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libcdvd,sceCdReadClock,ee-gcc2.9-991111-01+as210 -O2 -G0,62,Bokura no Kazoku; ICO; Marvel vs. Capcom 2; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libcdvd,sceCdSeek,ee-gcc2.9-991111-01+as210 -O2 -G0,51,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+sony,libdev,sceDevVu1PutCnd,ee-gcc2.9-991111 -O2,82,Bokura no Kazoku; Pro Evolution Soccer 6; Resident Evil Outbreak
+sony,libdma,WatchDma,ee-gcc2.9-991111-01+as210 -O2 -G0,33,Digimon World 4; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libdma,func_00102678,ee-gcc2.9-991111 -O2,20,Bokura no Kazoku; Pro Evolution Soccer 6; Resident Evil Outbreak
+sony,libdma,func_00102678,ee-gcc2.9-991111 -O2,20,Bokura no Kazoku; Pro Evolution Soccer 6; Resident Evil Outbreak
+sony,libdma,sceDmaGetEnv,ee-gcc2.9-991111-01+as210 -O2 -G0,14,Digimon World 4; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libdma,sceDmaRecv,ee-gcc2.9-991111-01+as210 -O2 -G0,18,Digimon World 4; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libdma,sceDmaRecvI,ee-gcc2.9-991111-01+as210 -O2 -G0,32,Digimon World 4; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libdma,sceDmaSendI,ee-gcc2.9-991111-01+as210 -O2 -G0,29,Digimon World 4; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libdma,sceDmaWatch,ee-gcc2.9-991111-01+as210 -O2 -G0,13,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,Libc_Bsearch,ee-gcc2.96 -O2 -G0,51,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,Libgcc_Floatdidf,ee-gcc2.96 -O2 -G0,42,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,__divdi3,ee-gcc2.96 -O2 -G0,421,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,__fpcmp_parts_d,ee-gcc2.96 -O2 -G0,72,Digimon World 4; God Hand; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,__make_dp,ee-gcc2.96 -O2 -G0,11,Devil May Cry 3; Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,__make_fp,ee-gcc2.96 -O2 -G0,11,Bokura no Kazoku; Devil May Cry 3; Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,__moddi3,ee-gcc2.96 -O2 -G0,420,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,__muldi3,ee-gcc2.96 -O2 -G0,29,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank: Up Your Arsenal; Shadow Tower Abyss; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,__pack_d,ee-gcc2.96 -O2 -G0,54,Bokura no Kazoku; Digimon World 4; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,__pack_f,ee-gcc2.96 -O2 -G0,45,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,__udivdi3,ee-gcc2.96 -O2 -G0,351,Bokura no Kazoku; Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,__unpack_d,ee-gcc2.96 -O2 -G0,47,Bokura no Kazoku; Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,__unpack_f,ee-gcc2.96 -O2 -G0,23,Bokura no Kazoku; Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,_fpadd_parts,ee-gcc2.96 -O2 -G0,151,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,dpadd,ee-gcc2.96 -O2 -G0,22,Devil May Cry 3; Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,dpcmp,ee-gcc2.96 -O2 -G0,19,Devil May Cry 3; Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,dpdiv,ee-gcc2.96 -O2 -G0,80,Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,dpmul,ee-gcc2.96 -O2 -G0,161,Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,dpsub,ee-gcc2.96 -O2 -G0,25,Devil May Cry 3; Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,dptofp,ee-gcc2.96 -O2 -G0,21,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,dptoli,ee-gcc2.96 -O2 -G0,39,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,dptoul,ee-gcc2.96 -O2 -G0,40,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,fptodp,ee-gcc2.96 -O2 -G0,15,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,func_0011BA88,ee-gcc2.96 -O2 -G0,30,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,litodp,ee-gcc2.96 -O2 -G0,46,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgraph,sceGsExecLoadImage,ee-gcc2.9-991111-01 -O2 -G0,95,God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Resident Evil Outbreak
+sony,libgraph,sceGsPutDispEnv,ee-gcc2.9-991111-01 -O2 -G0,47,God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgraph,sceGsPutDrawEnv,ee-gcc2.9-991111-01 -O2 -G0,58,God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgraph,sceGsResetPath,ee-gcc2.9-991111-01+as210 -O2 -G0,26,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgraph,sceGsSetDefClear,ee-gcc2.9-991111-01 -O2 -G0,65,God Hand; ICO; Marvel vs. Capcom 2; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgraph,sceGsSetDefDBuff,ee-gcc2.9-991111-01 -O2 -G0,166,ICO; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Shadow Tower Abyss; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgraph,sceGsSetDefDrawEnv,ee-gcc2.9-991111-01 -O2 -G0,121,God Hand; ICO; Marvel vs. Capcom 2; Ratchet & Clank; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgraph,sceGsSetDefLoadImage,ee-gcc2.9-991111-01 -O2 -G0,121,God Hand; ICO; Ratchet & Clank; Devil Summoner: Raidou; Resident Evil Outbreak
+sony,libgraph,sceGsSwapDBuff,ee-gcc2.9-991111-01 -O2 -G0,23,ICO; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgraph,sceGsSyncV,ee-gcc2.9-991111-01 -O2 -G0,37,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgraph,sceGszbufaddr,ee-gcc2.9-991111-01 -O2 -G0,50,God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libipu,sceIpuInit,ee-gcc2.9-991111-01 -O2 -G0,142,Digimon World 4; God Hand; ICO; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libipu,sceIpuRestartDMA,ee-gcc2.9-991111-01 -O2 -G0,84,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libipu,sceIpuStopDMA,ee-gcc2.9-991111-01 -O2 -G0,57,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libipu,sceIpuSync,ee-gcc2.9-991111-01 -O2 -G0,26,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,DisableDmac,ee-gcc2.9-991111-01 -O2 -G0,26,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,DisableDmac,ee-gcc2.9-991111-01 -O2 -G0,26,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,DisableDmac,ee-gcc2.9-991111-01 -O2 -G0,26,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,DisableDmac,ee-gcc2.9-991111-01 -O2 -G0,26,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,EndTimer,ee-gcc2.9-991111-01+as210 -O2 -G0,46,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,ExecOSD,ee-gcc2.9-991111-01+as210 -O2 -G0,19,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,ExecPS2,ee-gcc2.9-991111-01+as210 -O2 -G0,28,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,GetSystemCallEntry,ee-gcc2.9-991111-01+as210 -O2 -G0,13,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,GetTimerPreScaleFactor,ee-gcc2.9-991111-01+as210 -O2 -G0,11,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+sony,libkernl,InitThread,ee-gcc2.9-991111-01 -O2 -G0,53,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,LoadExecPS2,ee-gcc2.9-991111-01+as210 -O2 -G0,18,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,QueuePeekReadDone,ee-gcc2.9-991111-01 -O2 -G0,15,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,QueuePeekWriteDone,ee-gcc2.9-991111-01 -O2 -G0,15,Digimon World 4; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,SetArg,ee-gcc2.9-991111-01+as210 -O2 -G0,70,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,SetDebugHandler,ee-gcc2.9-991111-01 -O2 -G0,33,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,SetTLBEntry,ee-gcc2.9-991111-01+as210 -O2 -G0,12,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Resident Evil Outbreak
+sony,libkernl,SetTLBHandler,ee-gcc2.9-991111-01 -O2 -G0,24,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,StopTimerSystemTime,ee-gcc2.9-991111-01+as210 -O2 -G0,31,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_lf_version,ee-gcc2.9-991111-01 -O2 -G0,35,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_lf_version,ee-gcc2.9-991111-01 -O2 -G0,35,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_request_call,ee-gcc2.9-991111-01 -O2 -G0,35,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_sceCallCode,ee-gcc2.9-991111-01 -O2 -G0,105,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_sceFsIobSemaMK,ee-gcc2.9-991111-01 -O2 -G0,23,Digimon World 4; ICO; Marvel vs. Capcom 2; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_sceFsSemInit,ee-gcc2.9-991111-01 -O2 -G0,19,Digimon World 4; ICO; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_sceFsWaitS,ee-gcc2.9-991111-01 -O2 -G0,11,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_sceFs_Rcv_Intr,ee-gcc2.9-991111-01+as210 -O2 -G0,237,Digimon World 4; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_sceRpcGetFPacket,ee-gcc2.9-991111-01 -O2 -G0,12,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_sceRpcGetFPacket2,ee-gcc2.9-991111-01 -O2 -G0,16,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_sceRpcGetPacket,ee-gcc2.9-991111-01 -O2 -G0,42,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_sceSifCmdIntrHdlr,ee-gcc2.9-991111-01+as210 -O2 -G0,82,Digimon World 4; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_sceSifLoadElfPart,ee-gcc2.9-991111-01 -O2 -G0,65,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_sceSifSendCmd,ee-gcc2.9-991111-01 -O2 -G0,77,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,_search_svdata,ee-gcc2.9-991111-01 -O2 -G0,19,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,deci2Putchar,ee-gcc2.9-991111-01 -O2 -G0,44,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,ftoi,ee-gcc2.9-991111-01 -O2 -G0,37,God Hand; ICO; Sly 2: Band of Thieves; Resident Evil Outbreak
+sony,libkernl,get_iob,ee-gcc2.9-991111-01 -O2 -G0,27,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,iRotateThreadReadyQueue,ee-gcc2.9-991111-01 -O2 -G0,31,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,iSuspendThread,ee-gcc2.9-991111-01 -O2 -G0,38,Digimon World 4; ICO; Marvel vs. Capcom 2; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,iWakeupThread,ee-gcc2.9-991111-01 -O2 -G0,37,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,isceSifSendCmd,ee-gcc2.9-991111-01 -O2 -G0,15,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,kCopy,ee-gcc2.9-991111-01 -O2 -G0,14,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,kCopy,ee-gcc2.9-991111-01 -O2 -G0,14,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,kCopy,ee-gcc2.9-991111-01 -O2 -G0,14,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,kCopy,ee-gcc2.9-991111-01 -O2 -G0,14,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,kill,ee-gcc2.9-991111-01 -O2 -G0,10,Devil May Cry 3; Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,kprintf,ee-gcc2.9-991111-01 -O2 -G0,14,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,new_iob,ee-gcc2.9-991111-01 -O2 -G0,34,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,open,ee-gcc2.9-991111-01 -O2 -G0,10,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,open,ee-gcc2.9-991111-01 -O2 -G0,10,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,open,ee-gcc2.9-991111-01 -O2 -G0,10,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,printfloat,ee-gcc2.9-991111-01 -O2 -G0,90,Digimon World 4; ICO; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,read,ee-gcc2.9-991111-01 -O2 -G0,29,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceAddDrv,ee-gcc2.9-991111-01 -O2 -G0,72,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceChstat,ee-gcc2.9-991111-01 -O2 -G0,143,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceClose,ee-gcc2.9-991111-01 -O2 -G0,95,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceDclose,ee-gcc2.9-991111-01 -O2 -G0,90,Digimon World 4; ICO; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceDeci2ExRecv,ee-gcc2.9-991111-01 -O2 -G0,13,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceDeci2ExReqSend,ee-gcc2.9-991111-01 -O2 -G0,12,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceDeci2ExSend,ee-gcc2.9-991111-01 -O2 -G0,13,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceDeci2GrpOpen,ee-gcc2.9-991111-01+as210 -O2 -G0,12,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceDeci2Open,ee-gcc2.9-991111-01 -O2 -G0,17,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceDeci2ReqSend,ee-gcc2.9-991111-01 -O2 -G0,12,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceDevctl,ee-gcc2.9-991111-01+as210 -O2 -G0,142,Digimon World 4; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceDread,ee-gcc2.9-991111-01 -O2 -G0,86,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceFormat,ee-gcc2.9-991111-01 -O2 -G0,155,Digimon World 4; ICO; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceFsReset,ee-gcc2.9-991111-01 -O2 -G0,13,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Resident Evil Outbreak
+sony,libkernl,sceGetstat,ee-gcc2.9-991111-01 -O2 -G0,104,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceIoctl,ee-gcc2.9-991111-01+as210 -O2 -G0,221,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceIoctl2,ee-gcc2.9-991111-01+as210 -O2 -G0,119,Digimon World 4; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceMkdir,ee-gcc2.9-991111-01 -O2 -G0,107,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceMount,ee-gcc2.9-991111-01 -O2 -G0,155,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceOpen,ee-gcc2.9-991111-01+as210 -O2 -G0,161,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,scePrintf,ee-gcc2.9-991111-01 -O2 -G0,24,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceRead,ee-gcc2.9-991111-01+as210 -O2 -G0,152,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceReadlink,ee-gcc2.9-991111-01 -O2 -G0,114,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceRename,ee-gcc2.9-991111-01 -O2 -G0,124,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifAllocIopHeap,ee-gcc2.9-991111-01 -O2 -G0,28,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifAllocSysMemory,ee-gcc2.9-991111-01+as210 -O2 -G0,32,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifBindRpc,ee-gcc2.9-991111-01 -O2 -G0,80,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifCallRpc,ee-gcc2.9-991111-01+as210 -O2 -G0,125,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifCheckStatRpc,ee-gcc2.9-991111-01 -O2 -G0,15,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifExitCmd,ee-gcc2.9-991111-01 -O2 -G0,13,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifFreeIopHeap,ee-gcc2.9-991111-01 -O2 -G0,30,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifGetIopAddr,ee-gcc2.9-991111-01 -O2 -G0,59,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifGetNextRequest,ee-gcc2.9-991111-01 -O2 -G0,22,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifGetOtherData,ee-gcc2.9-991111-01 -O2 -G0,86,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifInitCmd,ee-gcc2.9-991111-01+as210 -O2 -G0,160,Digimon World 4; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifInitRpc,ee-gcc2.9-991111-01 -O2 -G0,103,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifIsAliveIop,ee-gcc2.9-991111-01 -O2 -G0,10,Digimon World 4; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifLoadElf,ee-gcc2.9-991111-01 -O2 -G0,10,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifLoadFileReset,ee-gcc2.9-991111-01 -O2 -G0,14,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Resident Evil Outbreak
+sony,libkernl,sceSifLoadIopHeap,ee-gcc2.9-991111-01 -O2 -G0,60,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifQueryBlockSize,ee-gcc2.9-991111-01+as210 -O2 -G0,31,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifQueryBlockTopAddress,ee-gcc2.9-991111-01+as210 -O2 -G0,31,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifQueryMaxFreeMemSize,ee-gcc2.9-991111-01+as210 -O2 -G0,28,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifQueryMemSize,ee-gcc2.9-991111-01+as210 -O2 -G0,28,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifQueryTotalFreeMemSize,ee-gcc2.9-991111-01+as210 -O2 -G0,28,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifRebootIop,ee-gcc2.9-991111-01 -O2 -G0,68,Digimon World 4; ICO; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifRegisterRpc,ee-gcc2.9-991111-01 -O2 -G0,52,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifRemoveRpc,ee-gcc2.9-991111-01 -O2 -G0,37,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifRemoveRpcQueue,ee-gcc2.9-991111-01 -O2 -G0,36,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifRpcLoop,ee-gcc2.9-991111-01 -O2 -G0,16,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifSearchModuleByAddress,ee-gcc2.9-991111-01+as210 -O2 -G0,36,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifSearchModuleByName,ee-gcc2.9-991111-01+as210 -O2 -G0,40,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifSendCmd,ee-gcc2.9-991111-01 -O2 -G0,15,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifSetIopAddr,ee-gcc2.9-991111-01 -O2 -G0,55,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifSetRpcQueue,ee-gcc2.9-991111-01 -O2 -G0,37,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSifUnloadModule,ee-gcc2.9-991111-01+as210 -O2 -G0,36,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSymlink,ee-gcc2.9-991111-01 -O2 -G0,120,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceSync,ee-gcc2.9-991111-01 -O2 -G0,102,Digimon World 4; ICO; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceTtyHandler,ee-gcc2.9-991111-01 -O2 -G0,101,Digimon World 4; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceTtyInit,ee-gcc2.9-991111-01 -O2 -G0,47,Digimon World 4; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceTtyRead,ee-gcc2.9-991111-01 -O2 -G0,52,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,sceTtyWrite,ee-gcc2.9-991111-01+as210 -O2 -G0,93,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,serialPutchar,ee-gcc2.9-991111-01 -O2 -G0,13,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,supplement_crt0,ee-gcc2.9-991111-01+as210 -O2 -G0,18,Digimon World 4; Marvel vs. Capcom 2; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,topThread,ee-gcc2.9-991111-01 -O2 -G0,54,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libkernl,write,ee-gcc2.9-991111-01 -O2 -G0,31,Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libpad,scePadReqIntToStr,ee-gcc2.9-991111-01 -O2 -G0,13,Digimon World 4; ICO; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libvu0,sceDevVu1PutDBit,ee-gcc2.9-991111 -O2,12,Bokura no Kazoku; Pro Evolution Soccer 6; Resident Evil Outbreak
+sony,libvu0,sceDevVu1PutTBit,ee-gcc2.9-991111 -O2,12,Bokura no Kazoku; Pro Evolution Soccer 6; Resident Evil Outbreak
+sony,misc,CheckAddress,ee-gcc2.9-991111-01+as210 -O2 -G0,10,Digimon World 4; God Hand; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,DelayThread,ee-gcc2.9-991111 -O2 -G0,50,Digimon World 4; God Hand; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,InitAlarm,ee-gcc2.9-991111 -O2 -G0,53,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,InitExecPS2,ee-gcc2.9-991111 -O2 -G0,43,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,InitSystemCallTableAddress,ee-gcc2.9-991111 -O2 -G0,63,Digimon World 4; God Hand; Marvel vs. Capcom 2; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,InitTLBFunctions,ee-gcc2.9-991111 -O2 -G0,49,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,InitTimer,ee-gcc2.9-991111 -O2 -G0,85,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,PatchIsNeeded,ee-gcc2.9-991111 -O2 -G0,26,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,PowerOffCB,ee-gcc2.9-991111 -O2 -G0,30,Bokura no Kazoku; Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,SetNextComp,ee-gcc2.9-991111-01+as210 -O2 -G0,100,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,StartTimerSystemTime,ee-gcc2.9-991111 -O2 -G0,36,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,SyncDCache,ee-gcc2.9-991111 -O2 -G0,31,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,SyncDCache,ee-gcc2.9-991111 -O2 -G0,31,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,UpdateGlobalPtrWithParam_3A7CC0,ee-gcc2.96 -O2 -G0,18,Devil May Cry 3; Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,VSync,ee-gcc2.9-991111 -O2 -G0,36,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,VSync2,ee-gcc2.9-991111 -O2 -G0,41,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,_InitSys,ee-gcc2.9-991111 -O2 -G0,21,Devil May Cry 3; Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,__malloc_lock,ee-gcc2.96 -O2 -G0,31,Digimon World 4; God Hand; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,__sinit,ee-gcc2.96 -O2 -G0 -g -fno-builtin,35,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,__svfscanf,ee-gcc2.96 -O2 -G0 -g -fno-builtin,803,Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+sony,misc,_request_bind,ee-gcc2.9-991111 -O2 -G0,51,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,_request_end,ee-gcc2.9-991111 -O2 -G0,51,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,_sceCd_Poff_Intr,ee-gcc2.9-991111 -O2 -G0,21,Bokura no Kazoku; Digimon World 4; God Hand; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,_sceFs_Poff_Intr,ee-gcc2.9-991111 -O2 -G0,17,Digimon World 4; God Hand; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,_sceIDC,ee-gcc2.9-991111 -O2 -G0,41,Bokura no Kazoku; Digimon World 4; God Hand; Marvel vs. Capcom 2; Sly 2: Band of Thieves; Resident Evil Outbreak
+sony,misc,_sceSDC,ee-gcc2.9-991111 -O2 -G0,41,Bokura no Kazoku; Digimon World 4; God Hand; Marvel vs. Capcom 2; Sly 2: Band of Thieves; Resident Evil Outbreak
+sony,misc,calloc,ee-gcc2.96 -O2 -G0 -g -fno-builtin,25,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,calloc,ee-gcc2.96 -O2 -G0 -g -fno-builtin,25,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,calloc,ee-gcc2.96 -O2 -G0 -g -fno-builtin,25,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,cdvd_exit,ee-gcc2.9-991111-01+as210 -O2 -G0,40,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,checkModelVersion,ee-gcc2.9-991111 -O2 -G0,40,God Hand; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,copysignf,ee-gcc2.96 -O2 -G0,15,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,cvt,ee-gcc2.96 -O2 -G0 -g -fno-builtin,112,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,exit,ee-gcc2.96 -O2 -G0 -g -fno-builtin,43,Digimon World 4; Pro Evolution Soccer 6; Ratchet & Clank; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,exponent,ee-gcc2.96 -O2 -G0 -g -fno-builtin,55,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_0002D458,ee-gcc2.9-991111-01+as210 -O2 -G0,10,"Devil May Cry 3; Digimon World 4; God Hand; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Shadow the Hedgehog (GameCube CRI, rebuilt for PS2); Sly 2: Band of Thieves; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak"
+sony,misc,func_00282E40,ee-gcc2.96 -O2 -G0 -fno-strict-aliasing -fno-exceptions,346,Bokura no Kazoku; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003970C8,ee-gcc2.9-991111 -O2 -G0,13,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003970C8,ee-gcc2.96 -O2 -G0,13,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_00397128,ee-gcc2.9-991111-01+as210 -O2 -G0,55,Digimon World 4; God Hand; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_00398DA0,ee-gcc2.9-991111 -O2 -G0,40,Bokura no Kazoku; Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_00399BD8,ee-gcc2.9-991111 -O2 -G0,52,Bokura no Kazoku; Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003A7C70,ee-gcc2.96 -O2 -G0,21,Devil May Cry 3; Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003AEB38,ee-gcc2.96 -O2 -G0,32,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003B0D20,ee-gcc2.9-991111 -O2 -G0,10,Digimon World 4; God Hand; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003B2488,ee-gcc2.9-991111 -O2 -G0,30,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003B2CD0,ee-gcc2.9-991111 -O2 -G0,16,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003B2D10,ee-gcc2.9-991111 -O2 -G0,52,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003B2E38,ee-gcc2.9-991111 -O2 -G0,16,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003B67E8,ee-gcc2.9-991111-01+as210 -O2 -G0,12,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003B7C18,ee-gcc2.9-991111 -O2 -G0,16,Devil May Cry 3; Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003BA9F0,ee-gcc2.9-991111 -O2 -G0,29,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,func_003BA9F0,ee-gcc2.9-991111 -O2 -G0,29,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,fwrite,ee-gcc2.96 -O2 -G0,33,God Hand; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,getenv,ee-gcc2.96 -O2 -G0 -g -fno-builtin,10,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,iosSPrintf,ee-gcc2.96 -O2 -G0,21,Digimon World 4; God Hand; ICO; Pro Evolution Soccer 6; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Sly 2: Band of Thieves; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,isysObjSignalSema,ee-gcc2.96 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Devil Summoner: Raidou; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,kFindAddress,ee-gcc2.9-991111 -O2 -G0,16,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,lflush,ee-gcc2.96 -O2 -G0 -g -fno-builtin,13,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,qsort,ee-gcc2.96 -O2 -G0,635,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,rand,ee-gcc2.96 -O2 -G0,25,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sbrk,ee-gcc2.9-991111 -O2 -G0,43,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,scalbnf,ee-gcc2.96 -O2 -G0,50,Digimon World 4; Pro Evolution Soccer 6; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceCdSyncS,ee-gcc2.9-991111 -O2 -G0,27,Bokura no Kazoku; Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceDmaGetChan,ee-gcc2.9-991111 -O2 -G0,10,Digimon World 4; God Hand; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceDmaPause,ee-gcc2.9-991111 -O2 -G0,38,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceDmaPutEnv,ee-gcc2.9-991111-01+as210 -O2 -G0,118,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceDmaRecvN,ee-gcc2.9-991111 -O2 -G0,31,Digimon World 4; God Hand; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceDmaSend,ee-gcc2.9-991111 -O2 -G0,26,Digimon World 4; God Hand; Pro Evolution Soccer 6; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceDmaSendN,ee-gcc2.9-991111 -O2 -G0,29,Digimon World 4; God Hand; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceDmaSync,ee-gcc2.9-991111 -O2 -G0,14,Devil May Cry 3; Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceDopen,ee-gcc2.9-991111 -O2 -G0,50,Digimon World 4; God Hand; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceGsResetGraph,ee-gcc2.9-991111 -O2 -G0,100,Digimon World 4; God Hand; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceGsSetDefDispEnv,ee-gcc2.9-991111 -O2 -G0,221,Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceGsSyncVCallback,ee-gcc2.9-991111 -O2 -G0,40,God Hand; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceMc2SifCallback,ee-gcc2.9-991111-01+as210 -O2 -G0,11,Bokura no Kazoku; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceSifRemoveCmdHandler,ee-gcc2.9-991111-01+as210 -O2 -G0,19,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,sceSifResetIop,ee-gcc2.9-991111 -O2 -G0,85,God Hand; Sly 2: Band of Thieves; Resident Evil Outbreak
+sony,misc,sceSifSyncIop,ee-gcc2.9-991111 -O2 -G0,20,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,setD4_CHCR,ee-gcc2.9-991111 -O2 -G0,29,Digimon World 4; God Hand; Pro Evolution Soccer 6; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,std,ee-gcc2.96 -O2 -G0 -g -fno-builtin,23,Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,strcasecmp,ee-gcc2.96 -O2 -G0 -g -fno-builtin,54,Digimon World 4; Devil Summoner: Raidou; Resident Evil Outbreak
+sony,misc,strcspn,ee-gcc2.96 -O2 -G0 -g -fno-builtin,31,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,strstr,ee-gcc2.96 -O2 -G0,33,Digimon World 4; ICO; Pro Evolution Soccer 6; Ratchet & Clank; Devil Summoner: Raidou; Shadow of the Colossus; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,strtodf,ee-gcc2.96 -O2 -G0 -g -fno-builtin,10,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,misc,vsprintf_r,ee-gcc2.96 -O2 -G0 -g -fno-builtin,21,Digimon World 4; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
