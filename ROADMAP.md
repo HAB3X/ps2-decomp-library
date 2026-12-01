@@ -8,6 +8,9 @@ these functions instead of decompiling them again.
 1. Search for every public PS2 decompilation and download each one, with its licence noted. Done for GitHub with
    `tools/downloader/ps2_decomps.py` (list in `data/INDEX.md`); GitLab and Codeberg had none. Rerun it from time to
    time to pick up new projects.
+   `data/catalog/` lists every library function the downloaded decomps contain (`tools/catalog/library_functions.py`):
+   about 6,800 distinct Sony kit functions, 15,700 CRI, 5,800 RenderWare, 2,100 libc, 560 libgcc and 260 zlib in the PS2
+   decomps, with how many decomps have each as C. Start with the widely shared ones.
 2. Compile each project's library C (Sony's runtime libraries, CRI ADX/Sofdec, libc, libgcc, network and HTTPS
    libraries) with the Sony compilers it was built with, and compare the results across games.
    Libraries to collect, by how many downloaded decomps have C for them (December 2026):
