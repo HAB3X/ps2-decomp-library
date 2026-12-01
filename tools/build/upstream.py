@@ -45,12 +45,11 @@ def jobs(work):
         for a, b in libgcc_functions(gcc / "libgcc2.c"):
             fn = a or b
             out.append(("libgcc", gcc.name, f"{gcc.name}/libgcc2.c", fn, ["-DIN_LIBGCC2", "-DIN_GCC", f"-D{fn}", *inc]))
-        for a, b in libgcc_functions(gcc / "config/fp-bit.c"):
-            fn = a or b
-            out.append(("fp-bit", gcc.name, f"{gcc.name}/config/fp-bit.c", "sf_" + fn,
-                        ["-DFLOAT", "-DFLOAT_BIT_ORDER_MISMATCH", "-DUS_SOFTWARE_GOFAST", f"-D{fn}", *inc]))
-            out.append(("fp-bit", gcc.name, f"{gcc.name}/config/fp-bit.c", "df_" + fn,
-                        ["-DFLOAT_BIT_ORDER_MISMATCH", "-DUS_SOFTWARE_GOFAST", f"-D{fn}", *inc]))
+        # fp-bit.c turns every function on unless FINE_GRAINED_LIBRARIES is set: once for float, once for double
+        out.append(("fp-bit", gcc.name, f"{gcc.name}/config/fp-bit.c", "sf",
+                    ["-DFLOAT", "-DFLOAT_BIT_ORDER_MISMATCH", "-DUS_SOFTWARE_GOFAST", *inc]))
+        out.append(("fp-bit", gcc.name, f"{gcc.name}/config/fp-bit.c", "df",
+                    ["-DFLOAT_BIT_ORDER_MISMATCH", "-DUS_SOFTWARE_GOFAST", *inc]))
     for nl in sorted(UPSTREAM.glob("newlib-*")):
         inc = [f"-I{work}/support/newlib", f"-I{work}/{nl.name}/libc/include", "-D_COMPILING_NEWLIB", "-fno-builtin",
                "-DMISSING_SYSCALL_NAMES", "-DREENTRANT_SYSCALLS_PROVIDED"]
@@ -64,7 +63,9 @@ def jobs(work):
     for z in sorted(UPSTREAM.glob("zlib-*")):
         for c in sorted(z.glob("*.c")):
             if c.stem not in ("example", "minigzip"):
-                out.append(("zlib", z.name, str(c.relative_to(UPSTREAM)), c.stem, [f"-I{work}/{z.name}"]))
+                # games built zlib against their C library: newlib's headers stand in for it
+                out.append(("zlib", z.name, str(c.relative_to(UPSTREAM)), c.stem,
+                            [f"-I{work}/{z.name}", f"-I{work}/support/newlib", f"-I{work}/newlib-1.9.0/libc/include"]))
     return [(lib, ver, src, name, args, cc, flags) for lib, ver, src, name, args in out for cc, flags in VARIANTS]
 
 
@@ -85,7 +86,9 @@ def compile_all(work):
     for lib, ver, src, name, args, cc, flags in jobs(work):
         o = obj_path(work, lib, ver, name, cc)
         o.parent.mkdir(parents=True, exist_ok=True)
-        cmd = [f"{work}/compilers/{cc}/bin/ee-gcc", "-c", *flags.split(), *args, "-ffunction-sections", "-o", str(o),
+        # GCC's own headers (stddef.h, stdarg.h...): the PS2 compiler builds come without them
+        ginc = f"-idirafter{work}/gcc-2.95.3/ginclude"
+        cmd = [f"{work}/compilers/{cc}/bin/ee-gcc", "-c", *flags.split(), *args, ginc, "-ffunction-sections", "-o", str(o),
                f"{work}/{src}"]
         lines.append(" ".join(shlex.quote(a) for a in cmd) + f" > {shlex.quote(str(o))}.log 2>&1")
     script = work / "jobs.txt"

@@ -32,4 +32,5 @@
 #define HOST_BITS_PER_WIDE_INT 64
 #define FIRST_PSEUDO_REGISTER 64
 #define inhibit_libc
+#include "gansidecl.h"   /* PROTO and friends, which GCC's generated config pulls in */
 #endif
