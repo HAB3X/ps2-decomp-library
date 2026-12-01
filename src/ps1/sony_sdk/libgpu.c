@@ -1,1380 +1,1585 @@
 /* libgpu: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
-// cc: GCC 2.6.3
-void AddPrim(void* ot, void* primitive) {
-    addPrim(ot, primitive);
+// cc: cc1-psx-26
+void CatPrim(void* p0, void* p1) { catPrim(p0, p1); }
+
+// cc: maspsx
+int ClearImage2(RECT *rect, u8 r, u8 g, u8 b) {
+    GpuCallbacks *callbacks;
+    u32 color;
+
+    checkRECT(g_ClearImage2Name, rect);
+    color = 0x80000000 | (b << 16) | (g << 8) | r;
+    callbacks = g_GpuCallbacks;
+    return callbacks->addque2(callbacks->clr, rect, 8, color);
 }
 
-// cc: GCC 2.6.3
-void AddPrims(void* ot, void* first, void* last) {
-    addPrims(ot, first, last);
-}
-
-// cc: GCC 2.6.3
-void CatPrim(void* primitive, void* next) {
-    catPrim(primitive, next);
-}
-
-// cc: GCC 2.6.3
-int ClearImage(RECT* rect, u8 r, u8 g, u8 b) {
-    checkRECT(g_psyq_gpu_clear_image_name, rect);
-    return g_psyq_gpu_dispatch->enqueue_four(g_psyq_gpu_dispatch->clear, rect, sizeof(*rect), (b << 16) | (g << 8) | r);
-}
-
-// cc: GCC 2.6.3
-u32* ClearOTag(u32* ot, int count) {
-    if (g_psyq_gpu_environment.debug_level >= 2)
-        g_psyq_gpu_printf(g_psyq_gpu_clear_otag_format, ot, count);
-    while (--count) {
-        setlen(ot, 0);
-        setaddr(ot, ot + 1);
-        ot++;
+// cc: maspsx
+int DrawOTag2(void *packet)
+{
+    if (g_GpuSystemState.queueState.debugLevel >= 2) g_GpuDebugPrintf(g_DrawOTagFormat, packet);
+    g_GpuDmaTimeoutDeadline = VSync(-1) + 240;
+    g_GpuDmaWaitLoopCounter = 0;
+    /* Read GPU readiness only after the volatile DMA status reports idle. */
+    while ((*g_GpuDmaChcrPtr & 0x01000000) || !GPU_STATUS_READY()) {
+        if (Gpu_DmaTimeoutCheck()) return -1;
     }
-    *ot = (u32)&g_psyq_gpu_ot_terminator & PSYQ_GPU_DMA_ADDRESS_MASK;
-    return ot;
+    DMACallback(2, Gpu_RestoreDmaCallback);
+    g_GpuCallbacks->u18.moveImage(packet);
+    return 0;
 }
 
-// cc: GCC 2.6.3
-u32* ClearOTagR(u32* ot, int count) {
-    if (g_psyq_gpu_environment.debug_level >= 2)
-        g_psyq_gpu_printf(g_psyq_gpu_clear_otag_reverse_format, ot, count);
-    g_psyq_gpu_dispatch->clear_ot_reverse(ot, count);
-    *ot = (u32)&g_psyq_gpu_ot_terminator & PSYQ_GPU_DMA_ADDRESS_MASK;
-    return ot;
+// cc: cc1-psx-26
+void DrawPrim(void* p) {
+    int len = getlen(p);
+    D_8002C260->sync(0);
+    D_8002C260->cwb((u_long*)&((P_TAG*)p)->r0, len);
 }
 
-// cc: GCC 2.6.3
-void DrawOTag(u32* ot) {
-    if (g_psyq_gpu_environment.debug_level >= 2) {
-        g_psyq_gpu_printf(g_psyq_gpu_draw_otag_format, ot);
-    }
-    g_psyq_gpu_dispatch->enqueue_four(g_psyq_gpu_dispatch->ordering_table, ot, 0, 0);
+// cc: cc1-psx-26
+void DumpClut(u_short clut) {
+    GPU_printf("clut: (%d,%d)\n", (clut & 0x3F) * 0x10, clut >> 6);
 }
 
-// cc: GCC 2.6.3
-void DrawOTagEnv(u32* ot, DRAWENV* env) {
-    if (g_psyq_gpu_environment.debug_level >= 2)
-        g_psyq_gpu_printf(g_psyq_gpu_draw_otag_env_format, ot, env);
-    SetDrawEnv(&env->dr_env, env);
-    setaddr(&env->dr_env, ot);
-    g_psyq_gpu_dispatch->enqueue_four(g_psyq_gpu_dispatch->ordering_table, &env->dr_env, sizeof(env->dr_env), 0);
-    psyq_api_memcpy(&g_psyq_gpu_environment.draw, env, sizeof(*env));
-}
-
-// cc: GCC 2.6.3
-void DrawPrim(void* primitive) {
-    int count = getlen(primitive);
-    g_psyq_gpu_dispatch->sync(0);
-    g_psyq_gpu_dispatch->commands((u32*)primitive + 1, count);
-}
-
-// cc: GCC 2.6.3
-psyq_interrupt_callback_t DrawSyncCallback(psyq_interrupt_callback_t callback) {
-    psyq_interrupt_callback_t old;
-    if (g_psyq_gpu_environment.debug_level >= 2) {
-        g_psyq_gpu_printf(g_psyq_gpu_draw_sync_callback_format, callback);
-    }
-    old = g_psyq_gpu_environment.draw_sync_callback;
-    g_psyq_gpu_environment.draw_sync_callback = callback;
-    return old;
-}
-
-// cc: GCC 2.6.3
-void DumpClut(u16 clut) {
-    g_psyq_gpu_printf(g_psyq_gpu_clut_format, (clut & 0x3f) << 4, clut >> 6);
-}
-
-// cc: GCC 2.6.3
+// cc: cc1-psx-26
 void DumpDispEnv(DISPENV* env) {
-    g_psyq_gpu_printf(g_psyq_gpu_display_rectangle_format, env->disp.x, env->disp.y, env->disp.w, env->disp.h);
-    g_psyq_gpu_printf(g_psyq_gpu_screen_rectangle_format, env->screen.x, env->screen.y, env->screen.w, env->screen.h);
-    g_psyq_gpu_printf(g_psyq_gpu_interlace_format, env->isinter);
-    g_psyq_gpu_printf(g_psyq_gpu_rgb24_format, env->isrgb24);
+    GPU_printf("disp   (%3d,%3d)-(%d,%d)\n", env->disp.x, env->disp.y,
+               env->disp.w, (s32)env->disp.h);
+    GPU_printf("screen (%3d,%3d)-(%d,%d)\n", env->screen.x, env->screen.y,
+               env->screen.w, (s32)env->screen.h);
+    GPU_printf("isinter %d\n", env->isinter);
+    GPU_printf("isrgb24 %d\n", env->isrgb24);
 }
 
-// cc: GCC 2.6.3
+// cc: cc1-psx-26
 void DumpDrawEnv(DRAWENV* env) {
-    g_psyq_gpu_printf(g_psyq_gpu_draw_clip_format, env->clip.x, env->clip.y, env->clip.w, env->clip.h);
-    g_psyq_gpu_printf(g_psyq_gpu_draw_offset_format, env->ofs[0], env->ofs[1]);
-    g_psyq_gpu_printf(g_psyq_gpu_texture_window_format, env->tw.x, env->tw.y, env->tw.w, env->tw.h);
-    g_psyq_gpu_printf(g_psyq_gpu_dithering_format, env->dtd);
-    g_psyq_gpu_printf(g_psyq_gpu_draw_display_enable_format, env->dfe);
-    if (GetGraphType() == 1 || GetGraphType() == 2) {
-        g_psyq_gpu_printf(g_psyq_gpu_tpage_format, (env->tpage >> 9) & 3, (env->tpage >> 7) & 3,
-            (env->tpage << 6) & 0x7c0, (env->tpage << 3) & 0x300);
+    GPU_printf("clip (%3d,%3d)-(%d,%d)\n", env->clip.x, env->clip.y,
+               env->clip.w, env->clip.h);
+    GPU_printf("ofs  (%3d,%3d)\n", env->ofs[0], env->ofs[1]);
+    GPU_printf(
+        "tw   (%d,%d)-(%d,%d)\n", env->tw.x, env->tw.y, env->tw.w, env->tw.h);
+    GPU_printf("dtd   %d\n", env->dtd);
+    GPU_printf("dfe   %d\n", env->dfe);
+    if (GetGraphType()) {
+        GPU_printf("tpage: (%d,%d,%d,%d)\n", (env->tpage >> 9) & 3,
+                   (env->tpage >> 7) & 3, (env->tpage << 6) & 0x7C0,
+                   (env->tpage * 8) & 0x300);
     } else {
-        g_psyq_gpu_printf(g_psyq_gpu_tpage_format, (env->tpage >> 7) & 3, (env->tpage >> 5) & 3,
-            (env->tpage << 6) & 0x7c0, ((env->tpage << 4) & 0x100) + ((env->tpage >> 2) & 0x200));
+        GPU_printf("tpage: (%d,%d,%d,%d)\n", (env->tpage >> 7) & 3,
+                   (env->tpage >> 5) & 3, (env->tpage << 6) & 0x7C0,
+                   (env->tpage * 0x10) & 0x100);
     }
 }
 
-// cc: GCC 2.6.3
-void DumpTPage(u16 tpage) {
-    if (GetGraphType() == 1 || GetGraphType() == 2) {
-        g_psyq_gpu_printf(
-            g_psyq_gpu_tpage_format, (tpage >> 9) & 3, (tpage >> 7) & 3, (tpage << 6) & 0x7c0, (tpage << 3) & 0x300);
+// cc: cc1-psx-26
+void DumpTPage(u_short tpage) {
+    if (GetGraphType()) {
+        GPU_printf("tpage: (%d,%d,%d,%d)\n", (tpage >> 9) & 3, (tpage >> 7) & 3,
+                   (tpage << 6) & 0x7C0, (tpage * 8) & 0x300);
     } else {
-        g_psyq_gpu_printf(g_psyq_gpu_tpage_format, (tpage >> 7) & 3, (tpage >> 5) & 3, (tpage << 6) & 0x7c0,
-            ((tpage << 4) & 0x100) + ((tpage >> 2) & 0x200));
+        GPU_printf("tpage: (%d,%d,%d,%d)\n", (tpage >> 7) & 3, (tpage >> 5) & 3,
+                   (tpage << 6) & 0x7C0, (tpage * 0x10) & 0x100);
     }
 }
 
-// cc: GCC 2.6.3
-u32* FntFlush(int id) {
-    psyq_font_window_t* window;
-    char* text;
-    SPRT_8* sprite;
-    u32* ot;
+// cc: maspsx
+void GPU_memset(unsigned char *dst, int value, int count)
+{
     int remaining;
+
+    remaining = count - 1;
+    if (count != 0) {
+        do {
+            *dst++ = value;
+            remaining--;
+        } while (remaining != -1);
+    }
+}
+
+// cc: cc1-psx-26
+DISPENV* GetDispEnv(DISPENV* env) {
+    *env = D_80037EBC;
+    return env;
+}
+
+// cc: cc1-psx-26
+DRAWENV* GetDrawEnv(DRAWENV* env) {
+    *env = D_80037E60;
+    return env;
+}
+
+// cc: cc1-psx-26
+int GetGraphDebug(void) { return D_8002C268; }
+
+// cc: cc1-psx-26
+int GetGraphType(void) { return D_8002C26C; }
+
+// cc: cc1-psx-26
+u_long GetODE(void) { return D_8002C260->status() >> 0x1F; }
+
+// cc: maspsx
+int Gpu_BuildDrawAreaBottomRightCmd(int x, int y) {
+    return Gpu_BuildDrawAreaCmd(x, y, 0xE4000000);
+}
+
+// cc: maspsx
+static inline int Gpu_BuildDrawAreaCmd(int x, int y, int opcode) {
+    register int clamped_x asm("$2");
+    int signed_coord;
+    int packed_y;
+    int value;
+    int shifted;
+    int limit;
+    int exceeds_limit;
+
+    shifted = x << 16;
+    signed_coord = shifted >> 16;
+    clamped_x = 0;
+    if (signed_coord >= 0) {
+        exceeds_limit = g_GpuMaxWidth - 1 < signed_coord;
+        limit = (u16)g_GpuMaxWidth;
+        if (exceeds_limit) {
+            value = limit;
+            clamped_x = value - 1;
+        } else {
+            clamped_x = x;
+        }
+    }
+
+    x = clamped_x;
+    shifted = y << 16;
+    signed_coord = shifted >> 16;
+    if (signed_coord >= 0) {
+        exceeds_limit = g_GpuMaxHeight - 1 < signed_coord;
+        limit = (u16)g_GpuMaxHeight;
+        y = exceeds_limit ? limit - 1 : y;
+    } else {
+        y = 0;
+    }
+    packed_y = y & 0x3FF;
+
+    packed_y <<= 10;
+    clamped_x = x & 0x3FF;
+    value = opcode;
+    clamped_x |= value;
+    clamped_x = packed_y | clamped_x;
+    return clamped_x;
+}
+
+// cc: maspsx
+int Gpu_BuildDrawAreaTopLeftCmd(int x, int y) {
+    return Gpu_BuildDrawAreaCmd(x, y, 0xE3000000);
+}
+
+// cc: maspsx
+int Gpu_BuildDrawModeCmd(int arg0, int arg1, int arg2) {
+    int bits;
+    int cmd;
+
+    cmd = 0xE1000000;
+    if (arg1 != 0) {
+        cmd = 0xE1000200;
+    }
+    bits = arg2 & 0x9FF;
+    if (arg0 != 0) {
+        bits |= 0x400;
+        return cmd | bits;
+    }
+    return bits | cmd;
+}
+
+// cc: maspsx
+unsigned int Gpu_BuildDrawOffsetCmd(unsigned int arg0, unsigned int arg1) {
+    arg1 &= 0x7FF;
+    arg1 <<= 11;
+    arg0 &= 0x7FF;
+    arg0 |= 0xE5000000;
+    return arg1 | arg0;
+}
+
+// cc: maspsx
+u32 Gpu_BuildTexWindowCmd(GpuTextureWindowRectBytes *tw) {
+    volatile int slots[4];
     int x;
     int y;
-    int right;
-    int no_wrap;
-    int newline;
-    int glyph;
-    u8 u;
-    u8 v;
-    int maximum_x = 0;
-    int bottom;
-    int r = 128;
-    int g = 128;
-    int b = 128;
-    if (id < 0 || id >= g_psyq_gpu_font_window_count) {
-        id = g_psyq_gpu_default_font_window;
-        if (!Font[id].text)
-            return 0;
-    }
-    window = &Font[id];
-    ot = &window->mode.tag;
-    text = window->text;
-    remaining = window->character_limit;
-    x = window->tile.x0;
-    y = window->tile.y0;
-    right = x + window->tile.w;
-    bottom = y + window->tile.h;
-    sprite = window->sprites;
-    no_wrap = window->wrap_disabled;
-    TermPrim(ot);
-    while (*text && remaining) {
-        newline = 0;
-        switch (*text) {
-        case '~':
-            text++;
-            if (*text == 'c') {
-                r = (*++text - '0') << 4;
-                g = (*++text - '0') << 4;
-                b = (*++text - '0') << 4;
-            }
-            break;
-        case '\t':
-            x += 32;
-            if (x >= right && !no_wrap)
-                newline = 1;
-            break;
-        default:
-            if (*text >= 'a' && *text <= 'z')
-                glyph = *text - 64;
-            else
-                glyph = *text - 32;
-            u = (glyph % 16) * 8;
-            v = (glyph / 16) * 8;
-            setUV0(sprite, u, v);
-            setXY0(sprite, x, y);
-            setRGB0(sprite, r, g, b);
-            AddPrim(ot, sprite++);
-            x += 8;
-            if (x >= right && !no_wrap)
-                newline = 1;
-            break;
-        case ' ':
-            x += 8;
-            if (x >= right && !no_wrap)
-                newline = 1;
-            break;
-        case '\n':
-            newline = 1;
-            break;
-        }
-        if (newline) {
-            if (maximum_x < x)
-                maximum_x = x;
-            y += 8;
-            x = window->tile.x0;
-            if (y >= bottom)
-                break;
-        }
-        text++;
-        remaining--;
-    }
-    if (window->tile.code) {
-        AddPrim(ot, &window->tile);
-        if (no_wrap) {
-            setWH(&window->tile, maximum_x - window->tile.x0, y + 8 - window->tile.y0);
-        }
-    }
-    DrawOTag(ot);
-    window->text_count = 0;
-    *window->text = 0;
-    return ot;
-}
+    int w;
+    int h_raw;
+    int h;
+    u32 command;
+    u32 result;
 
-// cc: GCC 2.6.3
-void FntLoad(int x, int y) {
-    g_psyq_gpu_font_clut = LoadClut2((u32*)g_psyq_gpu_font_asset.palette, x, y + 128);
-    g_psyq_gpu_font_tpage = LoadTPage(g_psyq_gpu_font_asset.pixels[0], 0, 0, x, y, 128, 32);
-    g_psyq_gpu_font_window_count = 0;
-    memset(Font, 0, sizeof(Font));
-}
-
-// cc: GCC 2.6.3
-int FntOpen(int x, int y, int width, int height, int background, int characters) {
-    RECT window;
-    SPRT_8* sprite;
-    int i;
-    if (g_psyq_gpu_font_window_count >= FNT_MAX_ID)
-        return -1;
-    if (g_psyq_gpu_font_window_count == 0)
-        g_psyq_gpu_font_allocated_characters = 0;
-    Font[g_psyq_gpu_font_window_count].wrap_disabled = width == 0;
-    if (characters + g_psyq_gpu_font_allocated_characters > FNT_MAX_SPRT)
-        characters = FNT_MAX_SPRT - g_psyq_gpu_font_allocated_characters;
-    setRECT(&window, 0, 0, 256, 256);
-    SetDrawMode(&Font[g_psyq_gpu_font_window_count].mode, 0, 0, g_psyq_gpu_font_tpage, &window);
-    /* Retail reaches the TILE through a pointer to the window, the other members through the array symbol. */
-    if (background) {
-        SetTile(&Font[g_psyq_gpu_font_window_count].tile);
-        setRGB0(&Font[g_psyq_gpu_font_window_count].tile, 0, 0, 0);
-        SetSemiTrans(&Font[g_psyq_gpu_font_window_count].tile, background == 2);
-    }
-    setXY0(&Font[g_psyq_gpu_font_window_count].tile, x, y);
-    setWH(&Font[g_psyq_gpu_font_window_count].tile, width, height);
-    Font[g_psyq_gpu_font_window_count].character_limit = characters;
-    Font[g_psyq_gpu_font_window_count].text_count = 0;
-    Font[g_psyq_gpu_font_window_count].text = g_psyq_gpu_font_text_pool + g_psyq_gpu_font_allocated_characters;
-    Font[g_psyq_gpu_font_window_count].sprites = g_psyq_gpu_font_sprite_pool + g_psyq_gpu_font_allocated_characters;
-    *Font[g_psyq_gpu_font_window_count].text = 0;
-    sprite = Font[g_psyq_gpu_font_window_count].sprites;
-    for (i = 0; i < characters; i++) {
-        SetSprt8(sprite);
-        sprite->clut = g_psyq_gpu_font_clut;
-        sprite++;
-    }
-    g_psyq_gpu_font_allocated_characters += characters;
-    return g_psyq_gpu_font_window_count++;
-}
-
-// cc: GCC 2.6.3
-int FntPrint(char* first, ...) {
-    char buffer[512];
-    va_list ap;
-    psyq_font_window_t* window;
-    char* format;
-    char* p;
-    int width;
-    int length;
-    int c;
-    u8 zero_pad;
-    unsigned int number;
-    int sign;
-    va_start(ap, first);
-    if ((int)first < 0 || (int)first >= g_psyq_gpu_font_window_count) {
-        format = first;
-        first = (char*)g_psyq_gpu_default_font_window;
-        if (!Font[(int)first].text)
-            return -1;
-    } else
-        format = PSYQ_GPU_FONT_VA_ARG(ap, char*);
-    window = &Font[(int)first];
-    if (window->text_count > window->character_limit)
-        return -1;
-    for (; (c = *format) != 0; format++) {
-        if (c != '%') {
-            window->text[window->text_count++] = c;
-            if (window->text_count > window->character_limit)
-                return -1;
-            continue;
-        }
-        if ((c = *++format) == '%') {
-            window->text[window->text_count++] = c;
-            if (window->text_count > window->character_limit)
-                return -1;
-            continue;
-        }
-        width = 0;
-        zero_pad = c == '0';
-        while (c >= '0' && c <= '9') {
-            width = width * 10 + (c - '0');
-            c = *++format;
-        }
-        if (width <= 0)
-            width = 1;
-        p = buffer + sizeof(buffer);
-        /* No default: an unsupported conversion leaves length unset. */
-        switch (c) {
-        case 'd':
-            number = PSYQ_GPU_FONT_VA_ARG(ap, int);
-            sign = 0;
-            if ((int)number < 0) {
-                number = -number;
-                sign = '-';
-            }
-            for (length = 0; length == 0 || number; length++) {
-                *--p = number % 10 + '0';
-                number /= 10;
-            }
-            if (sign) {
-                *--p = sign;
-                length++;
-            }
-            break;
-        case 'x':
-        case 'X':
-            number = PSYQ_GPU_FONT_VA_ARG(ap, unsigned int);
-            for (length = 0; length == 0 || number; length++) {
-                *--p = g_psyq_gpu_font_hex_digits[number & 15];
-                number >>= 4;
-            }
-            if (zero_pad) {
-                while (length < width) {
-                    *--p = '0';
-                    length++;
-                }
-            }
-            break;
-        case 'c':
-            *--p = PSYQ_GPU_FONT_VA_ARG(ap, int);
-            length = 1;
-            break;
-        case 's':
-            p = PSYQ_GPU_FONT_VA_ARG(ap, char*);
-            length = strlen(p);
-            break;
-        }
-        while (length < width) {
-            window->text[window->text_count++] = ' ';
-            if (window->text_count > window->character_limit)
-                return -1;
-            width--;
-        }
-        while (length--) {
-            window->text[window->text_count++] = *p++;
-            if (window->text_count > window->character_limit)
-                return -1;
-        }
-    }
-    window->text[window->text_count] = 0;
-    return window->text_count;
-}
-
-// cc: GCC 2.6.3
-u16 GetClut(int x, int y) {
-    return getClut(x, y);
-}
-
-// cc: GCC 2.6.3
-DISPENV* GetDispEnv(DISPENV* env) {
-    psyq_api_memcpy(env, &g_psyq_gpu_environment.display, sizeof(DISPENV));
-    return env;
-}
-
-// cc: GCC 2.6.3
-DRAWENV* GetDrawEnv(DRAWENV* env) {
-    psyq_api_memcpy(env, &g_psyq_gpu_environment.draw, sizeof(DRAWENV));
-    return env;
-}
-
-// cc: GCC 2.6.3
-int GetGraphType(void) {
-    return g_psyq_gpu_environment.graph_type;
-}
-
-// cc: GCC 2.6.3
-int GetODE(void) {
-    return g_psyq_gpu_dispatch->status() >> 31;
-}
-
-// cc: GCC 2.6.3
-u16 GetTPage(int tp, int abr, int x, int y) {
-    return getTPage(tp, abr, x, y);
-}
-
-// cc: GCC 2.6.3
-int IsEndPrim(void* primitive) {
-    return isendprim(primitive);
-}
-
-// cc: GCC 2.6.3
-u16 LoadClut(u32* pixels, s32 x, s32 y) {
-    RECT rect;
-    setRECT(&rect, x, y, 256, 1);
-    LoadImage(&rect, pixels);
-    return GetClut(x, y);
-}
-
-// cc: GCC 2.6.3
-u16 LoadClut2(u32* pixels, int x, int y) {
-    RECT rect;
-    setRECT(&rect, x, y, 16, 1);
-    LoadImage(&rect, pixels);
-    return GetClut(x, y);
-}
-
-// cc: GCC 2.6.3
-s32 LoadImage(RECT* rect, u32* pixels) {
-    checkRECT(g_psyq_gpu_load_image_name, rect);
-    return g_psyq_gpu_dispatch->enqueue_four(g_psyq_gpu_dispatch->load, rect, sizeof(*rect), (u32)pixels);
-}
-
-// cc: GCC 2.6.3
-u16 LoadTPage(u32* pixels, int tp, int abr, int x, int y, int w, int h) {
-    RECT rect;
-    rect.x = x;
-    rect.h = h;
-    rect.y = y;
-    switch (tp) {
-    case 0:
-        rect.w = w / 4;
-        break;
-    case 1:
-        rect.w = w / 2;
-        break;
-    case 2:
-        rect.w = w;
-        break;
-    }
-    LoadImage(&rect, pixels);
-    return GetTPage(tp, abr, x, y);
-}
-
-// cc: GCC 2.6.3
-int MargePrim(void* first, void* second) {
-    int length = getlen(first) + getlen(second) + 1;
-    int result;
-
-    if (length <= 32) {
-        setlen(first, length);
-        *(u32*)second = 0;
+    if (tw == 0) {
         result = 0;
     } else {
-        result = -1;
+        x = tw->xLow >> 3;
+        slots[0] = x;
+        w = ((-tw->w) & 0xFF) >> 3;
+        slots[2] = w;
+        y = tw->yLow >> 3;
+        slots[1] = y;
+        y <<= 15;
+        h_raw = tw->h;
+        h = ((-h_raw) & 0xFF) >> 3;
+        slots[3] = h;
+
+        command = (x << 10) | 0xE2000000;
+        result = y | command | (h << 5) | w;
     }
+
     return result;
 }
 
-// cc: GCC 2.6.3
-s32 MoveImage(RECT* rect, s32 x, s32 y) {
-    checkRECT(g_psyq_gpu_move_image_name, rect);
-    if (rect->w == 0 || rect->h == 0)
-        return -1;
-    /* Component packing replaces the retail 32-bit GPU loads with 16-bit loads. */
-    g_psyq_gpu_move_packet.source = *(u32*)&rect->x;
-    g_psyq_gpu_move_packet.destination = (y << 16) | (x & 0xffff);
-    g_psyq_gpu_move_packet.dimensions = *(u32*)&rect->w;
-    return g_psyq_gpu_dispatch->enqueue_four(
-        g_psyq_gpu_dispatch->ordering_table, &g_psyq_gpu_move_packet, sizeof(g_psyq_gpu_move_packet), 0);
-}
+// cc: maspsx
+int Gpu_DmaTimeoutCheck(void) {
+    int now;
+    int count;
+    int old_count;
+    int *counter;
+    int mask;
+    volatile u32 *ptr;
+    volatile u32 *gp1;
+    u32 head;
 
-// cc: GCC 2.6.3
-void* NextPrim(void* primitive) {
-    return nextPrim(primitive);
-}
-
-// cc: GCC 2.6.3
-s32 OpenTIM(u32* tim) {
-    g_psyq_gpu_tim_cursor = tim;
-    return 0;
-}
-
-// cc: GCC 2.6.3
-int OpenTMD(u32* tmd, int object_index) {
-    int count = psyq_gpu_open_tmd_object((psyq_tmd_header_t*)tmd, object_index, &g_psyq_gpu_tmd_cursor,
-        &g_psyq_gpu_tmd_vertices, &g_psyq_gpu_tmd_normals);
-    g_psyq_gpu_tmd_primitive_count = count;
-    return count;
-}
-
-// cc: GCC 2.6.3
-DISPENV* PutDispEnv(DISPENV* env) {
-    extern volatile psyq_gpu_environment_t g_psyq_gpu_environment; /* An unqualified RAM view folds the native 16-bit
-                                                                      address and conversion sequences. */
-    int h_start;
-    int v_start;
-    int h_end;
-    int v_end;
-    u32 mode = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DISPLAY_MODE);
-    if (g_psyq_gpu_environment.debug_level >= 2)
-        g_psyq_gpu_printf(g_psyq_gpu_put_disp_env_format, env);
-    g_psyq_gpu_dispatch->control((g_psyq_gpu_environment.graph_type == 1 || g_psyq_gpu_environment.graph_type == 2)
-            ? ((env->disp.y & 0xfff) << 12) | (get_dx(&env->disp) & 0xfff)
-                | PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DISPLAY_START)
-            : ((env->disp.y & 0x3ff) << 10) | (env->disp.x & 0x3ff)
-                | PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DISPLAY_START));
-    if (g_psyq_gpu_environment.display.screen.x != env->screen.x
-        || g_psyq_gpu_environment.display.screen.y != env->screen.y
-        || g_psyq_gpu_environment.display.screen.w != env->screen.w
-        || g_psyq_gpu_environment.display.screen.h != env->screen.h) {
-        env->pad0 = GetVideoMode(); /* pad0 caches the video mode. */
-        h_start = env->screen.x * 10 + 608;
-        v_start = env->screen.y + (env->pad0 ? 19 : 16);
-        h_end = h_start + (env->screen.w ? env->screen.w * 10 : 2560);
-        v_end = v_start + (env->screen.h ? env->screen.h : 240);
-        limitRange(h_start, 500, 3290);
-        limitRange(h_end, h_start + 80, 3290);
-        limitRange(v_start, 16, env->pad0 ? 310 : 256);
-        limitRange(v_end, v_start + 2, env->pad0 ? 312 : 258);
-        g_psyq_gpu_dispatch->control(
-            PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_HORIZONTAL_RANGE) | ((h_end & 0xfff) << 12) | (h_start & 0xfff));
-        g_psyq_gpu_dispatch->control(
-            PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_VERTICAL_RANGE) | ((v_end & 0x3ff) << 10) | (v_start & 0x3ff));
-    }
-    /* isinter, isrgb24 and the two pad bytes are compared as one 32-bit value. */
-    if (*(u32*)&g_psyq_gpu_environment.display.isinter != *(u32*)&env->isinter
-        || g_psyq_gpu_environment.display.disp.x != env->disp.x || g_psyq_gpu_environment.display.disp.y != env->disp.y
-        || g_psyq_gpu_environment.display.disp.w != env->disp.w
-        || g_psyq_gpu_environment.display.disp.h != env->disp.h) {
-        env->pad0 = GetVideoMode(); /* pad0 carries the video mode in this SDK version. */
-        if (env->pad0 == MODE_PAL)
-            mode |= PSYQ_GPU_DISPLAY_PAL;
-        if (env->isrgb24)
-            mode |= PSYQ_GPU_DISPLAY_RGB24;
-        if (env->isinter)
-            mode |= PSYQ_GPU_DISPLAY_INTERLACE;
-        if (g_psyq_gpu_environment.reversed)
-            mode |= PSYQ_GPU_DISPLAY_REVERSE;
-        if (env->disp.w <= 280)
-            ;
-        else if (env->disp.w <= 352)
-            mode |= PSYQ_GPU_DISPLAY_WIDTH_320;
-        else if (env->disp.w <= 400)
-            mode |= PSYQ_GPU_DISPLAY_WIDTH_368;
-        else if (env->disp.w <= 560)
-            mode |= PSYQ_GPU_DISPLAY_WIDTH_512;
-        else
-            mode |= PSYQ_GPU_DISPLAY_WIDTH_640;
-        if (env->disp.h <= (env->pad0 ? 288 : 256))
-            ;
-        else
-            mode |= PSYQ_GPU_DISPLAY_HEIGHT_480 | PSYQ_GPU_DISPLAY_INTERLACE;
-        g_psyq_gpu_dispatch->control(mode);
-    }
-    psyq_api_memcpy(&g_psyq_gpu_environment.display, env, sizeof(DISPENV));
-    return env;
-}
-
-// cc: GCC 2.6.3
-DRAWENV* PutDrawEnv(DRAWENV* env) {
-    if (g_psyq_gpu_environment.debug_level >= 2)
-        g_psyq_gpu_printf(g_psyq_gpu_put_draw_env_format, env);
-    SetDrawEnv(&env->dr_env, env);
-    termPrim(&env->dr_env);
-    g_psyq_gpu_dispatch->enqueue_four(g_psyq_gpu_dispatch->ordering_table, &env->dr_env, sizeof(env->dr_env), 0);
-    psyq_api_memcpy(&g_psyq_gpu_environment.draw, env, sizeof(*env));
-    return env;
-}
-
-// cc: GCC 2.6.3
-TIM_IMAGE* ReadTIM(TIM_IMAGE* image) {
-    int size = psyq_gpu_decode_tim(g_psyq_gpu_tim_cursor, image);
-    if (size == -1)
-        return 0;
-    g_psyq_gpu_tim_cursor += size;
-    return image;
-}
-
-// cc: GCC 2.6.3
-TMD_PRIM* ReadTMD(TMD_PRIM* primitive) {
-    int size = psyq_gpu_decode_tmd_primitive(g_psyq_gpu_tmd_cursor, primitive);
-    SVECTOR* vertices;
-    SVECTOR* normals;
-    if (size < 0)
-        return 0;
-    vertices = g_psyq_gpu_tmd_vertices;
-    normals = g_psyq_gpu_tmd_normals;
-    primitive->v_ofs = vertices;
-    primitive->n_ofs = normals;
-    copyVector(&primitive->n0, &normals[primitive->norm0]);
-    copyVector(&primitive->n1, &normals[primitive->norm1]);
-    copyVector(&primitive->n2, &normals[primitive->norm2]);
-    g_psyq_gpu_tmd_cursor = (psyq_tmd_packet_t*)((u8*)g_psyq_gpu_tmd_cursor + size);
-    copyVector(&primitive->n3, &normals[primitive->norm3]);
-    copyVector(&primitive->x0, &vertices[primitive->vert0]);
-    copyVector(&primitive->x1, &vertices[primitive->vert1]);
-    copyVector(&primitive->x2, &vertices[primitive->vert2]);
-    copyVector(&primitive->x3, &vertices[primitive->vert3]);
-    return primitive;
-}
-
-// cc: GCC 2.6.3
-int ResetGraph(int mode) {
-    switch (mode & 7) {
-    case 3:
-    case 0:
-        printf(g_psyq_gpu_reset_addresses_format, &g_psyq_gpu_dispatch_table, &g_psyq_gpu_environment);
-        psyq_gpu_memset(&g_psyq_gpu_environment, 0, sizeof(g_psyq_gpu_environment));
-        ResetCallback();
-        GPU_cw((u32)g_psyq_gpu_dispatch & PSYQ_GPU_DMA_ADDRESS_MASK);
-        g_psyq_gpu_environment.graph_type = _reset((mode & 7) != 0);
-        g_psyq_gpu_environment.queue_enabled = 1;
-        g_psyq_gpu_environment.vram_width = g_psyq_gpu_vram_width_lookup[g_psyq_gpu_environment.graph_type];
-        g_psyq_gpu_environment.vram_height = g_psyq_gpu_vram_height_lookup[g_psyq_gpu_environment.graph_type];
-        psyq_gpu_memset(&g_psyq_gpu_environment.draw, -1, sizeof(DRAWENV));
-        psyq_gpu_memset(&g_psyq_gpu_environment.display, -1, sizeof(DISPENV));
-        return g_psyq_gpu_environment.graph_type;
-    }
-    if (g_psyq_gpu_environment.debug_level >= 2)
-        g_psyq_gpu_printf(g_psyq_gpu_reset_graph_format, mode);
-    return g_psyq_gpu_dispatch->reset(1);
-}
-
-// cc: GCC 2.6.3
-void SetBlockFill(TILE* primitive) {
-    setBlockFill(primitive);
-}
-
-// cc: GCC 2.6.3
-DISPENV* SetDefDispEnv(DISPENV* env, int x, int y, int w, int h) {
-    setRECT(&env->disp, x, y, w, h);
-    setRECT(&env->screen, 0, 0, 0, 0);
-    env->isrgb24 = 0;
-    env->isinter = 0;
-    env->pad1 = 0;
-    env->pad0 = 0;
-    return env;
-}
-
-// cc: GCC 2.6.3
-DRAWENV* SetDefDrawEnv(DRAWENV* env, int x, int y, int w, int h) {
-    int video_mode = GetVideoMode();
-    setRECT(&env->clip, x, y, w, h);
-    setRECT(&env->tw, 0, 0, 0, 0);
-    setRGB0(env, 0, 0, 0);
-    env->dtd = 1;
-    env->dfe = video_mode ? h < 289 : h < 257;
-    env->ofs[0] = x;
-    env->ofs[1] = y;
-    env->tpage = getTPage(0, 0, 640, 0);
-    env->isbg = 0;
-    return env;
-}
-
-// cc: GCC 2.6.3
-void SetDispMask(int mask) {
-    u32 command;
-    psyq_gpu_dispatch_t* dispatch;
-    if (g_psyq_gpu_environment.debug_level >= 2)
-        g_psyq_gpu_printf(g_psyq_gpu_display_mask_format, mask);
-    if (!mask)
-        psyq_gpu_memset(&g_psyq_gpu_environment.display, -1, sizeof(DISPENV));
-    dispatch = g_psyq_gpu_dispatch;
-    command = mask ? PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DISPLAY_ENABLE)
-                   : (PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DISPLAY_ENABLE) | PSYQ_GPU_DISPLAY_DISABLED);
-    dispatch->control(command);
-}
-
-// cc: GCC 2.6.3
-void SetDrawArea(DR_AREA* packet, RECT* rect) {
-    setlen(packet, PSYQ_GPU_PACKET_WORDS(DR_AREA));
-    packet->code[0] = get_cs(rect->x, rect->y);
-    packet->code[1] = get_ce((rect->x + rect->w - 1), (rect->y + rect->h - 1));
-}
-
-// cc: GCC 2.6.3
-void SetDrawEnv(DR_ENV* dr_env, DRAWENV* env) {
-    extern volatile psyq_gpu_environment_t g_psyq_gpu_environment; /* An unqualified RAM view removes native 16-bit
-                                                                      normalization in the bounds clamps. */
-    /* Component packing replaces the retail 32-bit GPU loads with 16-bit loads. */
-    RECT rectangle;
-    int index;
-    /* Code-member indexing reverses the ADDU operands of the variable-length tail. */
-    u32* packet = (u32*)dr_env;
-    dr_env->code[0] = get_cs(env->clip.x, env->clip.y);
-    dr_env->code[1] = get_ce(env->clip.w + env->clip.x - 1, env->clip.y + env->clip.h - 1);
-    dr_env->code[2] = get_ofs(env->ofs[0], env->ofs[1]);
-    dr_env->code[3] = get_mode(env->dfe, env->dtd, env->tpage);
-    dr_env->code[4] = get_tw(&env->tw);
-    dr_env->code[5] = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_MASK);
-    index = 7;
-    if (env->isbg) {
-        rectangle.x = env->clip.x;
-        rectangle.y = env->clip.y;
-        rectangle.w = env->clip.w;
-        rectangle.h = env->clip.h;
-        limitRange(rectangle.w, 0, g_psyq_gpu_environment.vram_width - 1);
-        limitRange(rectangle.h, 0, g_psyq_gpu_environment.vram_height - 1);
-        if ((rectangle.x & 63) || (rectangle.w & 63)) {
-            rectangle.x -= env->ofs[0];
-            rectangle.y -= env->ofs[1];
-            packet[index++] = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_TILE) | (env->b0 << 16) | (env->g0 << 8) | env->r0;
-            packet[index++] = *(u32*)&rectangle.x;
-            packet[index++] = *(u32*)&rectangle.w;
-            rectangle.x += env->ofs[0];
-            rectangle.y += env->ofs[1];
-        } else {
-            packet[index++]
-                = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_BLOCK_FILL) | (env->b0 << 16) | (env->g0 << 8) | env->r0;
-            packet[index++] = *(u32*)&rectangle.x;
-            packet[index++] = *(u32*)&rectangle.w;
+    now = VSync(-1);
+    if (g_GpuDmaTimeoutDeadline >= now) {
+        counter = &g_GpuDmaWaitLoopCounter;
+        count = *counter;
+        old_count = count;
+        count = count + 1;
+        *counter = count;
+        if (old_count <= 0xF0000) {
+            goto return_zero;
         }
     }
-    setlen(packet, index - 1);
+
+    gp1 = g_GpuGp1Ptr;
+    (void)*gp1;
+    head = g_GpuDmaQueueHead;
+
+    printf(g_GpuTimeoutFormat,
+           (head - g_GpuDmaQueueTail) & 0x3F,
+           *gp1,
+           *g_GpuDmaChcrPtr,
+           *g_GpuDmaMadrPtr);
+
+    mask = SetIntrMask(0);
+    g_GpuDmaQueueTail = 0;
+    g_GpuSavedIntrMaskDma = mask;
+    g_GpuDmaQueueHead = g_GpuDmaQueueTail;
+
+    *g_GpuDmaChcrPtr = 0x401;
+    ptr = g_GpuDmaControlRegPtr;
+    *ptr = *ptr | 0x800;
+    *g_GpuGp1Ptr = 0x02000000;
+    *g_GpuGp1Ptr = 0x01000000;
+    SetIntrMask(g_GpuSavedIntrMaskDma);
+    return -1;
+
+return_zero:
+    return 0;
 }
 
-// cc: GCC 2.6.3
-void SetDrawLoad(DR_LOAD* packet, RECT* rect) {
-    int size = (rect->w * rect->h + 1) / 2;
-    int length = size + 4;
-    if (size < 1 || size > 11) {
-        length = 0;
+// cc: maspsx
+int Gpu_DmaVramTransfer(RECT *rect, unsigned int color) {
+    unsigned short width, height;
+    if (rect->w >= 0) {
+        if (g_GpuMaxWidth - 1 < rect->w) width = g_GpuMaxWidth - 1;
+        else width = rect->w;
+    } else width = 0;
+    rect->w = width;
+    if (rect->h >= 0) {
+        if (g_GpuMaxHeight - 1 < rect->h) height = g_GpuMaxHeight - 1;
+        else height = rect->h;
+    } else height = 0;
+    rect->h = height;
+    if ((rect->x & 63) || (rect->w & 63)) {
+        g_GpuVramFillPacket[0] = ((unsigned int)g_GpuVramFillTailPacket & 0xFFFFFF) | 0x08000000;
+        g_GpuVramFillPacket[1] = 0xE3000000;
+        g_GpuVramFillPacket[2] = 0xE4FFFFFF;
+        g_GpuVramFillPacket[3] = 0xE5000000;
+        g_GpuVramFillPacket[4] = 0xE6000000;
+        g_GpuVramFillPacket[5] = 0xE1000000 | (*g_GpuGp1Ptr & 0x7FF) | ((color >> 31) << 10);
+        g_GpuVramFillPacket[6] = (color & 0xFFFFFF) | 0x60000000;
+        g_GpuVramFillPacket[7] = ((GpuRectWords *)rect)->position;
+        g_GpuVramFillPacket[8] = ((GpuRectWords *)rect)->size;
+        g_GpuVramFillTailPacket[0] = 0x03FFFFFF;
+        g_GpuVramFillTailPacket[1] = _param(3) | 0xE3000000;
+        g_GpuVramFillTailPacket[2] = _param(4) | 0xE4000000;
+        g_GpuVramFillTailPacket[3] = _param(5) | 0xE5000000;
+    } else {
+        g_GpuVramFillPacket[0] = 0x05FFFFFF;
+        g_GpuVramFillPacket[1] = 0xE6000000;
+        g_GpuVramFillPacket[2] = 0xE1000000 | (*g_GpuGp1Ptr & 0x7FF) | ((color >> 31) << 10);
+        g_GpuVramFillPacket[3] = (color & 0xFFFFFF) | 0x02000000;
+        g_GpuVramFillPacket[4] = ((GpuRectWords *)rect)->position;
+        g_GpuVramFillPacket[5] = ((GpuRectWords *)rect)->size;
     }
-    packet->code[0] = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_CLEAR_CACHE);
-    setlen(packet, length);
-    packet->code[1] = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_CPU_TO_VRAM);
-    /* Component packing replaces the retail 32-bit GPU loads with 16-bit loads. */
-    packet->code[2] = *(u32*)&rect->x;
-    packet->code[3] = *(u32*)&rect->w;
-}
-
-// cc: GCC 2.6.3
-void SetDrawMode(DR_MODE* packet, int dfe, int dtd, int tpage, RECT* window) {
-    setlen(packet, PSYQ_GPU_PACKET_WORDS(DR_MODE));
-    packet->code[0] = get_mode(dfe, dtd, tpage);
-    packet->code[1] = get_tw(window);
-}
-
-// cc: GCC 2.6.3
-void SetDrawMove(DR_MOVE* primitive) {
-    setDrawMove(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetDrawOffset(DR_OFFSET* packet, u16* position) {
-    setlen(packet, PSYQ_GPU_PACKET_WORDS(DR_OFFSET));
-    /* get_ofs converts the u16 inputs to signed 16-bit offsets. */
-    packet->code[0] = get_ofs(position[0], position[1]);
-    packet->code[1] = 0;
-}
-
-// cc: GCC 2.6.3
-void SetDrawTPage(DR_TPAGE* p, int dfe, int dtd, int tpage) {
-    setlen(p, PSYQ_GPU_PACKET_WORDS(DR_TPAGE));
-    p->code[0] = _get_mode(dfe, dtd, tpage);
-}
-
-// cc: GCC 2.6.3
-void SetDumpFnt(int window) {
-    if (window < 0 || g_psyq_gpu_font_window_count < window)
-        return;
-    g_psyq_gpu_default_font_window = window;
-    g_psyq_gpu_printf = (int (*)(const char*, ...))FntPrint;
-}
-
-// cc: GCC 2.6.3
-int SetGraphDebug(int level) {
-    u8 old = g_psyq_gpu_environment.debug_level;
-    u8 debug_level = level;
-    g_psyq_gpu_environment.debug_level = debug_level;
-    if (debug_level) {
-        g_psyq_gpu_printf(g_psyq_gpu_graph_debug_format, g_psyq_gpu_environment.debug_level,
-            g_psyq_gpu_environment.graph_type, g_psyq_gpu_environment.reversed);
+    {
+        Gpu_StartDmaTransfer((unsigned int)g_GpuVramFillPacket);
     }
-    return old;
-}
-
-// cc: GCC 2.6.3
-int SetGraphQueue(int enabled) {
-    u8 old = g_psyq_gpu_environment.queue_enabled;
-    if (g_psyq_gpu_environment.debug_level >= 2)
-        g_psyq_gpu_printf(g_psyq_gpu_graph_queue_format, enabled);
-    if (enabled != g_psyq_gpu_environment.queue_enabled) {
-        g_psyq_gpu_dispatch->reset(1);
-        g_psyq_gpu_environment.queue_enabled = enabled;
-        DMACallback(PSYQ_DMA_GPU_CHANNEL, 0);
+    {
+        int result = 0;
+        asm volatile("" : "+r"(result));
+        return result;
     }
-    return old;
 }
 
-// cc: GCC 2.6.3
-int SetGraphReverse(int mode) {
-    u8 old = g_psyq_gpu_environment.reversed;
-    if (g_psyq_gpu_environment.debug_level >= 2)
-        g_psyq_gpu_printf(g_psyq_gpu_graph_reverse_format, mode);
-    g_psyq_gpu_environment.reversed = mode;
-    g_psyq_gpu_dispatch->control(g_psyq_gpu_dispatch->cached_control(PSYQ_GPU_GP1_DISPLAY_MODE)
-        | (g_psyq_gpu_environment.reversed ? PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DISPLAY_MODE) | PSYQ_GPU_DISPLAY_REVERSE
-                                           : PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DISPLAY_MODE)));
-    if (g_psyq_gpu_environment.graph_type == 2)
-        g_psyq_gpu_dispatch->control(g_psyq_gpu_environment.reversed
-                ? PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_VRAM_SIZE_V1) | 0x501
-                : PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_VRAM_SIZE_V1) | 0x504);
-    return old;
-}
-
-// cc: GCC 2.6.3
-void SetLineF2(LINE_F2* primitive) {
-    setLineF2(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetLineF3(LINE_F3* primitive) {
-    setLineF3(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetLineF4(LINE_F4* primitive) {
-    setLineF4(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetLineG2(LINE_G2* primitive) {
-    setLineG2(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetLineG3(LINE_G3* primitive) {
-    setlen(primitive, PSYQ_GPU_PACKET_WORDS(LINE_G3));
-    setcode(primitive, PSYQ_GPU_CODE_LINE_G3);
-    primitive->pad = PSYQ_GPU_POLYLINE_END;
-}
-
-// cc: GCC 2.6.3
-void SetLineG4(LINE_G4* primitive) {
-    setlen(primitive, PSYQ_GPU_PACKET_WORDS(LINE_G4));
-    setcode(primitive, PSYQ_GPU_CODE_LINE_G4);
-    primitive->pad = PSYQ_GPU_POLYLINE_END;
-}
-
-// cc: GCC 2.6.3
-void SetPolyF3(POLY_F3* primitive) {
-    setPolyF3(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetPolyF4(POLY_F4* primitive) {
-    setPolyF4(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetPolyFT3(POLY_FT3* primitive) {
-    setPolyFT3(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetPolyFT4(POLY_FT4* primitive) {
-    setPolyFT4(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetPolyG3(POLY_G3* primitive) {
-    setPolyG3(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetPolyG4(POLY_G4* primitive) {
-    setPolyG4(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetPolyGT3(POLY_GT3* primitive) {
-    setPolyGT3(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetPolyGT4(POLY_GT4* primitive) {
-    setPolyGT4(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetPriority(DR_PRIO* packet, int test_mask, int set_mask) {
-    setlen(packet, PSYQ_GPU_PACKET_WORDS(DR_PRIO));
-    packet->code[0] = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_MASK) | (test_mask ? PSYQ_GPU_MASK_TEST : 0)
-        | (set_mask ? PSYQ_GPU_MASK_SET : 0);
-    packet->code[1] = 0;
-}
-
-// cc: GCC 2.6.3
-void SetSemiTrans(void* primitive, int enabled) {
-    setSemiTrans(primitive, enabled);
-}
-
-// cc: GCC 2.6.3
-void SetShadeTex(void* primitive, int enabled) {
-    setShadeTex(primitive, enabled);
-}
-
-// cc: GCC 2.6.3
-void SetSprt(SPRT* primitive) {
-    setSprt(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetSprt16(SPRT_16* primitive) {
-    setSprt16(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetSprt8(SPRT_8* primitive) {
-    setSprt8(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetTexWindow(DR_TWIN* packet, RECT* window) {
-    setlen(packet, PSYQ_GPU_PACKET_WORDS(DR_TWIN));
-    packet->code[0] = get_tw(window);
-    packet->code[1] = 0;
-}
-
-// cc: GCC 2.6.3
-void SetTile(TILE* primitive) {
-    setTile(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetTile1(TILE_1* primitive) {
-    setTile1(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetTile16(TILE_16* primitive) {
-    setTile16(primitive);
-}
-
-// cc: GCC 2.6.3
-void SetTile8(TILE_8* primitive) {
-    setTile8(primitive);
-}
-
-// cc: GCC 2.6.3
-void TermPrim(void* primitive) {
-    termPrim(primitive);
-}
-
-// cc: GCC 2.6.3
-int _addque(psyq_gpu_operation_t operation, void* source, u32 argument) {
-    return _addque2(operation, source, 0, argument);
-}
-
-// cc: GCC 2.6.3
-int _addque2(psyq_gpu_operation_t operation, void* source, int copy_size, u32 argument) {
-    int i;
-    int interrupt_mask;
-    /* Ordinary field accesses fold the store address and move queue reads ahead of it. */
-    volatile s32* completion_pending;
-    set_alarm();
-    while (((_qin + 1) & PSYQ_GPU_QUEUE_INDEX_MASK) == _qout) {
-        if (get_alarm())
-            return -1;
-        _exeque();
-    }
-    interrupt_mask = SetIntrMask(0);
-    completion_pending = &g_psyq_gpu_environment.completion_pending;
-    *completion_pending = 1;
-    g_psyq_gpu_enqueue_interrupt_mask = interrupt_mask;
-    if (!(*(volatile u8*)&g_psyq_gpu_environment.queue_enabled)
-        || (_qin == _qout && !(*g_psyq_gpu_dma_chcr & PSYQ_DMA_BUSY)
-            && !(*(volatile psyq_interrupt_callback_t*)&g_psyq_gpu_environment.draw_sync_callback))) {
-        while (!(*g_psyq_gpu_gp1_port & PSYQ_GPU_STATUS_READY_COMMAND))
-            ;
-        operation(source, argument);
-        _qlog.operation = operation;
-        _qlog.source = source;
-        _qlog.argument = argument;
-        SetIntrMask(g_psyq_gpu_enqueue_interrupt_mask);
+// cc: maspsx
+int Gpu_DrainDmaQueue(int mode) {
+    int queued;
+    if (mode == 0) {
+        Gpu_ResetDmaWaitTimer();
+        goto checkQueue;
+    retryQueue:
+        Gpu_SetDisplayBuffer();
+        if (Gpu_DmaTimeoutCheck()) return -1;
+    checkQueue:
+        if (g_GpuDmaQueueHead != g_GpuDmaQueueTail) goto retryQueue;
+        goto checkHardware;
+    retryHardware:
+        if (Gpu_DmaTimeoutCheck()) return -1;
+    checkHardware:
+        if (*g_GpuDmaChcrPtr & 0x01000000) goto retryHardware;
+        if (!(readGpuStatus() & 0x04000000)) goto retryHardware;
         return 0;
     }
-    DMACallback(PSYQ_DMA_GPU_CHANNEL, _exeque);
-    if (copy_size) {
-        for (i = 0; i < copy_size / 4; i++)
-            _que[_qin].packet_words[i] = ((u32*)source)[i];
-        _que[_qin].request.source = _que[_qin].packet_words;
-    } else
-        _que[_qin].request.source = source;
-    _que[_qin].request.argument = argument;
-    _que[_qin].request.operation = operation;
-    _qin = (_qin + 1) & PSYQ_GPU_QUEUE_INDEX_MASK;
-    SetIntrMask(g_psyq_gpu_enqueue_interrupt_mask);
-    _exeque();
-    return (_qin - _qout) & PSYQ_GPU_QUEUE_INDEX_MASK;
-}
-
-// cc: GCC 2.6.3
-int _clr(RECT* rect, u32 color) {
-    extern volatile psyq_gpu_environment_t g_psyq_gpu_environment; /* An unqualified RAM view removes native 16-bit
-                                                                      normalization in the bounds clamps. */
-    limitRange(rect->w, 0, g_psyq_gpu_environment.vram_width - 1);
-    limitRange(rect->h, 0, g_psyq_gpu_environment.vram_height - 1);
-    if ((rect->x & 63) || (rect->w & 63)) {
-        /* A tile under a full draw area and zero offset, then a second packet that restores the three settings. */
-        g_psyq_gpu_clear_packet.tile.tag = ((u32)&g_psyq_gpu_clear_restore & PSYQ_GPU_DMA_ADDRESS_MASK)
-            | (PSYQ_GPU_PACKET_WORDS(psyq_gpu_clear_tile_packet_t) << 24);
-        g_psyq_gpu_clear_packet.tile.draw_area_top_left = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_AREA_TOP_LEFT);
-        g_psyq_gpu_clear_packet.tile.draw_area_bottom_right
-            = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_AREA_BOTTOM_RIGHT) | PSYQ_GPU_PARAMETER_MASK;
-        g_psyq_gpu_clear_packet.tile.draw_offset = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_OFFSET);
-        g_psyq_gpu_clear_packet.tile.draw_mask = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_MASK);
-        g_psyq_gpu_clear_packet.tile.tile_color
-            = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_TILE) | (color & PSYQ_GPU_RGB_MASK);
-        /* Whole RECT assignment emits unaligned pairs instead of the native 32-bit GPU transfers. */
-        g_psyq_gpu_clear_packet.tile.xy = *(u32*)&rect->x;
-        g_psyq_gpu_clear_packet.tile.wh = *(u32*)&rect->w;
-        g_psyq_gpu_clear_restore.area.tag
-            = (PSYQ_GPU_PACKET_WORDS(psyq_gpu_clear_restore_packet_t) << 24) | PSYQ_GPU_DMA_END;
-        g_psyq_gpu_clear_restore.area.code[0]
-            = _param(PSYQ_GPU_INFO_DRAW_AREA_TOP_LEFT) | PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_AREA_TOP_LEFT);
-        g_psyq_gpu_clear_restore.area.code[1] = _param(PSYQ_GPU_INFO_DRAW_AREA_BOTTOM_RIGHT)
-            | PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_AREA_BOTTOM_RIGHT);
-        g_psyq_gpu_clear_restore.draw_offset
-            = _param(PSYQ_GPU_INFO_DRAW_OFFSET) | PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_OFFSET);
-    } else {
-        g_psyq_gpu_clear_packet.fill.tag
-            = (PSYQ_GPU_PACKET_WORDS(psyq_gpu_clear_fill_packet_t) << 24) | PSYQ_GPU_DMA_END;
-        g_psyq_gpu_clear_packet.fill.draw_mask = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_MASK);
-        g_psyq_gpu_clear_packet.fill.fill_color
-            = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_BLOCK_FILL) | (color & PSYQ_GPU_RGB_MASK);
-        /* Whole RECT assignment emits unaligned pairs instead of the native 32-bit GPU transfers. */
-        g_psyq_gpu_clear_packet.fill.xy = *(u32*)&rect->x;
-        g_psyq_gpu_clear_packet.fill.wh = *(u32*)&rect->w;
+    queued = (g_GpuDmaQueueHead - g_GpuDmaQueueTail) & 63;
+    if (queued) Gpu_SetDisplayBuffer();
+    if ((*g_GpuDmaChcrPtr & 0x01000000) || !(readGpuStatus() & 0x04000000)) {
+        return queued ? queued : 1;
     }
-    _cwc((u32*)&g_psyq_gpu_clear_packet);
-    return 0;
+    return queued;
 }
 
-// cc: GCC 2.6.3
-void _ctl(u32 command) {
-    *g_psyq_gpu_gp1_port = command;
-    g_psyq_gpu_gp1_cache[command >> 24] = command;
-}
-
-// cc: GCC 2.6.3
-int _cwb(u32* commands, int count) {
-    *g_psyq_gpu_gp1_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DMA_DIRECTION);
-    while (count--) {
-        *g_psyq_gpu_gp0_port = *commands++;
+// cc: maspsx
+int Gpu_FlushDisplayBuffer(RECT *rect, unsigned int *data)
+{
+    int words, remainder, blocks;
+    unsigned int commandStatus;
+    unsigned int readStatus;
+    unsigned int firstMask;
+    int firstEnd;
+    unsigned short width, height;
+    Gpu_ResetDmaWaitTimer();
+    if (rect->w >= 0) {
+        if (g_GpuMaxWidth < rect->w) width = g_GpuMaxWidth;
+        else width = rect->w;
+    } else width = 0;
+    rect->w = width;
+    if (rect->h >= 0) {
+        if (g_GpuMaxHeight < rect->h) height = g_GpuMaxHeight;
+        else height = rect->h;
+    } else height = 0;
+    rect->h = height;
+    words = (rect->w * rect->h + 1) / 2;
+    if (words <= 0) return -1;
+    remainder = words % 16;
+    asm volatile("" : "+r"(rect));
+    blocks = words / 16;
+    commandStatus = *g_GpuDmaRegisterWindow.gp1;
+    /* The initial test and retry loop materialize their masks separately. */
+    asm volatile("" : "+r"(commandStatus));
+    firstMask = 0x04000000;
+    asm volatile("" : "+r"(firstMask) : "r"(commandStatus));
+    commandStatus &= firstMask;
+    if (!commandStatus) {
+        do {
+            if (Gpu_DmaTimeoutCheck()) return -1;
+        } while (!(*g_GpuDmaRegisterWindow.gp1 & 0x04000000));
     }
-    return 0;
-}
-
-// cc: GCC 2.6.3
-void _cwc(u32* ot) {
-    *g_psyq_gpu_gp1_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DMA_DIRECTION) | PSYQ_GPU_DMA_REQUEST_WRITE;
-    *g_psyq_gpu_dma_madr = (u32)ot;
-    *g_psyq_gpu_dma_bcr = 0;
-    *g_psyq_gpu_dma_chcr = PSYQ_DMA_BUSY | PSYQ_DMA_MODE_LINKED_LIST | PSYQ_DMA_TO_DEVICE;
-}
-
-// cc: GCC 2.6.3
-int _drs(RECT* rect, u32* data) {
-    extern volatile psyq_gpu_environment_t g_psyq_gpu_environment; /* An unqualified RAM view removes native 16-bit
-                                                                      normalization in the bounds clamps. */
-    int size;
-    int blocks;
-    int rest;
-    set_alarm();
-    limitRange(rect->w, 0, g_psyq_gpu_environment.vram_width);
-    limitRange(rect->h, 0, g_psyq_gpu_environment.vram_height);
-    size = (rect->w * rect->h + 1) / 2;
-    /* This overwritten value keeps the native register copy before the remainder calculation. */
-    rest = size >> 4;
-    if (size <= 0)
-        return -1;
-    rest = size - ((size >> 4) << 4);
-    blocks = size >> 4;
-    while (!(*g_psyq_gpu_gp1_port & PSYQ_GPU_STATUS_READY_COMMAND)) {
-        if (get_alarm())
-            return -1;
+    *g_GpuDmaRegisterWindow.gp1 = 0x04000000;
+    *g_GpuGp0Ptr = 0x01000000;
+    *g_GpuGp0Ptr = 0xC0000000;
+    *g_GpuGp0Ptr = ((GpuRectWords *)rect)->position;
+    *g_GpuGp0Ptr = ((GpuRectWords *)rect)->size;
+    readStatus = *g_GpuDmaRegisterWindow.gp1;
+    asm volatile("" : "+r"(readStatus));
+    firstMask = 0x08000000;
+    asm volatile("" : "+r"(firstMask) : "r"(readStatus));
+    readStatus &= firstMask;
+    if (!readStatus) {
+        do {
+            if (Gpu_DmaTimeoutCheck()) return -1;
+        } while (!(*g_GpuDmaRegisterWindow.gp1 & 0x08000000));
     }
-    *g_psyq_gpu_gp1_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DMA_DIRECTION);
-    *g_psyq_gpu_gp0_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_CLEAR_CACHE);
-    *g_psyq_gpu_gp0_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_VRAM_TO_CPU);
-    /* Component packing replaces the retail 32-bit GPU loads with 16-bit loads. */
-    *g_psyq_gpu_gp0_port = *(u32*)&rect->x;
-    *g_psyq_gpu_gp0_port = *(u32*)&rect->w;
-    while (!(*g_psyq_gpu_gp1_port & PSYQ_GPU_STATUS_READ_DATA_READY)) {
-        if (get_alarm())
-            return -1;
-    }
-    while (rest--) {
-        *data++ = *g_psyq_gpu_gp0_port;
+    --remainder;
+    firstEnd = -1;
+    /* Keep the retry loop's sentinel independent of the initial test. */
+    asm volatile("" : "+r"(firstEnd) : "r"(remainder));
+    if (remainder != firstEnd) {
+        do {
+            *data++ = *g_GpuGp0Ptr;
+        } while (--remainder != -1);
     }
     if (blocks) {
-        *g_psyq_gpu_gp1_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DMA_DIRECTION) | PSYQ_GPU_DMA_REQUEST_READ;
-        *g_psyq_gpu_dma_madr = (u32)data;
-        *g_psyq_gpu_dma_bcr = (blocks << 16) | PSYQ_GPU_DMA_IMAGE_BLOCK_WORDS;
-        *g_psyq_gpu_dma_chcr = PSYQ_DMA_BUSY | PSYQ_DMA_MODE_REQUEST;
+        *g_GpuDmaRegisterWindow.gp1 = 0x04000003;
+        *g_GpuDmaRegisterWindow.madr = (unsigned int)data;
+        *g_GpuDmaRegisterWindow.bcr = (blocks << 16) | 16;
+        *g_GpuDmaRegisterWindow.chcr = 0x01000200;
     }
     return 0;
 }
 
-// cc: GCC 2.6.3
-int _dws(RECT* rect, u32* data) {
-    extern volatile psyq_gpu_environment_t g_psyq_gpu_environment; /* An unqualified RAM view removes native 16-bit
-                                                                      normalization in the bounds clamps. */
-    int size;
-    int blocks;
-    int special; /* The zero selector retains a native branch and an extra saved register. */
-    int rest;
-    set_alarm();
-    special = 0;
-    limitRange(rect->w, 0, g_psyq_gpu_environment.vram_width);
-    limitRange(rect->h, 0, g_psyq_gpu_environment.vram_height);
-    size = (rect->w * rect->h + 1) / 2;
-    /* This overwritten value keeps the native register copy before the remainder calculation. */
-    rest = size >> 4;
-    if (size <= 0)
-        return -1;
-    rest = size - ((size >> 4) << 4);
-    blocks = size >> 4;
-    while (!(*g_psyq_gpu_gp1_port & PSYQ_GPU_STATUS_READY_COMMAND)) {
-        if (get_alarm())
-            return -1;
+// cc: maspsx
+int Gpu_GetControlMirrorByte(int index) {
+    return g_GpuControlRegMirror[index];
+}
+
+// cc: maspsx
+int Gpu_InitDmaQueue(int mode) {
+    int saved_mask;
+    int channel;
+
+    saved_mask = SetIntrMask(0);
+    g_GpuDmaQueueTail = 0;
+    g_GpuSavedIntrMaskDma = saved_mask;
+    g_GpuDmaQueueHead = g_GpuDmaQueueTail;
+
+    channel = mode & 7;
+    switch (channel) {
+    case 0:
+    case 5:
+        *g_GpuDmaChcrPtr = 0x401;
+        *g_GpuDmaControlRegPtr |= 0x800;
+        *g_GpuGp1Ptr = 0;
+        GPU_memset(g_GpuControlRegMirror, 0, 0x100);
+        GPU_memset((unsigned char *)g_GpuDmaQueue, 0, 0x1800);
+        break;
+
+    case 1:
+    case 3:
+        *g_GpuDmaChcrPtr = 0x401;
+        *g_GpuDmaControlRegPtr |= 0x800;
+        *g_GpuGp1Ptr = 0x02000000;
+        *g_GpuGp1Ptr = 0x01000000;
+        break;
     }
-    *g_psyq_gpu_gp1_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DMA_DIRECTION);
-    *g_psyq_gpu_gp0_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_CLEAR_CACHE);
-    *g_psyq_gpu_gp0_port = special ? 0xb0000000 : PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_CPU_TO_VRAM);
-    /* Component packing replaces the retail 32-bit GPU loads with 16-bit loads. */
-    *g_psyq_gpu_gp0_port = *(u32*)&rect->x;
-    *g_psyq_gpu_gp0_port = *(u32*)&rect->w;
-    while (rest--) {
-        *g_psyq_gpu_gp0_port = *data++;
+
+    SetIntrMask(g_GpuSavedIntrMaskDma);
+
+    if ((mode & 7) == 0) {
+        return Gpu_QueryStatus(mode);
     }
-    if (blocks) {
-        *g_psyq_gpu_gp1_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_DMA_DIRECTION) | PSYQ_GPU_DMA_REQUEST_WRITE;
-        *g_psyq_gpu_dma_madr = (u32)data;
-        *g_psyq_gpu_dma_bcr = (blocks << 16) | PSYQ_GPU_DMA_IMAGE_BLOCK_WORDS;
-        *g_psyq_gpu_dma_chcr = PSYQ_DMA_BUSY | PSYQ_DMA_MODE_REQUEST | PSYQ_DMA_TO_DEVICE;
-    }
+
     return 0;
 }
 
-// cc: GCC 2.6.3
-int _exeque(void) {
-    if (*g_psyq_gpu_dma_chcr & PSYQ_DMA_BUSY)
+// cc: maspsx
+int Gpu_QueryStatus(int arg0) {
+    u32 status;
+
+    *g_GpuGp1Ptr = 0x10000007;
+    status = GPU_GP0_PORT & 0xFFFFFF;
+    if (status != 2) {
+        GPU_GP0_PORT = (*g_GpuGp1Ptr & 0x3FFF) | 0xE1001000;
+        (void)GPU_GP0_PORT;
+        return 0;
+    }
+    if ((arg0 & 8) == 0) {
         return 1;
-    g_psyq_gpu_queue_interrupt_mask = SetIntrMask(0);
-    while (_qin != _qout && !(*g_psyq_gpu_dma_chcr & PSYQ_DMA_BUSY)) {
-        if (((_qout + 1) & PSYQ_GPU_QUEUE_INDEX_MASK) == _qin
-            && !(*(volatile psyq_interrupt_callback_t*)&g_psyq_gpu_environment.draw_sync_callback))
-            DMACallback(PSYQ_DMA_GPU_CHANNEL, 0);
-        while (!(*g_psyq_gpu_gp1_port & PSYQ_GPU_STATUS_READY_COMMAND))
-            ;
-        _que[_qout].request.operation(_que[_qout].request.source, _que[_qout].request.argument);
-        _qlog.operation = _que[_qout].request.operation;
-        _qlog.source = _que[_qout].request.source;
-        _qlog.argument = _que[_qout].request.argument;
-        _qout = (_qout + 1) & PSYQ_GPU_QUEUE_INDEX_MASK;
     }
-    SetIntrMask(g_psyq_gpu_queue_interrupt_mask);
-    /* Ordinary field accesses move the completion store and omit the callback reload. */
-    if (_qin == _qout && !(*g_psyq_gpu_dma_chcr & PSYQ_DMA_BUSY)
-        && (*(volatile s32*)&g_psyq_gpu_environment.completion_pending)
-        && (*(volatile psyq_interrupt_callback_t*)&g_psyq_gpu_environment.draw_sync_callback)) {
-        (*(volatile s32*)&g_psyq_gpu_environment.completion_pending) = 0;
-        (*(volatile psyq_interrupt_callback_t*)&g_psyq_gpu_environment.draw_sync_callback)();
-    }
-    return (_qin - _qout) & PSYQ_GPU_QUEUE_INDEX_MASK;
+    *g_GpuGp1Ptr = 0x09000001;
+    return 2;
 }
 
-// cc: GCC 2.6.3
-u32 _getctl(int command) {
-    return g_psyq_gpu_gp1_cache[command];
+// cc: maspsx
+void Gpu_ResetDmaWaitTimer(void) {
+    g_GpuDmaTimeoutDeadline = VSync(-1) + 0xF0;
+    g_GpuDmaWaitLoopCounter = 0;
 }
 
-// cc: GCC 2.6.3
-int _otc(u32* ot, int count) {
-    u32* position = ot;
-    int final_offset;
-    *g_psyq_gpu_dma_dpcr |= PSYQ_DMA_OTC_ENABLE;
-    *g_psyq_gpu_otc_dma_chcr = 0;
-    /* Typed entry arithmetic moves the final subtraction after the base addition. */
-    final_offset = count * 4 - 4;
-    position = (u32*)((u8*)position + final_offset);
-    *g_psyq_gpu_otc_dma_madr = (u32)position;
-    *g_psyq_gpu_otc_dma_bcr = count;
-    *g_psyq_gpu_otc_dma_chcr = PSYQ_DMA_BUSY | PSYQ_DMA_TRIGGER | PSYQ_DMA_ADDRESS_DECREMENT;
-    set_alarm();
-    while (*g_psyq_gpu_otc_dma_chcr & PSYQ_DMA_BUSY) {
-        if (get_alarm())
-            return -1;
+// cc: maspsx
+void Gpu_RestoreDmaCallback(void) {
+    DMACallback(2, (PsyqInterruptHandler)Gpu_SetDisplayBuffer);
+}
+
+// cc: maspsx
+static inline void Gpu_SendDisplayRange(unsigned start, unsigned end,
+                                       unsigned mask, unsigned shift, unsigned command) {
+    register unsigned y asm("$3") = (end & mask) << shift;
+    unsigned x = start & mask;
+    register unsigned opcode = command;
+    GpuCallbacks *ops = g_GpuCallbacks;
+    x |= opcode;
+    ops->callback10(y | x);
+}
+
+// cc: maspsx
+int Gpu_SendOtChain(unsigned int *table, int count)
+{
+    unsigned int status;
+    unsigned int firstMask;
+    int busyBit;
+    *g_GpuDmaControlRegPtr |= 0x08000000;
+    *g_GpuOtDmaChcrPtr = 0;
+    *g_GpuOtDmaMadrPtr = PSX_ADDRESS(&table[count - 1]);
+    *g_GpuOtDmaBcrPtr = count;
+    /* This store occupies the following call's delay slot in retail. */
+    *(unsigned int *)g_GpuOtDmaChcrPtr = 0x11000002;
+    Gpu_ResetDmaWaitTimer();
+    status = *g_GpuOtDmaChcrPtr;
+    /* Keep the first status test separate from the loop's invariant mask. */
+    asm volatile("" : "+r"(status), "+r"(count));
+    busyBit = 0x01000000;
+    firstMask = busyBit;
+    asm volatile("" : "+r"(firstMask) : "r"(status));
+    if (status & firstMask) {
+        asm volatile("" : : "r"(count));
+        do {
+            if (Gpu_DmaTimeoutCheck()) return -1;
+        } while (*g_GpuOtDmaChcrPtr & 0x01000000);
     }
     return count;
 }
 
-// cc: GCC 2.6.3
-u32 _param(int command) {
-    *g_psyq_gpu_gp1_port = command | PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_GET_INFO);
-    return *g_psyq_gpu_gp0_port & PSYQ_GPU_PARAMETER_MASK;
+// cc: maspsx
+int Gpu_SetDisplayBuffer(void) {
+    register u32 readyMask;
+    register u32 busyMask;
+
+    if (*g_GpuDmaChcrPtr & 0x01000000) return 1;
+    g_GpuSavedIntrMaskDrain = SetIntrMask(0);
+    if (g_GpuDmaQueueHead != g_GpuDmaQueueTail && !(*g_GpuDmaChcrPtr & 0x01000000)) {
+        readyMask = 0x04000000;
+        busyMask = 0x01000000;
+        do {
+            if (((g_GpuDmaQueueTail + 1) & 63) == g_GpuDmaQueueHead &&
+                g_GpuSystemState.drawSyncCallback == 0) {
+                DMACallback(2, 0);
+            }
+            {
+                register volatile u32 *gp1 = (volatile u32 *)g_GpuDmaRegisterWindow.gp1;
+                if (!(*gp1 & readyMask)) {
+                    register u32 ready = 0x04000000;
+                    do {} while (!(*gp1 & ready));
+                }
+            }
+            {
+                register u32 fnIndex asm("$5");
+                register u32 argIndex;
+                register u32 argOffset asm("$2");
+                register u32 fnOffset;
+                register u32 arg0;
+                register u32 arg1Index;
+                u32 arg1Offset;
+                register u32 arg1;
+                void (*function)(u32, u32);
+                /* Keep the three separate reads of the interrupt-visible tail. */
+                fnIndex = g_GpuDmaQueueTail;
+                argIndex = g_GpuDmaQueueTail;
+                argOffset = argIndex * sizeof(GpuQueueEntry);
+                fnOffset = fnIndex * 3;
+                {
+                    GpuQueueEntryAddress at;
+                    at.entry = g_GpuDmaQueue;
+                    at.word += argOffset;
+                    arg0 = at.entry->argument0;
+                }
+                asm volatile("" : "=r"(arg0), "=r"(fnOffset)
+                             : "0"(arg0), "1"(fnOffset) : "memory");
+                arg1Index = g_GpuDmaQueueTail;
+                fnOffset <<= 5;
+                arg1Offset = arg1Index * sizeof(GpuQueueEntry);
+                {
+                    GpuQueueEntryAddress at;
+                    at.entry = g_GpuDmaQueue;
+                    at.word += arg1Offset;
+                    arg1 = at.entry->argument1;
+                }
+                {
+                    GpuQueueEntryAddress at;
+                    at.entry = g_GpuDmaQueue;
+                    at.word += fnOffset;
+                    function = at.entry->function;
+                }
+                function(arg0, arg1);
+            }
+            g_GpuDmaQueueTail = (g_GpuDmaQueueTail + 1) & 63;
+        } while (g_GpuDmaQueueHead != g_GpuDmaQueueTail && !(*g_GpuDmaChcrPtr & busyMask));
+    }
+    SetIntrMask(g_GpuSavedIntrMaskDrain);
+    if (g_GpuDmaQueueHead == g_GpuDmaQueueTail) {
+        register u32 status = *(volatile u32 *)g_GpuDmaChcrPtr;
+        u32 mask;
+        mask = 0x01000000;
+        if (!(status & mask)) {
+            register u32 *pending = &g_GpuSystemState.syncCallbackPending;
+                        if (*pending) {
+                void (*callback)(void) = *(void (**)(void))(pending + 1);
+                if (callback) {
+                    register GpuDebugState *base = (GpuDebugState *)((char *)pending - 8);
+                    asm volatile("" : "=r"(base) : "0"(base));
+                    base->syncCallbackPending = 0;
+                    asm volatile("" ::: "memory");
+                    callback();
+                }
+            }
+        }
+    }
+    return (g_GpuDmaQueueHead - g_GpuDmaQueueTail) & 63;
 }
 
-// cc: GCC 2.6.3
-int _reset(int mode) {
-    int mask = SetIntrMask(0);
-    int tail;
-    _qout = 0; /* Queue indices are observed by DMA interrupt callbacks. */
-    tail = _qout;
-    g_psyq_gpu_reset_interrupt_mask = mask;
-    _qin = tail;
-    switch (mode & 7) {
-    case 0:
-        *g_psyq_gpu_dma_chcr = PSYQ_DMA_MODE_LINKED_LIST | PSYQ_DMA_TO_DEVICE;
-        *g_psyq_gpu_dma_dpcr |= PSYQ_DMA_GPU_ENABLE;
-        *g_psyq_gpu_gp1_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_RESET);
-        psyq_gpu_memset(g_psyq_gpu_gp1_cache, 0, sizeof(g_psyq_gpu_gp1_cache));
-        psyq_gpu_memset(_que, 0, sizeof(_que));
-        break;
-    case 1:
-        *g_psyq_gpu_dma_chcr = PSYQ_DMA_MODE_LINKED_LIST | PSYQ_DMA_TO_DEVICE;
-        *g_psyq_gpu_dma_dpcr |= PSYQ_DMA_GPU_ENABLE;
-        *g_psyq_gpu_gp1_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_ACK_IRQ);
-        *g_psyq_gpu_gp1_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_RESET_BUFFER);
-        break;
+// cc: maspsx
+void Gpu_SetDrawEnvBack(DR_ENV *packet, DRAWENV *env)
+{
+    RECT rect;
+    unsigned int *words = (unsigned int *)packet;
+    int n;
+    words[1] = Gpu_BuildDrawAreaTopLeftCmd(env->clip.x, env->clip.y);
+    words[2] = Gpu_BuildDrawAreaBottomRightCmd(
+        (short)(env->clip.w + env->clip.x - 1), (short)(env->clip.y + env->clip.h - 1));
+    words[3] = Gpu_BuildDrawOffsetCmd(env->ofs[0], env->ofs[1]);
+    words[4] = Gpu_BuildDrawModeCmd(env->dfe, env->dtd, env->tpage);
+    words[5] = Gpu_BuildTexWindowCmd((GpuTextureWindowRectBytes *)&env->tw);
+    words[6] = 0xE6000000;
+    n = 7;
+    if (env->isbg) {
+        rect.x = env->clip.x;
+        rect.y = env->clip.y;
+        rect.w = env->clip.w;
+        rect.h = env->clip.h;
+        rect.w = rect.w < 0 ? 0 : rect.w > g_GpuSystemState.width - 1 ? g_GpuSystemState.width - 1 : rect.w;
+        rect.h = rect.h < 0 ? 0 : rect.h > g_GpuSystemState.height - 1 ? g_GpuSystemState.height - 1 : rect.h;
+        if ((rect.x & 63) || (rect.w & 63)) {
+            rect.x -= env->ofs[0];
+            rect.y -= env->ofs[1];
+            words[n++] = 0x60000000 | (env->b0 << 16) | (env->g0 << 8) | env->r0;
+            words[n++] = *(unsigned int *)&rect.x;
+            words[n++] = *(unsigned int *)&rect.w;
+        } else {
+            words[n++] = 0x02000000 | (env->b0 << 16) | (env->g0 << 8) | env->r0;
+            words[n++] = *(unsigned int *)&rect.x;
+            words[n++] = *(unsigned int *)&rect.w;
+        }
     }
-    SetIntrMask(g_psyq_gpu_reset_interrupt_mask);
-    if ((mode & 7) == 0)
-        return psyq_gpu_detect_type(mode);
+    ((unsigned char *)words)[3] = n - 1;
+}
+
+// cc: maspsx
+void Gpu_StartDmaTransfer(unsigned int value) {
+    *g_GpuGp1Ptr = 0x4000002;
+    *g_GpuDmaMadrPtr = value;
+    *g_GpuDmaBcrPtr = 0;
+    *g_GpuDmaChcrPtr = 0x1000401;
+}
+
+// cc: maspsx
+void Gpu_SubmitPacket(GpuQueueFunction function, u32 *source, u32 argument) {
+    Gpu_SwapDisplayBuffers(function, source, 0, argument);
+}
+
+// cc: maspsx
+int Gpu_SwapDisplayBuffers(void (*function)(u32, u32), u32 *source, int size, u32 argument) {
+    int i;
+    GpuDebugState *state;
+
+    Gpu_ResetDmaWaitTimer();
+    while (((g_GpuDmaQueueHead + 1) & 63) == g_GpuDmaQueueTail) {
+        if (Gpu_DmaTimeoutCheck()) return -1;
+        Gpu_SetDisplayBuffer();
+    }
+    g_GpuSavedIntrMask = SetIntrMask(0);
+    state = &g_GpuSystemState;
+    state->syncCallbackPending = 1;
+    if (state->queueState.queue) {
+        register u32 status;
+        register u32 mask;
+        if (g_GpuDmaQueueHead != g_GpuDmaQueueTail) goto queued;
+        status = *(volatile u32 *)g_GpuDmaChcrPtr;
+        mask = 0x01000000;
+        if (status & mask) goto queued;
+        if (state->drawSyncCallback) goto queued;
+    }
+    {
+        register volatile u32 *gp1 = (volatile u32 *)g_GpuDmaRegisterWindow.gp1;
+        register u32 ready = 0x04000000;
+        do {} while (!(*gp1 & ready));
+        function(PSX_ADDRESS(source), argument);
+        SetIntrMask(g_GpuSavedIntrMask);
+        return 0;
+    }
+
+queued:
+    DMACallback(2, (PsyqInterruptHandler)Gpu_SetDisplayBuffer);
+    i = 0;
+    if (size) {
+        register u32 *base = g_GpuDmaQueue[0].packet;
+        register u32 *cursor = source;
+        for (; i < size / 4;) {
+            register u32 offset = i * 4;
+            register u32 value = *cursor++;
+            register u32 head;
+            u32 entry;
+            head = g_GpuDmaQueueHead;
+            i++;
+            entry = head * sizeof(GpuQueueEntry);
+            entry += PSX_ADDRESS(base);
+            offset += entry;
+            *(u32 *)offset = value;
+            asm volatile("" ::: "memory");
+        }
+        g_GpuDmaQueue[g_GpuDmaQueueHead].argument0 = PSX_ADDRESS(g_GpuDmaQueue[g_GpuDmaQueueHead].packet);
+    } else {
+        g_GpuDmaQueue[g_GpuDmaQueueHead].argument0 = PSX_ADDRESS(source);
+    }
+    g_GpuDmaQueue[g_GpuDmaQueueHead].argument1 = argument;
+    asm volatile("" ::: "memory");
+    g_GpuDmaQueue[g_GpuDmaQueueHead].function = function;
+    asm volatile("" ::: "memory");
+    g_GpuDmaQueueHead = (g_GpuDmaQueueHead + 1) & 63;
+    SetIntrMask(g_GpuSavedIntrMask);
+    Gpu_SetDisplayBuffer();
+    return (g_GpuDmaQueueHead - g_GpuDmaQueueTail) & 63;
+}
+
+// cc: maspsx
+int Gpu_WaitDmaComplete(RECT *rect, unsigned int *data)
+{
+    int words, remainder, blocks;
+    register int variant asm("$21");
+    unsigned int status;
+    unsigned int firstMask;
+    int readyBit;
+    int firstEnd;
+    unsigned int command;
+    unsigned int *port;
+    unsigned short width, height;
+    Gpu_ResetDmaWaitTimer();
+    variant = 0;
+    if (rect->w >= 0) {
+        if (g_GpuMaxWidth < rect->w) width = g_GpuMaxWidth;
+        else width = rect->w;
+    } else width = 0;
+    rect->w = width;
+    if (rect->h >= 0) {
+        if (g_GpuMaxHeight < rect->h) height = g_GpuMaxHeight;
+        else height = rect->h;
+    } else height = 0;
+    rect->h = height;
+    words = (rect->w * rect->h + 1) / 2;
+    if (words <= 0) return -1;
+    remainder = words % 16;
+    /* Retail retains the variant branch and this rectangle's register lifetime. */
+    asm volatile("" : "+r"(variant), "+r"(rect));
+    blocks = words / 16;
+    status = *g_GpuDmaRegisterWindow.gp1;
+    /* Keep the first readiness mask separate from the loop's invariant. */
+    asm volatile("" : "+r"(status));
+    readyBit = 0x04000000;
+    firstMask = readyBit;
+    asm volatile("" : "+r"(firstMask) : "r"(status));
+    if (!(status & firstMask)) {
+        do {
+            if (Gpu_DmaTimeoutCheck()) return -1;
+        } while (!(*g_GpuDmaRegisterWindow.gp1 & 0x04000000));
+    }
+    command = 0xA0000000;
+    asm volatile("" : "+r"(command));
+    *g_GpuDmaRegisterWindow.gp1 = 0x04000000;
+    *g_GpuGp0Ptr = 0x01000000;
+    port = g_GpuGp0Ptr;
+    if (variant) command = 0xB0000000;
+    *port = command;
+    *g_GpuGp0Ptr = ((GpuRectWords *)rect)->position;
+    *g_GpuGp0Ptr = ((GpuRectWords *)rect)->size;
+    --remainder;
+    firstEnd = -1;
+    /* The loop materializes its own sentinel after this first test. */
+    asm volatile("" : "+r"(firstEnd) : "r"(remainder));
+    if (remainder != firstEnd) {
+        do {
+            *g_GpuGp0Ptr = *data++;
+        } while (--remainder != -1);
+    }
+    if (blocks) {
+        *g_GpuDmaRegisterWindow.gp1 = 0x04000002;
+        *g_GpuDmaRegisterWindow.madr = (unsigned int)data;
+        *g_GpuDmaRegisterWindow.bcr = (blocks << 16) | 16;
+        *g_GpuDmaRegisterWindow.chcr = 0x01000201;
+    }
     return 0;
 }
 
-// cc: GCC 2.6.3
-u32 _status(void) {
-    return *g_psyq_gpu_gp1_port;
+// cc: maspsx
+void Gpu_WriteControlAndMirror(unsigned int value) {
+    unsigned int index;
+
+    *g_GpuGp1Ptr = value;
+    index = value >> 24;
+    g_GpuControlRegMirror[index] = value;
 }
 
-// cc: GCC 2.6.3
-int _sync(int mode) {
-    int count;
-    if (!mode) {
+// cc: maspsx
+int Gpu_WriteDataWords(unsigned int *src, int count) {
+    int remaining;
+    remaining = count - 1;
+    *g_GpuGp1Ptr = 0x4000000;
+    if (count != 0) {
+        do {
+            *g_GpuGp0Ptr = *src++;
+            remaining--;
+        } while (remaining != -1);
+    }
+    return 0;
+}
+
+// cc: cc1-psx-26
+int IsEndPrim(void* p) { return isendprim(p); }
+
+// cc: maspsx
+int LoadImage2(RECT *rect, unsigned int *data)
+{
+    checkRECT(g_LoadImage2Name, rect);
+    g_GpuDmaTimeoutDeadline = VSync(-1) + 240;
+    g_GpuDmaWaitLoopCounter = 0;
+    /* Read GPU readiness only after the volatile DMA status reports idle. */
+    while ((*g_GpuDmaChcrPtr & 0x01000000) || !GPU_STATUS_READY()) {
+        if (Gpu_DmaTimeoutCheck()) return -1;
+    }
+    DMACallback(2, Gpu_RestoreDmaCallback);
+    g_GpuCallbacks->u20.load(rect, data);
+    return 0;
+}
+
+// cc: cc1-psx-26
+int MargePrim(void* p1, void* p2) {
+    int length = getlen(p1) + getlen(p2) + 1;
+    if (length >= 0x21) {
+        return -1;
+    }
+    setlen(p1, length);
+    // Bug: this should also do *(u_long*)p2 = 0; so the link pointer of
+    // prim2 isn't treated as a GPU command. Fixed in newer PSY-Q.
+    return 0;
+}
+
+// cc: maspsx
+int MoveImage2(RECT *rect, int x, int y)
+{
+    checkRECT(g_MoveImageName, rect);
+    g_GpuDmaTimeoutDeadline = VSync(-1) + 240;
+    g_GpuDmaWaitLoopCounter = 0;
+    /* Read GPU readiness only after the volatile DMA status reports idle. */
+    while ((*g_GpuDmaChcrPtr & 0x01000000) || !GPU_STATUS_READY()) {
+        if (Gpu_DmaTimeoutCheck()) return -1;
+    }
+    DMACallback(2, Gpu_RestoreDmaCallback);
+    if (!rect->w || !rect->h) return -1;
+    g_GpuMoveImagePacket[0] = *(unsigned int *)&rect->x;
+    g_GpuMoveImagePacket[1] = ((unsigned int)y << 16) | (x & 0xFFFF);
+    g_GpuMoveImagePacket[2] = *(unsigned int *)&rect->w;
+    g_GpuCallbacks->u18.moveImage((char *)g_GpuMoveImagePacket - 8);
+    return 0;
+}
+
+// cc: cc1-psx-26
+void* NextPrim(void* p) { return nextPrim(p); }
+
+// cc: maspsx
+static inline unsigned short *OpaqueHalfPointer(unsigned short *p) {
+    asm("" : "=r"(p) : "0"(p));
+    return p;
+}
+
+// cc: cc1-psx-26
+void SetBlockFill(BLK_FILL* p) { setBlockFill(p); }
+
+// cc: cc1-psx-26
+void SetDrawArea(DR_AREA* p, RECT* r) {
+    setlen(p, 2);
+    p->code[0] = get_cs(r->x, r->y);
+    p->code[1] = get_ce(r->x + r->w - 1, r->y + r->h - 1);
+}
+
+// cc: PsyQ 4.0
+void SetDrawEnv2(DR_ENV *out, DRAWENV *r) {
+    DR_ENV *o = out; /* FAKE: out itself */
+    RECT clip;
+    s32 len;
+    o->code[0] = get_cs(r->clip.x, r->clip.y);
+    o->code[1] = get_ce(r->clip.w + r->clip.x - 1, r->clip.y + r->clip.h - 1);
+    o->code[2] = get_ofs(r->ofs[0], r->ofs[1]);
+    o->code[3] = get_mode(r->dfe, r->dtd, r->tpage);
+    o->code[4] = get_tw(&r->tw);
+    o->code[5] = 0xE6000000;
+    len = 7;
+    if (r->isbg != 0) {
+        clip.x = r->clip.x;
+        clip.y = r->clip.y;
+        clip.w = r->clip.w;
+        clip.h = r->clip.h;
+        clip.w = clip.w < 0                    ? 0
+                 : clip.w > gpu_info.width - 1 ? gpu_info.width - 1
+                                               : clip.w;
+        clip.h = clip.h < 0                     ? 0
+                 : clip.h > gpu_info.height - 1 ? gpu_info.height - 1
+                                                : clip.h;
+        if ((clip.x & 0x3F) || (clip.w & 0x3F)) {
+            clip.x -= r->ofs[0];
+            clip.y -= r->ofs[1];
+            *((u32 *)o + len++) = 0x60000000 | r->b0 << 16 | r->g0 << 8 | r->r0;
+            *((u32 *)o + len++) = *(u32 *)&clip.x;
+            *((u32 *)o + len++) = *(u32 *)&clip.w;
+            clip.x += r->ofs[0];
+            clip.y += r->ofs[1];
+        } else {
+            *((u32 *)o + len++) = 0x02000000 | r->b0 << 16 | r->g0 << 8 | r->r0;
+            *((u32 *)o + len++) = *(u32 *)&clip.x;
+            *((u32 *)o + len++) = *(u32 *)&clip.w;
+        }
+    }
+    setlen(o, len - 1);
+}
+
+// cc: gcc-2.5.7
+void SetDrawLoad(u32 *packet,GpuRect *rect)
+{
+    s32 words=(rect->w*rect->h+1)/2;
+    s8 length=words+4;
+    if((u32)(words-1)>=11) length=0;
+    packet[1]=0x01000000;
+    ((u8*)packet)[3]=length;
+    packet[2]=0xA0000000;
+    packet[3]=*(u32*)&rect->x;
+    packet[4]=*(u32*)&rect->w;
+}
+
+// cc: cc1-psx-26
+void SetDrawMode(DR_MODE* p, int dfe, int dtd, int tpage, RECT* tw) {
+    setlen(p, 2);
+    p->code[0] = get_mode(dfe, dtd, (u_short)tpage);
+    p->code[1] = get_tw(tw);
+}
+
+// cc: gcc-2.8.1-psx
+void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int y) {
+    int len = 5;
+    if (!rect->w || !rect->h)
+        len = 0;
+    setlen(p, len);
+    p->code[0] = 0x01000000;
+    p->code[1] = 0x80000000;
+    p->code[2] = *(u32 *)&rect->x;
+    p->code[3] = (y << 16) | (x & 0xffff);
+    p->code[4] = *(u32 *)&rect->w;
+}
+
+// cc: cc1-psx-26
+void SetDrawOffset(DR_OFFSET* p, u_short* ofs) {
+    setlen(p, 2);
+    p->code[0] = get_ofs(ofs[0], ofs[1]);
+    p->code[1] = 0;
+}
+
+// cc: maspsx
+void SetDrawStp(GpuCmdPacket *arg0, int arg1) {
+    arg0->u0.head.code = 2;
+    arg0->field4 = arg1 ? 0xE6000001 : 0xE6000000;
+    arg0->field8 = 0;
+}
+
+// cc: gcc-2.8.1-psx
+void SetDrawTPage(DR_TPAGE *p, s32 dfe, s32 dtd, s32 tpage) {
+    setlen(p, 1);
+    p->code[0] = 0xe1000000 | (dtd ? 0x200 : 0) |
+                 (dfe ? 0x400 : 0) | (tpage & 0x9ff);
+}
+
+// cc: cc1-psx-26
+void SetDumpFnt(int id) {
+    if (id >= 0 && D_8002B810 >= id) {
+        D_8002B814 = id;
+        GPU_printf = FntPrint;
+    }
+}
+
+// cc: cc1-psx-26
+int SetGraphDebug(int level) {
+    int old = D_8002C268;
+
+    D_8002C268 = level;
+    if (level) {
+        GPU_printf("SetGraphDebug:level:%d,type:%d reverse:%d\n", level,
+                   D_8002C26C, D_8002C270);
+    }
+
+    return old;
+}
+
+// cc: cc1-psx-26
+int SetGraphQueue(int mode) {
+    int old = D_8002C274;
+
+    if (D_8002C268 >= 2) {
+        GPU_printf("SetGraphQueue(%d)...\n", mode);
+    }
+    if (mode != D_8002C274) {
+        D_8002C260->reset(1);
+        D_8002C274 = mode;
+    }
+
+    return old;
+}
+
+// cc: cc1-psx-26
+int SetGraphReverse(int mode) {
+    int old = D_8002C270;
+
+    if (D_8002C268 >= 2) {
+        GPU_printf("SetGraphReverse(%d)...\n", mode);
+    }
+
+    D_8002C270 = mode;
+    D_8002C260->ctl(
+        CMD_SET_DISP_MODE | (D_8002C270 ? 0x80 : 0) | D_8002C260->getctl(8));
+    if (D_8002C26C == 2) {
+        D_8002C260->ctl(CMD_SET_VRAM_SIZE | (D_8002C270 ? 0x501 : 0x504));
+    }
+    return old;
+}
+
+// cc: cc1-psx-26
+void SetPriority(DR_PRIO* p, int pbc, int pbw) {
+    setlen(p, 2);
+    p->code[0] = 0xE6000000 | (pbc ? 2 : 0) | (pbw ? 1 : 0);
+    p->code[1] = 0;
+}
+
+// cc: cc1-psx-26
+void SetSemiTrans(void* p, int abe) { return setSemiTrans(p, abe); }
+
+// cc: cc1-psx-26
+void SetShadeTex(void* p, int tge) { return setShadeTex(p, tge); }
+
+// cc: cc1-psx-26
+void SetTexWindow(DR_TWIN* p, RECT* tw) {
+    setlen(p, 2);
+    p->code[0] = get_tw(tw);
+    p->code[1] = 0;
+}
+
+// cc: maspsx
+int StoreImage2(RECT *rect, unsigned int *data)
+{
+    checkRECT(g_StoreImageName, rect);
+    g_GpuDmaTimeoutDeadline = VSync(-1) + 240;
+    g_GpuDmaWaitLoopCounter = 0;
+    /* Read GPU readiness only after the volatile DMA status reports idle. */
+    while ((*g_GpuDmaChcrPtr & 0x01000000) || !GPU_STATUS_READY()) {
+        if (Gpu_DmaTimeoutCheck()) return -1;
+    }
+    DMACallback(2, Gpu_RestoreDmaCallback);
+    g_GpuCallbacks->u1c.store(rect, data);
+    return 0;
+}
+
+// cc: cc1-psx-26
+void _addque(void (*arg0)(int*, int), int* arg1, int arg2) {
+    _addque2(arg0, arg1, 0, arg2);
+}
+
+// cc: cc1-psx-26
+int _addque2(void (*arg0)(int*, int), int* arg1, int arg2, int arg3) {
+    int temp_s0;
+    int intrMask;
+    int i;
+    struct QueueItem* queueItem;
+
+    intrMask = SetIntrMask(0);
+    if (D_8002C274 == 0) {
+        _sync(0);
+        arg0(arg1, arg3);
+        SetIntrMask(intrMask);
+        return 0;
+    }
+    if ((_qin == _qout) && !(*DMA2_CHCR & 0x01000000)) {
+        if (D_8002C278 != NULL) {
+            DMACallback(2, _exeque);
+        }
+        while (!(*GPU_STATUS & 0x10000000)) {
+        }
+        arg0(arg1, arg3);
+        SetIntrMask(intrMask);
+        return 0;
+    }
+    temp_s0 = (_qin + 1) & 0x3F;
+    if (temp_s0 == _qout) {
+        set_alarm();
+        while (temp_s0 == _qout) {
+            if (get_alarm()) {
+                SetIntrMask(intrMask);
+                return -1;
+            }
+            _exeque();
+        }
+    }
+    queueItem = &D_80037F54[_qin];
+    _qin = temp_s0;
+    queueItem->unk0 = NULL;
+    if (arg2 != 0) {
+        for (i = 0; i < (arg2 / 4); i++) {
+            queueItem->unk[i] = arg1[i];
+        }
+        queueItem->unk4 = queueItem->unk;
+    } else {
+        queueItem->unk4 = arg1;
+    }
+    queueItem->unk8 = arg3;
+    queueItem->unk0 = arg0;
+    _exeque();
+    SetIntrMask(intrMask);
+    return (_qin - _qout) & 0x3F;
+}
+
+// cc: cc1-psx-26
+int _clr(RECT* arg0, int color) {
+    RECT temp;
+    int* ptr;
+
+    temp.x = arg0->x;
+    temp.y = arg0->y;
+    temp.w = arg0->w;
+    temp.h = arg0->h;
+
+    temp.w = CLAMP(temp.w, 0, 0x400 - 1);
+    temp.h = CLAMP(temp.h, 0, (D_8002C26C ? 0x400 : 0x200) - 1);
+
+    if ((temp.x & 0x3F) || (temp.w & 0x3F)) {
+        ptr = &D_80037E20[8];
+        D_80037E20[0] = 0x07000000 | ((int)ptr & 0xFFFFFF); // set up otag
+        D_80037E20[1] = 0xE3000000; // set drawing area top left
+        D_80037E20[2] = 0xE4FFFFFF; // set drawing area bottom right
+        D_80037E20[3] = 0xE5000000; // set drawing offset
+        D_80037E20[4] = 0xE6000000;
+
+        D_80037E20[5] = CMD_MONOCHROME_RECTANGLE(color);
+        D_80037E20[6] = LOW(temp.x);
+        D_80037E20[7] = LOW(temp.w);
+        D_80037E20[8] = 0x03FFFFFF;
+        D_80037E20[9] = 0xE3000000 | _param(3); // set drawing area top left
+        D_80037E20[10] =
+            0xE4000000 | _param(4); // set drawing area bottom right
+        D_80037E20[11] = 0xE5000000 | _param(5); // set drawing offset
+    } else {
+        D_80037E20[0] = 0x04FFFFFF;
+        D_80037E20[1] = 0xE6000000; // mask bit setting
+
+        D_80037E20[2] = CMD_FILL_RECTANGLE_IN_VRAM(color);
+        D_80037E20[3] = LOW(temp.x);
+        D_80037E20[4] = LOW(temp.w);
+    }
+    _cwc(&D_80037E20[0]);
+    return 0;
+}
+
+// cc: cc1-psx-26
+void _ctl(u_long arg0) {
+    *GPU_STATUS = arg0;
+    ctlbuf[(arg0 >> 0x18)] = arg0 & 0xFFFFFF;
+}
+
+// cc: cc1-psx-26
+int _cwb(int* arg0, int arg1) {
+    *GPU_STATUS = CMD_DATA_REQUEST | DATA_REQ_OFF;
+    while (arg1--) {
+        *GPU_DATA = *arg0++;
+    }
+    return 0;
+}
+
+// cc: cc1-psx-26
+void _cwc(int arg0) {
+    *GPU_STATUS = CMD_DATA_REQUEST | DATA_REQ_CPU_TO_GPU;
+    *DMA2_MADR = arg0;
+    *DMA2_BCR = 0;
+    *DMA2_CHCR = 0x01000401;
+}
+
+// cc: cc1-psx-26
+int _drs(RECT* arg0, int* arg1) {
+    RECT temp;
+    int temp_a0;
+    int size;
+    int var_s0;
+
+    set_alarm();
+    temp.x = arg0->x;
+    temp.y = arg0->y;
+    temp.w = arg0->w;
+    temp.h = arg0->h;
+
+    temp.w = CLAMP(temp.w, 0, 0x400 - 1);
+    temp.h = CLAMP(temp.h, 0, (D_8002C26C ? 0x400 : 0x200) - 1);
+
+    temp_a0 = ((temp.w * temp.h) + 1) / 2;
+    if (temp_a0 <= 0) {
+        return -1;
+    }
+    var_s0 = temp_a0 % 16;
+    size = temp_a0 / 16;
+    while (!(*GPU_STATUS & STATUS_READY_TO_RECEIVE_CMD)) {
+        if (get_alarm()) {
+            return -1;
+        }
+    }
+
+    *GPU_STATUS = CMD_DATA_REQUEST | DATA_REQ_OFF;
+
+    *GPU_DATA = CMD_CLEAR_CACHE;
+    *GPU_DATA = CMD_COPY_VRAM_TO_CPU;
+    *GPU_DATA = LOW(temp.x);
+    *GPU_DATA = LOW(temp.w);
+
+    while (!(*GPU_STATUS & STATUS_READY_TO_SEND_VRAM_TO_CPU)) {
+        if (get_alarm()) {
+            return -1;
+        }
+    }
+
+    while (var_s0--) {
+        *arg1++ = *GPU_DATA;
+    }
+
+    if (size != 0) {
+        *GPU_STATUS = CMD_DATA_REQUEST | DATA_REQ_GPU_TO_CPU;
+        *DMA2_MADR = arg1;
+        *DMA2_BCR = (size << 0x10) | 0x10;
+        *DMA2_CHCR = 0x01000200;
+    }
+
+    return 0;
+}
+
+// cc: cc1-psx-26
+int _dws(RECT* arg0, int* arg1) {
+    RECT temp;
+    int temp_a0;
+    int size;
+    int var_s0;
+    int var_s4;
+
+    set_alarm();
+    temp.x = arg0->x;
+    temp.y = arg0->y;
+    temp.w = arg0->w;
+    temp.h = arg0->h;
+    var_s4 = 0;
+
+    temp.w = CLAMP(temp.w, 0, 0x400 - 1);
+    temp.h = CLAMP(temp.h, 0, (D_8002C26C ? 0x400 : 0x200) - 1);
+
+    temp_a0 = ((temp.w * temp.h) + 1) / 2;
+    if (temp_a0 <= 0) {
+        return -1;
+    }
+    var_s0 = temp_a0 % 16;
+    size = temp_a0 / 16;
+    while (!(*GPU_STATUS & STATUS_READY_TO_RECEIVE_CMD)) {
+        if (get_alarm()) {
+            return -1;
+        }
+    }
+
+    *GPU_STATUS = CMD_DATA_REQUEST | DATA_REQ_OFF;
+
+    *GPU_DATA = CMD_CLEAR_CACHE;
+    *GPU_DATA = var_s4 ? 0xB0000000 : CMD_COPY_CPU_TO_VRAM;
+    *GPU_DATA = LOW(temp.x);
+    *GPU_DATA = LOW(temp.w);
+
+    while (var_s0--) {
+        *GPU_DATA = *arg1++;
+    }
+
+    if (size != 0) {
+        *GPU_STATUS = CMD_DATA_REQUEST | DATA_REQ_CPU_TO_GPU;
+        *DMA2_MADR = arg1;
+        *DMA2_BCR = (size << 0x10) | 0x10;
+        *DMA2_CHCR = 0x01000201;
+    }
+
+    return 0;
+}
+
+// cc: cc1-psx-26
+int _exeque(void) {
+    int intrMask;
+    int ret;
+
+    intrMask = SetIntrMask(0);
+
+loop_1:
+
+    if (_qin == _qout) {
+        if (D_8002C278 == NULL) {
+            DMACallback(2, NULL);
+        }
+        ret = 0;
+        goto temp0;
+    }
+
+    if (*DMA2_CHCR & 0x01000000) {
+        goto temp1;
+    }
+
+    if (D_80037F54[_qout].unk0 != NULL) {
+        while (!(*GPU_STATUS & 0x10000000)) {
+        }
+        D_80037F54[_qout].unk0(D_80037F54[_qout].unk4, D_80037F54[_qout].unk8);
+        D_80037F54[_qout].unk0 = NULL;
+        _qout = (_qout + 1) & 0x3F;
+        goto loop_1;
+    }
+    _reset(1);
+    printf("GPU_exeque: null func.\n");
+    ret = -1;
+    goto temp0;
+
+temp0:
+
+    if ((D_8002C278 != NULL) && CheckCallback() && (ret == 0) &&
+        !(*DMA2_CHCR & 0x01000000)) {
+        set_alarm();
+        while (!(*GPU_STATUS & 0x04000000)) {
+            if (get_alarm()) {
+                break;
+            }
+        }
+        SetIntrMask(intrMask);
+        D_8002C278();
+        return ret;
+    } else {
+        goto temp2;
+    }
+
+temp1:
+
+    DMACallback(2, _exeque);
+    ret = 1;
+    goto temp0;
+
+temp2:
+
+    SetIntrMask(intrMask);
+    return ret;
+}
+
+// cc: cc1-psx-26
+int _getctl(int arg0) { return (arg0 << 0x18) | ctlbuf[arg0]; }
+
+// cc: cc1-psx-26
+int _otc(int arg0, int arg1) {
+    *DPCR |= 0x08000000;
+    *DMA6_CHCR = 0;
+    *DMA6_MADR = arg0 - 4 + arg1 * 4;
+    *DMA6_BCR = arg1;
+    *DMA6_CHCR = 0x11000002;
+    set_alarm();
+    while (*DMA6_CHCR & 0x01000000) {
+        if (get_alarm()) {
+            return -1;
+        }
+    }
+    return arg1;
+}
+
+// cc: cc1-psx-26
+int _param(int arg0) {
+    *GPU_STATUS = CMD_GPU_READ_REG | arg0;
+    return *GPU_DATA & 0xFFFFFF;
+}
+
+// cc: cc1-psx-26
+inline int _reset(int arg0) {
+    int intrMask;
+    int i;
+
+    intrMask = SetIntrMask(0);
+    DMACallback(2, NULL);
+    _qout = 0;
+    _qin = _qout;
+
+    for (i = 0; i < 64; i++) {
+        D_80037F54[i].unk0 = 0;
+    }
+
+    switch (arg0) {
+    case 0:
+        *DMA2_CHCR = 0x401;
+        *DPCR |= 0x800;
+        *GPU_STATUS = CMD_RESET_GPU;
+        break;
+    case 1:
+        *DMA2_CHCR = 0x401;
+        *DPCR |= 0x800;
+        *GPU_STATUS = CMD_ACK_GPU_INTR;
+        *GPU_STATUS = CMD_RESET_CMD_BUF;
+        break;
+    default:
+        break;
+    }
+    *GPU_DATA = (*GPU_STATUS & 0x3FFF) | 0xE1001000;
+    SetIntrMask(intrMask);
+    return ((u_long)*GPU_STATUS >> 0xC) & 1;
+}
+
+// cc: cc1-psx-26
+u_long _status(void) { return *GPU_STATUS; }
+
+// cc: cc1-psx-26
+int _sync(int arg0) {
+    if (arg0 == 0) {
+        if (D_8002C278 == NULL) {
+            DMACallback(2, NULL);
+        }
         set_alarm();
         while (_qin != _qout) {
-            _exeque();
-            if (get_alarm())
+            if (!(*DMA2_CHCR & 0x01000000)) {
+                _exeque();
+            }
+            if (get_alarm()) {
                 return -1;
+            }
         }
-        while ((*g_psyq_gpu_dma_chcr & PSYQ_DMA_BUSY) || !(*g_psyq_gpu_gp1_port & PSYQ_GPU_STATUS_READY_COMMAND)) {
-            if (get_alarm())
+        while (*DMA2_CHCR & 0x01000000) {
+            if (get_alarm()) {
                 return -1;
+            }
+        }
+        while (!(*GPU_STATUS & 0x04000000)) {
+            if (get_alarm()) {
+                return -1;
+            }
         }
         return 0;
     }
-    count = (_qin - _qout) & PSYQ_GPU_QUEUE_INDEX_MASK;
-    if (count)
+    if ((_qin != _qout) && !(*DMA2_CHCR & 0x01000000)) {
         _exeque();
-    if ((*g_psyq_gpu_dma_chcr & PSYQ_DMA_BUSY) || !(*g_psyq_gpu_gp1_port & PSYQ_GPU_STATUS_READY_COMMAND)) {
-        return count ? count : 1;
     }
-    return count;
+
+    if (*DMA2_CHCR & 0x01000000) {
+        return 1;
+    } else if (!(*GPU_STATUS & 0x04000000)) {
+        return 1;
+    } else {
+        return 0;
+    }
 }
 
-// cc: GCC 2.6.3
-void checkRECT(const char* name, RECT* rect) {
-    switch (g_psyq_gpu_environment.debug_level) {
+// cc: gcc-2.5.7
+s32 _version(s32 arg0) {
+    *g_gpu_stat_reg = 0x10000007;
+    if ((*g_gpu_gp0_reg & 0xFFFFFF) != 2) {
+        *g_gpu_gp0_reg = (*g_gpu_stat_reg & 0x3FFF) | 0xE1001000;
+        /* Retail consumes this GPU data read before querying status. */
+        (void)*g_gpu_gp0_reg;
+        if (!(*g_gpu_stat_reg & 0x1000)) {
+            return 0;
+        }
+        if (!(arg0 & 8)) {
+            return 1;
+        }
+        *g_gpu_stat_reg = 0x20000504;
+        return 2;
+    }
+    if (!(arg0 & 8)) return 3;
+    *g_gpu_stat_reg = 0x09000001;
+    return 4;
+}
+
+// cc: cc1-psx-26
+void checkRECT(const char* log, RECT* r) {
+    switch (D_8002C268) {
     case 1:
-        if (rect->w > g_psyq_gpu_environment.vram_width || rect->w + rect->x > g_psyq_gpu_environment.vram_width
-            || rect->y > g_psyq_gpu_environment.vram_height || rect->y + rect->h > g_psyq_gpu_environment.vram_height
-            || rect->w <= 0 || rect->x < 0 || rect->y < 0 || rect->h <= 0) {
-            g_psyq_gpu_printf(g_psyq_gpu_bad_rectangle_format, name);
-            g_psyq_gpu_printf(g_psyq_gpu_rectangle_format, rect->x, rect->y, rect->w, rect->h);
+        if (r->w > 0x400 || r->w + r->x > 0x400 || r->y > 0x400 ||
+            r->y + r->h > 0x400 || r->w <= 0 || r->x < 0 || r->y < 0 ||
+            r->h <= 0) {
+            GPU_printf("%s:bad RECT", log);
+            GPU_printf("(%d,%d)-(%d,%d)\n", r->x, r->y, r->w, r->h);
         }
         break;
     case 2:
-        g_psyq_gpu_printf(g_psyq_gpu_rectangle_operation_format, name);
-        g_psyq_gpu_printf(g_psyq_gpu_rectangle_format, rect->x, rect->y, rect->w, rect->h);
+        GPU_printf("%s:", log);
+        GPU_printf("(%d,%d)-(%d,%d)\n", r->x, r->y, r->w, r->h);
         break;
     }
 }
 
-// cc: GCC 2.6.3
-int get_alarm(void) {
-    if (VSync(-1) > g_psyq_gpu_sync_deadline || g_psyq_gpu_sync_poll_count++ > 0x000f0000) {
-        *g_psyq_gpu_gp1_port; /* Retail reads the status once and discards it. */
-        printf(g_psyq_gpu_timeout_state_format, (_qin - _qout) & PSYQ_GPU_QUEUE_INDEX_MASK, *g_psyq_gpu_gp1_port,
-            *g_psyq_gpu_dma_chcr, *g_psyq_gpu_dma_madr);
-        printf(g_psyq_gpu_timeout_operation_format, _qlog.operation, _qlog.source, _qlog.argument);
-        g_psyq_gpu_reset_interrupt_mask = SetIntrMask(0);
-        _qin = _qout = 0;
-        *g_psyq_gpu_dma_chcr = PSYQ_DMA_MODE_LINKED_LIST | PSYQ_DMA_TO_DEVICE;
-        *g_psyq_gpu_dma_dpcr |= PSYQ_DMA_GPU_ENABLE;
-        *g_psyq_gpu_gp1_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_ACK_IRQ);
-        *g_psyq_gpu_gp1_port = PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_GP1_RESET_BUFFER);
-        SetIntrMask(g_psyq_gpu_reset_interrupt_mask);
-        return -1;
+// cc: cc1-psx-26
+u_long get_ce(short x, short y) {
+    x = CLAMP(x, 0, 0x400 - 1);
+    y = CLAMP(y, 0, (D_8002C26C ? 0x400 : 0x200) - 1);
+    if (D_8002C26C) {
+        return 0xE4000000 | ((y & 0xFFF) << 12) | (x & 0xFFF);
+    } else {
+        return 0xE4000000 | ((y & 0x1FF) << 10) | (x & 0x3FF);
     }
-    return 0;
 }
 
-// cc: GCC 2.6.3
-u32 get_ce(s16 x, s16 y) {
-    extern volatile psyq_gpu_environment_t
-        g_psyq_gpu_environment; /* An unqualified RAM view removes the native clamp sign-extension steps. */
-    limitRange(x, 0, g_psyq_gpu_environment.vram_width - 1);
-    limitRange(y, 0, g_psyq_gpu_environment.vram_height - 1);
-    if (g_psyq_gpu_environment.graph_type == 1 || g_psyq_gpu_environment.graph_type == 2)
-        return PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_AREA_BOTTOM_RIGHT) | ((y & 0xfff) << 12) | (x & 0xfff);
-    return PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_AREA_BOTTOM_RIGHT) | ((y & 0x3ff) << 10) | (x & 0x3ff);
+// cc: cc1-psx-26
+u_long get_cs(short x, short y) {
+    x = CLAMP(x, 0, 0x400 - 1);
+    y = CLAMP(y, 0, (D_8002C26C ? 0x400 : 0x200) - 1);
+    if (D_8002C26C) {
+        return 0xE3000000 | ((y & 0xFFF) << 12) | (x & 0xFFF);
+    } else {
+        return 0xE3000000 | ((y & 0x3FF) << 10) | (x & 0x3FF);
+    }
 }
 
-// cc: GCC 2.6.3
-u32 get_cs(s16 x, s16 y) {
-    extern volatile psyq_gpu_environment_t
-        g_psyq_gpu_environment; /* An unqualified RAM view removes the native clamp sign-extension steps. */
-    limitRange(x, 0, g_psyq_gpu_environment.vram_width - 1);
-    limitRange(y, 0, g_psyq_gpu_environment.vram_height - 1);
-    if (g_psyq_gpu_environment.graph_type == 1 || g_psyq_gpu_environment.graph_type == 2)
-        return PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_AREA_TOP_LEFT) | ((y & 0xfff) << 12) | (x & 0xfff);
-    return PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_AREA_TOP_LEFT) | ((y & 0x3ff) << 10) | (x & 0x3ff);
-}
-
-// cc: GCC 2.6.3
-int get_dx(RECT* rect) {
-    /* The volatile view preserves separate graph-type address construction. */
-    volatile psyq_gpu_environment_t* environment = &g_psyq_gpu_environment;
-    switch (environment->graph_type) {
+// cc: cc1-psx-26
+u_long get_dx(DISPENV* env) {
+    switch (D_8002C26C) {
+    case 0:
+        return env->disp.x;
     case 1:
-        return environment->reversed ? 1024 - rect->x - rect->w : rect->x;
+        return D_8002C270 ? 0x400 - env->disp.x - env->disp.w : env->disp.x;
     case 2:
-        return environment->reversed ? 1024 - rect->x - rect->w / 2 : rect->x / 2;
+        return D_8002C270 ? 0x400 - env->disp.x - (env->disp.w / 2)
+                          : env->disp.x / 2;
     }
-    return rect->x;
 }
 
-// cc: GCC 2.6.3
-u32 get_mode(int dfe, int dtd, u16 tpage) {
-    /* The volatile view preserves separate graph-type address construction. */
-    volatile psyq_gpu_environment_t* environment = &g_psyq_gpu_environment;
-    u8 graph_type;
-    graph_type = environment->graph_type;
-    if (graph_type == 1 || graph_type == 2)
-        return PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_MODE) | (dtd ? 0x800 : 0) | (dfe ? 0x1000 : 0)
-            | (tpage & 0x27ff);
-    return PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_MODE) | (dtd ? 0x200 : 0) | (dfe ? 0x400 : 0) | (tpage & 0x9ff);
+// cc: cc1-psx-26
+int get_mode(int dfe, int dtd, int tpage) {
+    if (D_8002C26C) {
+        return 0xE1000000 | (dtd ? 0x800 : 0) | (dfe ? 0x1000 : 0) |
+               (tpage & 0x27FF);
+    } else {
+        return 0xE1000000 | (dtd ? 0x200 : 0) | (dfe ? 0x400 : 0) |
+               (tpage & 0x1FF);
+    }
 }
 
-// cc: GCC 2.6.3
-u32 get_ofs(s16 x, s16 y) {
-    /* The volatile view preserves separate graph-type address construction. */
-    volatile psyq_gpu_environment_t* environment = &g_psyq_gpu_environment;
-    u8 graph_type = environment->graph_type;
-    if (graph_type == 1 || graph_type == 2)
-        return PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_OFFSET) | ((y & 0xfff) << 12) | (x & 0xfff);
-    return PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_DRAW_OFFSET) | ((y & 0x7ff) << 11) | (x & 0x7ff);
+// cc: cc1-psx-26
+u_long get_ofs(short x, short y) {
+    if (D_8002C26C) {
+        return 0xE5000000 | ((y & 0xFFF) << 12) | (x & 0xFFF);
+    } else {
+        return 0xE5000000 | ((y & 0x7FF) << 11) | (x & 0x7FF);
+    }
 }
 
-// cc: GCC 2.6.3
-u32 get_tw(RECT* rect) {
-    /* Scalar locals remove the native stack stores and reloads of these command components. */
-    struct {
-        u32 x_offset;
-        u32 y_offset;
-        u32 x_mask;
-        u32 y_mask;
-    } window;
-    if (rect) {
-        window.x_offset = (rect->x & 0xff) >> 3;
-        window.x_mask = (-rect->w & 0xff) >> 3;
-        window.y_offset = (rect->y & 0xff) >> 3;
-        window.y_mask = (-rect->h & 0xff) >> 3;
-        return PSYQ_GPU_COMMAND_WORD(PSYQ_GPU_CODE_TEXTURE_WINDOW) | (window.y_offset << 15) | (window.x_offset << 10)
-            | (window.y_mask << 5) | window.x_mask;
+// cc: cc1-psx-26
+u_long get_tw(RECT* tw) {
+    u_long pad[4];
+
+    if (tw != NULL) {
+        pad[0] = (tw->x & 0xFF) >> 3;
+        pad[2] = (-tw->w & 0xFF) >> 3;
+        pad[1] = (tw->y & 0xFF) >> 3;
+        pad[3] = (-tw->h & 0xFF) >> 3;
+        return 0xE2000000 | (pad[1] << 0xF) | (pad[0] << 0xA) | (pad[3] << 5) |
+               pad[2];
     }
     return 0;
+}
+
+// cc: cc1-psx-26
+static void memset2(s8* ptr, int value, int num) {
+    while (num--) {
+        *ptr++ = value;
+    }
 }
 
 // cc: GCC 2.6.3
@@ -1697,8 +1902,7 @@ int psyq_gpu_open_tmd_object(
     return objects[object_index].primitive_count;
 }
 
-// cc: GCC 2.6.3
-void set_alarm(void) {
-    g_psyq_gpu_sync_deadline = VSync(-1) + 240;
-    g_psyq_gpu_sync_poll_count = 0;
+// cc: maspsx
+static __inline__ unsigned int readGpuStatus(void) {
+    return *(volatile u32 *)g_GpuDmaRegisterWindow.gp1;
 }

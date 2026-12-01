@@ -102,29 +102,4 @@ void MemCardWrite(int chan, char *name, void *buf, int ofs, int size) {
 }
 
 // cc: gcc 2.7.2
-int PadInfoMode(int socket, int term, int offs) {
-  (void)socket;
-  (void)term;
-  (void)offs;
-  return 0;
-}
-
-// cc: gcc 2.7.2
-void PadInitDirect(unsigned char *report1, unsigned char *report2) {
-  InitPAD((char *)report1, PAD_REPORT_LEN, (char *)report2, PAD_REPORT_LEN);
-  StartPAD();
-}
-
-// cc: gcc 2.7.2
-int PadSetMainMode(int socket, int offs, int lock) {
-  (void)socket;
-  (void)offs;
-  (void)lock;
-  return 1;
-}
-
-// cc: gcc 2.7.2
-void PadStopCom(void) {}
-
-// cc: gcc 2.7.2
 void _96_init(void) { SHIM_LOG("_96_init: ignored\n"); }

@@ -1,39 +1,6 @@
 /* lain_gs: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
 // cc: ASPSX
-void GsClearOt(u_short offset, u_short point, GsOT *otp) {
-    int n = 1 << otp->length;
-
-    otp->offset = offset;
-    otp->point = point;
-    otp->tag = &otp->org[n - 1];
-    ClearOTagR((u_long *)otp->org, n);
-}
-
-// cc: ASPSX
-void GsDefDispBuff(u_short x0, u_short y0, u_short x1, u_short y1) {
-    GsDefDispBuff2(x0, y0, x1, y1);
-}
-
-// cc: ASPSX
-void GsDefDispBuff2(u_short x0, u_short y0, u_short x1, u_short y1) {
-    gs_buf_x[0] = x0;
-    gs_buf_y[0] = y0;
-    gs_buf_x[1] = x1;
-    gs_buf_y[1] = y1;
-}
-
-// cc: ASPSX
-void GsDrawOt(GsOT *otp) {
-    DrawOTag((u_long *)otp->tag);
-}
-
-// cc: ASPSX
-int GsGetActiveBuff(void) {
-    return PSDIDX;
-}
-
-// cc: ASPSX
 void GsGetLs(GsCOORDINATE2 *coord, MATRIX *ls) {
     MATRIX lw;
 
@@ -105,51 +72,8 @@ int GsGetProjection(void) {
 }
 
 // cc: ASPSX
-void GsGetTimInfo(u_int *im, GsIMAGE *tim) {
-    u_int *blk;
-
-    tim->pmode = im[0];
-    blk = im + 1;
-    if (im[0] & 8) {
-        /* CLUT block: length, x/y, w/h, data. */
-        u_int len = blk[0];
-        tim->cx = (short)(blk[1] & 0xFFFF);
-        tim->cy = (short)(blk[1] >> 16);
-        tim->cw = (u_short)(blk[2] & 0xFFFF);
-        tim->ch = (u_short)(blk[2] >> 16);
-        tim->clut = blk + 3;
-        blk = (u_int *)((u_char *)blk + (len & ~3u));
-    }
-    tim->px = (short)(blk[1] & 0xFFFF);
-    tim->py = (short)(blk[1] >> 16);
-    tim->pw = (u_short)(blk[2] & 0xFFFF);
-    tim->ph = (u_short)(blk[2] >> 16);
-    tim->pixel = blk + 3;
-}
-
-// cc: ASPSX
 PACKET *GsGetWorkBase(void) {
     return GsOUT_PACKET_P;
-}
-
-// cc: ASPSX
-void GsInit3D(void) {
-    gs_origin_x = (short)(gs_disp_w / 2);
-    gs_origin_y = (short)(gs_disp_h / 2);
-    GsSetDrawBuffOffset();
-    gs_near_clip = 10;
-    gs_far_clip = 0x3FFF;
-    gs_light_mode = 0;
-}
-
-// cc: ASPSX
-void GsInitCoordinate2(GsCOORDINATE2 *super, GsCOORDINATE2 *base) {
-    gs_mat_identity(&base->coord);
-    base->flg = 0;
-    base->super = super;
-    if (super != NULL) {
-        super->sub = base;
-    }
 }
 
 // cc: ASPSX
@@ -224,62 +148,6 @@ void GsMapModelingData(u_int *p) {
 }
 
 // cc: ASPSX
-void GsMulCoord2(MATRIX *m1, MATRIX *m2) {
-    int t[3];
-
-    gs_mat_apply(m1, m2->t, t);
-    gs_mat_mul(m1, m2, m2);
-    m2->t[0] = t[0] + m1->t[0];
-    m2->t[1] = t[1] + m1->t[1];
-    m2->t[2] = t[2] + m1->t[2];
-}
-
-// cc: ASPSX
-void GsMulCoord3(MATRIX *m1, MATRIX *m2) {
-    int t[3];
-
-    gs_mat_apply(m1, m2->t, t);
-    gs_mat_mul(m1, m2, m1);
-    m1->t[0] += t[0];
-    m1->t[1] += t[1];
-    m1->t[2] += t[2];
-}
-
-// cc: ASPSX
-void GsSetAmbient(int r, int g, int b) {
-    SetBackColor(r >> 4, g >> 4, b >> 4);
-}
-
-// cc: ASPSX
-void GsSetDrawBuffClip(void) {
-    GsDRAWENV.clip.x = gs_buf_x[PSDIDX] + gs_clip.x;
-    GsDRAWENV.clip.y = gs_buf_y[PSDIDX] + gs_clip.y;
-    GsDRAWENV.clip.w = gs_clip.w;
-    GsDRAWENV.clip.h = gs_clip.h;
-    PutDrawEnv(&GsDRAWENV);
-    gs_sync_psyx_display();
-}
-
-// cc: ASPSX
-void GsSetDrawBuffOffset(void) {
-    if (gs_ofs_mode == GsOFSGPU) {
-        /* The GPU drawing offset places everything; 2D coordinates are
-         * relative to the origin. */
-        GsDRAWENV.ofs[0] = gs_buf_x[PSDIDX] + gs_origin_x;
-        GsDRAWENV.ofs[1] = gs_buf_y[PSDIDX] + gs_origin_y;
-        gs_gte_ofs_x = gs_gte_ofs_y = 0;
-        PutDrawEnv(&GsDRAWENV);
-    } else {
-        /* GTE mode: the offset goes into the geometry offset and is added to
-         * 2D primitives by hand; the GPU offset stays as it is. */
-        gs_gte_ofs_x = gs_buf_x[PSDIDX] + gs_origin_x;
-        gs_gte_ofs_y = gs_buf_y[PSDIDX] + gs_origin_y;
-        SetGeomOffset(gs_gte_ofs_x, gs_gte_ofs_y);
-    }
-    gs_sync_psyx_display();
-}
-
-// cc: ASPSX
 void GsSetFarClip(int farz) {
     gs_far_clip = farz;
 }
@@ -312,26 +180,12 @@ void GsSetFogParam(GsFOGPARAM *fogparm) {
 }
 
 // cc: ASPSX
-void GsSetLightMatrix(MATRIX *mp) {
-    MATRIX m = GsLIGHTWSMATRIX;
-
-    gs_mat_mul(&GsLIGHTWSMATRIX, mp, &m);
-    SetLightMatrix(&m);
-}
-
-// cc: ASPSX
 void GsSetLightMode(int mode) {
     if (mode < 0 || mode > 3) {
         fprintf(stderr, "libgs: GsSetLightMode: bad mode %d\n", mode);
         return;
     }
     gs_light_mode = mode;
-}
-
-// cc: ASPSX
-void GsSetLsMatrix(MATRIX *mp) {
-    SetRotMatrix(mp);
-    SetTransMatrix(mp);
 }
 
 // cc: ASPSX
@@ -448,25 +302,6 @@ int GsSetRefView2(GsRVIEW2 *pv) {
 }
 
 // cc: ASPSX
-void GsSetWorkBase(PACKET *base) {
-    int i;
-
-    for (i = 0; i < GS_RING_SLOTS; i++) {
-        if (gs_ring[i].base == base) {
-            break;
-        }
-    }
-    if (i == GS_RING_SLOTS) {
-        i = gs_ring_next_victim;
-        gs_ring_next_victim = (gs_ring_next_victim + 1) % GS_RING_SLOTS;
-        gs_ring[i].base = base;
-    }
-    gs_ring_cur = i;
-    gs_ring[i].pos = 0;
-    GsOUT_PACKET_P = gs_ring[i].mem;
-}
-
-// cc: ASPSX
 void GsSortClear(u_char r, u_char g, u_char b, GsOT *otp) {
     TILE *t;
 
@@ -485,15 +320,6 @@ void GsSortClear(u_char r, u_char g, u_char b, GsOT *otp) {
     setWH(t, _HF(w), _HF(gs_disp_h));
     /* At the head of the list, so it is drawn before everything else. */
     gs_link(otp->tag, t, 3);
-}
-
-// cc: ASPSX
-void GsSortFastSprite(GsSPRITE *sp, GsOT *otp, u_short pri) {
-    gs_set_tag_2d(gs_source_key(sp));
-    if (ATTR_HIDDEN(sp->attribute) || sp->w == 0 || sp->h == 0) {
-        return;
-    }
-    sort_sprt(sp, otp, pri, sp->x, sp->y);
 }
 
 // cc: ASPSX
@@ -516,27 +342,6 @@ void GsSortGLine(GsGLINE *lp, GsOT *otp, u_short pri) {
     setXY2(l, _HF(lp->x0 + gs_gte_ofs_x), _HF(lp->y0 + gs_gte_ofs_y),
               _HF(lp->x1 + gs_gte_ofs_x), _HF(lp->y1 + gs_gte_ofs_y));
     gs_link(entry, l, 4);
-    sort_tpage(entry, ATTR_ABR(lp->attribute) << 5);
-}
-
-// cc: ASPSX
-void GsSortLine(GsLINE *lp, GsOT *otp, u_short pri) {
-    GsOT_TAG *entry;
-    LINE_F2 *l;
-
-    gs_set_tag_2d(gs_source_key(lp));
-
-    if (ATTR_HIDDEN(lp->attribute)) {
-        return;
-    }
-    entry = gs_ot_entry(otp, pri);
-    l = (LINE_F2 *)gs_alloc_packet(sizeof(LINE_F2));
-    setLineF2(l);
-    setSemiTrans(l, ATTR_ABE(lp->attribute));
-    setRGB0(l, lp->r, lp->g, lp->b);
-    setXY2(l, _HF(lp->x0 + gs_gte_ofs_x), _HF(lp->y0 + gs_gte_ofs_y),
-              _HF(lp->x1 + gs_gte_ofs_x), _HF(lp->y1 + gs_gte_ofs_y));
-    gs_link(entry, l, 3);
     sort_tpage(entry, ATTR_ABR(lp->attribute) << 5);
 }
 
@@ -789,135 +594,6 @@ GsOT *GsSortOt(GsOT *ot_src, GsOT *ot_dest) {
     setaddr(last, getaddr(entry));
     setaddr(entry, ot_src->tag);
     return ot_dest;
-}
-
-// cc: ASPSX
-void GsSortPoly(void *prim, GsOT *otp, u_short pri) {
-    u_char code = ((P_TAG *)prim)->code;
-    size_t size;
-    void *p;
-
-    gs_set_tag_2d(gs_source_key(prim));
-
-    if ((code & 0xE0) != 0x20) {
-        return; /* not a polygon */
-    }
-    switch (code & 0x1C) {
-    case 0x00: size = sizeof(POLY_F3); break;
-    case 0x04: size = sizeof(POLY_FT3); break;
-    case 0x08: size = sizeof(POLY_F4); break;
-    case 0x0C: size = sizeof(POLY_FT4); break;
-    case 0x10: size = sizeof(POLY_G3); break;
-    case 0x14: size = sizeof(POLY_GT3); break;
-    case 0x18: size = sizeof(POLY_G4); break;
-    default:   size = sizeof(POLY_GT4); break;
-    }
-    p = gs_alloc_packet(size);
-    memcpy(p, prim, size);
-
-    if (gs_gte_ofs_x != 0 || gs_gte_ofs_y != 0) {
-        switch (code & 0x1C) {
-        case 0x00: { POLY_F3 *q = p; shift_xy(&q->x0, &q->y0); shift_xy(&q->x1, &q->y1); shift_xy(&q->x2, &q->y2); break; }
-        case 0x04: { POLY_FT3 *q = p; shift_xy(&q->x0, &q->y0); shift_xy(&q->x1, &q->y1); shift_xy(&q->x2, &q->y2); break; }
-        case 0x08: { POLY_F4 *q = p; shift_xy(&q->x0, &q->y0); shift_xy(&q->x1, &q->y1); shift_xy(&q->x2, &q->y2); shift_xy(&q->x3, &q->y3); break; }
-        case 0x0C: { POLY_FT4 *q = p; shift_xy(&q->x0, &q->y0); shift_xy(&q->x1, &q->y1); shift_xy(&q->x2, &q->y2); shift_xy(&q->x3, &q->y3); break; }
-        case 0x10: { POLY_G3 *q = p; shift_xy(&q->x0, &q->y0); shift_xy(&q->x1, &q->y1); shift_xy(&q->x2, &q->y2); break; }
-        case 0x14: { POLY_GT3 *q = p; shift_xy(&q->x0, &q->y0); shift_xy(&q->x1, &q->y1); shift_xy(&q->x2, &q->y2); break; }
-        case 0x18: { POLY_G4 *q = p; shift_xy(&q->x0, &q->y0); shift_xy(&q->x1, &q->y1); shift_xy(&q->x2, &q->y2); shift_xy(&q->x3, &q->y3); break; }
-        default:   { POLY_GT4 *q = p; shift_xy(&q->x0, &q->y0); shift_xy(&q->x1, &q->y1); shift_xy(&q->x2, &q->y2); shift_xy(&q->x3, &q->y3); break; }
-        }
-    }
-    gs_link(gs_ot_entry(otp, pri), p, (int)(size / 4) - P_LEN);
-}
-
-// cc: ASPSX
-void GsSortSprite(GsSPRITE *sp, GsOT *otp, u_short pri) {
-    u_int a = sp->attribute;
-    int unit_scale;
-    MATRIX m;
-    SVECTOR c[4];
-    POLY_FT4 *p;
-    int u0, u1, v0, v1;
-    int wm1, hm1;
-
-    gs_set_tag_2d(gs_source_key(sp));
-
-    if (ATTR_HIDDEN(a) || sp->w == 0 || sp->h == 0) {
-        return;
-    }
-
-    unit_scale = sp->scalex == ONE && sp->scaley == ONE;
-    if (ATTR_ROTOFF(a) ||
-        (unit_scale && sp->rotate == 0 && (a & ((1u << 22) | (1u << 23))) == 0)) {
-        sort_sprt(sp, otp, pri, sp->x - sp->mx, sp->y - sp->my);
-        return;
-    }
-
-    /* Rotate (rotate: 4096 per degree), scale, and place at depth h so that
-     * the perspective transform maps one unit to one pixel. Like the original
-     * this goes through the GTE and replaces its rotation/translation, and the
-     * GTE screen offset applies. */
-    if (sp->rotate == 0) {
-        gs_mat_identity(&m);
-    } else {
-        SVECTOR r = {0, 0, 0, 0};
-        r.vz = (short)(sp->rotate / 360);
-        RotMatrix(&r, &m);
-    }
-    if (!unit_scale) {
-        scale_columns(&m, sp->scalex, sp->scaley, 0);
-    }
-    m.t[0] = sp->x;
-    m.t[1] = sp->y;
-    m.t[2] = (int)CFC2(26); /* projection distance h */
-    SetRotMatrix(&m);
-    SetTransMatrix(&m);
-
-    c[0].vx = -sp->mx;         c[0].vy = -sp->my;
-    c[1].vx = sp->w - sp->mx;  c[1].vy = -sp->my;
-    c[2].vx = -sp->mx;         c[2].vy = sp->h - sp->my;
-    c[3].vx = sp->w - sp->mx;  c[3].vy = sp->h - sp->my;
-    c[0].vz = c[1].vz = c[2].vz = c[3].vz = 0;
-    c[0].pad = c[1].pad = c[2].pad = c[3].pad = 0;
-
-    p = (POLY_FT4 *)gs_alloc_packet(sizeof(POLY_FT4));
-    gte_ldv3(&c[0], &c[1], &c[2]);
-    gte_rtpt();
-    gte_stsxy3(&p->x0, &p->x1, &p->x2);
-    gte_ldv0(&c[3]);
-    gte_rtps();
-    gte_stsxy(&p->x3);
-
-    wm1 = sp->w - 1;
-    hm1 = sp->h - 1;
-    if (ATTR_HFLIP(a)) {
-        u0 = (sp->u + wm1) & 0xFF;
-        u1 = sp->u;
-    } else {
-        u0 = sp->u;
-        u1 = (sp->u + wm1) & 0xFF;
-    }
-    if (ATTR_VFLIP(a)) {
-        v0 = (sp->v + hm1) & 0xFF;
-        v1 = sp->v;
-    } else {
-        v0 = sp->v;
-        v1 = (sp->v + hm1) & 0xFF;
-    }
-
-    setPolyFT4(p);
-    setSemiTrans(p, ATTR_ABE(a));
-    setShadeTex(p, ATTR_BRIGHT_OFF(a));
-    setRGB0(p, sp->r, sp->g, sp->b);
-    setUV4(p, u0, v0, u1, v0, u0, v1, u1, v1);
-    p->clut = getClut(sp->cx, sp->cy);
-    p->tpage = sprite_tpage(sp);
-    p->pad1 = 0;
-    p->pad2 = 0;
-    gs_link(gs_ot_entry(otp, pri), p, 9);
-#if USE_PGXP && USE_EXTENDED_PRIM_POINTERS
-    ((P_TAG *)p)->pgxp_index = PGXP_GetIndex(1);
-#endif
 }
 
 // cc: ASPSX

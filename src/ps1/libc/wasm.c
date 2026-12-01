@@ -8,12 +8,6 @@ void __assert_fail(const char *expr, const char *file, int line,
 }
 
 // cc: gcc 2.7.2
-void abort(void) {
-  host_exit(134);
-  __builtin_unreachable();
-}
-
-// cc: gcc 2.7.2
 static void emit_number(Out *o, uintmax_t v, int neg, unsigned base, int upper,
                         int flags, int width, int prec) {
   static const char lo[] = "0123456789abcdef";
@@ -68,12 +62,6 @@ static void emit_number(Out *o, uintmax_t v, int neg, unsigned base, int upper,
   if (flags & F_LEFT) {
     pad(o, ' ', width - total);
   }
-}
-
-// cc: gcc 2.7.2
-void exit(int code) {
-  host_exit(code);
-  __builtin_unreachable();
 }
 
 // cc: gcc 2.7.2
@@ -213,57 +201,6 @@ int host_write(int fd, const void *buf, int len) {
 static int is_space(int c) { return c == ' ' || (c >= '\t' && c <= '\r'); }
 
 // cc: gcc 2.7.2
-int memcmp(const void *a, const void *b, size_t n) {
-  const unsigned char *x = a;
-  const unsigned char *y = b;
-
-  for (; n; n--, x++, y++) {
-    if (*x != *y) {
-      return *x - *y;
-    }
-  }
-  return 0;
-}
-
-// cc: gcc 2.7.2
-void *memcpy(void *restrict dst, const void *restrict src, size_t n) {
-  unsigned char *d = dst;
-  const unsigned char *s = src;
-
-  while (n--) {
-    *d++ = *s++;
-  }
-  return dst;
-}
-
-// cc: gcc 2.7.2
-void *memmove(void *dst, const void *src, size_t n) {
-  unsigned char *d = dst;
-  const unsigned char *s = src;
-
-  if (d < s) {
-    while (n--) {
-      *d++ = *s++;
-    }
-  } else {
-    while (n--) {
-      d[n] = s[n];
-    }
-  }
-  return dst;
-}
-
-// cc: gcc 2.7.2
-void *memset(void *dst, int c, size_t n) {
-  unsigned char *d = dst;
-
-  while (n--) {
-    *d++ = (unsigned char)c;
-  }
-  return dst;
-}
-
-// cc: gcc 2.7.2
 int mkdir(const char *path, mode_t mode) {
   (void)mode;
   return host_mkdir(path);
@@ -277,29 +214,11 @@ static void pad(Out *o, char c, int n) {
 }
 
 // cc: gcc 2.7.2
-int printf(const char *restrict fmt, ...) {
-  va_list ap;
-  int n;
-
-  va_start(ap, fmt);
-  n = vprintf(fmt, ap);
-  va_end(ap);
-  return n;
-}
-
-// cc: gcc 2.7.2
 static void put(Out *o, char c) {
   if (o->len + 1 < o->cap) {
     o->buf[o->len] = c;
   }
   o->len++;
-}
-
-// cc: gcc 2.7.2
-int puts(const char *s) {
-  host_write(1, s, (int)strlen(s));
-  host_write(1, "\n", 1);
-  return 0;
 }
 
 // cc: gcc 2.7.2
@@ -309,17 +228,6 @@ int snprintf(char *restrict buf, size_t cap, const char *restrict fmt, ...) {
 
   va_start(ap, fmt);
   n = vsnprintf(buf, cap, fmt, ap);
-  va_end(ap);
-  return n;
-}
-
-// cc: gcc 2.7.2
-int sprintf(char *restrict buf, const char *restrict fmt, ...) {
-  va_list ap;
-  int n;
-
-  va_start(ap, fmt);
-  n = vsnprintf(buf, SIZE_MAX, fmt, ap);
   va_end(ap);
   return n;
 }
@@ -349,12 +257,6 @@ int stat(const char *restrict path, struct stat *restrict st) {
 }
 
 // cc: gcc 2.7.2
-char *strcat(char *restrict dst, const char *restrict src) {
-  strcpy(dst + strlen(dst), src);
-  return dst;
-}
-
-// cc: gcc 2.7.2
 char *strchr(const char *s, int c) {
   for (;; s++) {
     if (*s == (char)c) {
@@ -364,57 +266,6 @@ char *strchr(const char *s, int c) {
       return NULL;
     }
   }
-}
-
-// cc: gcc 2.7.2
-int strcmp(const char *a, const char *b) {
-  while (*a && *a == *b) {
-    a++;
-    b++;
-  }
-  return (unsigned char)*a - (unsigned char)*b;
-}
-
-// cc: gcc 2.7.2
-char *strcpy(char *restrict dst, const char *restrict src) {
-  char *d = dst;
-
-  while ((*d++ = *src++)) {
-  }
-  return dst;
-}
-
-// cc: gcc 2.7.2
-size_t strlen(const char *s) {
-  const char *p = s;
-
-  while (*p) {
-    p++;
-  }
-  return (size_t)(p - s);
-}
-
-// cc: gcc 2.7.2
-int strncmp(const char *a, const char *b, size_t n) {
-  for (; n; n--, a++, b++) {
-    if (*a != *b || !*a) {
-      return (unsigned char)*a - (unsigned char)*b;
-    }
-  }
-  return 0;
-}
-
-// cc: gcc 2.7.2
-char *strncpy(char *restrict dst, const char *restrict src, size_t n) {
-  size_t i = 0;
-
-  for (; i < n && src[i]; i++) {
-    dst[i] = src[i];
-  }
-  for (; i < n; i++) {
-    dst[i] = '\0';
-  }
-  return dst;
 }
 
 // cc: gcc 2.7.2
@@ -590,11 +441,6 @@ int vsnprintf(char *restrict buf, size_t cap, const char *restrict fmt,
     buf[o.len < cap ? o.len : cap - 1] = '\0';
   }
   return (int)o.len;
-}
-
-// cc: gcc 2.7.2
-int vsprintf(char *restrict buf, const char *restrict fmt, va_list ap) {
-  return vsnprintf(buf, SIZE_MAX, fmt, ap);
 }
 
 // cc: gcc 2.7.2

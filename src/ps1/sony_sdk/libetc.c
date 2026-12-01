@@ -1,71 +1,297 @@
 /* libetc: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
-// cc: GCC 2.6.3
-s32 GetVideoMode(void) {
-    return g_psyq_etc_video_mode;
+// cc: cc1-psx-26
+void DMA_memclr(int* ptr, int size) {
+    while (size--) {
+        *ptr++ = 0;
+    }
 }
 
-// cc: GCC 2.6.3
-void PadInit(int mode) {
-    g_psyq_etc_pad_mode = mode;
-    g_psyq_etc_pad_buttons = -1;
-    ResetCallback();
-    PAD_init2(0x20000001, &g_psyq_etc_pad_buttons);
-    ChangeClearPAD(0);
+// cc: maspsx
+void Render_InitSceneGeom(void)
+{
+    InterruptCallbackState *state = (InterruptCallbackState *) g_IntrState;
+    unsigned short pending;
+    unsigned short bits;
+    int channel;
+    PsyqInterruptHandler *handlers;
+    if (!state->active)
+    {
+        printf(g_IntrUnexpectedFormat, *g_IntrStatusRegPtr);
+        ReturnFromException();
+    }
+    state->inCallback = 1;
+    bits = (state->enabled & (*g_IntrStatusRegPtr)) & (*((u16 *) D_8009513C));
+    pending = bits;
+    if (bits)
+    {
+        int bit = 1;
+        handlers = state->handlers;
+        do
+        {
+            for (channel = 0; pending && (channel < 11); channel++, pending >>= 1)
+            {
+                if (pending & 1)
+                {
+                    *g_IntrStatusRegPtr = ~(bit << channel);
+                    if (handlers[channel])
+                    {
+                        handlers[channel]();
+                    }
+                }
+            }
+
+            bits = (g_IntrEnabledMask & (*g_IntrStatusRegPtr)) & (*((u16 *) D_8009513C));
+            pending = bits;
+        }
+        while (bits);
+    }
+
+    if ((*g_IntrStatusRegPtr) & (*((u16 *) D_8009513C)))
+    {
+        if ((g_IntrTimeoutCounter++) > 0x800)
+        {
+            const char *format = g_IntrTimeoutFormat;
+            /* These equivalent calls let GCC merge the branch after scheduling
+              * the format address before the two MMIO reads, as in the SDK. */
+            if (g_IntrStatusRegPtr) {
+                printf(format, *g_IntrStatusRegPtr, *((u16 *)D_8009513C));
+            } else {
+                printf(g_IntrTimeoutFormat, *g_IntrStatusRegPtr, *((u16 *)D_8009513C));
+            }
+            g_IntrTimeoutCounter = 0;
+            *g_IntrStatusRegPtr = 0;
+        }
+    }
+    else
+    {
+        g_IntrTimeoutCounter = 0;
+    }
+
+    g_IntrInCallback = 0;
+    ReturnFromException();
 }
 
-// cc: PSYQ41
-u32 PadRead(void) {
-    PAD_dr();
-    return ~D_8008A6D0;
+// cc: maspsx
+void Sys_ClearWordBuf(int *dst, int count) {
+    int i = count - 1;
+
+    if (count != 0) {
+        do {
+            *dst = 0;
+            i--;
+            dst++;
+        } while (i != -1);
+    }
 }
 
-// cc: GCC 2.6.3
-void PadStop(void) {
-    StopPAD();
+// cc: maspsx
+u16 *Sys_InitIntrManager(void) {
+    register InterruptCallbackState *intr asm("$16");
+    u32 *entrySp;
+    u16 *dst;
+    volatile u16 *src;
+    InterruptDispatchTable *ptr;
+    InterruptDispatchTable *vsyncPtr;
+    VSyncCallbackSetter result;
+    DmaCallbackSetter dmaSetter;
+
+    intr = (InterruptCallbackState *)g_IntrState;
+    if (intr->active != 0) {
+        return 0;
+    }
+
+    dst = g_IntrStatusRegPtr;
+    src = D_8009513C;
+    *src = 0;
+    *dst = *src;
+    *g_IntrDmaControlRegPtr = 0x33333333;
+
+    Sys_ClearWordBuf((int *)intr, sizeof(InterruptCallbackState) / 4);
+    if (setjmp(intr->entry) != 0) {
+        Render_InitSceneGeom();
+    }
+
+    /* The interrupt context's stack pointer: near the top of its stack. */
+    entrySp = &((InterruptCallbackState *)g_IntrState)->entry[1];
+    *entrySp = PSX_ADDRESS(&((InterruptCallbackState *)g_IntrState)->interruptStack[1004]);
+    HookEntryInt(((InterruptCallbackState *)g_IntrState)->entry);
+    ((InterruptCallbackState *)g_IntrState)->active = 1;
+
+    result = startIntrVSync();
+    vsyncPtr = g_EventCallbackTable;
+    vsyncPtr->vsync = result;
+
+    dmaSetter = startIntrDMA();
+    ptr = g_EventCallbackTable;
+    ptr->dma = dmaSetter;
+
+    _96_remove(g_EventCallbackTable);
+    intr = (InterruptCallbackState *)g_IntrState;
+    ExitCriticalSection();
+
+    return &intr->active;
 }
 
-// cc: PSYQ41
-s32 ReadInitPadFlag(void) {
-    return D_8005E97C;
+// cc: maspsx
+InterruptCallbackState *Sys_RestoreIntr(void) {
+    InterruptCallbackState *state = (InterruptCallbackState *)g_IntrState;
+    InterruptCallbackState *result;
+    if (!state->active) {
+        HookEntryInt(state->entry);
+        state->active = 1;
+        *D_8009513C = state->interruptMask;
+        *(volatile u32 *)g_IntrDmaControlRegPtr = state->dmaControl;
+        ExitCriticalSection();
+        result = state;
+    } else {
+        result = 0;
+    }
+    return result;
 }
 
-// cc: GCC 2.6.3
-s32 SetIntrMask(s32 mask) {
-    s32 previous = *g_psyq_etc_irq_mask;
-    *g_psyq_etc_irq_mask = mask;
-    return previous;
+// cc: maspsx
+InterruptCallbackState *Sys_SaveDisableIntr(void) {
+    InterruptCallbackState *state;
+    /* Keep the I_MASK pointer in the register used by the retail stopIntr. */
+    register volatile u16 *mask asm("$2");
+    u32 *control;
+    u16 *status;
+    u32 value;
+
+    state = (InterruptCallbackState *)g_IntrState;
+    if (state->active == 0) {
+        return 0;
+    }
+
+    EnterCriticalSection();
+    mask = g_IntrMaskRegPtr;
+    control = g_IntrDmaControlRegPtr;
+    state->interruptMask = *mask;
+    value = *control;
+    status = g_IntrStatusRegPtr;
+    state->dmaControl = value;
+    *mask = 0;
+    *status = *mask;
+
+    control = g_IntrDmaControlRegPtr;
+    *control &= 0x77777777;
+    ResetEntryInt();
+    state->active = 0;
+    return state;
 }
 
-// cc: GCC 2.6.3
-s32 SetVideoMode(s32 mode) {
-    s32 previous = g_psyq_etc_video_mode;
-    g_psyq_etc_video_mode = mode;
-    return previous;
+// cc: maspsx
+PsyqInterruptHandler Sys_SetIntrCallback(int channel, PsyqInterruptHandler handler) {
+    PsyqInterruptHandler *handlers = g_IntrHandlers;
+    InterruptCallbackState *state;
+    PsyqInterruptHandler old = handlers[channel];
+    unsigned int mask;
+    if (handler == old) {
+        return old;
+    }
+    state = (InterruptCallbackState *)((char *)handlers -
+                      PE1_OFFSETOF(InterruptCallbackState, handlers));
+
+    if (state->active) {
+        mask = *D_8009513C;
+        *D_8009513C = 0;
+        if (handler) {
+            handlers[channel] = handler;
+            mask |= 1 << channel;
+            state->enabled |= 1 << channel;
+        } else {
+            handlers[channel] = 0;
+            mask &= ~(1 << channel);
+            ((InterruptCallbackState *)((char *)handlers -
+                      PE1_OFFSETOF(InterruptCallbackState, handlers)))->enabled &= ~(1 << channel);
+        }
+        if (channel == 0) {
+            int clear = !handler;
+            ChangeClearPAD(clear);
+            ChangeClearRCnt(3, clear);
+        }
+        /* This loop scope preserves the SDK register allocation under GCC 2.8.1. */
+        do {
+            if (channel == 4) ChangeClearRCnt(0, !handler);
+            if (channel == 5) ChangeClearRCnt(1, !handler);
+            if (channel == 6) ChangeClearRCnt(2, !handler);
+        } while (0);
+        *D_8009513C = mask;
+    }
+    return old;
 }
 
-// cc: GCC 2.6.3
-s32 VSync(s32 mode) {
-    u32 status = *g_psyq_etc_gpu_status;
-    s32 elapsed = (*g_psyq_etc_timer1_count - Hcount) & 0xffff;
-    if (mode < 0)
-        return Vcount;
-    if (mode == 1)
-        return elapsed;
-    v_wait(mode > 0 ? g_psyq_etc_last_vblank + (mode - 1) : g_psyq_etc_last_vblank, mode > 0 ? mode - 1 : 0);
-    status = *g_psyq_etc_gpu_status;
-    v_wait(Vcount + 1, 1);
-    if ((status & PSYQ_GPU_STATUS_HEIGHT_480) && !((status ^ *g_psyq_etc_gpu_status) & PSYQ_GPU_STATUS_ODD_LINE)) {
-        do { } while (!((status ^ *g_psyq_etc_gpu_status) & PSYQ_GPU_STATUS_ODD_LINE)); }
-    g_psyq_etc_last_vblank = Vcount;
-    Hcount = *g_psyq_etc_timer1_count;
-    return elapsed;
+// cc: cc1-psx-26
+void VSync_memclr(int* ptr, int size) {
+    while (size--) {
+        *ptr++ = 0;
+    }
 }
 
-// cc: GCC 2.6.3
-s32 VSyncCallback(psyq_interrupt_callback_t callback) {
-    /* Return the previous callback address as a 32-bit integer. */
-    return (s32)g_psyq_etc_dispatch->vblank_callback(0, callback);
+// cc: gcc-2.8.1-psx
+void func_800B5730(int target, int timeout) {
+    volatile int count = timeout << 15;
+    while (Vcount < target) {
+        if (count-- == 0) {
+            puts(vsyncTimeoutMessage);
+            ChangeClearPAD(0);
+            ChangeClearRCnt(3, 0);
+            break;
+        }
+    }
+}
+
+// cc: cc1-psx-26
+void memclr(void* ptr, size_t size) {
+    int* e = (int*)ptr;
+
+    while (size--) {
+        *e++ = 0;
+    }
+}
+
+// cc: maspsx
+void memclrIntrDMA(int *ptr, int count) {
+    int i = count - 1;
+
+    if (count != 0) {
+        do {
+            *ptr = 0;
+            i--;
+            ptr++;
+        } while (i != -1);
+    }
+}
+
+// cc: maspsx
+void memclrIntrVSync(void *ptr, int count) {
+    int *words = ptr;
+    int i = count - 1;
+
+    if (count != 0) {
+        do {
+            *words = 0;
+            i--;
+            words++;
+        } while (i != -1);
+    }
+}
+
+// cc: PsyQ 4.0
+void memclr_dma(s32 *ptr, s32 size) {
+    s32 i;
+    for (i = size - 1; i != -1; i--) {
+        *ptr++ = 0;
+    }
+}
+
+// cc: PsyQ 4.0
+void memclr_vb(s32 *ptr, s32 size) {
+    s32 i;
+    for (i = size - 1; i != -1; i--) {
+        *ptr++ = 0;
+    }
 }
 
 // cc: GCC 2.6.3
@@ -84,212 +310,23 @@ void psyq_etc_clear_vblank_callbacks(psyq_interrupt_callback_t* callbacks, s32 c
     }
 }
 
-// cc: GCC 2.6.3
-psyq_interrupt_state_t* restartIntr(void) {
-    if (g_psyq_etc_interrupt_state.initialized)
-        return 0;
-    HookEntryInt(g_psyq_etc_interrupt_state.jump_buffer);
-    g_psyq_etc_interrupt_state.initialized = 1;
-    *g_psyq_etc_irq_mask = g_psyq_etc_interrupt_state.saved_mask;
-    *g_psyq_etc_dma_dpcr = g_psyq_etc_interrupt_state.saved_dma_priority;
-    ExitCriticalSection();
-    return &g_psyq_etc_interrupt_state;
-}
-
-// cc: GCC 2.6.3
-psyq_interrupt_callback_t setIntr(s32 slot, psyq_interrupt_callback_t callback) {
-    psyq_interrupt_callback_t old;
-    s32 saved_mask;
-    old = g_psyq_etc_interrupt_state.callbacks[slot];
-    if (callback != old && g_psyq_etc_interrupt_state.initialized) {
-        saved_mask = *g_psyq_etc_irq_mask;
-        *g_psyq_etc_irq_mask = 0;
-        if (callback) {
-            g_psyq_etc_interrupt_state.callbacks[slot] = callback;
-            saved_mask |= 1 << slot;
-            g_psyq_etc_interrupt_state.callback_mask |= 1 << slot;
-        } else {
-            g_psyq_etc_interrupt_state.callbacks[slot] = 0;
-            saved_mask &= ~(1 << slot);
-            g_psyq_etc_interrupt_state.callback_mask &= ~(1 << slot);
-        }
-        if (slot == PSYQ_IRQ_VBLANK) {
-            ChangeClearPAD(callback == 0);
-            ChangeClearRCnt(PSYQ_ETC_VBLANK_ROOT_COUNTER, callback == 0);
-        }
-        if (slot == PSYQ_IRQ_TIMER0)
-            ChangeClearRCnt(0, callback == 0);
-        if (slot == PSYQ_IRQ_TIMER1)
-            ChangeClearRCnt(1, callback == 0);
-        if (slot == PSYQ_IRQ_TIMER2)
-            ChangeClearRCnt(2, callback == 0);
-        *g_psyq_etc_irq_mask = saved_mask;
+// cc: cc1-psx-26
+intrEnv_t* startIntr() {
+    if (intrEnv.interruptsInitialized) {
+        return NULL;
     }
-    return old;
-}
-
-// cc: GCC 2.6.3
-psyq_interrupt_callback_t setIntrDMA(s32 channel, psyq_interrupt_callback_t callback) {
-    psyq_interrupt_callback_t previous = g_psyq_etc_dma_callbacks[channel];
-    if (callback != previous) {
-        if (callback) {
-            g_psyq_etc_dma_callbacks[channel] = callback;
-            *g_psyq_etc_dma_dicr = (*g_psyq_etc_dma_dicr & PSYQ_DMA_IRQ_CONTROL_MASK) | PSYQ_DMA_IRQ_MASTER_ENABLE
-                | (1 << (channel + PSYQ_DMA_IRQ_CHANNEL_ENABLE_SHIFT));
-        } else {
-            g_psyq_etc_dma_callbacks[channel] = 0;
-            *g_psyq_etc_dma_dicr = ((*g_psyq_etc_dma_dicr & PSYQ_DMA_IRQ_CONTROL_MASK) | PSYQ_DMA_IRQ_MASTER_ENABLE)
-                & ~(1 << (channel + PSYQ_DMA_IRQ_CHANNEL_ENABLE_SHIFT));
-        }
-    }
-    return previous;
-}
-
-// cc: GCC 2.6.3
-psyq_interrupt_callback_t setIntrVSync(s32 slot, psyq_interrupt_callback_t callback) {
-    psyq_interrupt_callback_t previous = g_psyq_etc_vblank_callbacks[slot];
-    if (callback != previous)
-        g_psyq_etc_vblank_callbacks[slot] = callback;
-    return previous;
-}
-
-// cc: GCC 2.6.3
-psyq_interrupt_state_t* startIntr(void) {
-    if (g_psyq_etc_interrupt_state.initialized)
-        return 0;
-    *g_psyq_etc_irq_status = *g_psyq_etc_irq_mask = 0;
-    *g_psyq_etc_dma_dpcr = PSYQ_DMA_DEFAULT_PRIORITY;
-    psyq_etc_clear_interrupt_state_words(
-        (u32*)&g_psyq_etc_interrupt_state, sizeof(g_psyq_etc_interrupt_state) / sizeof(u32));
-    if (setjmp(g_psyq_etc_interrupt_state.jump_buffer))
+    *i_stat = *g_InterruptMask = 0;
+    *d_pcr = 0x33333333;
+    memclr(&intrEnv, sizeof(intrEnv) / sizeof(s32));
+    if (setjmp(intrEnv.buf) != 0) {
         trapIntr();
-    g_psyq_etc_interrupt_state.jump_buffer[1]
-        = (u32)&g_psyq_etc_interrupt_state
-              .stack[sizeof(g_psyq_etc_interrupt_state.stack) / sizeof(u32) - PSYQ_ETC_INTERRUPT_STACK_RESERVED_WORDS];
-    HookEntryInt(g_psyq_etc_interrupt_state.jump_buffer);
-    g_psyq_etc_interrupt_state.initialized = 1;
-    g_psyq_etc_dispatch->vblank_callback = startIntrVSync();
-    {
-        psyq_callback_setter_t setter = startIntrDMA();
-        /* Retail loads the table pointer into a0, as if it were also passed to _96_remove; a plain store selects v1. */
-        register psyq_interrupt_dispatch_t* dispatch __asm__("$4") = g_psyq_etc_dispatch;
-        dispatch->dma_callback = setter;
     }
+    intrEnv.buf[JB_SP] = (s32)&intrEnv.stack[1004];
+    HookEntryInt(intrEnv.buf);
+    intrEnv.interruptsInitialized = true;
+    pCallbacks->VSyncCallbacks = startIntrVSync();
+    pCallbacks->DMACallback = startIntrDMA();
     _96_remove();
     ExitCriticalSection();
-    return &g_psyq_etc_interrupt_state;
-}
-
-// cc: GCC 2.6.3
-psyq_callback_setter_t startIntrDMA(void) {
-    psyq_etc_clear_dma_callbacks(g_psyq_etc_dma_callbacks, PSYQ_ETC_CALLBACK_SLOTS);
-    *g_psyq_etc_dma_dicr = 0;
-    InterruptCallback(PSYQ_IRQ_DMA, trapIntrDMA);
-    return setIntrDMA;
-}
-
-// cc: GCC 2.6.3
-psyq_callback_setter_t startIntrVSync(void) {
-    *g_psyq_etc_timer1_mode = PSYQ_ETC_VBLANK_COUNTER_MODE;
-    Vcount = 0;
-    psyq_etc_clear_vblank_callbacks(g_psyq_etc_vblank_callbacks, PSYQ_ETC_CALLBACK_SLOTS);
-    InterruptCallback(PSYQ_IRQ_VBLANK, trapIntrVSync);
-    return setIntrVSync;
-}
-
-// cc: GCC 2.6.3
-psyq_interrupt_state_t* stopIntr(void) {
-    if (!g_psyq_etc_interrupt_state.initialized)
-        return 0;
-    EnterCriticalSection();
-    g_psyq_etc_interrupt_state.saved_mask = *g_psyq_etc_irq_mask;
-    g_psyq_etc_interrupt_state.saved_dma_priority = *g_psyq_etc_dma_dpcr;
-    *g_psyq_etc_irq_status = *g_psyq_etc_irq_mask = 0;
-    *g_psyq_etc_dma_dpcr &= 0x77777777;
-    ResetEntryInt();
-    g_psyq_etc_interrupt_state.initialized = 0;
-    return &g_psyq_etc_interrupt_state;
-}
-
-// cc: GCC 2.6.3
-void trapIntr(void) {
-    s32 slot;
-    u16 pending;
-    if (!g_psyq_etc_interrupt_state.initialized) {
-        printf(g_psyq_etc_uninitialized_irq_format, *g_psyq_etc_irq_status);
-        ReturnFromException();
-    }
-    g_psyq_etc_interrupt_state.in_callback = 1;
-    pending = (g_psyq_etc_interrupt_state.callback_mask & *g_psyq_etc_irq_status) & *g_psyq_etc_irq_mask;
-    while (pending) {
-        for (slot = 0; pending && slot < PSYQ_IRQ_SOURCES; slot++, pending >>= 1) {
-            if (pending & 1) {
-                *g_psyq_etc_irq_status = ~(1 << slot);
-                if (g_psyq_etc_interrupt_state.callbacks[slot])
-                    g_psyq_etc_interrupt_state.callbacks[slot]();
-            }
-        }
-        pending = (g_psyq_etc_interrupt_state.callback_mask & *g_psyq_etc_irq_status) & *g_psyq_etc_irq_mask;
-    }
-    if (*g_psyq_etc_irq_status & *g_psyq_etc_irq_mask) {
-        if (g_psyq_etc_unhandled_irq_count++ > PSYQ_ETC_UNHANDLED_IRQ_LIMIT) {
-            printf(g_psyq_etc_unhandled_irq_format, *g_psyq_etc_irq_status, *g_psyq_etc_irq_mask);
-            g_psyq_etc_unhandled_irq_count = 0;
-            *g_psyq_etc_irq_status = 0;
-        }
-    } else {
-        g_psyq_etc_unhandled_irq_count = 0;
-    }
-    g_psyq_etc_interrupt_state.in_callback = 0;
-    ReturnFromException();
-}
-
-// cc: GCC 2.6.3
-void trapIntrDMA(void) {
-    s32 channel;
-    u32 pending;
-    pending = (*g_psyq_etc_dma_dicr >> PSYQ_DMA_IRQ_FLAG_SHIFT) & PSYQ_DMA_IRQ_CHANNEL_MASK;
-    while (pending) {
-        for (channel = 0; pending && channel < PSYQ_DMA_CHANNEL_COUNT; channel++, pending >>= 1) {
-            if (pending & 1) {
-                *g_psyq_etc_dma_dicr &= PSYQ_DMA_IRQ_CONTROL_MASK | (1 << (channel + PSYQ_DMA_IRQ_FLAG_SHIFT));
-                if (g_psyq_etc_dma_callbacks[channel])
-                    g_psyq_etc_dma_callbacks[channel]();
-            }
-        }
-        pending = (*g_psyq_etc_dma_dicr >> PSYQ_DMA_IRQ_FLAG_SHIFT) & PSYQ_DMA_IRQ_CHANNEL_MASK;
-    }
-    if ((*g_psyq_etc_dma_dicr & PSYQ_DMA_IRQ_FLAGS_MASK) == PSYQ_DMA_IRQ_MASTER_FLAG
-        || (*g_psyq_etc_dma_dicr & PSYQ_DMA_IRQ_BUS_ERROR)) {
-        printf(g_psyq_etc_dma_error_format, *g_psyq_etc_dma_dicr);
-        for (channel = 0; channel < PSYQ_DMA_CHANNEL_COUNT; channel++) {
-            printf(g_psyq_etc_dma_channel_address_format, channel, g_psyq_etc_dma_channels[channel].address);
-        }
-    }
-}
-
-// cc: GCC 2.6.3
-void trapIntrVSync(void) {
-    s32 slot = 0;
-    psyq_interrupt_callback_t callback;
-    Vcount++;
-    for (; slot < PSYQ_ETC_CALLBACK_SLOTS; slot++) {
-        callback = g_psyq_etc_vblank_callbacks[slot];
-        if (callback)
-            callback();
-    }
-}
-
-// cc: GCC 2.6.3
-void v_wait(s32 vblank, s32 frames) {
-    /* Volatile preserves the native per-iteration stack store/reload of the timeout. */
-    volatile s32 timeout = frames << PSYQ_ETC_VSYNC_TIMEOUT_SHIFT;
-    while (Vcount < vblank) {
-        if (--timeout == -1) {
-            puts(g_psyq_etc_vsync_timeout_message);
-            ChangeClearPAD(0);
-            ChangeClearRCnt(PSYQ_ETC_VBLANK_ROOT_COUNTER, 0);
-            break;
-        }
-    }
+    return &intrEnv;
 }

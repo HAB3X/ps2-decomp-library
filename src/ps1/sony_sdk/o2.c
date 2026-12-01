@@ -45,12 +45,6 @@ void CdSubsystemInitializationAndFirstRead(void) {
 }
 
 // cc: gcc2.7.2
-int CdSync(int mode, unsigned char *result)
-{
-    return CdSyncWithInterruptHandler(mode, result);
-}
-
-// cc: gcc2.7.2
 int GteWorldToScreenTransform(int *output, const int *world, int shift)
 {
     register unsigned int address asm("$7");

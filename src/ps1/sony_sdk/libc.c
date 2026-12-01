@@ -1,354 +1,450 @@
 /* libc: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
-// cc: GCC 2.6.3
-void* memchr(const void* source, u8 value, int size) {
-    PSYQ_BIOS_TAIL_CALL(PSYQ_BIOS_TABLE_A, PSYQ_BIOS_A_MEMCHR);
+// cc: maspsx
+void Mem_SwapBuffers(void *arg0, void *arg1, u32 len) {
+    u32 i;
+
+    i = 0;
+    if (len != 0) {
+        do {
+            register u8 *left = arg0;
+            u8 *left_ptr;
+            u8 *right_ptr;
+            u8 left_value;
+            u8 *right = arg1;
+            u8 right_value;
+
+            left_ptr = left + i;
+            right_ptr = right + i;
+            left_value = *left_ptr;
+            right_value = *right_ptr;
+            i++;
+            *left_ptr = right_value;
+            *right_ptr = left_value;
+        } while (i < len);
+    }
 }
 
-// cc: GCC 2.6.3
-void* memmove(void* destination, const void* source, s32 count) {
-    u8* to = destination;
-    const u8* from = source;
-    if (to >= from) {
-        if (count-- > 0) {
-            /* Integer-address addition preserves the native ADDU operand order. */
-            u8* end_to = (u8*)(count + (u32)to);
-            const u8* end_from = (const u8*)(count + (u32)from);
+// cc: maspsx
+void *memmove(void *dst, const void *src, int len) {
+    unsigned char *out = dst;
+    const unsigned char *in = src;
+    register int count asm("$6") = len;
+    register int test asm("$2");
+    void *ret;
+    if (out >= in) {
+        test = count;
+        count--;
+        if (test > 0) {
             do {
-                *end_to-- = *end_from--;
+                out[count] = in[count];
             } while (count-- > 0);
         }
     } else {
-        while (count-- > 0) {
-            *to++ = *from++;
+        test = count;
+        count--;
+        if (test > 0) {
+            do {
+                *out++ = *in++;
+            } while (count-- > 0);
         }
     }
-    return to;
+
+    ret = out;
+    asm volatile("" : "=r"(ret) : "0"(ret));
+    return ret;
 }
 
-// cc: GCC 2.6.3
-int sprintf(char* destination, const char* format, ...) {
-    char buffer[512];
-    psyq_printf_format_t state;
-    va_list arguments;
-    const char* digits;
-    char* segment;
-    int length;
-    int count;
-    unsigned int number;
-    int hash;
-    u8 zero;
-    /* The $2 pin preserves the native allocation of the shared conversion temporary. */
-    register int value __asm__("$2");
-    /* The 32-bit conversion value is reused for the argument cursor and the flags. */
-    union {
-        char* argument;
-        u32 flags;
-    } conversion_word;
-    const char* next;
-    int character;
-    int plus;
-    int minus;
-    int space;
-    char* terminator;
-    const char* current;
-    /* va_end would clear the cursor slot; the original return leaves it untouched. */
-    va_start(arguments, format);
-    count = 0;
-    character = *format;
-    if (!character)
-        goto finished;
+// cc: maspsx
+void qsort(void *base, unsigned int count, unsigned int size,
+           PsyqSortCompare compare)
+{
+    register char *pivot asm("$20") = base;
+    char *current = pivot + size;
+    register unsigned int smaller asm("$22") = 0;
+    char *last;
+    unsigned int i;
+    unsigned int half;
+
+    if (count < 2) return;
+    if (count == 2) {
+        if (compare(pivot, current) > 0) {
+            Mem_SwapBuffers(pivot, current, size);
+        }
+        return;
+    }
+    half = count >> 1;
+    /* Keep the pivot reload after the two-element path, with the shift before it. */
+    asm volatile("" : "+r"(pivot) : "r"(half));
+    Mem_SwapBuffers(pivot, pivot + half * size, size);
+    last = pivot;
+    for (i = 1; i < count; i++, current += size) {
+        if (compare(current, pivot) < 0) {
+            last += size;
+            smaller++;
+            if (current != last) Mem_SwapBuffers(current, last, size);
+        }
+    }
+    if (last != pivot) Mem_SwapBuffers(pivot, last, size);
+    qsort(pivot, smaller, size, compare);
+    qsort(last + size, count - smaller - 1, size, compare);
+}
+
+// cc: maspsx
+s32 sprintf(char *dest, s8 *format, ...)
+{
+    FormatWork work;
+    u8 *argState[2];
+#define args argState[0]
+    u8 *src;
+    u8 *end;
+    const u8 *digits;
+    u32 value;
+    s32 length;
+    s32 count;
+    s32 c;
+    s32 hash;
+    s32 zero;
+    s32 space;
+    s32 plus;
+    s32 minus;
+    s8 *flagBase;
+    s8 *precisionBase;
+
+    args = (u8 *)(&format + 1);
+    c = *format;
+    length = 0;
+    if (c != 0) {
     minus = '-';
     plus = '+';
     space = ' ';
+    zero = '0';
+
     do {
-        if (character != '%')
-            goto literal;
-        state = g_psyq_libc_default_format;
+        if (c != '%') {
+            dest[length++] = c;
+            continue;
+        }
+
+        {
+            register FormatSpec *initial asm("$5") = &g_SprintfFormatSpecDefault;
+            u32 flags = initial->header.flags;
+            s32 width = initial->width;
+            s32 precision = initial->precision;
+
+            work.spec.header.flags = flags;
+            work.spec.width = width;
+            work.spec.precision = precision;
+        }
+        /* Keep the template stores before initializing the flag parser. */
+        asm volatile("" : : "m"(work.spec));
         hash = '#';
-        zero = '0';
+
         for (;;) {
-            current = format;
-            format = current + 1;
-            character = current[1];
-            if (character == minus) {
-                state.flags.bits |= PSYQ_PRINTF_LEFT;
+            /* Keep the base for the optional width argument below. */
+            flagBase = format;
+            format = flagBase + 1;
+
+            c = flagBase[1];
+            if (c == minus) {
+                work.spec.header.flags |= 1;
                 continue;
             }
-            if (character == plus) {
-                state.flags.bits |= PSYQ_PRINTF_PLUS;
+            if (c == plus) {
+                work.spec.header.flags |= 2;
                 continue;
             }
-            if (character == space) {
-                state.flags.bytes.sign = character;
+            if (c == space) {
+                work.spec.header.bytes.prefix = c;
                 continue;
             }
-            if (character == hash) {
-                state.flags.bits |= PSYQ_PRINTF_ALTERNATE;
+            if (c == hash) {
+                work.spec.header.flags |= 4;
                 continue;
             }
-            if (character == zero) {
-                state.flags.bits |= PSYQ_PRINTF_ZERO;
+            if (c == zero) {
+                work.spec.header.flags |= 8;
                 continue;
             }
             break;
         }
-        if (character == '*') {
-            state.width = va_arg(arguments, s32);
-            if (state.width < 0) {
-                state.width = -state.width;
-                state.flags.bits |= PSYQ_PRINTF_LEFT;
+
+        if (c == '*') {
+            s32 w = *(s32 *)args;
+            args += 4;
+            work.spec.width = w;
+            if (w < 0) {
+                u32 nf = work.spec.header.flags;
+                work.spec.width = -w;
+                work.spec.header.flags = nf | 1;
             }
-            format = current + 2;
-            character = current[2];
+            format = flagBase + 2;
+            c = flagBase[2];
         } else {
-            while ((unsigned)(character - '0') < 10) {
-                value = state.width * 10;
-                value -= '0';
-                /* Without the tie GCC folds the subtraction into the addition. */
-                __asm__("" : "=r"(value) : "0"(value));
-                state.width = value + character;
-                next = format;
-                format = next + 1;
-                character = next[1];
+            while (c >= '0' && c <= '9') {
+                work.spec.width = work.spec.width * 10 - ('0' - c);
+                c = *++format;
             }
         }
-        if (character == '.') {
-            current = format;
-            format = current + 1;
-            character = current[1];
-            if (character == '*') {
-                state.precision = va_arg(arguments, s32);
-                format = current + 2;
-                character = current[2];
+
+        if (c == '.') {
+            /* The star arm advances by two from this same base. */
+            precisionBase = format;
+            format = precisionBase + 1;
+
+            c = precisionBase[1];
+            if (c == '*') {
+                work.spec.precision = *(s32 *)args;
+                args += 4;
+                format = precisionBase + 2;
+                c = precisionBase[2];
             } else {
-                while ((unsigned)(character - '0') < 10) {
-                    value = state.precision * 10;
-                    value -= '0';
-                    /* Without the tie GCC folds the subtraction into the addition. */
-                    __asm__("" : "=r"(value) : "0"(value));
-                    state.precision = value + character;
-                    next = format;
-                    format = next + 1;
-                    character = next[1];
+                while (c >= '0' && c <= '9') {
+                    work.spec.precision = work.spec.precision * 10 - ('0' - c);
+                    c = *++format;
                 }
             }
-            if (state.precision >= 0)
-                state.flags.bits |= PSYQ_PRINTF_PRECISION;
+            if (work.spec.precision >= 0) {
+                work.spec.header.flags |= 0x10;
+            }
         }
-        if (state.flags.bits & PSYQ_PRINTF_LEFT)
-            state.flags.bits &= ~PSYQ_PRINTF_ZERO;
-        segment = buffer + sizeof(buffer);
-    conversion:
-        switch (character) {
+
+        src = (u8 *)&work.spec;
+        if (work.spec.header.flags & 1) {
+            work.spec.header.flags &= ~8;
+        }
+
+conversion:
+        switch (c) {
         case 'h':
-            state.flags.bits |= PSYQ_PRINTF_SHORT;
-            goto next_conversion;
-        case 'l':
-            state.flags.bits |= PSYQ_PRINTF_LONG;
-            goto next_conversion;
-        case 'L':
-            state.flags.bits |= PSYQ_PRINTF_CAPITAL_L;
-        next_conversion:
-            next = format;
-            format = next + 1;
-            character = next[1];
+            work.spec.header.flags |= 0x20;
+            c = *++format;
             goto conversion;
+
+        case 'l':
+            work.spec.header.flags |= 0x40;
+            c = *++format;
+            goto conversion;
+
+        case 'L':
+            work.spec.header.flags |= 0x80;
+            c = *++format;
+            goto conversion;
+
         case 'd':
         case 'i':
-            conversion_word.argument = arguments;
-            arguments = conversion_word.argument + sizeof(u32);
-            number = *(u32*)conversion_word.argument;
-            conversion_word.flags = state.flags.bits;
-            if (conversion_word.flags & PSYQ_PRINTF_SHORT)
-                number = (s16)number;
-            if ((s32)number < 0) {
-                number = -number;
-                state.flags.bytes.sign = minus;
-            } else {
-                value = conversion_word.flags & PSYQ_PRINTF_PLUS;
-                if (value)
-                    state.flags.bytes.sign = plus;
+            value = *(s32 *)args;
+            args += 4;
+            asm volatile("" : : "m"(args));
+            if ((work.spec.header.flags >> 5) & 1) {
+                value = (s16)value;
+            }
+            if (value & 0x80000000) {
+                value = -value;
+                work.spec.header.bytes.prefix = minus;
+            } else if ((work.spec.header.flags >> 1) & 1) {
+                work.spec.header.bytes.prefix = plus;
             }
             goto decimal;
-        case 'u':
-            conversion_word.argument = arguments;
-            arguments = conversion_word.argument + sizeof(u32);
-            number = *(u32*)conversion_word.argument;
-            /* Keeps the argument load before the subsequent flags load. */
-            __asm__("" : "=r"(number) : "0"(number));
-            if (state.flags.bits & PSYQ_PRINTF_SHORT)
-                number = (u16)number;
-            state.flags.bytes.sign = 0;
-        decimal:
-            if (!(state.flags.bits & PSYQ_PRINTF_PRECISION)) {
-                if (state.flags.bits & PSYQ_PRINTF_ZERO) {
-                    state.precision = state.width;
-                    if (state.flags.bytes.sign)
-                        state.precision--;
-                }
-                if (state.precision <= 0)
-                    state.precision = 1;
-            }
-            length = 0;
-            while (number) {
-                *--segment = number % 10 + '0';
-                number /= 10;
-                length++;
-            }
-            if (length < state.precision) {
-                zero = '0';
-                do {
-                    *--segment = zero;
-                    length++;
-                } while (length < state.precision);
-            }
-            if (state.flags.bytes.sign) {
-                *--segment = state.flags.bytes.sign;
-                length++;
-            }
-            goto write_segment;
-        case 'o':
-            conversion_word.argument = arguments;
-            arguments = conversion_word.argument + sizeof(u32);
-            number = *(u32*)conversion_word.argument;
-            conversion_word.flags = state.flags.bits;
-            if (conversion_word.flags & PSYQ_PRINTF_SHORT)
-                number = (u16)number;
-            if (!(conversion_word.flags & PSYQ_PRINTF_PRECISION)) {
-                value = conversion_word.flags & PSYQ_PRINTF_ZERO;
-                if (value)
-                    state.precision = state.width;
-                if (state.precision <= 0)
-                    state.precision = 1;
-            }
-            length = 0;
-            while (number) {
-                *--segment = (number & 7) + '0';
-                number >>= 3;
-                length++;
-            }
-            if ((state.flags.bits & PSYQ_PRINTF_ALTERNATE) && length) {
-                zero = *segment;
-                if (zero != '0') {
-                    *--segment = '0';
-                    length++;
-                }
-            }
-            zero = '0';
-            while (length < state.precision) {
-                *--segment = zero;
-                length++;
-            }
-            goto write_segment;
-        case 'p':
-            state.precision = 8;
-            state.flags.bits |= PSYQ_PRINTF_PRECISION | PSYQ_PRINTF_LONG;
-        case 'X':
-            digits = g_psyq_libc_uppercase_digits;
-            goto hexadecimal;
-        case 'x':
-            digits = g_psyq_libc_lowercase_digits;
-        hexadecimal:
-            conversion_word.argument = arguments;
-            arguments = conversion_word.argument + sizeof(u32);
-            number = *(u32*)conversion_word.argument;
-            conversion_word.flags = state.flags.bits;
-            if (conversion_word.flags & PSYQ_PRINTF_SHORT)
-                number = (u16)number;
-            if (!(conversion_word.flags & PSYQ_PRINTF_PRECISION)) {
-                if (conversion_word.flags & PSYQ_PRINTF_ZERO) {
-                    value = conversion_word.flags & PSYQ_PRINTF_ALTERNATE;
-                    state.precision = state.width;
-                    if (value)
-                        state.precision -= 2;
-                }
-                if (state.precision <= 0)
-                    state.precision = 1;
-            }
-            length = 0;
-            while (number) {
-                *--segment = digits[number & 15];
-                number >>= 4;
-                length++;
-            }
-            if (length < state.precision) {
-                zero = '0';
-                do {
-                    *--segment = zero;
-                    length++;
-                } while (length < state.precision);
-            }
-            if (state.flags.bits & PSYQ_PRINTF_ALTERNATE) {
-                value = '0';
-                *--segment = character;
-                *--segment = value;
-                length += 2;
-            }
-            goto write_segment;
-        case 'c':
-            *--segment = va_arg(arguments, int);
-            length = 1;
-            goto write_segment;
-        case 's':
-            segment = va_arg(arguments, char*);
-            if (state.flags.bits & PSYQ_PRINTF_ALTERNATE) {
-                length = *segment++;
-                if ((state.flags.bits & PSYQ_PRINTF_PRECISION) && state.precision < length)
-                    length = state.precision;
-            } else if (!(state.flags.bits & PSYQ_PRINTF_PRECISION)) {
-                length = strlen(segment);
-            } else {
-                terminator = memchr(segment, 0, state.precision);
-                length = terminator - segment;
-                if (!terminator)
-                    length = state.precision;
-            }
-            goto write_segment;
-        case 'n':
-            value = (int)arguments;
-            /* Address-taking retains the original variadic cursor stack home. */
-            *(&arguments) = (char*)value + sizeof(u32);
-            segment = *(char**)value;
-            value = state.flags.bits & PSYQ_PRINTF_SHORT;
-            if (value)
-                *(s16*)segment = count;
-            else
-                *(s32*)segment = count;
-            goto advance;
-        default:
-            if (character != '%')
-                goto finished;
-            goto literal;
-        }
-    literal:
-        destination[count++] = character;
-        goto advance;
-    write_segment:
-        if (length < state.width && !(state.flags.bits & PSYQ_PRINTF_LEFT)) {
-            do {
-                destination[count++] = space;
-                state.width--;
-            } while (length < state.width);
-        }
-        memmove(destination + count, segment, length);
-        count += length;
-        while (length < state.width) {
-            destination[count++] = space;
-            length++;
-        }
-    advance:
-        next = format;
-        /* Address-taking retains the original format cursor stack home. */
-        *(&format) = next + 1;
-        character = next[1];
-    } while (character);
-finished:
-    destination[count] = 0;
-    return count;
-}
 
-// cc: GCC 2.6.3
-int strlen(const char* source) {
-    PSYQ_BIOS_TAIL_CALL(PSYQ_BIOS_TABLE_A, PSYQ_BIOS_A_STRLEN);
+        case 'u':
+            value = *(u32 *)args;
+            args += 4;
+            asm volatile("" : : "m"(args));
+            if ((work.spec.header.flags >> 5) & 1) {
+                value &= 0xFFFF;
+            }
+            work.spec.header.bytes.prefix = 0;
+decimal:
+            if (!((work.spec.header.flags >> 4) & 1)) {
+                if ((work.spec.header.flags >> 3) & 1) {
+                    work.spec.precision = work.spec.width;
+                    if (work.spec.header.bytes.prefix != 0) {
+                        work.spec.precision = work.spec.width - 1;
+                    }
+                }
+                if (work.spec.precision <= 0) {
+                    work.spec.precision = 1;
+                }
+            }
+            count = 0;
+            while (value != 0) {
+                u32 q = value / 10;
+                *--src = value - q * 10 + '0';
+                value = q;
+                count++;
+            }
+            
+                while (count < work.spec.precision) {
+                    *--src = zero;
+                    count++;
+                }
+            
+            {
+                s32 psgn = work.spec.header.bytes.prefix;
+                s32 pch = *(u8 *)&work.spec.header.bytes.prefix;
+                if (psgn != 0) {
+                    *--src = pch;
+                    count++;
+                }
+            }
+            break;
+
+        case 'o':
+            value = *(u32 *)args;
+            args += 4;
+            asm volatile("" : : "m"(args));
+            if ((work.spec.header.flags >> 5) & 1) {
+                value &= 0xFFFF;
+            }
+            if (!((work.spec.header.flags >> 4) & 1)) {
+                if ((work.spec.header.flags >> 3) & 1) {
+                    work.spec.precision = work.spec.width;
+                }
+                if (work.spec.precision <= 0) {
+                    work.spec.precision = 1;
+                }
+            }
+            count = 0;
+            while (value != 0) {
+                *--src = (value % 8) + '0';
+                value >>= 3;
+                count++;
+            }
+            if (((work.spec.header.flags >> 2) & 1) && count != 0 && *(s8 *)src != zero) {
+                *--src = zero;
+                count++;
+            }
+            
+                while (count < work.spec.precision) {
+                    *--src = zero;
+                    count++;
+                }
+            
+            break;
+
+        case 'p':
+            {
+                u32 pf = work.spec.header.flags;
+                work.spec.precision = 8;
+                work.spec.header.flags = pf | 0x50;
+            }
+
+        case 'X':
+            digits = g_SprintfDigitsUpper;
+            goto hexadecimal;
+
+        case 'x':
+            digits = g_SprintfDigitsLower;
+hexadecimal:
+            value = *(u32 *)args;
+            args += 4;
+            asm volatile("" : : "m"(args));
+            if ((work.spec.header.flags >> 5) & 1) {
+                value &= 0xFFFF;
+            }
+            if (!((work.spec.header.flags >> 4) & 1)) {
+                if ((work.spec.header.flags >> 3) & 1) {
+                    work.spec.precision = work.spec.width;
+                    if ((work.spec.header.flags >> 2) & 1) {
+                        work.spec.precision = work.spec.width - 2;
+                    }
+                }
+                if (work.spec.precision <= 0) {
+                    work.spec.precision = 1;
+                }
+            }
+            count = 0;
+            while (value != 0) {
+                *--src = digits[value % 16];
+                value >>= 4;
+                count++;
+            }
+            
+                while (count < work.spec.precision) {
+                    *--src = zero;
+                    count++;
+                }
+            
+            if ((work.spec.header.flags >> 2) & 1) {
+                --src;
+                *src = c;
+                --src;
+                *src = zero;
+                count += 2;
+            }
+            break;
+
+        case 'c':
+            src--;
+            {
+                u8 *p = args;
+                s32 ch = *(u8 *)p;
+                count = 1;
+                *src = ch;
+                args = p + 4;
+            }
+            break;
+
+        case 's':
+            src = *(u8 **)args;
+            args += 4;
+            if ((work.spec.header.flags >> 2) & 1) {
+                count = *src++;
+                if (((work.spec.header.flags >> 4) & 1) && work.spec.precision < count) {
+                    count = work.spec.precision;
+                }
+            } else if (!((work.spec.header.flags >> 4) & 1)) {
+                count = strlen(src);
+            } else {
+                end = memchr(src, 0, work.spec.precision);
+                count = end - src;
+                if (end == 0) {
+                    count = work.spec.precision;
+                }
+            }
+            break;
+
+        case 'n': {
+            register u32 isShort asm("$2");
+            register u32 nf asm("$3") = work.spec.header.flags;
+            src = *(u8 **)args;
+            args += 4;
+            asm volatile("" : : "r"(nf));
+            isShort = (nf >> 5) & 1;
+            if (isShort) {
+                *(s16 *)src = length;
+            } else {
+                *(s32 *)src = length;
+            }
+            continue;
+        }
+
+        default:
+            if (c != '%') {
+                goto finished;
+            }
+            dest[length++] = c;
+            continue;
+        }
+
+        if (count < work.spec.width && !(work.spec.header.flags & 1)) {
+            while (count < work.spec.width) {
+                dest[length++] = space;
+                work.spec.width--;
+            }
+        }
+        memmove(dest + length, src, count);
+        length += count;
+        while (count < work.spec.width) {
+            dest[length++] = space;
+            count++;
+        }
+    } while ((c = *++format) != 0);
+
+    }
+finished:
+    dest[length] = 0;
+    return length;
+#undef args
 }

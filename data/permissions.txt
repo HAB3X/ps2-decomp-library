@@ -1,0 +1,21 @@
+# Decomps whose authors gave the owner permission to use their code in this collection, with no credit needed
+# (December 2026). The collectors treat these like CC0 sources.
+khasinski/parasite-eve-decomp
+shohamc1/nascar98
+Xeeynamo/sotn-decomp
+tgg12321/ReBushido
+khasinski/crash-bandicoot-decomp
+wardboumans/dd2-psx-decomp
+thingstuffs/azure-dreams-decomp
+FFT-RE/FFT-1997-Decomp
+cdlewis/snowboardkidsplus-decomp
+sozud/mmx4
+shdecompilations/silent-hill-decomp
+MeganGrass/bio2-ds
+Druthulu/BFM-decomp
+lemiur/alien-trilogy-decomp
+maurizi/ff9-decomp
+SSZero88/apes-escaped
+2ez4gcx/ff7-ps1-decomp
+nikitastaf1996/civ2_decomp
+someone2639/azumanga

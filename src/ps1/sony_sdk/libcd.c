@@ -1,608 +1,990 @@
 /* libcd: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
-// cc: GCC 2.6.3
-s32 CD_cw(u8 command, const u8* parameter, u8* result, s32 asynchronous) {
-    s32 index;
-    if (CD_debug > 1)
-        printf(g_psyq_cd_command_trace_format, CD_comstr[command]);
-    if (g_psyq_cd_command_attributes.parameter_counts[command] && !parameter) {
-        if (CD_debug > 0)
-            printf(g_psyq_cd_missing_parameters_format, CD_comstr[command]);
+// cc: cc1-psx-26
+s32 CD_cachefile(s32 arg0) {
+    LBA sp18;
+    u8* ptr;
+    s32 i;
+    short* namePtr;
+
+    if (arg0 == D_80032DB0) {
+        return 1;
+    }
+
+    if (cd_read(1, (D_80039884 - 1)[arg0].unk8.addr, load_buf) != 1) {
+        if (D_80032AB0 > 0) {
+            printf("CD_cachefile: dir not found\n");
+        }
+        return -1;
+    }
+    if (D_80032AB0 > 1) {
+        printf("CD_cachefile: searching...\n");
+    }
+    i = 0;
+    ptr = load_buf;
+    while (ptr < load_buf + 0x800) {
+        if (ptr[0] == 0) {
+            break;
+        }
+        sp18.i = ((LBA*)&ptr[2])->i;
+        CdIntToPos(sp18.addr, &file[i].pos);
+        ((LBA*)&file[i].size)->i = ((LBA*)&ptr[0xA])->i;
+        switch (i) {
+        case 0:
+            namePtr = file[i].name;
+            strcpy(namePtr, ".");
+            break;
+        case 1:
+            namePtr = file[i].name;
+            strcpy(namePtr, "..");
+            break;
+        default:
+            memcpy2(file[i].name, &ptr[0x21], ptr[0x20]);
+            file[i].name[ptr[0x20]] = '\0';
+            break;
+        }
+        if (D_80032AB0 > 1) {
+            printf("\t(%02x:%02x:%02x) %8d %s\n", file[i].pos.minute,
+                   file[i].pos.second, file[i].pos.sector, file[i].size,
+                   file[i].name);
+        }
+        ptr += ptr[0];
+        if (++i >= CdlMAXFILE) {
+            break;
+        }
+    }
+    D_80032DB0 = arg0;
+    if (i < CdlMAXFILE) {
+        file[i].name[0] = '\0';
+    }
+    if (D_80032AB0 > 1) {
+        printf("CD_cachefile: %d files found\n", i);
+    }
+    return 1;
+}
+
+// cc: cc1-psx-26
+int CD_cw(u8 com, u8* param, u_char* result, s32 arg3) {
+    int i;
+
+    if (D_80032AB0 > 1) {
+        printf("%s...\n", D_80032AC8[com]);
+    }
+    if ((D_80032CE8[com] != 0) && (param == NULL)) {
+        if (D_80032AB0 > 0) {
+            printf("%s: no param\n", D_80032AC8[com]);
+        }
         return -2;
     }
-    CD_sync(0, 0);
-    if (command == CdlSetloc) {
-        /* Cache the serialized CdlLOC bytes; separate member stores change the original loop. */
-        for (index = 0; index < 4; index++)
-            ((u8*)&CD_pos)[index] = parameter[index];
-    }
-    g_psyq_cd_irq_state.sync = 0;
-    if (g_psyq_cd_command_attributes.resets_ready[command])
-        g_psyq_cd_irq_state.ready = 0;
-    *g_psyq_cd_index_status_register = 0;
-    for (index = 0; index < g_psyq_cd_command_attributes.parameter_counts[command]; index++)
-        *g_psyq_cd_parameter_data_register = parameter[index];
-    CD_com = command;
-    *g_psyq_cd_command_response_register = command;
-    if (asynchronous)
-        return 0;
-    psyq_cd_set_timeout(g_psyq_cd_command_timeout_name);
-    while (g_psyq_cd_irq_state.sync == 0) {
-        if (psyq_cd_check_timeout())
-            return -1;
-        if (CheckCallback())
-            psyq_cd_dispatch_callbacks();
-    }
-    if (g_psyq_cd_irq_state.sync == CdlComplete && command == CdlSetmode)
-        g_psyq_cd_mode = *parameter;
-    psyq_cd_copy_result(result, g_psyq_cd_sync_result, sizeof(g_psyq_cd_sync_result));
-    return -(g_psyq_cd_irq_state.sync == CdlDiskError);
-}
-
-// cc: GCC 2.6.3
-s32 CD_datasync(s32 mode) {
-    s32 result;
-    psyq_cd_set_timeout(g_psyq_cd_data_sync_timeout_name);
-    while (1) {
-        if (psyq_cd_check_timeout()) {
-            result = -1;
-            break;
-        }
-        if (!(*g_psyq_cd_dma_control_register & 0x01000000)) {
-            result = 0;
-            break;
-        }
-        if (mode) {
-            result = 1;
-            break;
+    CD_sync(CdlSync, NULL);
+    if (com == CdlSetloc) {
+        for (i = 0; i < 4; i++) {
+            CD_pos[i] = param[i];
         }
     }
-    return result;
-}
-
-// cc: GCC 2.6.3
-void CD_flush(void) {
-    *g_psyq_cd_index_status_register = 1;
-    while (*g_psyq_cd_request_interrupt_register & 7) {
-        *g_psyq_cd_index_status_register = 1;
-        *g_psyq_cd_request_interrupt_register = 7;
-        *g_psyq_cd_parameter_data_register = 7;
+    Intr.sync = CdlNoIntr;
+    if (D_80032BE8[com]) {
+        Intr.ready = CdlNoIntr;
     }
-    g_psyq_cd_irq_state.ready = g_psyq_cd_irq_state.second_ready = 0;
-    g_psyq_cd_irq_state.sync = CdlComplete;
-    *g_psyq_cd_index_status_register = 0;
-    *g_psyq_cd_request_interrupt_register = 0;
-    *g_psyq_cd_common_delay_register = 0x1325;
-}
-
-// cc: GCC 2.6.3
-s32 CD_getsector(void* destination, s32 words) {
-    *g_psyq_cd_index_status_register = 0;
-    *g_psyq_cd_request_interrupt_register = 0x80;
-    *g_psyq_cd_access_delay_register = 0x20943;
-    *g_psyq_cd_common_delay_register = 0x1323;
-    *g_psyq_cd_dma_priority_register |= 0x8000;
-    *g_psyq_cd_dma_address_register = (u32)destination;
-    *g_psyq_cd_dma_block_register = words | 0x10000;
-    while (!(*g_psyq_cd_index_status_register & 0x40)) { }
-    *g_psyq_cd_dma_control_register = 0x11000000;
-    while (*g_psyq_cd_dma_control_register & 0x01000000) { }
-    *g_psyq_cd_common_delay_register = 0x1325;
-    return 0;
-}
-
-// cc: GCC 2.6.3
-s32 CD_init(void) {
-    puts(g_psyq_cd_init_message);
-    printf(g_psyq_cd_init_address_format, &g_psyq_cd_init_irq_state_pointer);
-    CD_com = 0;
-    g_psyq_cd_mode = 0;
-    CD_cbready = 0;
-    CD_cbsync = 0;
-    CD_status1 = 0;
-    CD_status = 0;
-    /* Retail resets all four status bytes with a 32-bit store. */
-    ResetCallback();
-    InterruptCallback(2, callback);
-    *g_psyq_cd_index_status_register = 1;
-    while (*g_psyq_cd_request_interrupt_register & 7) {
-        *g_psyq_cd_index_status_register = 1;
-        *g_psyq_cd_request_interrupt_register = 7;
-        *g_psyq_cd_parameter_data_register = 7;
+    *libcd_CDRegister0 = 0;
+    for (i = 0; i < D_80032BE8[com + 0x40]; i++) {
+        *libcd_CDRegister2 = param[i];
     }
-    g_psyq_cd_irq_state.ready = g_psyq_cd_irq_state.second_ready = 0;
-    g_psyq_cd_irq_state.sync = CdlComplete;
-    *g_psyq_cd_index_status_register = 0;
-    *g_psyq_cd_request_interrupt_register = 0;
-    *g_psyq_cd_common_delay_register = 0x1325;
-    CD_cw(CdlNop, 0, 0, 0);
-    if (CD_status & CdlStatShellOpen)
-        CD_cw(CdlNop, 0, 0, 0);
-    if (CD_cw(CdlReset, 0, 0, 0))
-        return -1;
-    if (CD_cw(CdlDemute, 0, 0, 0))
-        return -1;
-    return CD_sync(0, 0) == CdlComplete ? 0 : -1;
-}
-
-// cc: GCC 2.6.3
-void CD_initintr(void) {
-    CD_cbready = 0;
-    CD_cbsync = 0;
-    CD_status1 = 0;
-    CD_status = 0;
-    /* Retail resets all four status bytes with a 32-bit store. */
-    ResetCallback();
-    InterruptCallback(2, callback);
-}
-
-// cc: GCC 2.6.3
-s32 CD_initvol(void) {
-    CdlATV volume;
-    if (g_psyq_cd_spu_registers->current_main_volume_left == 0
-        && g_psyq_cd_spu_registers->current_main_volume_right == 0) {
-        g_psyq_cd_spu_registers->main_volume_left = 0x3fff;
-        g_psyq_cd_spu_registers->main_volume_right = 0x3fff;
-    }
-    g_psyq_cd_spu_registers->cd_volume_left = 0x3fff;
-    g_psyq_cd_spu_registers->cd_volume_right = 0x3fff;
-    g_psyq_cd_spu_registers->control = 0xc001;
-    volume.val0 = volume.val2 = 0x80;
-    volume.val1 = volume.val3 = 0;
-    psyq_cd_apply_volume(&volume);
-    return 0;
-}
-
-// cc: GCC 2.6.3
-s32 CD_ready(s32 mode, u8* result) {
-    s32 event;
-    psyq_cd_set_timeout(g_psyq_cd_ready_timeout_name);
-    while (1) {
-        if (psyq_cd_check_timeout())
-            return -1;
-        if (CheckCallback())
-            psyq_cd_dispatch_callbacks();
-        event = g_psyq_cd_irq_state.second_ready;
-        if (event) {
-            g_psyq_cd_irq_state.second_ready = 0;
-            psyq_cd_copy_result(result, g_psyq_cd_second_ready_result, 8);
-            return event;
-        }
-        event = g_psyq_cd_irq_state.ready;
-        if (event) {
-            g_psyq_cd_irq_state.ready = 0;
-            psyq_cd_copy_result(result, g_psyq_cd_ready_result, 8);
-            return event;
-        }
-        if (mode)
-            return 0;
-    }
-}
-
-// cc: GCC 2.6.3
-void CD_set_test_parmnum(s32 parameter_count) {
-    g_psyq_cd_command_attributes.parameter_counts[PSYQ_CD_COMMAND_TEST] = parameter_count;
-}
-
-// cc: GCC 2.6.3
-s32 CD_sync(s32 mode, u8* result) {
-    s32 event;
-    psyq_cd_set_timeout(g_psyq_cd_sync_timeout_name);
-    while (1) {
-        if (psyq_cd_check_timeout())
-            return -1;
-        if (CheckCallback())
-            psyq_cd_dispatch_callbacks();
-        event = g_psyq_cd_irq_state.sync;
-        if (event == CdlComplete || event == CdlDiskError) {
-            g_psyq_cd_irq_state.sync = CdlComplete;
-            psyq_cd_copy_result(result, g_psyq_cd_sync_result, 8);
-            return event;
-        }
-        if (mode)
-            return 0;
-    }
-}
-
-// cc: GCC 2.6.3
-s32 CD_vol(CdlATV* volume) {
-    psyq_cd_apply_volume(volume);
-    return 0;
-}
-
-// cc: GCC 2.6.3
-char* CdComstr(u8 command) {
-    return command < 28 ? CD_comstr[command] : g_psyq_cd_unknown_name;
-}
-
-// cc: GCC 2.6.3
-s32 CdControlB(u8 command, u8* parameter, u8* result) {
-    if (psyq_cd_issue_with_retry(command, parameter, result, 0) != 0) {
+    CD_com = com;
+    *libcd_CDRegister1 = com;
+    if (arg3 != 0) {
         return 0;
     }
-    return CD_sync(0, result) == CdlComplete;
-}
 
-// cc: GCC 2.6.3
-s32 CdControlF(u8 command, u8* parameter) {
-    return psyq_cd_issue_with_retry(command, parameter, 0, 1) == 0;
-}
+    set_alarm("CD_cw");
 
-// cc: GCC 2.6.3
-psyq_interrupt_callback_t CdDataCallback(psyq_interrupt_callback_t callback) {
-    return DMACallback(PSYQ_CD_DMA_CHANNEL, callback);
-}
-
-// cc: GCC 2.6.3
-s32 CdInit(void) {
-    s32 retry = 4;
-    s32 initialized;
-retry_reset:
-    if (CdReset(1) == 1) {
-        CdSyncCallback(def_cbsync);
-        CdReadyCallback(def_cbready);
-        CdReadCallback(def_cbread);
-        initialized = 1;
-        goto init_done;
-    }
-    if (--retry != -1)
-        goto retry_reset;
-    printf(g_psyq_cd_init_failure_message);
-    initialized = 0;
-init_done:
-    return initialized;
-}
-
-// cc: GCC 2.6.3
-char* CdIntstr(u8 interrupt) {
-    return interrupt < 7 ? CD_intstr[interrupt] : g_psyq_cd_unknown_name;
-}
-
-// cc: GCC 2.6.3
-s32 CdPosToInt(CdlLOC* position) {
-    u32 minute_bcd = position->minute;
-    u32 second_bcd = position->second;
-    u32 sector_bcd;
-    u32 elapsed;
-    u32 frames;
-    elapsed = btoi(minute_bcd) * PSYQ_CD_SECONDS_PER_MINUTE;
-    elapsed += btoi(second_bcd);
-    frames = elapsed * PSYQ_CD_SECTORS_PER_SECOND;
-    sector_bcd = position->sector;
-    return frames + btoi(sector_bcd) - PSYQ_CD_LEAD_IN_SECTORS;
-}
-
-// cc: GCC 2.6.3
-s32 CdRead(s32 sectors, u32* buffer, s32 mode) {
-    g_psyq_cd_read_state.mode = mode;
-    switch (g_psyq_cd_read_state.mode & (CdlModeSize0 | CdlModeSize1)) {
-    case 0:
-        g_psyq_cd_read_state.words = PSYQ_CD_DATA_WORDS;
-        break;
-    case CdlModeSize1:
-        g_psyq_cd_read_state.words = PSYQ_CD_SECTOR_2340_WORDS;
-        break;
-    default:
-        g_psyq_cd_read_state.words = PSYQ_CD_SECTOR_2328_WORDS;
-        break;
-    }
-    g_psyq_cd_read_state.mode |= CdlModeSize1;
-    g_psyq_cd_read_state.first_buffer = buffer;
-    g_psyq_cd_read_state.sectors = sectors;
-    g_psyq_cd_read_state.sync_callback = CdSyncCallback(0);
-    g_psyq_cd_read_state.ready_callback = CdReadyCallback(0);
-    g_psyq_cd_read_state.start_clock = VSync(-1);
-    if (CdStatus() & (CdlStatPlay | CdlStatSeek | CdlStatRead))
-        CdControlB(CdlPause, 0, 0);
-    return cd_read_retry(0) > 0;
-}
-
-// cc: GCC 2.6.3
-CdlCB CdReadCallback(CdlCB callback) {
-    CdlCB previous = g_psyq_cd_read_callback;
-    g_psyq_cd_read_callback = callback;
-    return previous;
-}
-
-// cc: GCC 2.6.3
-s32 CdReadSync(s32 mode, u8* result) {
-    s32 remaining;
-    while (1) {
-        remaining = -1;
-        if (VSync(-1) <= g_psyq_cd_read_state.start_clock + PSYQ_CD_READ_TIMEOUT_VBLANKS) {
-            if (g_psyq_cd_read_state.remaining < 0
-                || VSync(-1) > g_psyq_cd_read_state.sector_clock + PSYQ_CD_SECTOR_TIMEOUT_VBLANKS) {
-                cd_read_retry(1);
-                remaining = g_psyq_cd_read_state.sectors;
-            } else {
-                remaining = g_psyq_cd_read_state.remaining;
-            }
+    while (Intr.sync == CdlNoIntr) {
+        if (get_alarm()) {
+            return -1;
         }
-        if (mode || remaining <= 0)
+        if (CheckCallback()) {
+            callback();
+        }
+    }
+    if (Intr.sync == CdlComplete && com == CdlSetmode) {
+        CD_mode = *param;
+    }
+
+    _memcpy(result, &D_80039260, sizeof(Result_t));
+
+    return -(Intr.sync == CdlDiskError);
+}
+
+// cc: cc1-psx-26
+int CD_datasync(int mode) {
+    int ret;
+
+    set_alarm("CD_datasync");
+    while (true) {
+        if (get_alarm()) {
+            ret = -1;
             break;
+        }
+        if (!(*D_80032DAC & 0x01000000)) {
+            ret = 0;
+            break;
+        }
+        if (mode != 0) {
+            ret = 1;
+            break;
+        }
     }
-    CdReady(1, result);
-    return remaining;
+    return ret;
 }
 
-// cc: GCC 2.6.3
-CdlCB CdReadyCallback(CdlCB callback) {
-    CdlCB previous = CD_cbready;
-    CD_cbready = callback;
-    return previous;
+// cc: cc1-psx-26
+int CD_flush(void) {
+    *libcd_CDRegister0 = 1;
+    while (*libcd_CDRegister3 & 7) {
+        *libcd_CDRegister0 = 1;
+        *libcd_CDRegister3 = 7;
+        *libcd_CDRegister2 = 7;
+    }
+
+    Intr.ready = Intr.c = CdlNoIntr;
+    Intr.sync = CdlComplete;
+    *libcd_CDRegister0 = 0;
+    *libcd_CDRegister3 = 0;
+    *D_80032D78 = 0x1325;
 }
 
-// cc: GCC 2.6.3
-s32 CdSetDebug(s32 level) {
-    s32 previous = CD_debug;
-    CD_debug = level;
-    return previous;
+// cc: cc1-psx-26
+int CD_getsector(void* buffer, size_t size) {
+    *libcd_CDRegister0 = 0;
+    *libcd_CDRegister3 = 0x80;
+    *D_80032D9C = 0x20943;
+    *D_80032D78 = 0x1323;
+    *D_80032DA0 |= 0x8000;
+    *D_80032DA4 = buffer;
+    *D_80032DA8 = size | 0x10000;
+    while (!(*libcd_CDRegister0 & 0x40)) {
+    };
+    *D_80032DAC = 0x11000000;
+    while (*D_80032DAC & 0x01000000) {
+    };
+    *D_80032D78 = 0x1325;
+    return 0;
 }
 
-// cc: GCC 2.6.3
-CdlCB CdSyncCallback(CdlCB callback) {
-    CdlCB previous = CD_cbsync;
-    CD_cbsync = callback;
-    return previous;
-}
+// cc: maspsx
+int CD_getsector2(void *destination, int words) {
+    volatile u32 readback;
+    volatile u8 *index;
 
-// cc: GCC 2.6.3
-void StCdInterrupt(void) {
-    /* Volatile preserves the native 16-bit stack stores and first-response reload. */
-    volatile u16 response_status[3];
-    CdlLOC sector_position;
-    u8 response[8];
-    u8* position_byte;
-    u32 index;
-    u16 frame_count;
-    s16 ring_status;
-    u32 dma_control;
-    s32 emulation_base;
-    if (g_psyq_cd_stream_frame_dma_pending == 1)
-        return;
-    if (g_psyq_cd_stream_mode && (*g_psyq_cd_stream_mdec_out_dma_control_register & 0x01000000)) {
-        g_psyq_cd_stream_interrupt_pending = 1;
-        if (g_psyq_cd_stream_emulation_base)
-            g_psyq_cd_stream_emulation_sector_index++;
-        g_psyq_cd_stream_diagnostic_code = 1;
-        return;
-    }
-    if (CdReady(1, response) == CdlDiskError)
-        return;
-    response_status[1] = response[0];
-    response_status[2] = response[1];
-    if (response_status[1] & 4) {
-        g_psyq_cd_stream_diagnostic_code = 3;
-        return;
-    }
-    g_psyq_cd_stream_current_header = &g_psyq_cd_stream_ring[g_psyq_cd_stream_write_index];
-    /* The addressed 16-bit field preserves the status load's native delay-slot scheduling. */
-    if (*&g_psyq_cd_stream_current_header->id) {
-        if (g_psyq_cd_stream_emulation_base)
-            g_psyq_cd_stream_emulation_sector_index++;
-        g_psyq_cd_stream_diagnostic_code = 4;
-        return;
-    }
-    *g_psyq_cd_stream_index_register = 0;
-    *g_psyq_cd_stream_request_register = 0;
-    *g_psyq_cd_stream_index_register = 0;
-    *g_psyq_cd_stream_request_register = 0x80;
-    *g_psyq_cd_stream_access_delay_register = 0x20943;
-    *g_psyq_cd_stream_common_delay_register = 0x1323;
-    if (!g_psyq_cd_stream_skip_sector_position) {
-        position_byte = (u8*)&sector_position;
+    *g_CdRegIndexBase = 0;
+    *g_CdRegResponse = 0x80;
+    *g_CdRegDelaySize = 0x21020843;
+    *g_CdRegRequest = 0x1325;
+    *g_CdRegDmaPcr |= 0x8000;
+    *g_CdRegDmaMadr = destination;
+    *g_CdRegDmaBcr = words | 0x10000;
+    index = g_CdRegIndexBase;
+    if (!(*index & 0x40)) {
         do {
-            *position_byte++ = *g_psyq_cd_stream_data_register;
-        } while (position_byte < (u8*)(&sector_position + 1));
-        for (index = 0; index < PSYQ_CD_STREAM_HEADER_WORDS; index++)
-            *g_psyq_cd_stream_data_register;
+        } while (!(*index & 0x40));
     }
-    dma_control = 0x11000000;
-    if ((emulation_base = g_psyq_cd_stream_emulation_base) != 0)
-        mem2mem((u32*)g_psyq_cd_stream_current_header,
-            (u32*)((g_psyq_cd_stream_emulation_sector_index << 11) + emulation_base), PSYQ_CD_STREAM_HEADER_WORDS, 0);
-    else
-        dma_execute(PSYQ_CD_DMA_CHANNEL, (u32*)g_psyq_cd_stream_current_header, 0, PSYQ_CD_STREAM_HEADER_WORDS,
-            dma_control, 0, 0);
-    while (*g_psyq_cd_stream_dma_control_register & 0x01000000) { }
-    g_psyq_cd_stream_current_header->loc = sector_position;
-    *g_psyq_cd_stream_access_delay_register = 0x20843;
-    *g_psyq_cd_stream_common_delay_register = 0x1325;
-    if (g_psyq_cd_stream_start_mask == 1) {
-        u32 required_frame = g_psyq_cd_stream_start_frame;
-        if (required_frame) {
-            /* The original comparison reads the low 16 bits of the 32-bit frame field. */
-            frame_count = g_psyq_cd_stream_current_header->frameCount;
-            if (required_frame != frame_count) {
-                *(s16*)&g_psyq_cd_stream_current_header->id = StFREE;
-                if (g_psyq_cd_stream_emulation_base)
-                    g_psyq_cd_stream_emulation_sector_index++;
-                return;
-            }
-            g_psyq_cd_stream_start_mask = 0;
+    *g_CdRegDmaControl = 0x11400100;
+    readback = *g_CdRegDmaControl;
+    return 0;
+}
+
+// cc: cc1-psx-26
+int CD_init(void) {
+    puts("CD_init:");
+    printf("addr=%08x\n", &D_80032D84);
+    CD_com = 0;
+    CD_mode = 0;
+    CD_cbready = NULL;
+    CD_cbsync = NULL;
+    CD_status1 = 0;
+    CD_status = 0;
+    ResetCallback();
+    InterruptCallback(2, callback);
+
+    *libcd_CDRegister0 = 1;
+    while (*libcd_CDRegister3 & 7) {
+        *libcd_CDRegister0 = 1;
+        *libcd_CDRegister3 = 7;
+        *libcd_CDRegister2 = 7;
+    }
+
+    Intr.ready = Intr.c = CdlNoIntr;
+    Intr.sync = CdlComplete;
+
+    *libcd_CDRegister0 = 0;
+    *libcd_CDRegister3 = 0;
+    *D_80032D78 = 0x1325;
+
+    CD_cw(CdlNop, NULL, NULL, 0);
+    if (CD_status & CdlStatShellOpen) {
+        CD_cw(CdlNop, NULL, NULL, 0);
+    }
+
+    if (CD_cw(CdlReset, NULL, NULL, 0)) {
+        return -1;
+    }
+
+    if (CD_cw(CdlDemute, NULL, NULL, 0)) {
+        return -1;
+    }
+
+    if (CD_sync(CdlSync, NULL) != CdlComplete) {
+        return -1;
+    }
+    return 0;
+}
+
+// cc: cc1-psx-26
+void CD_initintr(void) {
+    CD_cbready = NULL;
+    CD_cbsync = NULL;
+    CD_status1 = 0;
+    CD_status = 0;
+    ResetCallback();
+    InterruptCallback(2, callback);
+}
+
+// cc: cc1-psx-26
+int CD_initvol(void) {
+    CdlATV vol;
+
+    if (D_80032D7C->main_volx.left == 0 && D_80032D7C->main_volx.right == 0) {
+        D_80032D7C->main_vol.left = 0x3FFF;
+        D_80032D7C->main_vol.right = 0x3FFF;
+    }
+
+    D_80032D7C->cd_vol.left = 0x3FFF;
+    D_80032D7C->cd_vol.right = 0x3FFF;
+    D_80032D7C->spucnt = 0xC001;
+    vol.val0 = vol.val2 = 0x80;
+    vol.val1 = vol.val3 = 0;
+    *libcd_CDRegister0 = 2;
+    *libcd_CDRegister2 = vol.val0;
+    *libcd_CDRegister3 = vol.val1;
+    *libcd_CDRegister0 = 3;
+    *libcd_CDRegister1 = vol.val2;
+    *libcd_CDRegister2 = vol.val3;
+    *libcd_CDRegister3 = 0x20;
+
+    return 0;
+}
+
+// cc: cc1-psx-26
+s32 CD_newmedia(void) {
+    LBA pathTableLBA;
+    u8* pathTablePtr;
+    s32 i;
+
+    if (cd_read(1, 0x10, load_buf) != 1) {
+        if (D_80032AB0 > 0) {
+            printf("CD_newmedia: Read error in cd_read(PVD)\n");
         }
+        return 0;
     }
-    if (*(volatile u16*)&g_psyq_cd_stream_current_header->id != PSYQ_CD_STREAM_HEADER_MAGIC
-        || ((g_psyq_cd_stream_current_header->type >> 10) & 0x1f) != g_psyq_cd_stream_current_channel) {
-        if (g_psyq_cd_stream_emulation_base)
-            g_psyq_cd_stream_emulation_sector_index = 0;
-        else
-            *(volatile u16*)&g_psyq_cd_stream_current_header->id;
-        g_psyq_cd_stream_diagnostic_code = 5;
-        *(volatile s16*)&g_psyq_cd_stream_current_header->id = StFREE;
-        return;
+    if (strncmp(&load_buf[1], "CD001", 5) != 0) {
+        if (D_80032AB0 > 0) {
+            printf("CD_newmedia: Disc format error in cd_read(PVD)\n");
+        }
+        return 0;
     }
-    if (g_psyq_cd_stream_expected_sector_index != g_psyq_cd_stream_current_header->secCount
-        || (g_psyq_cd_stream_frame_count
-            && g_psyq_cd_stream_frame_count != (frame_count = g_psyq_cd_stream_current_header->frameCount))) {
-        g_psyq_cd_stream_frame_count = 0;
-        g_psyq_cd_stream_expected_sector_index = 0;
-        init_ring_status(
-            g_psyq_cd_stream_frame_start_index, g_psyq_cd_stream_write_index - g_psyq_cd_stream_frame_start_index);
-        g_psyq_cd_stream_write_index = g_psyq_cd_stream_frame_start_index;
-        *(s16*)&g_psyq_cd_stream_current_header->id = StFREE;
-        if (g_psyq_cd_stream_emulation_base)
-            g_psyq_cd_stream_emulation_sector_index++;
-        g_psyq_cd_stream_diagnostic_code = 6;
-        return;
+
+    (&pathTableLBA)->i = ((LBA*)(&load_buf[0x8C]))->i;
+    if (cd_read(1, pathTableLBA.addr, load_buf) != 1) {
+        if (D_80032AB0 > 0) {
+            printf("CD_newmedia: Read error (PT:%08x)\n", pathTableLBA.addr);
+        }
+        return 0;
     }
-    if (g_psyq_cd_stream_current_header->secCount == 0) {
-        frame_count = g_psyq_cd_stream_current_header->frameCount;
-        g_psyq_cd_stream_expected_sector_index = 0;
-        g_psyq_cd_stream_frame_count = frame_count;
-        if (g_psyq_cd_stream_end_frame && g_psyq_cd_stream_frame_count >= g_psyq_cd_stream_end_frame) {
-            g_psyq_cd_stream_frame_count = 0;
-            g_psyq_cd_stream_expected_sector_index = 0;
-            init_ring_status(
-                g_psyq_cd_stream_frame_start_index, g_psyq_cd_stream_write_index - g_psyq_cd_stream_frame_start_index);
-            g_psyq_cd_stream_write_index = g_psyq_cd_stream_frame_start_index;
-            *(s16*)&g_psyq_cd_stream_current_header->id = StFREE;
-            g_psyq_cd_stream_start_mask = 1;
-            if (g_psyq_cd_stream_end_callback)
-                g_psyq_cd_stream_end_callback();
-            if (g_psyq_cd_stream_emulation_base)
-                g_psyq_cd_stream_emulation_sector_index++;
-            g_psyq_cd_stream_diagnostic_code = 7;
+    if (D_80032AB0 > 1) {
+        printf("CD_newmedia: sarching dir..\n");
+    }
+    do {
+        i = 0;
+        pathTablePtr = load_buf;
+        while (pathTablePtr < load_buf + 0x800) {
+            if (pathTablePtr[0] == 0) {
+                break;
+            }
+            D_80039884[i].unk8.i = ((LBA*)(&pathTablePtr[2]))->i;
+            D_80039884[i].unk4 = pathTablePtr[6];
+            D_80039884[i].unk0 = i + 1;
+
+            memcpy2(D_80039884[i].unkC, &pathTablePtr[8], pathTablePtr[0]);
+            D_80039884[i].unkC[pathTablePtr[0]] = '\0';
+            pathTablePtr += 8 + pathTablePtr[0] + pathTablePtr[0] % 2;
+            if (D_80032AB0 > 1) {
+                printf("\t%08x,%04x,%04x,%s\n", D_80039884[i].unk8.addr,
+                       D_80039884[i].unk0, D_80039884[i].unk4,
+                       D_80039884[i].unkC);
+            }
+            if (++i >= CdlMAXDIR) {
+                break;
+            }
+        }
+        if (i < CdlMAXDIR) {
+            D_80039884[i].unk4 = 0;
+        }
+    } while (0);
+
+    D_80032DB0 = 0;
+    if (D_80032AB0 > 1) {
+        printf("CD_newmedia: %d dir entries found\n", i);
+    }
+    return 1;
+}
+
+// cc: gcc-2.5.7
+s32 CD_read(void)
+{
+    u8 mode;
+    g_cd_ready_cb = NULL;
+    g_cd_sync_cb = NULL;
+    while (g_cd_read_state.state-- > 0) {
+        if (g_cd_read_state.state < 7) {
+            puts(g_str_bios_init_cd_read_retry);
+            BIOS_Printf(g_str_bios_init_d_pos_02x_02x, g_cd_read_state.state, g_cd_read_retry_cnt[0], g_cd_read_retry_cnt[1], g_cd_read_retry_cnt[2]);
+            cd_sync_disc();
+            if (CD_cw(9, NULL, NULL, 0) != 0) {
+                continue;
+            }
+            if (CD_cw(2, g_cd_read_retry_cnt, NULL, 0) != 0) {
+                continue;
+            }
+        }
+        cd_reset_hw();
+        if ((mode = g_cd_read_state.mode) != g_cd_read_mode_val) {
+            if (CD_cw(0x0E, &mode, NULL, 0) != 0) {
+                continue;
+            }
+        }
+        g_cd_ready_cb = cb_read;
+        g_cd_read_state.cursor = g_cd_read_state.count;
+        CD_cw(6, NULL, NULL, 1);
+        g_cd_read_state.remaining = g_cd_read_state.buffer;
+        g_cd_read_state.time = VSync(-1) + 0x1E0;
+        return g_cd_read_state.remaining;
+    }
+    return g_cd_read_state.remaining = -1;
+}
+
+// cc: gcc-2.5.7
+s32 CD_readsync(s32 mode, u8 *result)
+{
+    cd_set_timeout(g_str_cd_com_sync);
+    while (1) {
+        if (cd_check_timeout() != 0) {
             return;
         }
-        if ((g_psyq_cd_stream_ring_sectors - g_psyq_cd_stream_write_index - 1)
-            < g_psyq_cd_stream_current_header->nSectors) {
-            if (!g_psyq_cd_stream_end_frame) {
-                *(s16*)&g_psyq_cd_stream_current_header->id = StREWIND;
-                g_psyq_cd_stream_start_mask = 1;
-                if (g_psyq_cd_stream_end_callback)
-                    g_psyq_cd_stream_end_callback();
-                if (g_psyq_cd_stream_emulation_base)
-                    g_psyq_cd_stream_emulation_sector_index++;
-                g_psyq_cd_stream_diagnostic_code = 8;
+        if (CheckCallback() != 0) {
+            cd_poll_interrupts();
+        }
+        cd_publish_response(result, g_cd_ready_result_buf);
+        if (VSync(-1) > g_cd_read_state.time + 0x3C) {
+            CD_read();
+        }
+        if (g_cd_read_state.remaining == 0) {
+            CD_datasync(0);
+        }
+        if (mode == 0 && g_cd_read_state.remaining > 0) {
+            continue;
+        }
+        return g_cd_read_state.remaining;
+    }
+}
+
+// cc: cc1-psx-26
+int CD_ready(int mode, u_char* result) {
+    int i;
+    int c;
+    int ready;
+
+    set_alarm("CD_ready");
+    while (true) {
+        if (get_alarm()) {
+            return -1;
+        }
+        if (CheckCallback()) {
+            callback();
+        }
+        c = Intr.c;
+        if (c != 0) {
+            Intr.c = 0;
+            _memcpy(result, &D_80039270, sizeof(Result_t));
+            return c;
+        }
+        ready = Intr.ready;
+        if (ready != 0) {
+            Intr.ready = 0;
+            _memcpy(result, &D_80039268, sizeof(Result_t));
+            return ready;
+        }
+        if (mode != 0) {
+            return 0;
+        }
+    }
+}
+
+// cc: gcc-2.5.7
+s32 CD_reset(void)
+{
+    puts(g_str_bios_init_cd_init);
+    BIOS_Printf(g_str_bios_init_addr_08x_n, g_spu_voice_reg_base);
+    g_cd_com_flags_tab[0] = 0;
+    g_cd_read_mode_val = 0;
+    cd_init_callbacks();
+    cd_reset_hw();
+    CD_cw(1, NULL, NULL, 0);
+    if (g_cd_read_sectors & 0x10) {
+        CD_cw(1, NULL, NULL, 0);
+    }
+    cd_sync_disc();
+    if (CD_cw(0x0A, NULL, NULL, 0) != 0) {
+        return -1;
+    }
+    if (CD_cw(0x0C, NULL, NULL, 0) != 0) {
+        return -1;
+    }
+    return -(CD_sync(0, NULL) != 2);
+}
+
+// cc: cc1-psx-26
+s32 CD_searchdir(s32 arg0, char* arg1) {
+    s32 i;
+
+    for (i = 0; i < CdlMAXDIR; i++) {
+        if (D_80039884[i].unk4 == 0) {
+            return -1;
+        }
+        if (D_80039884[i].unk4 != arg0) {
+            continue;
+        }
+        if (strcmp(arg1, D_80039884[i].unkC) == 0) {
+            return i + 1;
+        }
+    }
+    return -1;
+}
+
+// cc: cc1-psx-26
+void CD_set_test_parmnum(int parmNum) { D_80032CE8[25] = parmNum; }
+
+// cc: cc1-psx-26
+int CD_sync(int mode, u_char* result) {
+    int i;
+    int sync;
+
+    set_alarm("CD_sync");
+
+    while (true) {
+        if (get_alarm()) {
+            return -1;
+        }
+
+        if (CheckCallback()) {
+            callback();
+        }
+
+        sync = Intr.sync;
+        if (sync == CdlComplete || sync == CdlDiskError) {
+            Intr.sync = CdlComplete;
+            _memcpy(result, &D_80039260, sizeof(Result_t));
+            return sync;
+        }
+
+        if (mode != 0) {
+            return 0;
+        }
+    }
+}
+
+// cc: cc1-psx-26
+int CD_vol(CdlATV* vol) {
+    *libcd_CDRegister0 = 2;
+    *libcd_CDRegister2 = vol->val0;
+    *libcd_CDRegister3 = vol->val1;
+    *libcd_CDRegister0 = 3;
+    *libcd_CDRegister1 = vol->val2;
+    *libcd_CDRegister2 = vol->val3;
+    *libcd_CDRegister3 = 0x20;
+    return 0;
+}
+
+// cc: maspsx
+int CdControlF_Impl(int command, void *parameters) {
+    int retries;
+    void *parameter;
+    int one;
+    int command_word;
+    int command_byte;
+    CdlCB saved_callback;
+    u32 *command_flags;
+    int status;
+    int exhausted;
+    u32 *flag_table;
+
+    saved_callback = g_CdSyncCallback;
+    retries = command;
+    parameter = parameters;
+    command_word = retries;
+    retries = 3;
+    one = 1;
+    command_byte = command_word & 0xFF;
+    flag_table = g_CdCommandHasParam;
+    command_flags = &flag_table[command_byte];
+    status = 0;
+    exhausted = -1;
+
+    do {
+        g_CdSyncCallback = 0;
+        if (command_byte != one && (*(u8 *)&g_CdStatus & 0x10) != 0) {
+            CD_cw(1, 0, 0, 0);
+        }
+        if (parameter != 0 && command_flags[0] != 0 &&
+            CD_cw(2, parameter, 0, 0) != 0) {
+            continue;
+        }
+        g_CdSyncCallback = saved_callback;
+        if (CD_cw(command_word & 0xFF, parameter, 0, 1) == 0) {
+            goto done;
+        }
+    } while (--retries != exhausted);
+
+    g_CdSyncCallback = saved_callback;
+    status = -1;
+done:
+    return status + 1;
+}
+
+// cc: maspsx
+int CdControl_Impl(int cmd, void *param, u8 *extra) {
+    register int tries;
+    register void *param_reg;
+    register u8 *extra_reg;
+    register int cmd_reg;
+    register int cmd_byte;
+    register CdlCB saved asm("$21");
+    register u32 *slot;
+    register int ret asm("$23");
+    register int minus_one;
+    register int one asm("$8");
+    register u32 *table;
+
+    param_reg = param;
+    extra_reg = extra;
+    tries = cmd;
+    cmd_reg = tries;
+    tries = 3;
+    cmd_byte = cmd_reg & 0xFF;
+    table = g_CdCommandHasParam;
+
+    saved = g_CdSyncCallback;
+    slot = &table[cmd_byte];
+    ret = 0;
+
+    minus_one = -1;
+
+    do {
+        g_CdSyncCallback = 0;
+        one = 1;
+        if (cmd_byte != one && (*(u8 *)&g_CdStatus & 0x10) != 0) {
+            register int command = 1;
+            register void *payload;
+            register u8 *result;
+
+            payload = 0;
+            result = 0;
+            CD_cw(command, payload, result, 0);
+        }
+        if (param_reg != 0 && slot[0] != 0) {
+            if (CD_cw(2, param_reg, extra_reg, 0) != 0) {
+                continue;
+            }
+        }
+        g_CdSyncCallback = saved;
+        if (CD_cw(cmd_reg & 0xFF, param_reg, extra_reg, 0) != 0) {
+            continue;
+        }
+        return ret + 1;
+
+    } while (--tries != minus_one);
+    g_CdSyncCallback = saved;
+    ret = -1;
+    asm volatile("" : "=r"(ret) : "0"(ret));
+    return ret + 1;
+}
+
+// cc: maspsx
+int CdGetSector2(void *address, int size) {
+    return CD_getsector2(address, size) == 0;
+}
+
+// cc: PsyQ 4.0
+void CdReadBreak(void) {
+    if (cd_read_state.tslmode & 1) {
+        CdDataSync(0);
+    }
+    cd_read_state.cnt = 0;
+    CdSyncCallback(cd_read_state.cbsync);
+    CdReadyCallback(cd_read_state.cbready);
+    if (cd_read_state.tslmode & 1) {
+        CdDataCallback(cd_read_state.cbdata);
+    }
+    CdControlF(CdlPause, 0);
+}
+
+// cc: PsyQ 4.0
+s32 CdReadMode(s32 mode) {
+    s32 old = cd_read_state.tslmode;
+    cd_read_state.tslmode = mode;
+    return old;
+}
+
+// cc: cc1-psx-26
+CdlFILE* CdSearchFile(CdlFILE* fp, char* name) {
+    char buf[32];
+    int var_a0;
+    int i;
+    char* namePtr;
+    char* bufPtr;
+
+    if (D_80032DB4 != CD_nopen) {
+        if (CD_newmedia() == 0) {
+            return NULL;
+        }
+        D_80032DB4 = CD_nopen;
+    }
+    var_a0 = 1;
+    if (name[0] != '\\') {
+        return NULL;
+    }
+    buf[0] = 0;
+    namePtr = name;
+    for (i = 0; i < CdlMAXLEVEL; i++) {
+        bufPtr = &buf;
+        while (*namePtr != '\\') {
+            if (*namePtr == 0) {
+                goto out;
+            }
+            *bufPtr++ = *namePtr++;
+        }
+        if (*namePtr == 0) {
+            goto out;
+        }
+        namePtr++;
+        *bufPtr = 0;
+        var_a0 = CD_searchdir(var_a0, buf);
+        if (var_a0 == -1) {
+            buf[0] = 0;
+            break;
+        }
+    }
+out:
+    if (i >= CdlMAXLEVEL) {
+        if (D_80032AB0 > 0) {
+            printf("%s: path level (%d) error\n", name, i);
+        }
+        return NULL;
+    }
+    if (buf[0] == 0) {
+        if (D_80032AB0 > 0) {
+            printf("%s: dir was not found\n", name);
+        }
+        return NULL;
+    }
+    *bufPtr = 0;
+    if (CD_cachefile(var_a0) == 0) {
+        if (D_80032AB0 > 0) {
+            printf("CdSearchFile: disc error\n");
+        }
+        return NULL;
+    }
+    if (D_80032AB0 > 1) {
+        printf("CdSearchFile: searching %s...\n", buf);
+    }
+    for (i = 0; i < CdlMAXFILE; i++) {
+        if (file[i].name[0] == 0) {
+            break;
+        }
+        if (_cmp(file[i].name, buf)) {
+            if (D_80032AB0 > 1) {
+                printf("%s:  found\n", buf);
+            }
+            *fp = file[i];
+            return &file[i];
+        }
+    }
+    if (D_80032AB0 > 0) {
+        printf("%s: not found\n", buf);
+    }
+    return NULL;
+}
+
+// cc: maspsx
+static inline int ENCODE_BCD(int value) {
+    return ((value / 10) << 4) + (value % 10);
+}
+
+// cc: cc1-psx-26
+void StCdInterrupt(void) {
+    volatile s16 subroutine_arg8[4];
+    CdlLOC loc;
+    u_char result[8];
+    u32* var_a1;
+    s32 var_t0;
+    u32* var_a0;
+    u32 var_v1_2;
+    u32 var_v1_3;
+    u8* var_v1;
+
+    if (D_800730D4 == 1) {
+        return;
+    }
+    if ((D_8003C764 != 0) && (*D_80032E88 & 0x01000000)) {
+        D_8003C908 = true;
+        if (D_800987A8 != 0) {
+            D_800978FC++;
+        }
+        D_80032EB0 = 1;
+        return;
+    }
+    if (CdReady(1, result) == CdlDiskError) {
+        return;
+    }
+    subroutine_arg8[1] = result[0];
+    subroutine_arg8[2] = result[1];
+    if (subroutine_arg8[1] & 4) {
+        D_80032EB0 = 3;
+        return;
+    }
+    D_8003B68C = (u16*)&D_800987C8[D_80097954];
+    if (D_8003B68C[0] != 0) {
+        if (D_800987A8 != 0) {
+            D_800978FC++;
+        }
+        D_80032EB0 = 4;
+        return;
+    }
+    *libcd_CDRegister0 = 0;
+    *libcd_CDRegister3 = 0;
+    *libcd_CDRegister0 = 0;
+    *libcd_CDRegister3 = 0x80;
+    *D_80032E78 = 0x20943;
+    *D_80032E7C = 0x1323;
+    if (D_8003C768 == 0) {
+        var_v1 = (u8*)&subroutine_arg8[4];
+        do {
+            *var_v1++ = *libcd_CDRegister2;
+        } while (var_v1 < &subroutine_arg8[6]);
+        for (var_v1_2 = 0; var_v1_2 < 8; var_v1_2++) {
+            *libcd_CDRegister2;
+        }
+    }
+    var_t0 = 0x11000000;
+    if (D_800987A8 != 0) {
+        mem2mem(D_8003B68C, (D_800978FC << 0xB) + D_800987A8, 8, 0);
+    } else {
+        dma_execute(3, D_8003B68C, 0, 8, var_t0, 0, 0);
+    }
+    while (*D_80032E98 & 0x01000000) {
+    }
+    ((StHEADER*)D_8003B68C)->loc = loc;
+    *D_80032E78 = 0x20843;
+    *D_80032E7C = 0x1325;
+    if ((D_800987C0 == 1) && (D_8006BAF4 != 0)) {
+        if (D_8006BAF4 != D_8003B68C[4]) {
+            D_8003B68C[0] = 0;
+            if (D_800987A8 != 0) {
+                D_800978FC++;
+            }
+            return;
+        }
+        D_800987C0 = 0;
+    }
+    if ((D_8003B68C[0] != 0x160) ||
+        (((D_8003B68C[1] >> 0xA) & 0x1F) != D_80072BCC)) {
+        if (D_800987A8 != 0) {
+            D_800978FC = 0;
+        } else {
+            D_8003B68C[0];
+        }
+        D_80032EB0 = 5;
+        D_8003B68C[0] = 0;
+        return;
+    }
+    if ((D_8003C75C != D_8003B68C[2]) ||
+        ((D_8003C0FC != 0) && (D_8003C0FC != D_8003B68C[4]))) {
+        D_8003C0FC = 0;
+        D_8003C75C = 0;
+        init_ring_status(D_80097958, D_80097954 - D_80097958);
+        D_80097954 = D_80097958;
+        D_8003B68C[0] = 0;
+        if (D_800987A8 != 0) {
+            D_800978FC++;
+        }
+        D_80032EB0 = 6;
+        return;
+    }
+    if (D_8003B68C[2] == 0) {
+        D_8003C75C = 0;
+        D_8003C0FC = D_8003B68C[4];
+        if ((D_800987B8 != 0) && (D_8003C0FC >= D_800987B8)) {
+            D_8003C0FC = 0;
+            D_8003C75C = 0;
+            init_ring_status(D_80097958, D_80097954 - D_80097958);
+            D_80097954 = D_80097958;
+            D_8003B68C[0] = 0;
+            D_800987C0 = 1;
+            if (D_8003C8C0 != NULL) {
+                D_8003C8C0();
+            }
+            if (D_800987A8 != 0) {
+                D_800978FC++;
+            }
+            D_80032EB0 = 7;
+            return;
+        }
+        if ((u32)(D_80098894 - D_80097954 - 1) < D_8003B68C[3]) {
+            if (D_800987B8 == 0) {
+                D_8003B68C[0] = 1;
+                D_800987C0 = 1;
+                if (D_8003C8C0 != NULL) {
+                    D_8003C8C0();
+                }
+                if (D_800987A8 != 0) {
+                    D_800978FC++;
+                }
+                D_80032EB0 = 8;
                 return;
             }
-            ring_status = g_psyq_cd_stream_ring[0].id;
-            if (ring_status) {
-                *(s16*)&g_psyq_cd_stream_current_header->id = StFREE;
-                if (g_psyq_cd_stream_emulation_base)
-                    g_psyq_cd_stream_emulation_sector_index++;
-                g_psyq_cd_stream_diagnostic_code = 9;
+            if ((s16)D_800987C8->id != 0) {
+                D_8003B68C[0] = 0;
+                if (D_800987A8 != 0) {
+                    D_800978FC++;
+                }
+                D_80032EB0 = 9;
                 return;
             }
-            *(s16*)&g_psyq_cd_stream_current_header->id = StREWIND;
-            {
-                u32* destination = (u32*)g_psyq_cd_stream_ring;
-                u32* source = (u32*)g_psyq_cd_stream_current_header;
-                g_psyq_cd_stream_write_index = 0;
-                for (index = 0; index < PSYQ_CD_STREAM_HEADER_WORDS; index++)
-                    *destination++ = *source++;
+            D_8003B68C[0] = 1;
+            var_a1 = D_800987C8;
+            var_a0 = D_8003B68C;
+            D_80097954 = 0;
+            for (var_v1_3 = 0; var_v1_3 < 8; var_v1_3++) {
+                *var_a1++ = *var_a0++;
             }
-            g_psyq_cd_stream_current_header = g_psyq_cd_stream_ring;
+            D_8003B68C = D_800987C8;
         }
-        g_psyq_cd_stream_frame_start_index = g_psyq_cd_stream_write_index;
+        D_80097958 = D_80097954;
     }
-    g_psyq_cd_stream_diagnostic_code = 10;
-    g_psyq_cd_stream_expected_sector_index++;
-    g_psyq_cd_stream_payload = (u32*)((u8*)(g_psyq_cd_stream_ring + g_psyq_cd_stream_ring_sectors)
-        + g_psyq_cd_stream_write_index * PSYQ_CD_STREAM_PAYLOAD_BYTES);
-    dma_control = 0x11000000;
-    if (g_psyq_cd_stream_mode) {
-        *g_psyq_cd_stream_access_delay_register = 0x20943;
-        *g_psyq_cd_stream_common_delay_register = 0x1323;
+    D_80032EB0 = 10;
+    D_8003C75C++;
+    D_800987C4 = &D_800987C8[D_80098894] + (D_80097954 * 0x3F);
+
+    if (D_8003C764 != 0) {
+        var_t0 = 0x11000000;
+        *D_80032E78 = 0x20943;
+        *D_80032E7C = 0x1323;
     } else {
-        *g_psyq_cd_stream_access_delay_register = 0x21020843;
-        dma_control = 0x11400100;
+        *D_80032E78 = 0x21020843;
+        var_t0 = 0x11400100;
     }
-    if (g_psyq_cd_stream_current_header->nSectors - 1 == g_psyq_cd_stream_current_header->secCount) {
-        g_psyq_cd_stream_frame_dma_pending = 1;
-        if ((emulation_base = g_psyq_cd_stream_emulation_base) != 0) {
-            mem2mem(g_psyq_cd_stream_payload,
-                (u32*)((g_psyq_cd_stream_emulation_sector_index << 11) + emulation_base + 32),
-                PSYQ_CD_STREAM_PAYLOAD_WORDS, 1);
-            g_psyq_cd_stream_emulation_sector_index++;
+    if ((D_8003B68C[3] - 1) == D_8003B68C[2]) {
+        D_800730D4 = 1;
+        if (D_800987A8 != 0) {
+            mem2mem(
+                D_800987C4, (D_800978FC << 0xB) + D_800987A8 + 0x20, 0x1F8, 1);
+            D_800978FC++;
         } else {
-            dma_execute(
-                PSYQ_CD_DMA_CHANNEL, g_psyq_cd_stream_payload, 0, PSYQ_CD_STREAM_PAYLOAD_WORDS, dma_control, 1, 0);
+            dma_execute(3, D_800987C4, 0, 0x1F8, var_t0, 1, 0);
         }
-        g_psyq_cd_stream_expected_sector_index = 0;
-        g_psyq_cd_stream_frame_count = 0;
-        g_psyq_cd_stream_current_channel = g_psyq_cd_stream_requested_channel;
+        D_8003C75C = 0;
+        D_8003C0FC = 0;
+        D_80072BCC = D_8006BAF0;
     } else {
-        if ((emulation_base = g_psyq_cd_stream_emulation_base) != 0) {
-            mem2mem(g_psyq_cd_stream_payload,
-                (u32*)((g_psyq_cd_stream_emulation_sector_index << 11) + emulation_base + 32),
-                PSYQ_CD_STREAM_PAYLOAD_WORDS, 0);
-            g_psyq_cd_stream_emulation_sector_index++;
+        if (D_800987A8 != 0) {
+            mem2mem(
+                D_800987C4, (D_800978FC << 0xB) + D_800987A8 + 0x20, 0x1F8, 0);
+            D_800978FC++;
         } else {
-            dma_execute(
-                PSYQ_CD_DMA_CHANNEL, g_psyq_cd_stream_payload, 0, PSYQ_CD_STREAM_PAYLOAD_WORDS, dma_control, 0, 0);
+            dma_execute(3, D_800987C4, 0, 0x1F8, var_t0, 0, 0);
         }
     }
-    *g_psyq_cd_stream_common_delay_register = 0x1325;
-    g_psyq_cd_stream_current_header->id = StBUSY;
-    g_psyq_cd_stream_write_index++;
-    if (g_psyq_cd_stream_emulation_base && g_psyq_cd_stream_frame_dma_pending)
+    *D_80032E7C = 0x1325;
+    D_8003B68C[0] = 3;
+    D_80097954 += 1;
+    if ((D_800987A8 != 0) && (D_800730D4 != 0)) {
         data_ready_callback();
+    }
 }
 
-// cc: GCC 2.6.3
+// cc: cc1-psx-26
+static inline void StCdInterrupt2(u_char intr, u_char* result) {
+    StCdInterrupt();
+}
+
+// cc: cc1-psx-26
 void StClearRing(void) {
-    g_psyq_cd_stream_read_index = 0;
-    g_psyq_cd_stream_frame_start_index = 0;
-    g_psyq_cd_stream_write_index = 0;
-    g_psyq_cd_stream_frame_dma_pending = 0;
-    init_ring_status(0, g_psyq_cd_stream_ring_sectors);
-    g_psyq_cd_stream_interrupt_pending = 0;
-    g_psyq_cd_stream_expected_sector_index = 0;
-    g_psyq_cd_stream_frame_count = 0;
+    D_80097960 = 0;
+    D_80097958 = 0;
+    D_80097954 = 0;
+    D_800730D4 = 0;
+    init_ring_status(0, D_80098894);
+    D_8003C908 = 0;
+    D_8003C75C = 0;
+    D_8003C0FC = 0;
 }
 
-// cc: GCC 2.6.3
-u32 StFreeRing(u32* frame_data) {
-    s32 ring_sectors = g_psyq_cd_stream_ring_sectors;
-    StHEADER* ring = g_psyq_cd_stream_ring;
-    /* Integer address sums preserve operand order; typed pointer additions swap it. */
-    s32 first_sector = (frame_data - (u32*)((ring_sectors * sizeof(*ring)) + (u32)ring)) / PSYQ_CD_STREAM_PAYLOAD_WORDS;
-    StHEADER* record = (StHEADER*)((first_sector * sizeof(*ring)) + (u32)ring);
-    s16 frame_sectors = record->nSectors;
-    s32 sector_index;
-    s16 status = record->id;
-    if (status != StLOCK)
+// cc: cc1-psx-26
+u_long StFreeRing(u_long* base) {
+    s32 temp_a1;
+    s32 i;
+    s16 nSectors;
+    StHEADER* temp_v0;
+
+    temp_a1 = (base - (u_long*)&D_800987C8[D_80098894]) / 504;
+    temp_v0 = &D_800987C8[temp_a1];
+    nSectors = D_800987C8[temp_a1].nSectors;
+    if ((s16)temp_v0->id != 4) {
         return 1;
-    /* Signed status stores keep the ring-base reload in each iteration. */
-    for (sector_index = 0; sector_index < frame_sectors; sector_index++) {
-        *(s16*)&g_psyq_cd_stream_ring[sector_index + first_sector].id = StFREE;
     }
-    g_psyq_cd_stream_read_index = sector_index + first_sector;
+    for (i = 0; i < nSectors; i++) {
+        *((s16*)&D_800987C8[i + temp_a1]) = 0;
+    }
+    D_80097960 = i + temp_a1;
     return 0;
 }
 
-// cc: GCC 2.6.3
-s32 StGetBackloc(CdlLOC* position) {
-    s32 frame_count;
-    if (g_psyq_cd_stream_skip_sector_position == 0) {
-        CdIntToPos(CdPosToInt(&g_psyq_cd_backloc_position) + 1, position);
-        frame_count = g_psyq_cd_backloc_frame;
+// cc: cc1-psx-26
+s32 StGetBackloc(CdlLOC* loc) {
+    if (D_8003C768) {
+        return -1;
+    }
+    CdIntToPos(CdPosToInt(&fp_2) + 1, loc);
+    return D_8003B688;
+}
+
+// cc: cc1-psx-26
+u_long StGetNext(u_long** addr, u_long** header) {
+    volatile StHEADER* ptr = &D_800987C8[D_80097960];
+    if (ptr->id == 1) {
+        D_80097960 = 0;
+        if (D_800987B8 != 0) {
+            ptr->id = 0;
+        }
+        ptr = &D_800987C8[D_80097960];
+    }
+    if (ptr->id == 2) {
+        ptr->id = 4;
+        *addr = &D_800987C8[D_80098894] + (D_80097960 * 0x3F);
+        *header = ptr;
+        return 0;
     } else {
-        frame_count = -1;
-    }
-    return frame_count;
-}
-
-// cc: GCC 2.6.3
-u32 StGetNext(u32** frame_data, u32** header) {
-    StHEADER* record = &g_psyq_cd_stream_ring[g_psyq_cd_stream_read_index];
-    if (*(volatile u16*)&record->id == StREWIND) {
-        g_psyq_cd_stream_read_index = 0;
-        if (g_psyq_cd_stream_end_frame)
-            record->id = StFREE;
-        record = &g_psyq_cd_stream_ring[g_psyq_cd_stream_read_index];
-    }
-    /* CD callbacks can change the frame status between these two reads. */
-    if (*(volatile u16*)&record->id != StCOMPLETE)
         return 1;
-    /* The addressed 16-bit field keeps the lock store before the payload address calculation. */
-    *&record->id = StLOCK;
-    *frame_data = (u32*)(g_psyq_cd_stream_ring + g_psyq_cd_stream_ring_sectors)
-        + g_psyq_cd_stream_read_index * PSYQ_CD_STREAM_PAYLOAD_WORDS;
-    *header = (u32*)record;
-    return 0;
+    }
 }
 
 // cc: GCC 2.6.3
@@ -628,82 +1010,183 @@ void StRingStatus(s16* free_sectors, s16* read_sectors) {
     }
 }
 
-// cc: GCC 2.6.3
-void StSetMask(u32 mask, u32 start_frame, u32 end_frame) {
-    g_psyq_cd_stream_start_mask = mask;
-    g_psyq_cd_stream_start_frame = start_frame;
-    g_psyq_cd_stream_end_frame = end_frame;
+// cc: cc1-psx-26
+void StSetMask(u_long mask, u_long start, u_long end) {
+    D_800987C0 = mask;
+    D_8006BAF4 = start;
+    D_800987B8 = end;
 }
 
-// cc: GCC 2.6.3
-void StSetRing(u32* buffer, u32 sectors) {
-    g_psyq_cd_stream_ring = (StHEADER*)buffer;
-    g_psyq_cd_stream_ring_sectors = sectors;
+// cc: cc1-psx-26
+void StSetRing(u_long* ring_addr, u_long ring_size) {
+    D_800987C8 = (StHEADER*)ring_addr;
+    D_80098894 = ring_size;
     StClearRing();
 }
 
-// cc: GCC 2.6.3
-void StSetStream(u32 mode, u32 start_frame, u32 end_frame, psyq_interrupt_callback_t frame_callback,
-    psyq_interrupt_callback_t end_callback) {
-    StSetMask(1, start_frame, end_frame);
-    g_psyq_cd_stream_emulation_base = 0;
-    g_psyq_cd_stream_frame_callback = frame_callback;
-    g_psyq_cd_stream_mode = mode & 1;
-    g_psyq_cd_stream_current_channel = 0;
-    g_psyq_cd_stream_requested_channel = 0;
-    g_psyq_cd_stream_expected_sector_index = 0;
-    g_psyq_cd_stream_frame_count = 0;
-    g_psyq_cd_stream_end_callback = end_callback;
+// cc: cc1-psx-26
+void StSetStream(u_long mode, u_long start_frame, u_long end_frame,
+                 void (*func1)(), void (*func2)()) {
+    StSetMask(1U, start_frame, end_frame);
+    D_800987A8 = 0;
+    D_8003C8BC = func1;
+    D_8003C764 = mode & 1;
+    D_80072BCC = 0;
+    D_8006BAF0 = 0;
+    D_8003C75C = 0;
+    D_8003C0FC = 0;
+    D_8003C8C0 = func2;
 }
 
-// cc: GCC 2.6.3
-void StUnSetRing(void) {
+// cc: cc1-psx-26
+void StUnSetRing() {
     EnterCriticalSection();
-    CdDataCallback(0);
-    CdReadyCallback(0);
-    *g_psyq_cd_unset_index_register = 0;
-    *g_psyq_cd_unset_request_register = 0;
+    CdDataCallback(NULL);
+    CdReadyCallback(NULL);
+    *libcd_CDRegister0 = 0;
+    *libcd_CDRegister3 = 0;
     ExitCriticalSection();
 }
 
-// cc: GCC 2.6.3
-void callback(void) {
-    psyq_cd_dispatch_callbacks();
+// cc: cc1-psx-26
+int _cmp(const char* str1, const char* str2) {
+    return strncmp(str1, str2, 0xC) == 0;
 }
 
-// cc: GCC 2.6.3
-void cb_read(u8 event, u8* result) {
-    u32 sector_header[3];
-    if (event == CdlDataReady) {
-        if (g_psyq_cd_read_state.remaining > 0) {
-            if (g_psyq_cd_read_state.words == PSYQ_CD_DATA_WORDS) {
-                CdGetSector(sector_header, 3);
-                if (CdPosToInt((CdlLOC*)sector_header) != g_psyq_cd_read_state.expected_sector) {
-                    puts(g_psyq_cd_sector_error_message);
-                    g_psyq_cd_read_state.remaining = -1;
+// cc: cc1-psx-26
+static inline void _memcpy(void* _dst, void* _src, size_t _size) {
+    char* pDst = (char*)_dst;
+    char* pSrc = (char*)_src;
+
+    if (pDst == NULL) {
+        return;
+    }
+
+    while (_size--) {
+        *pDst++ = *pSrc++;
+    }
+}
+
+// cc: cc1-psx-26
+static inline void callback(void) {
+    int interrupt;
+    unsigned char temp_s1;
+
+    temp_s1 = *libcd_CDRegister0 & 3;
+
+    while (true) {
+        interrupt = getintr();
+        if (interrupt == 0) {
+            break;
+        }
+
+        if ((interrupt & 4) && CD_cbready != NULL) {
+            CD_cbready(Intr.ready, &D_80039268);
+        }
+        if ((interrupt & 2) && CD_cbsync != NULL) {
+            CD_cbsync(Intr.sync, &D_80039260);
+        }
+    }
+    *libcd_CDRegister0 = temp_s1;
+}
+
+// cc: PsyQ 4.0
+void cb_data(void) {
+    cd_read_state.p += cd_read_state.size;
+    cd_read_state.cnt--;
+    cd_read_state.pos++;
+    if (cd_read_state.cnt != 0) {
+        return;
+    }
+    CdSyncCallback(cd_read_state.cbsync);
+    CdReadyCallback(cd_read_state.cbready);
+    if (cd_read_state.tslmode & 1) {
+        CdDataCallback(cd_read_state.cbdata);
+    }
+    CdControlF(CdlPause, 0);
+    if (CD_ReadCallbackFunc != 0) {
+        CD_ReadCallbackFunc(CdlComplete, cd_read_state.result);
+    }
+}
+
+// cc: cc1-psx-26
+void cb_read(u_char arg0, u_char* result) {
+    int pos[3];
+
+    if (arg0 == 1) {
+        if (D_80032DBC.unk14 > 0) {
+            if (D_80032DBC.unk10 == 0x200) {
+                CdGetSector(pos, 3);
+                if (CdPosToInt(pos) != D_80032DBC.unk20) {
+                    puts("CdRead: sector error\n");
+                    D_80032DBC.unk14 = -1;
                 }
             }
-            CdGetSector(g_psyq_cd_read_state.next_buffer, g_psyq_cd_read_state.words);
-            g_psyq_cd_read_state.next_buffer += g_psyq_cd_read_state.words;
-            g_psyq_cd_read_state.remaining--;
-            /* The volatile view preserves the native unused reload after the increment. */
-            g_psyq_cd_read_state.expected_sector++;
+            CdGetSector(D_80032DBC.unk8, D_80032DBC.unk10);
+            D_80032DBC.unk8 += D_80032DBC.unk10;
+            D_80032DBC.unk14--;
+            D_80032DBC.unk20++;
         }
     } else {
-        g_psyq_cd_read_state.remaining = -1;
+        D_80032DBC.unk14 = -1;
     }
-    g_psyq_cd_read_state.sector_clock = VSync(-1);
-    if (g_psyq_cd_read_state.remaining < 0)
-        cd_read_retry(1);
-    if (VSync(-1) > g_psyq_cd_read_state.start_clock + PSYQ_CD_READ_TIMEOUT_VBLANKS)
-        g_psyq_cd_read_state.remaining = -1;
-    if (g_psyq_cd_read_state.remaining && VSync(-1) <= g_psyq_cd_read_state.start_clock + PSYQ_CD_READ_TIMEOUT_VBLANKS)
+    D_80032DBC.unk18 = VSync(-1);
+    if (D_80032DBC.unk14 < 0) {
+        cd_read_retry(true);
+    }
+    if (VSync(-1) > D_80032DBC.unk1C + 1200) {
+        D_80032DBC.unk14 = -1;
+    }
+    if (D_80032DBC.unk14 && VSync(-1) <= D_80032DBC.unk1C + 1200) {
         return;
-    CdSyncCallback(g_psyq_cd_read_state.sync_callback);
-    CdReadyCallback(g_psyq_cd_read_state.ready_callback);
-    CdControl(CdlPause, 0, 0);
-    if (g_psyq_cd_read_callback)
-        g_psyq_cd_read_callback(g_psyq_cd_read_state.remaining == 0 ? CdlComplete : CdlDiskError, result);
+    }
+    CdSyncCallback(D_80032DBC.sync);
+    CdReadyCallback(D_80032DBC.ready);
+    CdControl(CdlPause, NULL, NULL);
+    if (CD_ReadCallbackFunc != NULL) {
+        CD_ReadCallbackFunc(
+            D_80032DBC.unk14 == 0 ? CdlComplete : CdlDiskError, result);
+    }
+}
+
+// cc: gcc-2.5.7
+void cd_callback(void) {
+    s32 event;
+    s32 pending;
+    u8 bank;
+    volatile u8 *ready_status;
+
+    bank = *g_cd_reg0 & 3;
+    ready_status=g_cd_in_callback;
+loop_1:
+    pending = getintr();
+    event = pending;
+    if (pending != 0) {
+        pending = event;
+        if (event & 4) {
+            if (g_cd_ready_cb[0] != NULL) {
+                g_cd_ready_cb[0](ready_status[0], g_cd_ready_result_buf);
+            }
+            pending = event;
+        }
+        if (((pending & 2) != 0) && (g_cd_sync_cb[0] != NULL)) {
+            g_cd_sync_cb[0](g_cd_status[0], g_cd_sync_result_buf);
+        }
+        goto loop_1;
+    }
+    *g_cd_reg0 = bank;
+}
+
+// cc: gcc-2.5.7
+static inline s32 cd_check_timeout(void)
+{
+    if (VSync(-1) > g_cd_timeout_deadline || g_cd_timeout_ticks++ > 0x1E0000) {
+        puts(g_str_bios_com_cd_timeout);
+        BIOS_Printf(g_str_bios_com_s_s_sync_s, g_cd_timeout_cmd_name[0], g_cd_com_str_ptrs[g_cd_com_flags_tab[0]], g_cd_intr_str_ptrs[g_cd_status.sync], g_cd_intr_str_ptrs[g_cd_status.ready]);
+        CD_initvol();
+        return -1;
+    }
+    return 0;
 }
 
 // cc: GCC 2.6.3
@@ -716,220 +1199,425 @@ static __inline__ void cd_copy_result(u8* destination, const volatile u8* source
         *output++ = *input++;
 }
 
-// cc: GCC 2.6.3
-s32 cd_read_retry(s32 retry) {
-    u8 mode;
-    u8 saved_mode;
-    CdSyncCallback(0);
-    CdReadyCallback(0);
+// cc: cc1-psx-26
+static inline cd_cw(u8 com, u8* param, u_char* result, s32 arg3) {
+    CdlCB old = CD_cbsync;
+    int count = 4;
+
+    while (count--) {
+        CD_cbsync = NULL;
+        if (com != CdlNop && (CdStatus() & CdlStatShellOpen)) {
+            CD_cw(CdlNop, NULL, NULL, 0);
+        }
+        if (param == NULL || D_80032A24[com] == 0 ||
+            !CD_cw(CdlSetloc, param, result, 0)) {
+            CD_cbsync = old;
+            if (!CD_cw(com, param, result, arg3)) {
+                return 0;
+            }
+        }
+    }
+
+    CD_cbsync = old;
+    return -1;
+}
+
+// cc: gcc-2.5.7
+static inline void cd_init_callbacks(void)
+{
+    s32 *ptr = (s32 *)&g_cd_read_state;
+    s32 count = 9;
+    g_cd_ready_cb = NULL;
+    g_cd_sync_cb = NULL;
+    g_cd_read_buf_ptr = 0;
+    g_cd_read_sectors = 0;
+    do {
+        *ptr = 0;
+        count--;
+        ptr++;
+    } while (count != -1);
+    ResetCallback();
+    InterruptCallback(2, &cd_callback);
+}
+
+// cc: gcc-2.5.7
+static inline void cd_poll_interrupts(void)
+{
+    s32 event;
+    u8 bank = *g_cd_reg0 & 3;
+    while ((event = getintr()) != 0) {
+        if ((event & 4) && g_cd_ready_cb != NULL) {
+            g_cd_ready_cb(g_cd_status.ready, g_cd_ready_result_buf);
+        }
+        if ((event & 2) && g_cd_sync_cb != NULL) {
+            g_cd_sync_cb(g_cd_status.sync, g_cd_sync_result_buf);
+        }
+    }
+    *g_cd_reg0 = bank;
+}
+
+// cc: gcc-2.5.7
+static inline void cd_publish_response(u8 *dst, u8 *src)
+{
+    s32 count;
+    if (dst != NULL) {
+        s32 end;
+        count = 7;
+        end = -1;
+        do {
+            u8 val = *src++;
+            count--;
+            *dst++ = val;
+        } while (count != end);
+    }
+}
+
+// cc: cc1-psx-26
+int cd_read(int sectors, int arg1, u_long* buf) {
+    CdlLOC p;
+
+    CdIntToPos(arg1, &p);
+    CdControl(CdlSetloc, &p, NULL);
+    CdRead(sectors, buf, CdlModeSpeed | CdlModeSpeedNormal);
+    return CdReadSync(CdlSync, NULL) == 0;
+}
+
+// cc: cc1-psx-26
+int cd_read_retry(int retry) {
+    char mode;
+    int mode2;
+    CdSyncCallback(NULL);
+    CdReadyCallback(NULL);
     if (CdStatus() & CdlStatShellOpen) {
-        if ((VSync(-1) & 0x3f) == 0)
-            puts(g_psyq_cd_shell_open_message);
-        CdControlF(CdlNop, 0);
-        g_psyq_cd_read_state.start_clock = VSync(-1);
-        g_psyq_cd_read_state.remaining = -1;
-        return g_psyq_cd_read_state.remaining;
+        if ((VSync(-1) % 0x40) == 0) {
+            puts("CdRead: Shell open...\n");
+        }
+        CdControlF(CdlNop, NULL);
+        D_80032DBC.unk1C = VSync(-1);
+        D_80032DBC.unk14 = -1;
+        return D_80032DBC.unk14;
     }
     if (retry) {
-        puts(g_psyq_cd_read_retry_message);
-        CdControl(CdlPause, 0, 0);
-        if (!CdControl(CdlSetloc, (u8*)CdLastPos(), 0)) {
-            return g_psyq_cd_read_state.remaining = -1;
+        puts("CdRead: retry...\n");
+        CdControl(CdlPause, NULL, NULL);
+        if (!CdControl(CdlSetloc, CdLastPos(), NULL)) {
+            return D_80032DBC.unk14 = -1;
         }
     }
     CdFlush();
-    saved_mode = g_psyq_cd_read_state.mode;
-    mode = saved_mode;
-    if (saved_mode != CdMode() || retry) {
-        if (!CdControl(CdlSetmode, &mode, 0)) {
-            g_psyq_cd_read_state.remaining = -1;
-            return g_psyq_cd_read_state.remaining;
+    mode2 = D_80032DBC.mode;
+    mode = mode2; // FAKE
+    if ((char)mode2 != CdMode() || retry) {
+        if (!CdControl(CdlSetmode, &mode, NULL)) {
+            D_80032DBC.unk14 = -1;
+            return D_80032DBC.unk14;
         }
     }
-    g_psyq_cd_read_state.expected_sector = CdPosToInt(CdLastPos());
-    CdReadyCallback(cb_read);
-    g_psyq_cd_read_state.next_buffer = g_psyq_cd_read_state.first_buffer;
-    CdControlF(CdlReadN, 0);
-    g_psyq_cd_read_state.remaining = g_psyq_cd_read_state.sectors;
-    g_psyq_cd_read_state.sector_clock = VSync(-1);
-    return g_psyq_cd_read_state.remaining;
+    D_80032DBC.unk20 = CdPosToInt(CdLastPos());
+    CdReadyCallback(&cb_read);
+    D_80032DBC.unk8 = D_80032DBC.unk4;
+    CdControlF(CdlReadN, NULL);
+    D_80032DBC.unk14 = D_80032DBC.sectors;
+    D_80032DBC.unk18 = VSync(-1);
+    return D_80032DBC.unk14;
 }
 
-// cc: GCC 2.6.3
+// cc: gcc-2.5.7
+static inline void cd_reset_hw(void)
+{
+    *g_cd_reg0 = 1;
+    while (*g_cd_reg3_ptr & 7) {
+        *g_cd_reg0 = 1;
+        *g_cd_reg3_ptr = 7;
+        *g_cd_reg2_ptr = 7;
+    }
+    g_cd_read_mode_val = 0;
+    g_cd_status.ready = (g_cd_status.data = 0);
+    g_cd_status.sync = 2;
+    *g_cd_reg0 = 0;
+    *g_cd_reg3_ptr = 0;
+    *g_cd_com_delay_reg = 0x1325;
+}
+
+// cc: gcc-2.5.7
+static inline void cd_set_timeout(const char *name)
+{
+    g_cd_timeout_deadline = VSync(-1) + 0x1E0;
+    g_cd_timeout_ticks = 0;
+    g_cd_timeout_cmd_name[0] = name;
+}
+
+// cc: gcc-2.5.7
+static inline void cd_sync_disc(void)
+{
+    CdCallback saved_callback;
+    s32 poll_count = 0;
+
+    if (g_cd_sync_disc_state < g_cd_read_retry_max) {
+        saved_callback = g_cd_sync_cb;
+        g_cd_sync_cb = NULL;
+        while (g_cd_read_sectors & 0x10) {
+            if ((poll_count++ & 0xFF) == 0) {
+                puts(g_str_bios_init_cd_opening_n);
+            }
+            CD_cw(1, NULL, NULL, 0);
+        }
+        while (CD_cw(0x16, g_cd_sync_disc_mode, NULL, 0) != 0) {
+            CD_cw(1, NULL, NULL, 0);
+            puts(g_str_bios_init_cd_closing_n);
+        }
+        g_cd_sync_cb = saved_callback;
+        g_cd_sync_disc_state = g_cd_read_retry_max;
+    }
+}
+
+// cc: cc1-psx-26
 void data_ready_callback(void) {
-    StHEADER* record = &g_psyq_cd_stream_ring[g_psyq_cd_stream_frame_start_index];
-    /* This status view keeps the frame load ahead of the write-index load. */
-    *(s16*)&record->id = StCOMPLETE;
-    g_psyq_cd_backloc.position = record->loc;
-    g_psyq_cd_backloc.frame = record->frameCount;
-    g_psyq_cd_stream_frame_start_index = g_psyq_cd_stream_write_index;
-    if (g_psyq_cd_stream_frame_callback)
-        g_psyq_cd_stream_frame_callback();
-    g_psyq_cd_stream_frame_dma_pending = 0;
+    StHEADER* ptr = &D_800987C8[D_80097958];
+    do {
+    } while (0);
+
+    ptr->id = 2;
+    fp_2 = ptr->loc;
+    D_8003B688 = ptr->frameCount;
+    D_80097958 = D_80097954;
+    if (D_8003C8BC != NULL) {
+        D_8003C8BC();
+    }
+    D_800730D4 = 0;
 }
 
-// cc: GCC 2.6.3
-void def_cbread(u8 unused_event, u8* unused_result) {
+// cc: maspsx
+static inline int data_timed_out(const char **commands, const char **events,
+                                 int limit, CdInterruptEvents *state) {
+    if (VSync(-1) > g_CdTimeoutDeadlineVsync || g_CdTimeoutPollCount++ > limit) {
+        puts(g_CdTimeoutText);
+        printf(g_CdTimeoutDetailFormat, g_CdTimeoutFuncName, commands[g_CdLastCom],
+               events[state->sync], events[state->ready]);
+        CD_flush();
+        return -1;
+    }
+    return 0;
+}
+
+// cc: cc1-psx-26
+static inline void def_cbread(u_char intr, u_char* result) {
     DeliverEvent(HwCdRom, EvSpDR);
 }
 
-// cc: GCC 2.6.3
-void def_cbready(u8 unused_event, u8* unused_result) {
+// cc: cc1-psx-26
+static inline void def_cbready(u_char intr, u_char* result) {
     DeliverEvent(HwCdRom, EvSpDR);
 }
 
-// cc: GCC 2.6.3
-void def_cbsync(u8 unused_event, u8* unused_result) {
+// cc: cc1-psx-26
+static inline void def_cbsync(u_char intr, u_char* result) {
     DeliverEvent(HwCdRom, EvSpCOMP);
 }
 
-// cc: GCC 2.6.3
-void dma_execute(s32 channel, u32* destination, u32 blocks, u32 words, u32 control, u8 enable_irq, s32 unused) {
-    s32 polls = 0;
-    /* Volatile retains the native stack stores of both register readbacks. */
-    volatile u32 observed_register;
-    volatile u32* dma;
-    u8 enabled;
-    u32 value; /* shift count, then the 32-bit priority value */
-    u32 bit;
-    u32 mask;
-    while (CD_DMA_CHANNELS[channel].channel_control & CD_DMA_TRANSFER_ACTIVE) {
-        if (polls == CD_DMA_BUSY_POLL_LIMIT) {
-            printf(g_psyq_cd_dma_timeout_format, CD_DMA_CHANNELS[channel].channel_control);
+// cc: maspsx
+void dma_execute(int channel, void *address, int blockCount, int blockSize,
+                 volatile u32 control, u8 interrupt, int reserved) {
+    int i = 0;
+    register CdDmaInterruptRegister *interruptRegister asm("$3");
+    u32 bits;
+    u32 blockControl;
+    register int shift asm("$6");
+    volatile u32 readback;
+    int priorityBit;
+    volatile u32 *dma;
+
+    while (*(volatile u32 *)(0x1F801088 + (channel << 4)) & 0x01000000) {
+        if (i == 0x10000) {
+            printf(g_CdDmaStatusErrorFormat,
+                   *(volatile u32 *)(0x1F801088 + (channel << 4)));
             break;
         }
-        polls++;
+        i++;
     }
-    if (enable_irq == CD_DMA_IRQ_ENABLE_REQUEST) {
-        bit = 1 << channel;
-        enabled = g_psyq_cd_stream_dma_interrupt_register->bytes[CD_DMA_IRQ_ENABLE_BYTE];
-        /* Retail schedules the shift ahead of the register read; without this tie it lands after it. */
-        __asm__("" : "=r"(bit) : "0"(bit));
-        enabled |= bit;
-        g_psyq_cd_stream_dma_interrupt_register->bytes[CD_DMA_IRQ_ENABLE_BYTE] = enabled;
-        observed_register = g_psyq_cd_stream_dma_interrupt_register->word;
+
+    bits = 1;
+    if (interrupt == bits) {
+        interruptRegister = g_CdDmaInterruptRegPtr;
+        bits = interruptRegister->fields.enableControl | (bits << channel);
     } else {
-        enabled = g_psyq_cd_stream_dma_interrupt_register->bytes[CD_DMA_IRQ_ENABLE_BYTE];
-        enabled &= ~(1 << channel);
-        g_psyq_cd_stream_dma_interrupt_register->bytes[CD_DMA_IRQ_ENABLE_BYTE] = enabled;
-        observed_register = g_psyq_cd_stream_dma_interrupt_register->word;
+        interruptRegister = g_CdDmaInterruptRegPtr;
+        bits = interruptRegister->fields.enableControl & ~(bits << channel);
     }
-    value = channel << 2;
-    value += CD_DMA_PRIORITY_ENABLE_BIT;
-    mask = 1;
-    mask <<= value;
-    /* Named register stores add a move and change the retail allocation. */
-    dma = &CD_DMA_CHANNELS[channel].address;
-    value = *g_psyq_cd_stream_dma_priority_register;
-    value |= mask;
-    *g_psyq_cd_stream_dma_priority_register = value;
-    *dma++ = (u32)destination;
-    *dma++ = (blocks << 16) | words;
-    while (!(*g_psyq_cd_stream_index_register & CD_STATUS_DATA_READY)) { }
-    *dma = control;
-    observed_register = *dma;
+    interruptRegister->fields.enableControl = bits;
+    if (channel) {
+        readback = g_CdDmaInterruptRegPtr->word;
+    } else {
+        readback = g_CdDmaInterruptRegPtr->word;
+    }
+
+    shift = channel << 2;
+    asm volatile("" : "=r"(shift) : "0"(shift));
+    shift += 3;
+    priorityBit = 1 << shift;
+    shift = *g_CdDmaControlRegPtr;
+    dma = (volatile u32 *)0x1F801080;
+    dma += channel << 2;
+    blockControl = (blockCount << 16) | blockSize;
+    *g_CdDmaControlRegPtr = shift | priorityBit;
+    *dma++ = PSX_ADDRESS(address);
+    *dma++ = blockControl;
+
+    while (!(*g_CdStIntrIndexRegPtr & 0x40)) {
+    }
+
+    if (address) {
+        *dma = control;
+        readback = *dma;
+    } else {
+        *dma = control;
+        readback = *dma;
+    }
 }
 
-// cc: GCC 2.6.3
-s32 getintr(void) {
-    /* Volatile keeps the stack interrupt byte and separate status-mask calculation. */
-    volatile u8 interrupt;
-    volatile u8 response[8];
-    s32 length;
-    s32 error_flags = 0;
-    *g_psyq_cd_index_status_register = 1;
-    interrupt = *g_psyq_cd_request_interrupt_register & 7;
-    if (!interrupt)
+// cc: cc1-psx-26
+static inline int get_alarm(void) {
+    if (((Alarm_t*)&Alarm)->unk0 < VSync(-1) ||
+        ((Alarm_t*)&Alarm)->unk4++ > 0x3C0000) {
+        puts("CD timeout: ");
+        printf("%s:(%s) Sync=%s, Ready=%s\n", ((Alarm_t*)&Alarm)->unk8,
+               D_80032AC8[CD_com], D_80032B48[Intr.sync],
+               D_80032B48[Intr.ready]);
+        CD_flush();
+        return -1;
+    }
+    return 0;
+}
+
+// cc: cc1-psx-26
+int getintr(void) {
+    volatile char nReg;
+    volatile Result_t buf;
+    int i, j;
+    int bHasError;
+
+    *libcd_CDRegister0 = 1;
+
+    nReg = *libcd_CDRegister3 & 0x7;
+
+    if (nReg == 0) {
         return 0;
-    while (interrupt != (*g_psyq_cd_request_interrupt_register & 7))
-        interrupt = *g_psyq_cd_request_interrupt_register & 7;
-    for (length = 0; length < 8; length++) {
-        if (!(*g_psyq_cd_index_status_register & 0x20))
+    }
+
+    bHasError = 0;
+
+    while (nReg != (*libcd_CDRegister3 & 7)) {
+        nReg = *libcd_CDRegister3 & 0x7;
+    }
+
+    for (i = 0; i < 8; i++) {
+        if ((*libcd_CDRegister0 & 0x20) == 0) {
             break;
-        response[length] = *g_psyq_cd_command_response_register;
+        }
+        buf[i] = *libcd_CDRegister1;
     }
-    {
-        s32 padding;
-        for (padding = length; padding < 8; padding++)
-            response[padding] = 0;
+    for (j = i; j < 8; j++) {
+        buf[j] = 0;
     }
-    *g_psyq_cd_index_status_register = 1;
-    *g_psyq_cd_request_interrupt_register = 7;
-    *g_psyq_cd_parameter_data_register = 7;
-    if (interrupt != CdlAcknowledge || g_psyq_cd_command_attributes.ack_updates_status[CD_com]) {
-        if (!(CD_status & CdlStatShellOpen) && (response[0] & CdlStatShellOpen))
+
+    *libcd_CDRegister0 = 1;
+    *libcd_CDRegister3 = 7;
+    *libcd_CDRegister2 = 7;
+    if (nReg != 3 || D_80032C68[CD_com]) {
+        if (!(CD_status & CdlStatShellOpen) && (buf[0] & CdlStatShellOpen)) {
             CD_nopen++;
-        CD_status = response[0];
-        CD_status1 = response[1];
-        error_flags = CD_status;
-        error_flags &= 0x1d;
+        }
+        CD_status = buf[0];
+        CD_status1 = buf[1];
+        bHasError = CD_status;
+        bHasError &= (CdlStatError | CdlStatSeekError | CdlStatIdError |
+                      CdlStatShellOpen);
     }
-    if (interrupt == CdlDiskError) {
-        puts(g_psyq_cd_disk_error_message);
-        if (CD_debug > 0)
-            printf(g_psyq_cd_disk_error_format, CD_comstr[CD_com], CD_status, CD_status1);
+    if (nReg == 5) {
+        puts("DiskError: ");
+        if (D_80032AB0 > 0) {
+            printf("com=%s,code=(%02x:%02x)\n", D_80032AC8[CD_com], CD_status,
+                   CD_status1);
+        }
     }
-    switch (interrupt) {
-    case CdlAcknowledge:
-        if (error_flags) {
-            g_psyq_cd_irq_state.sync = CdlDiskError;
-            cd_copy_result(g_psyq_cd_sync_result, response, 8);
+    switch (nReg) {
+    case 3:
+        if (bHasError) {
+            Intr.sync = CdlDiskError;
+            _memcpy(&D_80039260, &buf, sizeof(Result_t));
             return 2;
         }
-        if (g_psyq_cd_command_attributes.waits_for_complete[CD_com]) {
-            g_psyq_cd_irq_state.sync = CdlAcknowledge;
-            cd_copy_result(g_psyq_cd_sync_result, response, 8);
+        if (D_80032B68[CD_com]) {
+            Intr.sync = CdlAcknowledge;
+            _memcpy(&D_80039260, &buf, sizeof(Result_t));
             return 1;
         }
-        g_psyq_cd_irq_state.sync = CdlComplete;
-        cd_copy_result(g_psyq_cd_sync_result, response, 8);
+        Intr.sync = CdlComplete;
+        _memcpy(&D_80039260, &buf, sizeof(Result_t));
         return 2;
-    case CdlComplete:
-        g_psyq_cd_irq_state.sync = error_flags ? CdlDiskError : CdlComplete;
-        cd_copy_result(g_psyq_cd_sync_result, response, 8);
+    case 2:
+        Intr.sync = bHasError ? CdlDiskError : CdlComplete;
+        _memcpy(&D_80039260, &buf, sizeof(Result_t));
         return 2;
-    case CdlDataReady:
-        if (error_flags && length == 1)
-            error_flags = 0;
-        g_psyq_cd_irq_state.ready = error_flags ? CdlDiskError : CdlDataReady;
-        cd_copy_result(g_psyq_cd_ready_result, response, 8);
-        *g_psyq_cd_index_status_register = 0;
-        *g_psyq_cd_request_interrupt_register = 0;
+    case 1:
+        if (bHasError && i == 1) {
+            bHasError = 0;
+        }
+        Intr.ready = bHasError ? CdlDiskError : CdlDataReady;
+        _memcpy(&D_80039268, &buf, sizeof(Result_t));
+        *libcd_CDRegister0 = 0;
+        *libcd_CDRegister3 = 0;
         return 4;
-    case CdlDataEnd:
-        g_psyq_cd_irq_state.ready = g_psyq_cd_irq_state.second_ready = CdlDataEnd;
-        cd_copy_result(g_psyq_cd_second_ready_result, response, 8);
-        cd_copy_result(g_psyq_cd_ready_result, response, 8);
+    case 4:
+        Intr.ready = Intr.c = CdlDataEnd;
+        _memcpy(&D_80039270, &buf, sizeof(Result_t));
+        _memcpy(&D_80039268, &buf, sizeof(Result_t));
         return 4;
-    case CdlDiskError:
-        g_psyq_cd_irq_state.sync = g_psyq_cd_irq_state.ready = CdlDiskError;
-        cd_copy_result(g_psyq_cd_sync_result, response, 8);
-        cd_copy_result(g_psyq_cd_ready_result, response, 8);
+    case 5:
+        Intr.sync = Intr.ready = CdlDiskError;
+        _memcpy(&D_80039260, &buf, sizeof(Result_t));
+        _memcpy(&D_80039268, &buf, sizeof(Result_t));
         return 6;
     default:
-        puts(g_psyq_cd_unknown_interrupt_message);
-        printf(g_psyq_cd_unknown_interrupt_format, interrupt);
+        puts("CDROM: unknown intr");
+        printf("(%d)\n", nReg);
         return 0;
     }
 }
 
-// cc: GCC 2.6.3
-s32 init_ring_status(u32 first_sector, u32 sector_count) {
-    u32 sector_index;
-    for (sector_index = 0; sector_index < sector_count; sector_index++) {
-        /* The 32-bit store clears both id and type. */
-        *(u32*)&g_psyq_cd_stream_ring[sector_index + first_sector].id = 0;
+// cc: cc1-psx-26
+int init_ring_status(s32 arg0, u32 arg1) {
+    s32 i;
+
+    for (i = 0; i < arg1; i++) {
+        *((s32*)&D_800987C8[i + arg0]) = 0;
     }
 }
 
-// cc: GCC 2.6.3
-void mem2mem(u32* destination, u32* source, u32 words, s32 unused_frame_complete) {
-    u32 word_index;
-    for (word_index = 0; word_index < words; word_index++)
-        destination[word_index] = source[word_index];
+// cc: cc1-psx-26
+void mem2mem(s32* dst, s32* src, u32 num, u32 arg3) {
+    u32 i;
+    for (i = 0; i < num; i++) {
+        *dst++ = *src++;
+    }
+}
+
+// cc: cc1-psx-26
+static void memcpy2(char* dst, char* src, size_t size) {
+    while (size--) {
+        *dst++ = *src++;
+    }
 }
 
 // cc: GCC 2.6.3
 void psyq_cd_stream_ready_callback(u8 unused_event, u8* unused_result) {
     StCdInterrupt();
+}
+
+// cc: cc1-psx-26
+static inline void set_alarm(char* name) {
+    // schedule timeout for 960 vblanks from now
+    ((Alarm_t*)&Alarm)->unk0 = VSync(-1) + 960;
+    ((Alarm_t*)&Alarm)->unk4 = 0;
+    ((Alarm_t*)&Alarm)->unk8 = name;
 }

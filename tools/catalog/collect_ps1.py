@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Collects the PS1 library functions (Sony's PsyQ libraries, libc, zlib...) that the downloaded PS1 decomps have as C,
-from the decomps whose licence allows copying (CC0, MIT, Unlicense, BSD, 0BSD, Apache), into src/ps1/.
+from the decomps whose licence allows copying (CC0, MIT, Unlicense, BSD, 0BSD, Apache) or whose authors gave
+permission (data/permissions.txt), into src/ps1/.
 
     python3 -I tools/catalog/collect_ps1.py        # run from the repository root, after tools/catalog/library_functions.py
 
@@ -17,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path.cwd()
 PS1 = ROOT / "decomps/ps1"
-PERMISSIVE = ["CC0-1.0", "Unlicense", "0BSD", "MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0"]
+PERMISSIVE = ["permission", "CC0-1.0", "Unlicense", "0BSD", "MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0"]
 COMPILER = re.compile(r"(gcc[-_ ]?2\.[5-9][.\d]*(?:-psx)?|cc1[-_]psx[-_]?\d+|psyq[-_ ]?[\d.]+|aspsx[\d.]*|maspsx)",
                       re.I)
 
@@ -69,6 +70,10 @@ def compiler_of(decomp):
 def main():
     licences = {r["full_name"]: r["license"] or "none" for r in csv.DictReader(open(ROOT / "data/candidates.tsv"),
                                                                                delimiter="\t")}
+    # decomps whose authors gave permission (data/permissions.txt) count like CC0, whatever their licence says
+    for line in (ROOT / "data/permissions.txt").read_text().splitlines():
+        if line.strip() and not line.startswith("#"):
+            licences[line.strip()] = "permission"
     rows = [r for r in csv.DictReader(open(ROOT / "data/catalog/functions.tsv"), delimiter="\t")
             if r["group"] == "ps1" and r["status"] == "C"]
     copies = defaultdict(list)

@@ -17,23 +17,6 @@ static uint32_t adler32(const uint8_t *p, size_t n) {
 }
 
 // cc: ASPSX
-static uint32_t crc32_update(uint32_t c, const uint8_t *p, size_t n) {
-    if (!crc_table[1]) {
-        for (uint32_t k = 0; k < 256; k++) {
-            uint32_t v = k;
-            for (int j = 0; j < 8; j++) {
-                v = (v & 1) ? 0xEDB88320u ^ (v >> 1) : v >> 1;
-            }
-            crc_table[k] = v;
-        }
-    }
-    for (size_t i = 0; i < n; i++) {
-        c = crc_table[(c ^ p[i]) & 0xFF] ^ (c >> 8);
-    }
-    return c;
-}
-
-// cc: ASPSX
 static uint8_t *zlib_compress(const uint8_t *data, size_t size, size_t *out_size) {
     BitOut o = {0};
     put_byte(&o, 0x78);

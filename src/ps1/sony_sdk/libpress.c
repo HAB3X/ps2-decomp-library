@@ -1,514 +1,110 @@
 /* libpress: PS1 Sony SDK functions as C. Not cross-matched yet; each keeps the names it was written with. See ps1-functions.csv. */
 
-// cc: GCC 2.6.3
-s32 DecDCTBufSize(u32* bs) {
-    /* The bitstream length is the low 16 bits of its first 32-bit header value. */
-    return (u16)*bs;
-}
-
-// cc: GCC 2.6.3
-DECDCTENV* DecDCTGetEnv(DECDCTENV* env) {
-    u32* dst;
-    u32* src;
-    s32 i;
-
-    /* The cached tables are copied in aligned 32-bit units. */
-    dst = (u32*)env->iq_y;
-    src = (u32*)g_psyq_press_quant_table_command.iq_y;
-    i = sizeof(g_psyq_press_quant_table_command.iq_y) / sizeof(u32) - 1;
-    do {
-        *dst++ = *src++;
-    } while (--i != -1);
-
-    dst = (u32*)env->iq_c;
-    src = (u32*)g_psyq_press_quant_table_command.iq_c;
-    i = sizeof(g_psyq_press_quant_table_command.iq_c) / sizeof(u32) - 1;
-    do {
-        *dst++ = *src++;
-    } while (--i != -1);
-
-    dst = (u32*)env->dct;
-    src = (u32*)g_psyq_press_scale_table_command.dct;
-    i = sizeof(g_psyq_press_scale_table_command.dct) / sizeof(u32) - 1;
-    do {
-        *dst++ = *src++;
-    } while (--i != -1);
-
-    return env;
-}
-
-// cc: GCC 2.6.3
-DECDCTENV* DecDCTPutEnv(DECDCTENV* env) {
-    u32* src;
-    u32* dst;
-    s32 i;
-
-    /* The cached tables are copied in aligned 32-bit units. */
-    src = (u32*)env->iq_y;
-    dst = (u32*)g_psyq_press_quant_table_command.iq_y;
-    i = sizeof(g_psyq_press_quant_table_command.iq_y) / sizeof(u32) - 1;
-    do {
-        *dst++ = *src++;
-    } while (--i != -1);
-
-    dst = (u32*)g_psyq_press_quant_table_command.iq_c;
-    src = (u32*)env->iq_c;
-    i = sizeof(g_psyq_press_quant_table_command.iq_c) / sizeof(u32) - 1;
-    do {
-        *dst++ = *src++;
-    } while (--i != -1);
-
-    MDEC_in(&g_psyq_press_quant_table_command.command,
-        (sizeof(g_psyq_press_quant_table_command.iq_y) + sizeof(g_psyq_press_quant_table_command.iq_c)) / sizeof(u32));
-    MDEC_in(&g_psyq_press_scale_table_command.command, sizeof(g_psyq_press_scale_table_command.dct) / sizeof(u32));
-    return env;
-}
-
-// cc: GCC 2.6.3
-s32 DecDCTvlc(u32* frame_data, u32* decode_buffer) {
-    /* The handwritten decoder uses only caller-saved GPRs and no C ABI frame. */
-    u16* input = (u16*)frame_data;
-    u16* output = (u16*)decode_buffer;
-    const psyq_press_ac_entry_t* primary;
-    const u32* secondary;
-    u32 window;
-    s32 consumed;
-    register u32 scratch __asm__("$8");
-    register u32 first __asm__("$9");
-    register u32 second __asm__("$10");
-    register u32 extra __asm__("$11");
-    register s32 quant __asm__("$12");
-    register s32 component __asm__("$13");
-    register u16* output_end __asm__("$14");
-    register s32 predictor_cr __asm__("$15");
-    register s32 predictor_cb __asm__("$24");
-    register s32 predictor_y __asm__("$25");
-    register s32 condition __asm__("$1");
-    register u32* limit __asm__("$8");
-    register psyq_press_vlc_state_t* state __asm__("$8");
-    register const psyq_press_ac_entry_t* ac_entry __asm__("$8");
-    register const u32* secondary_entry __asm__("$8");
-    register const psyq_press_dc_entry_t* dc_entry __asm__("$8");
-    register const psyq_press_dc_entry_t* dc_base __asm__("$1");
-    register s32 zero __asm__("$0");
-    register s32 other_zero __asm__("$0");
-    limit = &g_psyq_press_vlc_limit_halfwords;
-    primary = g_psyq_press_ac_primary_table;
-    secondary = g_psyq_press_ac_secondary_table;
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (input != 0)
-        goto fresh_frame;
-    first = *limit;
-    PSYQ_CPU_SHARED_DELAY_END();
-    state = &g_psyq_press_vlc_state;
-    __asm__("" : "=r"(state) : "0"(state));
-    input = state->input;
-    output = state->output;
-    window = state->bit_window;
-    consumed = state->consumed_bits;
-    quant = state->quant_scale_shifted;
-    component = state->component;
-    predictor_cr = state->predictor_cr;
-    predictor_cb = state->predictor_cb;
-    predictor_y = state->predictor_y;
-    PSYQ_CPU_TRAP_ADD(first, first, first);
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (zero >= 0)
-        goto decode_ac;
-    PSYQ_CPU_TRAP_ADD(output_end, output, first);
-    PSYQ_CPU_SHARED_DELAY_END();
-fresh_frame:
-    PSYQ_CPU_TRAP_ADD(component, zero, zero);
-    PSYQ_CPU_TRAP_ADD(predictor_cr, zero, zero);
-    PSYQ_CPU_TRAP_ADD(predictor_cb, zero, zero);
-    PSYQ_CPU_TRAP_ADD(predictor_y, zero, zero);
-    PSYQ_CPU_TRAP_ADD(first, first, first);
-    PSYQ_CPU_TRAP_ADD(output_end, output, first);
-    scratch = input[0];
-    first = input[1];
-    quant = input[2];
-    second = input[3];
-    window = input[4];
-    consumed = input[5];
-    PSYQ_PRESS_TRAP_ADDI(second, second, -3);
-    quant <<= 10;
-    if ((s32)second < 0)
-        goto frame_version_ready;
-    PSYQ_PRESS_TRAP_CONSTANT(component, 1);
-frame_version_ready:
-    PSYQ_PRESS_TRAP_ADDI(input, input, 12);
-    window <<= 16;
-    window |= consumed;
-    PSYQ_PRESS_RESET_BIT_COUNT(consumed);
-    output[0] = scratch;
-    output[1] = first;
-    PSYQ_PRESS_TRAP_ADDI(output, output, 2);
-decode_dc:
-    scratch = window >> 22;
-    if (component == 0)
-        goto decode_dc_v2;
-    condition = scratch ^ PSYQ_PRESS_END_FRAME_V3;
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (condition == 0)
-        goto frame_complete;
-    PSYQ_PRESS_TRAP_ADDI(output, output, 2);
-    PSYQ_CPU_SHARED_DELAY_END();
-    PSYQ_PRESS_TRAP_ADDI(condition, component, -3);
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (condition < 0)
-        goto dc_table_ready;
-    PSYQ_PRESS_TRAP_ADDI(dc_base, primary, -PSYQ_PRESS_DC_CHROMA_BACK_BYTES);
-    PSYQ_CPU_SHARED_DELAY_END();
-    PSYQ_PRESS_TRAP_ADDI(dc_base, dc_base, -PSYQ_PRESS_DC_LUMA_BACK_BYTES);
-dc_table_ready:
-    __asm__("" : "=r"(window) : "0"(window)); /* Block SRL from replacing the trapping ADDI delay. */
-    scratch = window >> 24;
-    scratch <<= 2;
-    PSYQ_CPU_TRAP_ADD(dc_entry, scratch, dc_base);
-    first = dc_entry->prefix_bits;
-    second = dc_entry->magnitude_bits;
-    scratch = zero & other_zero; /* Two zero operands retain the original AND encoding. */
-    window <<= first;
-    if (second == 0)
-        goto dc_magnitude_ready;
-    PSYQ_PRESS_TRAP_CONSTANT(condition, 32);
-    PSYQ_CPU_TRAP_SUB(condition, condition, second);
-    scratch = window >> condition;
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if ((s32)window < 0)
-        goto dc_positive_magnitude;
-    window <<= second;
-    PSYQ_CPU_SHARED_DELAY_END();
-    PSYQ_PRESS_TRAP_CONSTANT(extra, -1);
-    extra >>= condition;
-    PSYQ_CPU_TRAP_SUB(scratch, scratch, extra);
-dc_positive_magnitude:
-    PSYQ_CPU_TRAP_ADD(consumed, consumed, second);
-dc_magnitude_ready:
-    PSYQ_CPU_TRAP_ADD(consumed, consumed, first);
-    condition = consumed & 16;
-    consumed &= 15;
-    if (condition == 0)
-        goto dc_refill_ready;
-    first = *input;
-    PSYQ_PRESS_TRAP_ADDI(input, input, 2);
-    first <<= consumed;
-    window |= first;
-dc_refill_ready:
-    PSYQ_PRESS_TRAP_ADDI(condition, component, -2);
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (condition > 0)
-        goto dc_update_y;
-    PSYQ_CPU_TRAP_ADD(first, predictor_y, scratch);
-    PSYQ_CPU_SHARED_DELAY_END();
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (condition == 0)
-        goto dc_update_cb;
-    PSYQ_CPU_TRAP_ADD(first, predictor_cb, scratch);
-    PSYQ_CPU_SHARED_DELAY_END();
-    PSYQ_CPU_TRAP_ADD(first, predictor_cr, scratch);
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (zero >= 0)
-        goto dc_predictor_ready;
-    PSYQ_CPU_TRAP_ADD(predictor_cr, predictor_cr, scratch);
-    PSYQ_CPU_SHARED_DELAY_END();
-dc_update_cb:
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (zero >= 0)
-        goto dc_predictor_ready;
-    PSYQ_CPU_TRAP_ADD(predictor_cb, predictor_cb, scratch);
-    PSYQ_CPU_SHARED_DELAY_END();
-dc_update_y:
-    PSYQ_CPU_TRAP_ADD(predictor_y, predictor_y, scratch);
-dc_predictor_ready:
-    first <<= 2;
-    __asm__("" : "=r"(first) : "0"(first)); /* Preserve the retail 0x3ff mask after SLL. */
-    first &= 0x3ff;
-    first = quant | first;
-    PSYQ_PRESS_TRAP_ADDI(component, component, 1);
-    PSYQ_PRESS_TRAP_ADDI(condition, component, -7);
-    *output = first;
-    if (condition != 0)
-        goto check_budget;
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (zero >= 0)
-        goto check_budget;
-    PSYQ_PRESS_TRAP_ADDI(component, component, -6);
-    PSYQ_CPU_SHARED_DELAY_END();
-decode_dc_v2:
-    condition = scratch ^ PSYQ_PRESS_END_FRAME_V2;
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (condition == 0)
-        goto frame_complete;
-    PSYQ_PRESS_TRAP_ADDI(output, output, 2);
-    PSYQ_CPU_SHARED_DELAY_END();
-    window <<= 10;
-    PSYQ_PRESS_TRAP_ADDI(consumed, consumed, 10);
-    condition = consumed & 16;
-    consumed &= 15;
-    if (condition == 0)
-        goto dc_v2_refill_ready;
-    first = *input;
-    PSYQ_PRESS_TRAP_ADDI(input, input, 2);
-    first <<= consumed;
-    window |= first;
-dc_v2_refill_ready:
-    scratch = quant | scratch;
-    *output = scratch;
-check_budget:
-    __asm__("" : "=r"(component));
-    condition = (u32)output
-        - (u32)output_end; /* Byte subtraction keeps the difference in bytes instead of 16-bit elements. */
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (condition >= 0)
-        goto decoder_paused;
-    PSYQ_PRESS_TRAP_ADDI(output, output, 2);
-    PSYQ_CPU_SHARED_DELAY_END();
-decode_ac:
-    __asm__ volatile(""
-        : "=r"(output_end), "=r"(output), "=r"(window)
-        : "0"(output_end), "1"(output), "2"(window)
-        : "memory");
-    scratch = window >> 19;
-    scratch <<= 3;
-    PSYQ_CPU_TRAP_ADD(ac_entry, scratch, primary);
-    first = ac_entry->first_code_and_bits;
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (first != 0)
-        goto ac_primary_ready;
-    __asm__("" : "=r"(first) : "0"(first)); /* Hide the known-zero arm so its ANDI is retained. */
-    condition = first & 0xff;
-    __asm__ volatile("" : : "r"(condition));
-    PSYQ_CPU_SHARED_DELAY_END();
-    window <<= 8;
-    PSYQ_PRESS_TRAP_ADDI(consumed, consumed, 8);
-    condition = consumed & 16;
-    consumed &= 15;
-    if (condition == 0)
-        goto ac_secondary_refill_ready;
-    scratch = *input;
-    PSYQ_PRESS_TRAP_ADDI(input, input, 2);
-    scratch <<= consumed;
-    window |= scratch;
-ac_secondary_refill_ready:
-    scratch = window >> 23;
-    scratch <<= 2;
-    PSYQ_CPU_TRAP_ADD(secondary_entry, scratch, secondary);
-    first = *secondary_entry;
-    PSYQ_CPU_TRAP_ADD(extra, zero, zero);
-    condition = first & 0xff;
-    if (zero >= 0)
-        goto ac_advance;
-ac_primary_ready:
-    __asm__("" : "=r"(condition));
-    extra = ac_entry->extra_codes;
-ac_advance:
-    window <<= condition;
-    PSYQ_CPU_TRAP_ADD(consumed, consumed, condition);
-    condition = consumed & 16;
-    consumed &= 15;
-    if (condition == 0)
-        goto ac_refill_ready;
-    scratch = *input;
-    PSYQ_PRESS_TRAP_ADDI(input, input, 2);
-    scratch <<= consumed;
-    window |= scratch;
-ac_refill_ready:
-    first >>= 16;
-    condition = first ^ PSYQ_PRESS_ESCAPE_CODE;
-    if (condition == 0)
-        goto escaped_code;
-    condition = first ^ PSYQ_PRESS_END_BLOCK;
-    *output = first;
-    if (condition == 0)
-        goto decode_dc;
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (extra == 0)
-        goto decode_ac;
-    PSYQ_PRESS_TRAP_ADDI(output, output, 2);
-    PSYQ_CPU_SHARED_DELAY_END();
-    second = extra & 0xffff;
-    condition = second ^ PSYQ_PRESS_ESCAPE_CODE;
-    if (condition == 0)
-        goto escaped_code;
-    condition = second ^ PSYQ_PRESS_END_BLOCK;
-    *output = second;
-    if (condition == 0)
-        goto decode_dc;
-    second = extra >> 16;
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (second == 0)
-        goto decode_ac;
-    PSYQ_PRESS_TRAP_ADDI(output, output, 2);
-    PSYQ_CPU_SHARED_DELAY_END();
-    condition = second ^ PSYQ_PRESS_ESCAPE_CODE;
-    if (condition == 0)
-        goto escaped_code;
-    condition = second ^ PSYQ_PRESS_END_BLOCK;
-    *output = second;
-    if (condition == 0)
-        goto decode_dc;
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (zero >= 0)
-        goto decode_ac;
-    PSYQ_PRESS_TRAP_ADDI(output, output, 2);
-    PSYQ_CPU_SHARED_DELAY_END();
-escaped_code:
-    scratch = window >> 16;
-    *output = scratch;
-    PSYQ_PRESS_TRAP_ADDI(output, output, 2);
-    scratch = *input;
-    PSYQ_PRESS_TRAP_ADDI(input, input, 2);
-    window <<= 16;
-    scratch <<= consumed;
-    window |= scratch;
-    if (zero >= 0)
-        goto decode_ac;
-frame_complete:
-    scratch = PSYQ_PRESS_END_BLOCK;
-    PSYQ_PRESS_TRAP_CONSTANT(window, PSYQ_PRESS_PADDING_LAST_INDEX);
-pad_end_blocks:
-    *output = scratch;
-    PSYQ_PRESS_TRAP_ADDI(output, output, 2);
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (window != 0)
-        goto pad_end_blocks;
-    PSYQ_PRESS_TRAP_ADDI(window, window, -1);
-    PSYQ_CPU_SHARED_DELAY_END();
-    PSYQ_PRESS_STATUS_READ_WAIT(first);
-    condition = PSYQ_CPU_STATUS_CACHE_SWAP;
-    first |= condition;
-    PSYQ_PRESS_STATUS_WRITE(first);
-    PSYQ_PRESS_RETURN_COMPLETE(window);
-    goto* psyq_cpu_return_address;
-decoder_paused:
-    PSYQ_CPU_SHARED_DELAY_END();
-    state = &g_psyq_press_vlc_state;
-    __asm__("" : "=r"(state) : "0"(state));
-    state->input = input;
-    state->output = output;
-    state->bit_window = window;
-    state->consumed_bits = consumed;
-    state->quant_scale_shifted = quant;
-    state->component = component;
-    state->predictor_cr = predictor_cr;
-    state->predictor_cb = predictor_cb;
-    state->predictor_y = predictor_y;
-    PSYQ_PRESS_RETURN_PAUSED(window);
-    goto* psyq_cpu_return_address;
-}
-
-// cc: GCC 2.6.3
-s32 DecDCTvlcSize(s32 words) {
-    /* The handwritten body addresses the limit through t0 and tests through at. */
-    register u32* limit __asm__("$8");
-    register s32 condition __asm__("$1");
-    limit = &g_psyq_press_vlc_limit_halfwords;
-    PSYQ_CPU_TRAP_ADDI(condition, words, -1);
-    /* Architectural v0 receives this typed LW on both paths in the shared delay slot. */
-    PSYQ_CPU_SHARED_DELAY_BEGIN();
-    if (condition <= 0)
-        goto default_limit;
-    psyq_cpu_return_value = *limit;
-    PSYQ_CPU_SHARED_DELAY_END();
-    condition = words << 1;
-    *limit = condition;
-    goto* psyq_cpu_return_address;
-default_limit:
-    /* Keep the default-limit LUI out of the shared branch delay. */
-    __asm__ volatile("" : : : "memory");
-    condition = PSYQ_PRESS_VLC_DEFAULT_HALFWORDS;
-    *limit = condition;
-    goto* psyq_cpu_return_address;
-}
-
-// cc: GCC 2.6.3
-void MDEC_in(u32* buf, u32 size) {
+// cc: gcc-2.8.1-psx
+void MDEC_in(u32* buf, int size) {
     MDEC_in_sync();
-    *g_psyq_press_dma_dpcr |= PSYQ_DMA_MDEC_IN_ENABLE | PSYQ_DMA_MDEC_OUT_ENABLE;
-    *g_psyq_press_dma_in_madr = (u32)(buf + 1);
-    *g_psyq_press_dma_in_bcr = ((size / PSYQ_PRESS_DMA_BLOCK_WORDS) << 16) | PSYQ_PRESS_DMA_BLOCK_WORDS;
-    *g_psyq_press_mdec_command = buf[0];
-    *g_psyq_press_dma_in_chcr = PSYQ_DMA_BUSY | PSYQ_DMA_MODE_REQUEST | PSYQ_DMA_TO_DEVICE;
+    MDEC_DMA_ENABLE();
+    MDEC_DMA_WRITE(0, madr, MDEC_ADDRESS(buf) + 4);
+    MDEC_DMA_WRITE(0, bcr, (((u32)size >> 5) << 16) | 0x20);
+    MDEC_COMMAND(*(u32*)buf);
+    MDEC_DMA_WRITE(0, chcr, 0x01000201);
 }
 
-// cc: GCC 2.6.3
-s32 MDEC_in_sync(void) {
-    volatile s32 count = PSYQ_PRESS_SYNC_POLL_LIMIT;
-
-    while (*g_psyq_press_mdec_status & PSYQ_MDEC_STATUS_BUSY) {
-        if (--count == -1) {
-            timeout(g_psyq_press_in_sync_name);
+// cc: gcc-2.8.1-psx
+int MDEC_in_sync(void) {
+    volatile int retries = 0x100000;
+    while (MDEC_READ_STATUS() & 0x20000000) {
+        if (--retries == -1) {
+            mdecTimeout(sMdecInSyncName);
             return -1;
         }
     }
     return 0;
 }
 
-// cc: GCC 2.6.3
-void MDEC_out(u32* buf, u32 size) {
+// cc: gcc-2.8.1-psx
+void MDEC_out(u32* buf, int size) {
     MDEC_out_sync();
-    *g_psyq_press_dma_dpcr |= PSYQ_DMA_MDEC_IN_ENABLE | PSYQ_DMA_MDEC_OUT_ENABLE;
-    *g_psyq_press_dma_out_chcr = 0;
-    *g_psyq_press_dma_out_madr = (u32)buf;
-    *g_psyq_press_dma_out_bcr = ((size / PSYQ_PRESS_DMA_BLOCK_WORDS) << 16) | PSYQ_PRESS_DMA_BLOCK_WORDS;
-    *g_psyq_press_dma_out_chcr = PSYQ_DMA_BUSY | PSYQ_DMA_MODE_REQUEST;
+    MDEC_DMA_ENABLE();
+    MDEC_DMA_WRITE(1, chcr, 0);
+    MDEC_DMA_WRITE(1, madr, MDEC_ADDRESS(buf));
+    MDEC_DMA_WRITE(1, bcr, (((u32)size >> 5) << 16) | 0x20);
+    MDEC_DMA_WRITE(1, chcr, 0x01000200);
 }
 
-// cc: GCC 2.6.3
-s32 MDEC_out_sync(void) {
-    volatile s32 count = PSYQ_PRESS_SYNC_POLL_LIMIT;
-
-    while (*g_psyq_press_dma_out_chcr & PSYQ_DMA_BUSY) {
-        if (--count == -1) {
-            timeout(g_psyq_press_out_sync_name);
+// cc: gcc-2.8.1-psx
+int MDEC_out_sync(void) {
+    volatile int retries = 0x100000;
+    while (MDEC_DMA_READ(1, chcr) & 0x01000000) {
+        if (--retries == -1) {
+            mdecTimeout(sMdecOutSyncName);
             return -1;
         }
     }
     return 0;
 }
 
-// cc: GCC 2.6.3
-void MDEC_reset(s32 mode) {
+// cc: gcc-2.8.1-psx
+void MDEC_reset(int mode) {
     switch (mode) {
     case 0:
-        *g_psyq_press_mdec_status = PSYQ_MDEC_CONTROL_RESET;
-        *g_psyq_press_dma_in_chcr = 0;
-        *g_psyq_press_dma_out_chcr = 0;
-        *g_psyq_press_mdec_status = PSYQ_MDEC_CONTROL_DMA_IN | PSYQ_MDEC_CONTROL_DMA_OUT;
-        MDEC_in(&g_psyq_press_quant_table_command.command,
-            (sizeof(g_psyq_press_quant_table_command.iq_y) + sizeof(g_psyq_press_quant_table_command.iq_c))
-                / sizeof(u32));
-        MDEC_in(&g_psyq_press_scale_table_command.command, sizeof(g_psyq_press_scale_table_command.dct) / sizeof(u32));
-        break;
+        MDEC_CONTROL(0x80000000);
+        MDEC_DMA_WRITE(0, chcr, 0);
+        MDEC_DMA_WRITE(1, chcr, 0);
+        MDEC_CONTROL(0x60000000);
+        MDEC_in(mdec_iq, 32);
+        MDEC_in(mdec_coef, 32);
+        return;
     case 1:
-        *g_psyq_press_mdec_status = PSYQ_MDEC_CONTROL_RESET;
-        *g_psyq_press_dma_in_chcr = 0;
-        *g_psyq_press_dma_out_chcr = 0;
-        *g_psyq_press_dma_out_chcr;
-        *g_psyq_press_mdec_status = PSYQ_MDEC_CONTROL_DMA_IN | PSYQ_MDEC_CONTROL_DMA_OUT;
-        break;
+        MDEC_CONTROL(0x80000000);
+        MDEC_DMA_WRITE(0, chcr, 0);
+        MDEC_DMA_WRITE(1, chcr, 0);
+        MDEC_DMA_READ(1, chcr);
+        MDEC_CONTROL(0x60000000);
+        return;
     default:
-        printf(g_psyq_press_reset_bad_option_format, mode);
-        break;
+        printf(sMdecResetError, mode);
+        return;
     }
 }
 
-// cc: GCC 2.6.3
-s32 timeout(const char* tag) {
+// cc: gcc-2.8.1-psx
+u32 MDEC_status(void) { return MDEC_READ_STATUS(); }
+
+// cc: PsyQ 4.0
+static inline void copy_words(u32 *dst, u32 *src, s32 n) {
+    while (--n != -1) {
+        *dst++ = *src++;
+    }
+}
+
+// cc: gcc-2.8.1-psx
+s32 mdecTimeout(const char *name) {
+    printf(sMdecTimeoutFormat, name);
+    MDEC_CONTROL(0x80000000);
+    MDEC_DMA_WRITE(0, chcr, 0);
+    MDEC_DMA_WRITE(1, chcr, 0);
+    MDEC_DMA_READ(1, chcr);
+    MDEC_CONTROL(0x60000000);
+    return 0;
+}
+
+// cc: PsyQ 4.0
+s32 timeout(char *name) {
+    char *dma = "\t DMA=(%d,%d), ADDR=(0x%08x->0x%08x)\n";
+    char *fifo = "\t FIFO=(%d,%d),BUSY=%d,DREQ=(%d,%d),RGB24=%d,STP=%d\n";
     u32 status;
 
-    printf(g_psyq_press_timeout_format, tag);
-    status = *g_psyq_press_mdec_status;
-    printf(g_psyq_press_timeout_dma_format, (*g_psyq_press_dma_in_chcr >> 24) & 1,
-        (*g_psyq_press_dma_out_chcr >> 24) & 1, *g_psyq_press_dma_in_madr, *g_psyq_press_dma_out_madr);
-    printf(g_psyq_press_timeout_fifo_format, ~status >> 31, (status >> 30) & 1, (status >> 29) & 1, (status >> 28) & 1,
-        (status >> 27) & 1, (status >> 25) & 1, (status >> 23) & 1);
-    /* The same sequence as MDEC_reset(1). */
-    *g_psyq_press_mdec_status = PSYQ_MDEC_CONTROL_RESET;
-    *g_psyq_press_dma_in_chcr = 0;
-    *g_psyq_press_dma_out_chcr = 0;
-    *g_psyq_press_dma_out_chcr;
-    *g_psyq_press_mdec_status = PSYQ_MDEC_CONTROL_DMA_IN | PSYQ_MDEC_CONTROL_DMA_OUT;
+    printf("%s timeout:\n", name);
+    status = *mdec1;
+    printf(dma, (*d0_chcr >> 24) & 1, (*d1_chcr >> 24) & 1, *d0_madr, *d1_madr);
+    printf(fifo, ~status >> 31, (status >> 30) & 1, (status >> 29) & 1,
+           (status >> 28) & 1, (status >> 27) & 1, (status >> 25) & 1,
+           (status >> 23) & 1);
+    *mdec1 = 0x80000000;
+    *d0_chcr = 0;
+    *d1_chcr = 0;
+    *d1_chcr;
+    *mdec1 = 0x60000000;
     return 0;
 }
