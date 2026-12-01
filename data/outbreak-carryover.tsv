@@ -1,7 +1,69 @@
 game	target	address	outbreak_function	instructions	source	from	file	function	compiler_flags	in_decomp
+f1	main	0x00100298	_sceCd_cd_callback	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	_sceCd_cd_callback	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00100590	cmd_sem_init	46	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	cmd_sem_init	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00100648	cdvd_exit	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	cdvd_exit	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001006E8	sceCdPOffCallback	32	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	sceCdPOffCallback	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00100768	_sceCd_Poff_Intr	21	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	_sceCd_Poff_Intr	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001007C0	PowerOffCB	30	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	PowerOffCB	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00100CE0	sceCdNcmdDiskReady	38	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	sceCdNcmdDiskReady	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00100D78	sceCdSync	40	decomp	Komasia/sly2-decomp	src/lib/sceCdSync.c	sceCdSync	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00100E18	sceCdSyncS	27	decomp	Komasia/sly2-decomp	src/lib/sceCdSyncS.c	sceCdSyncS	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00100FF8	_sceCdSC	44	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	func_0018E9E8	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00101788	sceCdRead	120	decomp	DabDavis/socom2-decomp	src/lib/sdk/cd_read.c	sceCdRead	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00101968	sceCdSeek	51	decomp	DabDavis/socom2-decomp	src/lib/sdk/cd_seek.c	sceCdSeek	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00101A38	sceCdStandby	43	decomp	khasinski/final-fantasy-x-decomp	src/sdk/libcdvd/libcdvd.c	func_002E1C70	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00101AE8	sceCdGetError	38	decomp	DabDavis/socom2-decomp	src/lib/sdk/cd_geterror.c	sceCdGetError	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00101B80	sceCdBreak	46	decomp	OpenThievius/sly2-decomp	src/sdk/sceCdBreak.c	sceCdBreak	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00101C38	sceCdPowerOff	45	decomp	DabDavis/socom2-decomp	src/lib/sdk/cd_poweroff.c	sceCdPowerOff	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00101CF0	sceCdMmode	52	decomp	DabDavis/socom2-decomp	src/lib/sdk/cd_mmode.c	sceCdMmode	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00101DC0	sceCdReadClock	62	decomp	DabDavis/socom2-decomp	src/lib/sdk/cd_clock.c	sceCdReadClock	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00101EE8	func_00101EE8	24	decomp	Voicedrew11/kfiv-decomp	src/sce/libdev/sceDevVu0Reset.c	sceDevVu0Reset	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00101F48	func_00101F48	20	decomp	Subarasheese/pes6decomp	src/sdk/libdma/func_00102678.c	func_00102678	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00101F98	func_00101F98	11	decomp	Voicedrew11/kfiv-decomp	src/sce/libdev/sceDevVu0PutStop.c	sceDevVu0PutStop	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00101FC8	func_00101FC8	11	decomp	Voicedrew11/kfiv-decomp	src/sce/libdev/sceDevVu0PutDbf.c	sceDevVu0PutDbf	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00102018	func_00102018	16	decomp	Voicedrew11/kfiv-decomp	src/sce/libdev/sceDevVu0GetStat.c	sceDevVu0GetStat	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00102350	func_00102350	11	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVu0ChkIdle.c	sceDevVu0ChkIdle	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001023C0	func_001023C0	17	decomp	denzi-gh/crashwoc-decomp-ps2	src/sdk/sce/devvu1.c	sceVu0MemReadQ	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00102420	func_00102420	24	decomp	Voicedrew11/kfiv-decomp	src/sce/libdev/sceDevVu0ChkCnd.c	sceDevVu0ChkCnd	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00102480	func_00102480	20	decomp	Subarasheese/pes6decomp	src/sdk/libdma/func_00102678.c	func_00102678	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x001024D0	func_001024D0	11	decomp	Subarasheese/pes6decomp	src/sdk/libvu0/sceDevVu1PutDBit.c	sceDevVu1PutDBit	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00102500	func_00102500	11	decomp	Subarasheese/pes6decomp	src/sdk/libvu0/sceDevVu1PutTBit.c	sceDevVu1PutTBit	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00102550	func_00102550	18	decomp	Voicedrew11/kfiv-decomp	src/sce/libdev/sceDevVu0GetCnd.c	sceDevVu0GetCnd	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x001025D0	func_001025D0	99	decomp	Subarasheese/pes6decomp	src/sdk/libdev/sceDevVu1GetCnd.c	sceDevVu1GetCnd	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00102760	func_00102760	82	decomp	Subarasheese/pes6decomp	src/sdk/libdev/sceDevVu1PutCnd.c	sceDevVu1PutCnd	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x001028D0	func_001028D0	26	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif0Pause.c	sceDevVif0Pause	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00102938	func_00102938	15	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif0Continue.c	sceDevVif0Continue	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001029A8	func_001029A8	20	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif0GetStat.c	sceDevVif0GetStat	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001029F8	func_001029F8	96	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif0GetRegs.c	sceDevVif0GetRegs	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00102B78	func_00102B78	23	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif0PutFifo.c	sceDevVif0PutFifo	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00102C00	func_00102C00	26	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif1Pause.c	sceDevVif1Pause	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00102C68	func_00102C68	15	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif1Continue.c	sceDevVif1Continue	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00102CD8	func_00102CD8	20	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif1GetStat.c	sceDevVif1GetStat	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00102D28	func_00102D28	118	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif1GetRegs.c	sceDevVif1GetRegs	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00102F00	func_00102F00	23	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif1PutFifo.c	sceDevVif1PutFifo	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00102F60	func_00102F60	23	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif1GetFifo.c	sceDevVif1GetFifo	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00103030	WatchDma	33	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	WatchDma	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001030B8	CheckAddress	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	CheckAddress	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001030E0	memclr	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	memclr	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00103118	sceDmaGetChan	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaGetChan	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00103140	sceDmaReset	55	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaReset	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00103220	sceDmaPutEnv	118	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaPutEnv	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001033F8	sceDmaGetEnv	14	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaGetEnv	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00103448	sceDmaSend	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaSend	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001034B0	sceDmaSendN	29	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaSendN	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00103528	sceDmaSendI	29	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaSendI	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001035A0	sceDmaRecv	18	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaRecv	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001035E8	sceDmaRecvN	31	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaRecvN	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00103668	sceDmaRecvI	32	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaRecvI	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001036E8	sceDmaSync	14	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaSync	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00103720	sceDmaWatch	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaWatch	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00103758	sceDmaPause	38	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaPause	ee-gcc2.9-991111 -O2 -G0	C
 f1	main	0x00103820	atoi	10	upstream	newlib newlib-1.10.0	atoi	atoi	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x00103868	Libc_Bsearch	51	upstream	newlib newlib-1.10.0	bsearch	bsearch	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x00103938	bzero	12	upstream	newlib newlib-1.10.0	bzero	bzero	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00103970	Libc_Calloc	25	decomp	DabDavis/socom2-decomp	src/auto/main/001915C8.c	calloc	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001039D8	_calloc_r	45	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libc.c	_calloc_r	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00103A90	_close_r	22	decomp	DabDavis/socom2-decomp	src/lib/libc/closer.c	_close_r	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00103AE8	Newlib_Quorem	139	upstream	newlib newlib-1.10.0	dtoa	quorem	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x00104FA0	Libc_Exit	43	upstream	newlib newlib-1.10.0	exit	exit	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x00105050	fclose	64	upstream	newlib newlib-1.10.0	fclose	fclose	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
@@ -15,7 +77,10 @@ f1	main	0x00105640	Newlib_Sflags	46	upstream	newlib newlib-1.10.0	flags	__sflags
 f1	main	0x001056F8	Newlib_FopenR	55	upstream	newlib newlib-1.10.0	fopen	_fopen_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x00105800	Libc_Fiprintf	21	upstream	newlib newlib-1.10.0	fiprintf	fiprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x00105858	fread	71	upstream	newlib newlib-1.10.0	fread	fread	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00105978	_free_r	189	decomp	ShayVD/kh1-decomp	src/sdk/libc/mallocr.c	_free_r	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00105C70	_malloc_trim_r	91	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libc.c	_malloc_trim_r	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00105DE0	Libc_Fseek	299	upstream	newlib newlib-1.8.2	fseek	fseek	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00106290	Newlib_FstatR	23	decomp	DabDavis/socom2-decomp	src/lib/libc/fstatr.c	_fstat_r	ee-gcc2.96 -O2 -G0	asm
 f1	main	0x001062F0	Libc_Ftell	65	upstream	newlib newlib-1.10.0	ftell	ftell	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x001063F8	__sfvwrite	248	upstream	newlib newlib-1.10.0	fvwrite	__sfvwrite	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f1	main	0x001067D8	_fwalk	37	upstream	newlib newlib-1.10.0	fwalk	_fwalk	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
@@ -23,8 +88,22 @@ f1	main	0x00106870	Libc_Fwrite	33	upstream	newlib newlib-1.10.0	fwrite	fwrite	ee
 f1	main	0x00106920	getenv	10	upstream	newlib newlib-1.10.0	getenv	getenv	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x00106948	_findenv_r	82	upstream	newlib newlib-1.10.0	getenv_r	_findenv_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f1	main	0x00106AB0	_setlocale_r	35	upstream	newlib newlib-1.10.0	locale	_setlocale_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00106B98	_lseek_r	24	decomp	DabDavis/socom2-decomp	src/lib/libc/lseekr.c	_lseek_r	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00106BF8	__smakebuf	85	upstream	newlib newlib-1.10.0	makebuf	__smakebuf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00106D50	memalign	25	decomp	DabDavis/socom2-decomp	src/auto/main/001915C8.c	calloc	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00106DB8	_memalign_r	114	decomp	kira-502/dotr-decomp	src/sdk/newlib_2.c	_memalign_r	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00106F80	malloc	21	decomp	DabDavis/socom2-decomp	src/lib/libc/malloc.c	malloc	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00106FD8	free	18	decomp	DabDavis/socom2-decomp	src/lib/libc/malloc.c	free	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00107020	malloc_extend_top	150	decomp	ShayVD/kh1-decomp	src/sdk/libc/mallocr.c	malloc_extend_top	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00107278	_malloc_r	458	decomp	ShayVD/kh1-decomp	src/sdk/libc/mallocr.c	_malloc_r	ee-gcc2.96 -O2 -G0	C
 f1	main	0x001079A0	_mbtowc_r	13	upstream	newlib newlib-1.10.0	mbtowc_r	_mbtowc_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x001079D8	Libc_Memchr	56	decomp	kira-502/dotr-decomp	src/sdk/newlib_2.c	memchr	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00107AB8	memcmp	37	decomp	kira-502/dotr-decomp	src/sdk/newlib_2.c	memcmp	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00107B50	memcpy	44	decomp	kira-502/dotr-decomp	src/sdk/newlib_2.c	memcpy	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00107C00	memmove	65	decomp	kira-502/dotr-decomp	src/sdk/newlib_2.c	memmove	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00107D08	memset	48	decomp	kira-502/dotr-decomp	src/sdk/newlib_2.c	memset	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00107DC8	__malloc_lock	31	decomp	DabDavis/socom2-decomp	src/lib/libc/mlock.c	__malloc_lock	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00107E48	__malloc_unlock	19	decomp	DabDavis/socom2-decomp	src/lib/libc/mlock.c	__malloc_unlock	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00107E98	_Balloc	41	upstream	newlib newlib-1.10.0	mprec	_Balloc	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f1	main	0x00107F40	_Bfree	10	upstream	newlib newlib-1.10.0	mprec	_Bfree	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f1	main	0x00107F70	_multadd	66	upstream	newlib newlib-1.10.0	mprec	_multadd	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
@@ -37,24 +116,42 @@ f1	main	0x00108530	_pow5mult	63	upstream	newlib newlib-1.10.0	mprec	_pow5mult	ee
 f1	main	0x00108630	_lshift	86	upstream	newlib newlib-1.10.0	mprec	_lshift	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f1	main	0x00108788	__mcmp	25	upstream	newlib newlib-1.10.0	mprec	__mcmp	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f1	main	0x001087F0	__mdiff	100	upstream	newlib newlib-1.10.0	mprec	__mdiff	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108980	_ulp	51	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libc/libc_126BD8.c	Newlib_Ulp	ee-gcc2.96 -O2 -G0	asm
 f1	main	0x00108A50	_b2d	102	upstream	newlib newlib-1.10.0	mprec	_b2d	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f1	main	0x00108BE8	_d2b	97	upstream	newlib newlib-1.10.0	mprec	_d2b	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108D70	_ratio	51	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libc/libc_127158.c	Newlib_Ratio	ee-gcc2.96 -O2 -G0	asm
 f1	main	0x00108E40	_mprec_log10	28	upstream	newlib newlib-1.10.0	mprec	_mprec_log10	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108EB0	Newlib_OpenR	24	decomp	DabDavis/socom2-decomp	src/lib/libc/lseekr.c	_lseek_r	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00108F10	_printf_r	23	upstream	newlib newlib-1.10.0	printf	_printf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x00108F70	printf	28	upstream	newlib newlib-1.10.0	iprintf	iprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x00108FE0	qsort	635	upstream	newlib newlib-1.10.0	qsort	qsort	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f1	main	0x001099E8	rand	25	upstream	newlib newlib-1.10.0	rand	rand	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00109A50	_read_r	24	decomp	DabDavis/socom2-decomp	src/lib/libc/readr.c	_read_r	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00109AB0	realloc	25	decomp	DabDavis/socom2-decomp	src/auto/main/001915C8.c	calloc	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00109B18	_realloc_r	360	decomp	Subarasheese/pes6decomp	src/runtime/newlib/_realloc_r.c	_realloc_r	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0010A0B8	lflush	13	upstream	newlib newlib-1.10.0	refill	lflush	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f1	main	0x0010A0F0	__srefill	95	upstream	newlib newlib-1.10.0	refill	__srefill	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x0010A270	isinf	18	decomp	DabDavis/socom2-decomp	src/lib/libm/s_isinf.c	isinf	ee-gcc2.96 -O2 -G0	C
+f1	main	0x0010A2B8	isnan	15	decomp	DabDavis/socom2-decomp	src/lib/libm/s_isnan.c	isnan	ee-gcc2.96 -O2 -G0	C
+f1	main	0x0010A2F8	_sbrk_r	22	decomp	DabDavis/socom2-decomp	src/lib/libc/closer.c	_close_r	ee-gcc2.96 -O2 -G0	asm
 f1	main	0x0010A350	copysignf	15	upstream	newlib-libm newlib-1.10.0	sf_copysign	copysignf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010A390	modff	35	upstream	newlib-libm newlib-1.10.0	sf_modf	modff	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010A420	scalbnf	50	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_scalbn.c	scalbnf	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0010A4E8	_sprintf_r	34	upstream	newlib newlib-1.10.0	sprintf	_sprintf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010A570	sprintf	36	upstream	newlib newlib-1.10.0	siprintf	siprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010A608	sscanf	42	upstream	newlib newlib-1.8.2	sscanf	sscanf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010A6B0	__sread	25	upstream	newlib newlib-1.10.0	stdio	__sread	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010A718	__swrite	32	upstream	newlib newlib-1.10.0	stdio	__swrite	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010A798	__sseek	25	upstream	newlib newlib-1.10.0	stdio	__sseek	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010A820	strcasecmp	54	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libc.c	strcasecmp	ee-gcc2.96 -O2 -G0	C
+f1	main	0x0010A8F8	strcat	75	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strcat	ee-gcc2.96 -O2 -G0	C
+f1	main	0x0010AA28	strchr	100	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strchr	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x0010ABB8	strcmp	81	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strcmp	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x0010AD00	strcpy	69	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strcpy	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0010AE18	strcspn	31	upstream	newlib newlib-1.10.0	strcspn	strcspn	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010AE98	strlen	78	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strlen	ee-gcc2.96 -O2 -G0	C
+f1	main	0x0010B180	strncmp	110	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strncmp	ee-gcc2.96 -O2 -G0	C
+f1	main	0x0010B338	strncpy	111	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strncpy	ee-gcc2.96 -O2 -G0	asm
 f1	main	0x0010B4F8	strrchr	20	upstream	newlib newlib-1.8.2	strrchr	strrchr	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010B548	strstr	33	upstream	newlib newlib-1.10.0	strstr	strstr	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010C558	strtok_r	49	upstream	newlib newlib-1.10.0	strtok_r	strtok_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
@@ -68,16 +165,31 @@ f1	main	0x0010CDA8	__sprint	18	upstream	newlib newlib-1.10.0	vfprintf	__sprint	e
 f1	main	0x0010CDF0	__sbprintf	45	upstream	newlib newlib-1.10.0	vfprintf	__sbprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010CEA8	vfprintf	29	upstream	newlib newlib-1.10.0	vfprintf	vfprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f1	main	0x0010E750	exponent	55	upstream	newlib newlib-1.8.2	vfprintf	exponent	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010E830	__svfscanf	803	decomp	kira-502/dotr-decomp	src/sdk/newlib_8.c	func_0019F6E8	ee-gcc2.96 -O2 -G0	asm
 f1	main	0x0010F4C0	__sccl	63	upstream	newlib newlib-1.10.0	vfscanf	__sccl	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010F5C0	vsprintf	21	upstream	newlib newlib-1.10.0	vsprintf	vsprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010F618	Newlib_VsprintfR	21	upstream	newlib newlib-1.8.2	vsprintf	vsprintf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010F670	_write_r	24	decomp	DabDavis/socom2-decomp	src/lib/libc/readr.c	_read_r	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0010F6D0	__swsetup	67	upstream	newlib newlib-1.10.0	wsetup	__swsetup	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010F7E0	UInt64_Multiply	29	upstream	libgcc gcc-2.95.2	L_muldi3	__muldi3	ee-gcc2.96 -O2 -G0 -DIN_LIBGCC2 -DIN_GCC -DL_muldi3	C
+f1	main	0x0010F858	Libgcc_Divdi3	421	decomp	ShayVD/kh1-decomp	src/sdk/libgcc/_divdi3.c	__divdi3	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x0010FEF0	__moddi3	420	decomp	ShayVD/kh1-decomp	src/sdk/libgcc/_moddi3.c	__moddi3	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00110580	Libgcc_Udivdi3	351	decomp	ShayVD/kh1-decomp	src/sdk/libgcc/_udivdi3.c	__udivdi3	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00110B00	__umoddi3	346	decomp	verdite-project/sta-decomp	src/sce/libgcc/_umoddi3.c	__umoddi3	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00111068	__floatdidf	42	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_11ACF8.c	Libgcc_Floatdidf	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00111110	__floatdisf	58	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_11B888.c	SoftFloat_S64ToFloat	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00111310	__fixdfdi	30	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc.c	func_0011BA88	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x001114B0	__pack_f	44	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libgcc.c	sdfPackFloat	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00111568	__unpack_f	23	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libgcc.c	sdfUnpackFloat	ee-gcc2.96 -O2 -G0	C
 f1	main	0x001115C8	__make_fp	11	upstream	fp-bit gcc-2.95.2	sf	__make_fp	ee-gcc2.96 -O2 -G0 -DFLOAT -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
 f1	main	0x001115F8	fptodp	15	upstream	fp-bit gcc-2.95.2	sf	fptodp	ee-gcc2.96 -O2 -G0 -DFLOAT -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
+f1	main	0x00111638	__pack_d	54	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgcc/_pack_df.c	__pack_df	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00111710	__unpack_d	47	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libgcc.c	sdfUnpackDouble	ee-gcc2.96 -O2 -G0	C
 f1	main	0x001117D0	_fpadd_parts	150	upstream	fp-bit gcc-2.95.2	df	_fpadd_parts	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f1	main	0x00111A30	dpadd	22	upstream	fp-bit gcc-2.95.2	df	dpadd	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f1	main	0x00111A88	dpsub	25	upstream	fp-bit gcc-2.95.2	df	dpsub	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f1	main	0x00111AF0	dpmul	161	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgcc/_mul_df.c	dpmul	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00111D78	dpdiv	80	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgcc/_div_df.c	dpdiv	ee-gcc2.96 -O2 -G0	asm
 f1	main	0x00111EB8	__fpcmp_parts_d	71	upstream	fp-bit gcc-2.95.2	df	__fpcmp_parts_d	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f1	main	0x00111FD8	dpcmp	19	upstream	fp-bit gcc-2.95.2	df	dpcmp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
 f1	main	0x00112028	litodp	46	upstream	fp-bit gcc-2.95.2	df	litodp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
@@ -85,22 +197,542 @@ f1	main	0x001120E0	dptoli	39	upstream	fp-bit gcc-2.95.2	df	dptoli	ee-gcc2.96 -O2
 f1	main	0x00112180	__make_dp	11	upstream	fp-bit gcc-2.95.2	df	__make_dp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f1	main	0x001121B0	dptofp	21	upstream	fp-bit gcc-2.95.2	df	dptofp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f1	main	0x00112208	dptoul	40	upstream	fp-bit gcc-2.95.2	df	dptoul	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
-f1	main	0x001122A8	sceGsResetGraph	100	decomp	Dorgengoa/RGDecomp	src/main/sdk/sceGsResetGraph_108110.c	sceGsResetGraph_108110	ee-gcc2.9-991111-01 -O2 -G0	C
-f1	main	0x00114B38	kill	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	kill	ee-gcc2.96 -O2 -G0	C
-f1	main	0x001168E0	sceSifExitCmd	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifcmd.c	sceSifExitCmd	ee-gcc2.96 -O2 -G0	C
-f1	main	0x00117050	_sceRpcGetFPacket	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	_sceRpcGetFPacket	ee-gcc2.96 -O2 -G0	C
-f1	main	0x00117080	_sceRpcGetFPacket2	16	decomp	Dorgengoa/RGDecomp	src/main/sdk/_sceRpcGetFPacket2.c	_sceRpcGetFPacket2	ee-gcc2.9-991111-01 -O2 -G0	C
-f1	main	0x00118778	sceFsReset	13	decomp	Dorgengoa/RGDecomp	src/main/sdk/sceFsReset.c	sceFsReset	ee-gcc2.9-991111-01 -O2 -G0	C
-f1	main	0x0011C970	sceSifIsAliveIop	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopreset.c	sceSifIsAliveIop	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001122A8	sceGsResetGraph	100	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_resetgraph.c	sceGsResetGraph	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00112448	sceGsResetPath	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_resetpath.c	sceGsResetPath	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x001124B0	func_001124B0	40	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgraph/graph003.c	checkModelVersion	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00112560	sceGsSetDefDispEnv	221	decomp	Komasia/sly2-decomp	src/lib/sceGsSetDefDispEnv.c	sceGsSetDefDispEnv	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001128D8	sceGsPutDispEnv	47	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_putdispenv.c	sceGsPutDispEnv	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00112998	sceGszbufaddr	50	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_zbufaddr.c	sceGszbufaddr	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00112A60	sceGsSetDefDrawEnv	121	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_setdefdrawenv.c	sceGsSetDefDrawEnv	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00112C48	sceGsSetDefClear	65	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_setdefclear.c	sceGsSetDefClear	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00112D50	sceGsPutDrawEnv	58	decomp	Komasia/sly2-decomp	src/lib/sceGsPutDrawEnv.c	sceGsPutDrawEnv	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00112E38	sceGsSetDefDBuff	166	decomp	Komasia/sly2-decomp	src/lib/sceGsSetDefDBuff.c	sceGsSetDefDBuff	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x001130D0	sceGsSwapDBuff	23	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libcdvd/func_00193008.c	func_00193008	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00113130	sceGsSyncV	37	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_syncv.c	sceGsSyncV	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001131C8	sceGsSyncPath	197	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_syncpath.c	sceGsSyncPath	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x001134E0	sceGsSetDefLoadImage	121	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_setdefloadimage.c	sceGsSetDefLoadImage	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001136C8	sceGsExecLoadImage	95	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_execloadimage.c	sceGsExecLoadImage	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00113848	sceGsSyncVCallback	40	decomp	LucasPicoli/god-hand-decomp	src/cod/0031e8c0.c	sceGsSyncVCallback	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001138E8	setD3_CHCR	29	decomp	DabDavis/socom2-decomp	src/lib/sdk/libipu.c	setD3_CHCR	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00113960	func_00113960	29	decomp	DabDavis/socom2-decomp	src/lib/sdk/libipu.c	setD4_CHCR	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001139D8	sceIpuStopDMA	57	decomp	DabDavis/socom2-decomp	src/lib/sdk/libipu.c	sceIpuStopDMA	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00113AC0	sceIpuRestartDMA	84	decomp	DabDavis/socom2-decomp	src/lib/sdk/libipu.c	sceIpuRestartDMA	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00113C10	sceIpuSync	25	decomp	DabDavis/socom2-decomp	src/lib/sdk/libipu.c	sceIpuSync	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00113C78	func_00113C78	29	decomp	DabDavis/socom2-decomp	src/lib/sdk/libipu.c	setD4_CHCR	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00113CF0	sceIpuInit	142	decomp	DabDavis/socom2-decomp	src/lib/sdk/ipu_init.c	sceIpuInit	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001147F0	VSync	36	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	VSync	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00114880	VSync2	41	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	VSync2	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00114928	write	31	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	write	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001149A8	read	29	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	read	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00114A20	open	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	open	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00114A60	sbrk	43	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	sbrk	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00114B38	kill	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	kill	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00114B60	stat_glue	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	open	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00114B88	unlink	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	open	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00114BB0	_sceSDC	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/cache.c	_sceSDC	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00114C58	SyncDCache	31	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libkernl.c	SyncDCache	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00114CF0	_sceIDC	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/cache.c	_sceIDC	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00114D98	InvalidDCache	31	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libkernl.c	SyncDCache	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00114E40	DisableIntc	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/intr.c	DisableIntc	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00114EA8	EnableIntc	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/intr.c	DisableIntc	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00114F10	DisableDmac	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/intr.c	DisableIntc	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00114F78	EnableDmac	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/intr.c	DisableIntc	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00115060	topThread	53	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	topThread	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00115138	InitThread	53	decomp	DabDavis/socom2-decomp	src/lib/sdk/thread.c	InitThread	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00115210	func_00115210	37	decomp	DabDavis/socom2-decomp	src/lib/sdk/thread.c	iWakeupThread	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001152A8	func_001152A8	31	decomp	DabDavis/socom2-decomp	src/lib/sdk/thread.c	iRotateThreadReadyQueue	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00115328	func_00115328	38	decomp	DabDavis/socom2-decomp	src/lib/sdk/thread.c	iSuspendThread	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001153C0	DelayThread	50	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/thread.c	DelayThread	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00115488	_DelayThreadHandler	10	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/thread.c	_DelayThreadHandler	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001154B0	sceDeci2Open	17	decomp	DabDavis/socom2-decomp	src/lib/sdk/deci2.c	sceDeci2Open	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00115520	sceDeci2ReqSend	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/deci2.c	sceDeci2ReqSend	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00115578	sceDeci2GrpOpen	12	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/deci2.c	sceDeci2GrpOpen	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001155D0	sceDeci2ExRecv	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/deci2.c	sceDeci2ExRecv	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00115608	sceDeci2ExSend	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/deci2.c	sceDeci2ExSend	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00115640	sceDeci2ExReqSend	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/deci2.c	sceDeci2ExReqSend	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00115710	QueuePeekWriteDone	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	QueuePeekWriteDone	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00115750	QueuePeekReadDone	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	QueuePeekReadDone	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00115790	sceTtyHandler	101	decomp	DabDavis/socom2-decomp	src/lib/sdk/tty.c	sceTtyHandler	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00115928	sceTtyWrite	93	decomp	OpenRAC/rac5-sm-decomp	src/boot/sceTtyWrite.c	sceTtyWrite	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00115AA0	sceTtyRead	52	decomp	DabDavis/socom2-decomp	src/lib/sdk/tty.c	sceTtyRead	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00115B70	sceTtyInit	47	decomp	DabDavis/socom2-decomp	src/lib/sdk/tty.c	sceTtyInit	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00115C30	kputchar	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kputchar	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00115C70	deci2Putchar	44	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	deci2Putchar	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00115D20	serialPutchar	13	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	serialPutchar	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00115D58	ftoi	36	decomp	Voicedrew11/kfiv-decomp	src/sce/libkernl/kprintf.c	ftoi	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00115DF0	printfloat	90	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	printfloat	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00115F58	kvprintf	381	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/kprintf2.c	kvprintf	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00116550	kprintf	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kprintf	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00116588	scePrintf	24	decomp	DabDavis/socom2-decomp	src/lib/sdk/kprintf.c	scePrintf	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00116660	sceSifInitCmd	160	decomp	Komasia/sly2-decomp	src/lib/sceSifInitCmd.c	sceSifInitCmd	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001168E0	sceSifExitCmd	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifcmd.c	sceSifExitCmd	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00116948	sceSifAddCmdHandler	30	decomp	Komasia/sly2-decomp	src/hand/sceSifAddCmdHandler.c	sceSifAddCmdHandler	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001169C0	sceSifRemoveCmdHandler	19	decomp	Komasia/sly2-decomp	src/lib/sceSifRemoveCmdHandler.c	sceSifRemoveCmdHandler	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00116A10	_sceSifSendCmd	77	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifcmd.c	_sceSifSendCmd	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00116B48	sceSifSendCmd	15	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifcmd.c	sceSifSendCmd	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00116B88	isceSifSendCmd	15	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifcmd.c	isceSifSendCmd	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00116BC8	_sceSifCmdIntrHdlr	82	decomp	Komasia/sly2-decomp	src/lib/_sceSifCmdIntrHdlr.c	_sceSifCmdIntrHdlr	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00116DC0	sceSifInitRpc	103	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifInitRpc	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00116F88	_sceRpcGetPacket	42	decomp	DabDavis/socom2-decomp	src/lib/sdk/libmrpc.c	_sceRpcGetPacket	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117050	_sceRpcGetFPacket	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	_sceRpcGetFPacket	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117080	_sceRpcGetFPacket2	16	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	_sceRpcGetFPacket2	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001170C0	_request_end	51	decomp	Subarasheese/pes6decomp	src/sdk/sifcmd/func_00108C20.c	func_00108C20	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00117190	_alarm_rdata	16	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/sifrpc.c	_alarm_rdata	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001171D0	_request_rdata	52	decomp	Subarasheese/pes6decomp	src/sdk/sifcmd/func_00108D30.c	func_00108D30	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001172A0	sceSifGetOtherData	86	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifGetOtherData	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001173F8	_search_svdata	19	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	_search_svdata	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117448	_alarm_bind	16	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/sifrpc.c	_alarm_bind	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117488	_request_bind	51	decomp	Subarasheese/pes6decomp	src/sdk/sifcmd/func_00108FF8.c	func_00108FF8	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00117558	sceSifBindRpc	80	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifBindRpc	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117698	_request_call	34	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	_request_call	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117728	sceSifCallRpc	125	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/sifrpc.c	sceSifCallRpc	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117920	sceSifCheckStatRpc	15	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifCheckStatRpc	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117960	sceSifSetRpcQueue	37	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifSetRpcQueue	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001179F8	sceSifRegisterRpc	52	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifRegisterRpc	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117AC8	sceSifRemoveRpc	37	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifRemoveRpc	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117B60	sceSifRemoveRpcQueue	36	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifRemoveRpcQueue	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117BF0	sceSifGetNextRequest	22	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifGetNextRequest	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117E10	sceSifRpcLoop	15	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifRpcLoop	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00117E50	_sceFsIobSemaMK	23	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	_sceFsIobSemaMK	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00117EB0	new_iob	34	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	new_iob	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00117F38	get_iob	27	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	get_iob	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00117FA8	_sceFs_Rcv_Intr	237	decomp	Komasia/sly2-decomp	src/lib/_sceFs_Rcv_Intr.c	_sceFs_Rcv_Intr	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00118360	_sceFsSemInit	19	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	_sceFsSemInit	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001183B0	_sceFsWaitS	11	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	_sceFsWaitS	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00118498	_sceFs_Poff_Intr	17	decomp	Komasia/sly2-decomp	src/lib/_sceFs_Poff_Intr.c	_sceFs_Poff_Intr	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x001186E8	_fs_version	35	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	_fs_version	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00118778	sceFsReset	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceFsReset	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001187B0	sceOpen	161	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceOpen	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00118A38	sceClose	95	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceClose	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00118DF0	sceRead	152	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceRead	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00119310	sceIoctl	221	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceIoctl	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00119688	sceIoctl2	119	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceIoctl2	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00119868	_sceCallCode	105	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	_sceCallCode	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00119A30	sceMkdir	107	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceMkdir	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00119C00	sceFormat	155	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceFormat	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00119E70	sceAddDrv	72	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceAddDrv	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00119FB0	sceDopen	50	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceDopen	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011A078	sceDclose	90	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceDclose	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011A1E0	sceDread	86	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceDread	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011A338	sceGetstat	104	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceGetstat	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011A4D8	sceChstat	143	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceChstat	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011A718	sceRename	124	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceRename	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011A928	sceSync	102	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceSync	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011AAC0	sceMount	155	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceMount	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011AF88	sceDevctl	142	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceDevctl	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011B1C0	sceSymlink	120	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceSymlink	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011B3A0	sceReadlink	114	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceReadlink	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011B5F0	sceSifAllocIopHeap	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifAllocIopHeap	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011B660	sceSifAllocSysMemory	32	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifAllocSysMemory	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011B6E0	sceSifFreeSysMemory	30	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifFreeSysMemory	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011B778	sceSifLoadIopHeap	60	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifLoadIopHeap	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011B868	sceSifQueryMemSize	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifQueryMemSize	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011B8D8	sceSifQueryMaxFreeMemSize	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifQueryMaxFreeMemSize	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011B948	sceSifQueryTotalFreeMemSize	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifQueryTotalFreeMemSize	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011B9B8	sceSifQueryBlockTopAddress	31	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifQueryBlockTopAddress	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011BA38	sceSifQueryBlockSize	31	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifQueryBlockSize	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011BBB8	_lf_version	35	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	_fs_version	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011BC48	sceSifLoadFileReset	14	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifLoadFileReset	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011C090	sceSifUnloadModule	36	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifUnloadModule	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011C120	sceSifSearchModuleByName	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifSearchModuleByName	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011C1C0	sceSifSearchModuleByAddress	36	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifSearchModuleByAddress	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011C4F8	_sceSifLoadElfPart	65	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	_sceSifLoadElfPart	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011C620	sceSifLoadElf	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifLoadElf	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011C648	sceSifGetIopAddr	59	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifGetIopAddr	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011C738	sceSifSetIopAddr	55	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifSetIopAddr	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011C818	sceSifResetIop	85	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/iopreset.c	sceSifResetIop	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011C970	sceSifIsAliveIop	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopreset.c	sceSifIsAliveIop	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011C998	sceSifSyncIop	20	decomp	Komasia/sly2-decomp	src/lib/sceSifSyncIop.c	sceSifSyncIop	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x0011C9E8	sceSifRebootIop	68	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopreset.c	sceSifRebootIop	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011CAF8	SetTLBHandler	24	decomp	Megami-Decomps/dds-decomp	src/dds2/sdk/libkernl.c	SetTLBHandler	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011CB58	SetDebugHandler	33	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	SetDebugHandler	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x0011CBF0	kCopy	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kCopy	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011CC48	InitTLBFunctions	49	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	InitTLBFunctions	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011CD40	SetTLBEntry	12	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	iPutTLBEntry	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011CDD0	InitTLB	16	decomp	WadeWinningWilson/dmc3-decomp	src/lib/sce/libkernl/obj_00115C50.c	func_00116208	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x0011D3A0	DIntr	20	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/diei.c	DIntr	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x0011D410	supplement_crt0	18	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	supplement_crt0	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011D478	func_0011D478	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kCopy	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011D4B0	kFindAddress	16	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kFindAddress	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011D500	GetSystemCallEntry	13	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	GetSystemCallEntry	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011D538	InitSystemCallTableAddress	63	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	GetSystemCallTableEntry	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011D648	_InitSys	21	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/initsys.c	_InitSys	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011D6C0	func_0011D6C0	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kCopy	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011D708	PatchIsNeeded	26	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	PatchIsNeeded_0	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011D770	InitExecPS2	43	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	InitExecPS2	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011D830	func_0011D830	12	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kCopy_1	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011D870	SetArg	70	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	SetArg	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011D990	ExecPS2	28	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	ExecPS2	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011DA00	LoadExecPS2	18	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	LoadExecPS2	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011DA48	Exit	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011DA70	ExecOSD	19	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	ExecOSD	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011DAE0	func_0011DAE0	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kCopy	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011DB28	InitAlarm	53	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	InitAlarm	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011DCA0	InitTimer	85	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030f6c0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011DDF8	EndTimer	46	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030f818	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011DEB0	GetTimerPreScaleFactor	11	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030f8d0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011DEE0	StartTimerSystemTime	36	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030f900	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011DF70	StopTimerSystemTime	31	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030f990	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011DFF0	SetNextComp	100	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030fa10	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E180	InsertAlarm	33	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030fba0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E208	UnlinkAlarm	14	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030fc28	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E4E0	iGetTimerSystemTime	18	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libkernl/libkernl_117040.c	iGetTimerSystemTime	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x0011E530	GetTimerSystemTime	31	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030ff58.c	func_0030ff58	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E5B0	iAllocTimerCounter	28	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030ffd8.c	func_0030ffd8	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E620	AllocTimerCounter	18	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310048	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E668	iFreeTimerCounter	40	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310090	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E708	FreeTimerCounter	19	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310130	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E758	iGetTimerUsedUnusedCounters	20	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310180	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E7A8	GetTimerUsedUnusedCounters	23	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_003101d0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E808	iStartTimerCounter	43	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310230	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E8B8	StartTimerCounter	19	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310130	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E908	iStopTimerCounter	49	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310330	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011E9D0	StopTimerCounter	19	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310130	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011EA20	SetTimerCount	51	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310448	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011EAF0	isceTimerGetBaseTime	18	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310518	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011EB38	GetTimerBaseTime	19	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310130	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011EB88	iGetTimerCount	27	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_003105b0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011EBF8	GetTimerCount	19	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310130	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011EC48	iSetTimerHandler	61	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310670	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x0011ED40	SetTimerHandler	31	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310768	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011EDC0	TimerBusClock2USec	42	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_003107e8	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x0011EE68	TimerUSec2BusClock	28	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310890	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x0011EED8	TimerBusClock2Freq	21	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310900	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x0011EF30	TimerFreq2BusClock	13	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timer.c	sceTimerFreq2BusClock	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x0011EF68	_sceTimerAlarmInit	19	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timeralarm.c	_sceTimerAlarmInit	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011EFB8	AlarmHandler	23	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timeralarm.c	AlarmHandler	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011F018	SetTimerAlarm	75	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timeralarm.c	SetTimerAlarm	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011F148	iSetTimerAlarm	60	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timeralarm.c	iSetTimerAlarm	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011F238	ReleaseTimerAlarm	42	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timeralarm.c	ReleaseTimerAlarm	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011F2E0	iReleaseTimerAlarm	30	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timeralarm.c	iReleaseTimerAlarm	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011F380	sceSifSetRebootNotifyBuffer	31	decomp	dranLab/khrecom	src/lib/iopnotify.c	sceSifSetRebootNotifyBuffer	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011F400	sceSifAddRebootNotifyHandler	46	decomp	dranLab/khrecom	src/lib/iopnotify.c	sceSifAddRebootNotifyHandler	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011F4B8	sceSifRemoveRebootNotifyHandler	21	decomp	dranLab/khrecom	src/lib/iopnotify.c	sceSifRemoveRebootNotifyHandler	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0011F510	sceSifExecNotifyHandler	42	decomp	Komasia/sly2-decomp	src/lib/sceSifExecNotifyHandler.c	sceSifExecNotifyHandler	ee-gcc2.9-991111-01+as210 -O2 -G0	C
 f1	main	0x00120220	Math_Atan2Kernel	265	upstream	newlib-libm newlib-1.10.0	ef_acos	__ieee754_acosf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00120648	__ieee754_atan2f	120	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_2.c	Math_Atan2Kernel	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00120828	__ieee754_rem_pio2f	236	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_11E950.c	Math_RemPio2	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00120BD8	Math_Sqrtf	50	decomp	DabDavis/socom2-decomp	src/lib/libm/ef_sqrt.c	__ieee754_sqrtf	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00120CA8	__kernel_cosf	84	upstream	newlib-libm newlib-1.10.0	kf_cos	__kernel_cosf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x00120DF8	__kernel_rem_pio2f	537	upstream	newlib-libm newlib-1.10.0	kf_rem_pio2	__kernel_rem_pio2f	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x00121660	__kernel_sinf	65	upstream	newlib-libm newlib-1.10.0	kf_sin	__kernel_sinf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00121C30	fabs	12	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_3.c	Libc_Fabs	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00121C68	floor	133	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_3.c	Libc_Floor	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00121E80	atanf	163	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_3.c	Libc_Atanf	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00122110	cosf	53	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_cos.c	cosf	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001221E8	fabsf	10	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_fabs.c	fabsf	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00122210	floorf	53	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_floor.c	floorf	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001222E8	sinf	58	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_sin.c	sinf	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00124220	func_00124220	13	decomp	Raikaru/Persona4-Decompilation	src/sce/rofs_state_8a80.c	func_004f8aa0	ee-gcc2.96 -O2 -G0	C
+f1	main	0x0012C1E0	func_0012C1E0	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.96 -O2 -G0	C
+f1	main	0x0012D7C8	func_0012D7C8	13	decomp	Raikaru/Persona4-Decompilation	src/sce/rofs_state_8a80.c	func_004f8aa0	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00141F80	_motionCompensation	148	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_motionCompensation	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001421D0	_getAllRefs	449	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_getAllRefs	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001428D8	_getRef0	263	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_getRef0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00142CF8	_doMC	135	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_doMC	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00142F18	_rix_000	28	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_000	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00142F90	_ri0_000	36	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_000	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00143028	_rix_001	44	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_001	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001430E0	_ri0_001	50	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_001	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001431B0	_rix_010	42	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_010	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00143260	_ri0_010	45	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_010	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00143318	_rix_011	61	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_011	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00143410	_ri0_011	62	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_011	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00143510	_rix_100	38	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_100	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001435B0	_ri0_100	42	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_100	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00143660	_rix_101	54	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_101	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00143740	_ri0_101	56	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_101	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00143828	_rix_110	52	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_110	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00143900	_ri0_110	51	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_110	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001439D0	_rix_111	71	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_111	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00143AF0	_ri0_111	68	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_111	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00143C08	_copyAddRefImage	22	decomp	Voicedrew11/kfiv-decomp	src/sce/libmpeg/mpc.c	_copyAddRefImage	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00143CC8	_ipuSetMpeg1	10	decomp	Voicedrew11/kfiv-decomp	src/sce/libmpeg/mpc.c	_ipuSetMPEG1	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00143CF0	_waitBdec	165	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_waitBdec	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00143FA8	_dualPrimeVector	97	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_dualPrimeVector	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00144130	_getMacroblockAddressIncrement	68	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_getMacroblockAddressIncrement	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00144240	_pictureData	70	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_pictureData	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00144358	_sliceA0	75	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_sliceA0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00144488	_slice0	127	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_slice0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00144688	_skipMB0	47	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_skipMB0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00144748	_decMB0	298	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_decMB0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00144BF0	_decodeMotionVector	34	decomp	Voicedrew11/kfiv-decomp	src/sce/libmpeg/mpc.c	_decode_motion_vector	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00144C78	_motionVectors	103	decomp	Subarasheese/pes6decomp	src/overlays/title/sdk/libmpeg/func_008F7BA0.c	func_008F7BA0	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00144E18	_motionVector	83	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_motionVector	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00144F68	_ipuCommand	11	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ipuCommand	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00144F98	_sceMpegWaitIpuIdle	90	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_sceMpegWaitIpuIdle	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00145100	_ipuWaitResult	97	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ipuWaitResult	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00145288	_ipuVdec	155	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ipuVdec	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001454F8	_ipuShowBits	71	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ipuShowBits	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00145618	_ipuFlushBits	67	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ipuFlushBits	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00145728	_ipuGetBits	91	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ipuGetBits	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00145898	_nextStartCode	32	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_nextStartCode	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00145918	_sliceHeader	25	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_sliceHeader	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00145980	_sceMpegNextHeader	71	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_sceMpegNextHeader	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00145AA0	_pictureHeader	49	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_pictureHeader	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00145B68	_extensionAndUserData	74	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_extensionAndUserData	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00145C90	_pictureCodingExtension	124	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_pictureCodingExtension	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00145E80	_extraBitInformation	18	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_extraBitInformation	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00145EC8	_temporalOrder	29	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_temporalOrder	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00145F40	_groupOfPicturesHeader	40	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_groupOfPicturesHeader	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00145FE0	_quantMatrixExtension	49	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_quantMatrixExtension	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001460A8	_pictureDisplayExtension	61	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_pictureDisplayExtension	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001461A0	_copyrightExtension	36	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_copyrightExtension	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00146230	_decPicture	51	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/picture.c	_decPicture	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00146300	_sceMpegOutputFrame	36	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/picture.c	_sceMpegOutputFrame	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00146390	_updateRefImage	173	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/picture.c	_updateRefImage	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00146648	_checkImageBuffer	40	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_00108DF8.c	_isOutSizeOK	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001466E8	_cpr8	164	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_00108E98.c	_cpr8	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00146978	_endPicture	10	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_00109128.c	_markOutput	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001469A0	_pictureTimeStamp	93	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_00109150.c	_getPtsDtsFlags	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00146B18	_outputFrame	68	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_001092C8.c	_dispRefImage	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00146C28	_outputFieldPair	110	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_001093D8.c	_dispRefImageField	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00146F50	_sprClear	33	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/csc.c	_sprClear	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00146FD8	_doCSC	74	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/csc.c	_doCSC	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00147100	_ch3dmaCSC	82	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/csc.c	_ch3dmaCSC	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00147248	_doCSC2	112	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/csc.c	_doCSC2	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00147408	_ch4dma	53	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/csc.c	_ch4dma	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001474E0	_cscStoreImage	162	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/csc.c	_cscStoreImage	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00147768	sceMpegInit	44	decomp	DabDavis/socom2-decomp	src/lib/sdk/mpeg_api.c	sceMpegInit	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00147818	sceMpegCreate	131	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010AFF8.c	sceMpegCreate	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00147A30	sceMpegAddBs	15	decomp	DabDavis/socom2-decomp	src/lib/sdk/mpeg_api.c	sceMpegAddBs	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00147BB8	sceMpegReset	23	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010B398.c	sceMpegReset	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00147C18	sceMpegClearRefBuff	21	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpeg.c	sceMpegClearRefBuff	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00147C70	sceMpegAddCallback	13	decomp	Komasia/sly2-decomp	src/lib/sceMpegAddCallback.c	sceMpegAddCallback	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00147CA8	_sceMpegDispatchMpegCallback	29	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010B488.c	_dispatchMpegCallback	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00147D20	_sceMpegDispatchMpegCbNodata	10	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010B500.c	_dispatchMpegCbNodata	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00147E28	_sceMpegAlalcAlloc	27	decomp	Subarasheese/pes6decomp	src/overlays/title/sdk/libmpeg/func_008FC140.c	func_008FC140	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00147EB0	_getpic	109	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010B690.c	_getpic	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00148068	_decodeOrSkipFrame	72	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010B848.c	_decodeOrSkipFrame	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001481D0	_decodeOrSkipField	93	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010B9B0.c	_decodeOrSkipField	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00148348	_sceMpegFlush	26	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BB28.c	_sceMpegFlush	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001483C0	_flushLastPicture	31	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BBA0.c	_lastFrame	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00148440	_initSpr	24	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BC20.c	_clearOnce	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001484A0	_clearEach	50	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BC80.c	_clearEach	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00148578	_sceMpegError1	13	decomp	kira-502/dotr-decomp	src/sdk/libcdvd_1.c	_Error1	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001485B0	_sceMpegError	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BD90.c	func_0010BD90	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00148608	_sendDataToIPU	64	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sendipu.c	_sendDataToIPU	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x00148728	_sequenceHeader	73	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_sequenceHeader	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00148850	_initSeq	170	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_initSeq	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00148AF8	_initRefImages	56	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_setFieldPointers	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00148BD8	_loadQuantMatrix	56	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_loadQuantMatrix	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x00148CB8	_sequenceExtension	76	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_sequenceExtension	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00148DE8	_sequenceDisplayExtension	35	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_sequenceDisplayExtension	ee-gcc2.9-991111 -O2 -G0	C
 f1	main	0x0015E2B0	mwsffrm_AnalyTotalFrm	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_addr.c	func_001C1348	ee-gcc2.96 -O2 -G0	C
-f1	nethttp	0x006CA7F8	xfree	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_sock.c	func_001C1D08	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00164418	MWSTM_ReqStop	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00164440	MWSTM_Stop	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00170730	sfmpvps2_setD3_CHCR	25	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libipu.c	ipuWriteFromIpuChcr	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00170798	setD4_CHCR	25	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libipu.c	setD4_CHCR	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00172438	sfply_ExecOneSub	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.96 -O2 -G0	C
+f1	main	0x0017F168	_sceVu0ecossin	28	decomp	ethteck/kh1	src/lib/libvu0.c	_sceVu0ecossin	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x0017F4C0	sceVu0RotMatrix	20	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0RotMatrix	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0017F598	sceVu0CameraMatrix	44	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0CameraMatrix	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0017F648	sceVu0NormalLightMatrix	48	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0NormalLightMatrix	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0017F708	sceVu0LightColorMatrix	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0LightColorMatrix	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x0017F770	sceVu0ViewScreenMatrix	65	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0ViewScreenMatrix	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x0017F878	sceVu0DropShadowMatrix	100	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0DropShadowMatrix	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	main	0x00180010	scePad2Init	16	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2Init	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00180050	scePad2End	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2End	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001800B8	scePad2CreateSocket	66	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2CreateSocket	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001801C0	scePad2DeleteSocket	21	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2DeleteSocket	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00180218	scePad2Read	53	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2Read	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001802F0	scePad2GetButtonProfile	52	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2GetButtonProfile	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001803C0	scePad2GetState	80	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2GetState	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00180500	scePad2GetButtonInfo	56	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2GetButtonInfo	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001805E0	scePad2InitDmaDBuff	30	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	func_001BDB58	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00180658	scePad2LinkDriver	21	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	func_001BDBD0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001806B0	scePad2GetSide	25	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	func_001BDC28	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00180718	scePad2GetSide2	25	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	func_001BDC90	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00180780	scePad2CheckDma	23	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	func_001BDCF8	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001807E0	scePad2SetButtonOrder	44	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	func_001BDD58	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00180890	scePad2StateIntToStr	13	decomp	DabDavis/socom2-decomp	src/auto/main/001BDE08.c	scePadReqIntToStr	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001808C8	sceMc2Init	82	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B4D08.c	sceMc2Init	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00180A10	sceMc2End	47	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B4E50.c	sceMc2End	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00180AD0	sceMc2CreateSocket	37	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B4F10.c	sceMc2CreateSocket	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00180B68	sceMc2DeleteSocket	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B4FA8.c	sceMc2DeleteSocket	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00180BC0	sceMc2SearchSocket	27	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B5000.c	sceMc2SearchSocket	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00180C30	func_00180C30	13	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B5070.c	sceMc2ChangeThreadPriority	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00180C68	func_00180C68	13	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B5070.c	sceMc2ChangeThreadPriority	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00180DA0	sceMc2GetInfoAsync	35	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B51E0.c	sceMc2GetInfoAsync	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001812A0	sceMc2GetDirAsync	60	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B56E0.c	sceMc2GetDirAsync	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00181A68	sceMc2Sync2	40	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B5EA8.c	sceMc2Sync2	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00181E18	sceMc2Chmod	15	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B6258.c	sceMc2Chmod	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00182560	_sceMcFatInit	23	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B69A0.c	_sceMcFatInit	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001826E8	_sceMcFatFlushFatCache	34	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B6B28.c	_sceMcFatFlushFatCache	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00182770	_sceMcFatReadFatData	91	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B6BB0.c	_sceMcFatReadFatData	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x001828E0	_sceMcFatGetNextClust	15	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B6D20.c	_sceMcFatGetNextClust	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00182920	_sceMcFatWriteFatData	81	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B6D60.c	_sceMcFatWriteFatData	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00182A68	_sceMcFatGetFreeClust	81	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B6EA8.c	_sceMcFatGetFreeClust	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00182BB0	_sceMcFatGetFreeClustSize	54	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B6FF0.c	_sceMcFatGetFreeClustSize	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00182F20	_sceMcFatGetInfo	237	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B7360.c	_sceMcFatGetInfo	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00183C30	_sceMcFatUnFormat	70	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B8070.c	_sceMcFatUnFormat	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001840A0	_sceMcFatSearchFile	273	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B84E0.c	_sceMcFatSearchFile	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00185290	_sceMcFatReadFile	128	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B96D0.c	_sceMcFatReadFile	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00185CD0	_sceMcFatChDir	68	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BA110.c	_sceMcFatChDir	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00185DE0	_sceMcFatGetDir	297	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BA220.c	_sceMcFatGetDir	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00186350	_sceMcFatRename	111	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BA790.c	_sceMcFatRename	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001865A8	_sceMcpInit	13	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BA9E8.c	_sceMcpInit	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00186628	_sceMcpReadSysInfo	71	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BAA68.c	_sceMcpReadSysInfo	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00186748	_sceMcpWriteSysInfo	75	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BAB88.c	_sceMcpWriteSysInfo	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00186980	_sceMcpWriteUserClustOnCache	242	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BADC0.c	_sceMcpWriteUserClustOnCache	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00187220	sceMc2SifCallback	11	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BB660.c	sceMc2SifCallback	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x00187250	_sceMcCoreInit	41	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BB690.c	_sceMcCoreInit	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001872F8	_sceMcCoreEnd	20	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BB738.c	_sceMcCoreEnd	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00187388	_sceMcCoreCreateSocket	52	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BB7C8.c	_sceMcCoreCreateSocket	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00187488	_sceMcCoreDeleteSocket	23	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BB8C8.c	_sceMcCoreDeleteSocket	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001874E8	_sceMcCoreChangeSocketTypeDbc2Mc	17	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BB928.c	_sceMcCoreChangeSocketTypeDbc2Mc	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00187588	_sceMcCoreGetCardSpec	122	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BB9C8.c	_sceMcCoreGetCardSpec	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001878C0	_sceMcCoreCheckNewCard	70	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BBD00.c	_sceMcCoreCheckNewCard	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001879D8	_sceMcCoreWriteBack	95	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BBE18.c	_sceMcCoreWriteBack	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00187B58	_sceMcCoreReadClock	76	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BBF98.c	_sceMcCoreReadClock	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00187C88	_sceMcCoreReadPage2	120	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BC0C8.c	_sceMcCoreReadPage2	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00187E98	_sceMcCoreWritePage	113	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BC2D8.c	_sceMcCoreWritePage	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00188060	_sceMcCoreWriteSameData	96	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BC4A0.c	_sceMcCoreWriteSameData	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001881E0	_sceMcCoreBlockErase	87	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BC620.c	_sceMcCoreBlockErase	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001883E8	sceDbcGetModVersion	21	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	func_0018FCB8	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00188680	sceDbcEnd	18	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcEnd	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001886C8	sceDbcSetWorkAddr	27	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcSetWorkAddr	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00188738	sceDbcCreateSocket	54	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcCreateSocket	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00188810	sceDbcDeleteSocket	34	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcDeleteSocket	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00188898	sceDbcGetDepNumber	82	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcGetDepNumber	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001889E0	sceDbcGetConnection	61	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	func_001902B0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00188AD8	sceDbcInitSocket	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcInitSocket	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00188B48	sceDbcResetSocket	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcResetSocket	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00188BB8	sceDbcGetDeviceStatus	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcGetDeviceStatus	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00188C28	sceDbcSearchPortSpecific	34	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	func_001904F8	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00188CB0	sceDbcSRData	82	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcSRData	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00188DF8	sceDbcSendData	75	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcSendData	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00188F28	sceDbcSendData2	87	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcSendData2	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00189088	sceDbcSendData3	89	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libdbc/libdbc.c	sceDbcSendData3	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001891F0	sceDbcReceiveData	59	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcReceiveData	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001892E0	DPRINT	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	func_00190BA0	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00189308	sceVibGetProfile	32	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvib.c	sceVibGetProfile	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x00189388	sceVibSetActParam	59	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvib.c	sceVibSetActParam	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001BF8C0	GetRomName	28	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_001971A8.c	func_001971A8	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001BF930	IsT10K	16	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_00197218.c	func_00197218	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x001BF970	sceScfGetLanguage	24	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetLanguage	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001BF9F0	sceScfGetAspect	16	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetAspect	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001BFA30	sceScfGetSpdif	15	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetSpdif	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001BFA70	sceScfGetTimeZone	19	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetTimeZone	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001BFAC0	sceScfGetDateNotation	25	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetDateNotation	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001BFB28	sceScfGetSummerTime	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetSummerTime	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001BFB90	sceScfGetTimeNotation	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetTimeNotation	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001BFBF8	tobcd	11	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_001974E0.c	func_001974E0	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001BFC48	convertfrombcd	26	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_00197530.c	func_00197530	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001BFCB0	converttobcd	26	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_00197530.c	func_00197530	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001BFD18	adddate	45	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_00197600.c	func_00197600	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	main	0x001BFE78	addhour	11	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_00197760.c	func_00197760	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001BFED0	AdjustTime	35	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_001977B8.c	func_001977B8	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001BFF68	sceScfGetLocalTimefromRTC	18	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetLocalTimefromRTC	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001D8428	sceUsbKbEnd	50	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbEnd	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001D84F0	sceUsbKbGetInfo	42	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbGetInfo	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001D8598	sceUsbKbRead	55	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbRead	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001D8678	sceUsbKbGetLocation	55	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbGetLocation	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001D8758	sceUsbKbSetLEDStatus	54	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbSetLEDStatus	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001D8830	sceUsbKbSetLEDMode	63	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbSetLEDMode	ee-gcc2.9-991111 -O2 -G0	asm
+f1	main	0x001D8930	sceUsbKbSetRepeat	16	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbSetRepeat	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001D8978	sceUsbKbSetCodeType	19	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbSetCodeType	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001D8A18	sceUsbKbSync	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbSync	ee-gcc2.9-991111 -O2 -G0	C
+f1	main	0x001D9470	sceUsbKbCnvRawCode	86	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/usbkb/func_00223DB8.c	sceUsbKbCnvRawCode	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001D9638	sceUsbKbSetReadMode	27	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/usbkb/usbkb_8.c	sceUsbKbSetReadMode	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	main	0x001D96A8	sceUsbKbClearRbuf	58	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/usbkb/usbkb_8.c	sceUsbKbClearRbuf	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	netwk	0x005CDE78	sceNetcnfifCreateMc2Thread	26	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BCA88.c	sceNetcnfifCreateMc2Thread	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CDFA8	sceNetcnfifInit	16	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C3D0.c	sceNetcnfifInit	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CDFE8	sceNetcnfifCreateCallbackThread	49	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C410.c	sceNetcnfifCreateCallbackThread	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CE0B0	sceNetcnfifDeleteCallbackThread	24	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C4D8.c	sceNetcnfifDeleteCallbackThread	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CE120	sceNetcnfifGetResult	52	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C548.c	sceNetcnfifGetResult	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CE200	sceNetcnfifGetCount	25	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C628.c	sceNetcnfifGetCount	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CE268	sceNetcnfifGetList	35	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C690.c	sceNetcnfifGetList	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CE2F8	sceNetcnfifLoadEntry	38	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C720.c	sceNetcnfifLoadEntry	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CE390	sceNetcnfifLoadEntryAuto	241	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C7B8.c	sceNetcnfifLoadEntryAuto	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CE758	sceNetcnfifAddEntry	34	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CB80.c	sceNetcnfifAddEntry	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CE7E0	sceNetcnfifEditEntry	40	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CC08.c	sceNetcnfifEditEntry	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CEA30	sceNetcnfifCheckAdditionalAT	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CE58.c	sceNetcnfifCheckAdditionalAT	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CEA88	sceNetcnfifCheckSpecialProvider	34	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CEB0.c	sceNetcnfifCheckSpecialProvider	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CEB10	sceNetcnfifGetAddr	13	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CF38.c	sceNetcnfifGetAddr	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CEB48	sceNetcnfifAllocWorkarea	16	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CF70.c	sceNetcnfifAllocWorkarea	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CEB88	sceNetcnfifFreeWorkarea	13	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/main/func_0027CFB0.c	sceNetcnfifFreeWorkarea	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f1	netwk	0x005CEBC0	sceNetcnfifSetEnv	19	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CFE8.c	sceNetcnfifSetEnv	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CEC10	sceNetcnfifTerm	15	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D038.c	sceNetcnfifTerm	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CEC50	sce_callback	57	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D078.c	sce_callback	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CED38	sce_callback_function	28	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D160.c	sce_callback_function	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CEDA8	sce_create_callback_thread	42	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D1D0.c	sce_create_callback_thread	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CEE50	sce_delete_callback_thread	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D278.c	sce_delete_callback_thread	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CF338	sce_create_sema	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D2F8.c	sce_create_sema	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CF390	sce_delete_sema	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D350.c	sce_delete_sema	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CF3E8	sce_call_rpc	36	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D3A8.c	sce_call_rpc	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	netwk	0x005CF478	sce_sync	35	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D438.c	sce_sync	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f1	nethttp	0x006C0080	sceBASE64Encoder	80	decomp	MatteoTurri/open-bn	src/http/scebase64.c	sceBASE64Encoder	ee-gcc2.9-991111 -O2 -G0	asm
+f1	nethttp	0x006C01C0	sceBASE64LineDecoder	92	decomp	MatteoTurri/open-bn	src/http/scebase64.c	sceBASE64LineDecoder	ee-gcc2.9-991111 -O2 -G0	asm
+f1	nethttp	0x006CA7C0	xmalloc	14	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_sock.c	func_001C1CD0	ee-gcc2.9-991111 -O2 -G0	C
+f1	nethttp	0x006CA7F8	xfree	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_sock.c	func_001C1D08	ee-gcc2.9-991111 -O2 -G0	C
+f1	nethttp	0x006CA830	xrealloc	14	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_sock.c	func_001C1CD0	ee-gcc2.9-991111 -O2 -G0	C
+f1	nethttp	0x00709530	sk_pop_free	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x00100250	sceCdCallback	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	sceCdCallback	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001002B8	_sceCd_cd_callback	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	_sceCd_cd_callback	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001005B0	cmd_sem_init	46	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	cmd_sem_init	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00100668	cdvd_exit	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	cdvd_exit	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00100708	sceCdPOffCallback	32	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	sceCdPOffCallback	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00100788	_sceCd_Poff_Intr	21	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	_sceCd_Poff_Intr	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001007E0	PowerOffCB	30	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	PowerOffCB	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00100D00	sceCdNcmdDiskReady	38	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	sceCdNcmdDiskReady	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00100D98	sceCdSync	40	decomp	Komasia/sly2-decomp	src/lib/sceCdSync.c	sceCdSync	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00100E38	sceCdSyncS	27	decomp	Komasia/sly2-decomp	src/lib/sceCdSyncS.c	sceCdSyncS	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00101018	_sceCdSC	44	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	func_0018E9E8	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001017A8	sceCdRead	120	decomp	DabDavis/socom2-decomp	src/lib/sdk/cd_read.c	sceCdRead	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00101988	sceCdSeek	51	decomp	DabDavis/socom2-decomp	src/lib/sdk/cd_seek.c	sceCdSeek	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00101A58	sceCdStandby	43	decomp	khasinski/final-fantasy-x-decomp	src/sdk/libcdvd/libcdvd.c	func_002E1C70	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x00101B08	sceCdGetError	38	decomp	DabDavis/socom2-decomp	src/lib/sdk/cd_geterror.c	sceCdGetError	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00101BA0	sceCdBreak	46	decomp	OpenThievius/sly2-decomp	src/sdk/sceCdBreak.c	sceCdBreak	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x00101C58	sceCdMmode	52	decomp	DabDavis/socom2-decomp	src/lib/sdk/cd_mmode.c	sceCdMmode	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00101D28	sceCdReadClock	62	decomp	DabDavis/socom2-decomp	src/lib/sdk/cd_clock.c	sceCdReadClock	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00101E50	func_00101E50	24	decomp	Voicedrew11/kfiv-decomp	src/sce/libdev/sceDevVu0Reset.c	sceDevVu0Reset	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x00101EB0	func_00101EB0	20	decomp	Subarasheese/pes6decomp	src/sdk/libdma/func_00102678.c	func_00102678	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00101F00	func_00101F00	11	decomp	Voicedrew11/kfiv-decomp	src/sce/libdev/sceDevVu0PutStop.c	sceDevVu0PutStop	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00101F30	func_00101F30	11	decomp	Voicedrew11/kfiv-decomp	src/sce/libdev/sceDevVu0PutDbf.c	sceDevVu0PutDbf	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00101F80	func_00102018	16	decomp	Voicedrew11/kfiv-decomp	src/sce/libdev/sceDevVu0GetStat.c	sceDevVu0GetStat	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x001022B8	func_00102350	11	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVu0ChkIdle.c	sceDevVu0ChkIdle	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00102328	func_001023C0	17	decomp	denzi-gh/crashwoc-decomp-ps2	src/sdk/sce/devvu1.c	sceVu0MemReadQ	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00102388	func_00102388	24	decomp	Voicedrew11/kfiv-decomp	src/sce/libdev/sceDevVu0ChkCnd.c	sceDevVu0ChkCnd	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x001023E8	func_001023E8	20	decomp	Subarasheese/pes6decomp	src/sdk/libdma/func_00102678.c	func_00102678	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00102438	func_00102438	11	decomp	Subarasheese/pes6decomp	src/sdk/libvu0/sceDevVu1PutDBit.c	sceDevVu1PutDBit	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00102468	func_00102468	11	decomp	Subarasheese/pes6decomp	src/sdk/libvu0/sceDevVu1PutTBit.c	sceDevVu1PutTBit	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x001024B8	func_00102550	18	decomp	Voicedrew11/kfiv-decomp	src/sce/libdev/sceDevVu0GetCnd.c	sceDevVu0GetCnd	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x00102538	func_001025D0	99	decomp	Subarasheese/pes6decomp	src/sdk/libdev/sceDevVu1GetCnd.c	sceDevVu1GetCnd	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x001026C8	func_00102760	82	decomp	Subarasheese/pes6decomp	src/sdk/libdev/sceDevVu1PutCnd.c	sceDevVu1PutCnd	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00102838	func_00102838	26	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif0Pause.c	sceDevVif0Pause	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001028A0	func_001028A0	15	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif0Continue.c	sceDevVif0Continue	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00102910	func_001029A8	20	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif0GetStat.c	sceDevVif0GetStat	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00102960	func_001029F8	96	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif0GetRegs.c	sceDevVif0GetRegs	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00102AE0	func_00102AE0	23	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif0PutFifo.c	sceDevVif0PutFifo	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00102B68	func_00102B68	26	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif1Pause.c	sceDevVif1Pause	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00102BD0	func_00102BD0	15	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif1Continue.c	sceDevVif1Continue	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00102C40	func_00102CD8	20	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif1GetStat.c	sceDevVif1GetStat	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00102C90	func_00102D28	118	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif1GetRegs.c	sceDevVif1GetRegs	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00102E68	func_00102E68	23	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif1PutFifo.c	sceDevVif1PutFifo	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00102EC8	func_00102F60	23	decomp	Voicedrew11/kfiv-decomp	src/game/libdev/sceDevVif1GetFifo.c	sceDevVif1GetFifo	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00102F98	WatchDma	33	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	WatchDma	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00103020	CheckAddress	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	CheckAddress	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00103048	memclr	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	memclr	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00103080	sceDmaGetChan	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaGetChan	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001030A8	sceDmaReset	55	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaReset	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00103188	sceDmaPutEnv	118	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaPutEnv	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00103360	sceDmaGetEnv	14	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaGetEnv	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001033B0	sceDmaSend	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaSend	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00103418	sceDmaSendN	29	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaSendN	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00103490	func_00103490	29	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaSendI	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00103508	sceDmaRecv	18	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaRecv	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00103550	sceDmaRecvN	31	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaRecvN	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001035D0	sceDmaRecvI	32	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaRecvI	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00103650	sceDmaSync	14	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaSync	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00103688	sceDmaWatch	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaWatch	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001036C0	sceDmaPause	38	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdma.c	sceDmaPause	ee-gcc2.9-991111 -O2 -G0	asm
 f2	main	0x00103788	atoi	10	upstream	newlib newlib-1.10.0	atoi	atoi	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x001037D0	Libc_Bsearch	51	upstream	newlib newlib-1.10.0	bsearch	bsearch	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x001038A0	bzero	12	upstream	newlib newlib-1.10.0	bzero	bzero	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x001038D8	Libc_Calloc	25	decomp	DabDavis/socom2-decomp	src/auto/main/001915C8.c	calloc	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00103940	_calloc_r	45	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libc.c	_calloc_r	ee-gcc2.96 -O2 -G0	C
+f2	main	0x001039F8	_close_r	22	decomp	DabDavis/socom2-decomp	src/lib/libc/closer.c	_close_r	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x00103A50	Newlib_Quorem	139	upstream	newlib newlib-1.10.0	dtoa	quorem	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x00104F08	Libc_Exit	43	upstream	newlib newlib-1.10.0	exit	exit	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x00104FB8	fclose	64	upstream	newlib newlib-1.10.0	fclose	fclose	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
@@ -114,7 +746,10 @@ f2	main	0x001055A8	Newlib_Sflags	46	upstream	newlib newlib-1.10.0	flags	__sflags
 f2	main	0x00105660	Newlib_FopenR	55	upstream	newlib newlib-1.10.0	fopen	_fopen_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x00105768	Libc_Fiprintf	21	upstream	newlib newlib-1.10.0	fiprintf	fiprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x001057C0	fread	71	upstream	newlib newlib-1.10.0	fread	fread	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x001058E0	_free_r	189	decomp	ShayVD/kh1-decomp	src/sdk/libc/mallocr.c	_free_r	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00105BD8	_malloc_trim_r	91	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libc.c	_malloc_trim_r	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00105D48	Libc_Fseek	299	upstream	newlib newlib-1.8.2	fseek	fseek	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x001061F8	Newlib_FstatR	23	decomp	DabDavis/socom2-decomp	src/lib/libc/fstatr.c	_fstat_r	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x00106258	Libc_Ftell	65	upstream	newlib newlib-1.10.0	ftell	ftell	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x00106360	__sfvwrite	248	upstream	newlib newlib-1.10.0	fvwrite	__sfvwrite	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f2	main	0x00106740	_fwalk	37	upstream	newlib newlib-1.10.0	fwalk	_fwalk	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
@@ -122,8 +757,22 @@ f2	main	0x001067D8	Libc_Fwrite	33	upstream	newlib newlib-1.10.0	fwrite	fwrite	ee
 f2	main	0x00106888	getenv	10	upstream	newlib newlib-1.10.0	getenv	getenv	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x001068B0	_findenv_r	82	upstream	newlib newlib-1.10.0	getenv_r	_findenv_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f2	main	0x00106A18	_setlocale_r	35	upstream	newlib newlib-1.10.0	locale	_setlocale_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00106B00	_lseek_r	24	decomp	DabDavis/socom2-decomp	src/lib/libc/lseekr.c	_lseek_r	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x00106B60	__smakebuf	85	upstream	newlib newlib-1.10.0	makebuf	__smakebuf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00106CB8	memalign	25	decomp	DabDavis/socom2-decomp	src/auto/main/001915C8.c	calloc	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00106D20	_memalign_r	114	decomp	kira-502/dotr-decomp	src/sdk/newlib_2.c	_memalign_r	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00106EE8	malloc	21	decomp	DabDavis/socom2-decomp	src/lib/libc/malloc.c	malloc	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00106F40	free	18	decomp	DabDavis/socom2-decomp	src/lib/libc/malloc.c	free	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00106F88	malloc_extend_top	150	decomp	ShayVD/kh1-decomp	src/sdk/libc/mallocr.c	malloc_extend_top	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x001071E0	_malloc_r	458	decomp	ShayVD/kh1-decomp	src/sdk/libc/mallocr.c	_malloc_r	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00107908	_mbtowc_r	13	upstream	newlib newlib-1.10.0	mbtowc_r	_mbtowc_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00107940	Libc_Memchr	56	decomp	kira-502/dotr-decomp	src/sdk/newlib_2.c	memchr	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00107A20	memcmp	37	decomp	kira-502/dotr-decomp	src/sdk/newlib_2.c	memcmp	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00107AB8	memcpy	44	decomp	kira-502/dotr-decomp	src/sdk/newlib_2.c	memcpy	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00107B68	memmove	65	decomp	kira-502/dotr-decomp	src/sdk/newlib_2.c	memmove	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00107C70	memset	48	decomp	kira-502/dotr-decomp	src/sdk/newlib_2.c	memset	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00107D30	__malloc_lock	31	decomp	DabDavis/socom2-decomp	src/lib/libc/mlock.c	__malloc_lock	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00107DB0	__malloc_unlock	19	decomp	DabDavis/socom2-decomp	src/lib/libc/mlock.c	__malloc_unlock	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x00107E00	_Balloc	41	upstream	newlib newlib-1.10.0	mprec	_Balloc	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f2	main	0x00107EA8	_Bfree	10	upstream	newlib newlib-1.10.0	mprec	_Bfree	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f2	main	0x00107ED8	_multadd	66	upstream	newlib newlib-1.10.0	mprec	_multadd	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
@@ -136,24 +785,42 @@ f2	main	0x00108498	_pow5mult	63	upstream	newlib newlib-1.10.0	mprec	_pow5mult	ee
 f2	main	0x00108598	_lshift	86	upstream	newlib newlib-1.10.0	mprec	_lshift	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f2	main	0x001086F0	__mcmp	25	upstream	newlib newlib-1.10.0	mprec	__mcmp	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f2	main	0x00108758	__mdiff	100	upstream	newlib newlib-1.10.0	mprec	__mdiff	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x001088E8	_ulp	51	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libc/libc_126BD8.c	Newlib_Ulp	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x001089B8	_b2d	102	upstream	newlib newlib-1.10.0	mprec	_b2d	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f2	main	0x00108B50	_d2b	97	upstream	newlib newlib-1.10.0	mprec	_d2b	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00108CD8	_ratio	51	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libc/libc_127158.c	Newlib_Ratio	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x00108DA8	_mprec_log10	28	upstream	newlib newlib-1.10.0	mprec	_mprec_log10	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00108E18	Newlib_OpenR	24	decomp	DabDavis/socom2-decomp	src/lib/libc/lseekr.c	_lseek_r	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x00108E78	_printf_r	23	upstream	newlib newlib-1.10.0	printf	_printf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x00108ED8	printf	28	upstream	newlib newlib-1.10.0	iprintf	iprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x00108F48	qsort	635	upstream	newlib newlib-1.10.0	qsort	qsort	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f2	main	0x00109950	rand	25	upstream	newlib newlib-1.10.0	rand	rand	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x001099B8	_read_r	24	decomp	DabDavis/socom2-decomp	src/lib/libc/readr.c	_read_r	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00109A18	realloc	25	decomp	DabDavis/socom2-decomp	src/auto/main/001915C8.c	calloc	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00109A80	_realloc_r	360	decomp	Subarasheese/pes6decomp	src/runtime/newlib/_realloc_r.c	_realloc_r	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0010A020	lflush	13	upstream	newlib newlib-1.10.0	refill	lflush	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f2	main	0x0010A058	__srefill	95	upstream	newlib newlib-1.10.0	refill	__srefill	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x0010A1D8	isinf	18	decomp	DabDavis/socom2-decomp	src/lib/libm/s_isinf.c	isinf	ee-gcc2.96 -O2 -G0	C
+f2	main	0x0010A220	isnan	15	decomp	DabDavis/socom2-decomp	src/lib/libm/s_isnan.c	isnan	ee-gcc2.96 -O2 -G0	C
+f2	main	0x0010A260	_sbrk_r	22	decomp	DabDavis/socom2-decomp	src/lib/libc/closer.c	_close_r	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x0010A2B8	copysignf	15	upstream	newlib-libm newlib-1.10.0	sf_copysign	copysignf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010A2F8	modff	35	upstream	newlib-libm newlib-1.10.0	sf_modf	modff	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010A388	scalbnf	50	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_scalbn.c	scalbnf	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0010A450	_sprintf_r	34	upstream	newlib newlib-1.10.0	sprintf	_sprintf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010A4D8	sprintf	36	upstream	newlib newlib-1.10.0	siprintf	siprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010A570	sscanf	42	upstream	newlib newlib-1.8.2	sscanf	sscanf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010A618	__sread	25	upstream	newlib newlib-1.10.0	stdio	__sread	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010A680	__swrite	32	upstream	newlib newlib-1.10.0	stdio	__swrite	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010A700	__sseek	25	upstream	newlib newlib-1.10.0	stdio	__sseek	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010A788	strcasecmp	54	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libc.c	strcasecmp	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x0010A860	strcat	75	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strcat	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x0010A990	strchr	100	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strchr	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x0010AB20	strcmp	81	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strcmp	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x0010AC68	strcpy	69	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strcpy	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0010AD80	strcspn	31	upstream	newlib newlib-1.10.0	strcspn	strcspn	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010AE00	strlen	78	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strlen	ee-gcc2.96 -O2 -G0	C
+f2	main	0x0010B0E8	strncmp	110	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strncmp	ee-gcc2.96 -O2 -G0	C
+f2	main	0x0010B2A0	strncpy	111	decomp	kira-502/dotr-decomp	src/sdk/newlib_3.c	strncpy	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x0010B460	strrchr	20	upstream	newlib newlib-1.8.2	strrchr	strrchr	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010B4B0	strstr	33	upstream	newlib newlib-1.10.0	strstr	strstr	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010C4C0	strtok_r	49	upstream	newlib newlib-1.10.0	strtok_r	strtok_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
@@ -167,16 +834,31 @@ f2	main	0x0010CD10	__sprint	18	upstream	newlib newlib-1.10.0	vfprintf	__sprint	e
 f2	main	0x0010CD58	__sbprintf	45	upstream	newlib newlib-1.10.0	vfprintf	__sbprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010CE10	vfprintf	29	upstream	newlib newlib-1.10.0	vfprintf	vfprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f2	main	0x0010E6B8	exponent	55	upstream	newlib newlib-1.8.2	vfprintf	exponent	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010E798	__svfscanf	803	decomp	kira-502/dotr-decomp	src/sdk/newlib_8.c	func_0019F6E8	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x0010F428	__sccl	63	upstream	newlib newlib-1.10.0	vfscanf	__sccl	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010F528	vsprintf	21	upstream	newlib newlib-1.10.0	vsprintf	vsprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010F580	Newlib_VsprintfR	21	upstream	newlib newlib-1.8.2	vsprintf	vsprintf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010F5D8	_write_r	24	decomp	DabDavis/socom2-decomp	src/lib/libc/readr.c	_read_r	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0010F638	__swsetup	67	upstream	newlib newlib-1.10.0	wsetup	__swsetup	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010F748	UInt64_Multiply	29	upstream	libgcc gcc-2.95.2	L_muldi3	__muldi3	ee-gcc2.96 -O2 -G0 -DIN_LIBGCC2 -DIN_GCC -DL_muldi3	C
+f2	main	0x0010F7C0	Libgcc_Divdi3	421	decomp	ShayVD/kh1-decomp	src/sdk/libgcc/_divdi3.c	__divdi3	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x0010FE58	__moddi3	420	decomp	ShayVD/kh1-decomp	src/sdk/libgcc/_moddi3.c	__moddi3	ee-gcc2.96 -O2 -G0	C
+f2	main	0x001104E8	Libgcc_Udivdi3	351	decomp	ShayVD/kh1-decomp	src/sdk/libgcc/_udivdi3.c	__udivdi3	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00110A68	__umoddi3	346	decomp	verdite-project/sta-decomp	src/sce/libgcc/_umoddi3.c	__umoddi3	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00110FD0	__floatdidf	42	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_11ACF8.c	Libgcc_Floatdidf	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00111078	__floatdisf	58	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_11B888.c	SoftFloat_S64ToFloat	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00111278	__fixdfdi	30	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc.c	func_0011BA88	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00111418	__pack_f	44	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libgcc.c	sdfPackFloat	ee-gcc2.96 -O2 -G0	C
+f2	main	0x001114D0	__unpack_f	23	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libgcc.c	sdfUnpackFloat	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x00111530	__make_fp	11	upstream	fp-bit gcc-2.95.2	sf	__make_fp	ee-gcc2.96 -O2 -G0 -DFLOAT -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
 f2	main	0x00111560	fptodp	15	upstream	fp-bit gcc-2.95.2	sf	fptodp	ee-gcc2.96 -O2 -G0 -DFLOAT -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
+f2	main	0x001115A0	__pack_d	54	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgcc/_pack_df.c	__pack_df	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00111678	__unpack_d	47	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libgcc.c	sdfUnpackDouble	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x00111738	_fpadd_parts	150	upstream	fp-bit gcc-2.95.2	df	_fpadd_parts	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f2	main	0x00111998	dpadd	22	upstream	fp-bit gcc-2.95.2	df	dpadd	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f2	main	0x001119F0	dpsub	25	upstream	fp-bit gcc-2.95.2	df	dpsub	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f2	main	0x00111A58	dpmul	161	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgcc/_mul_df.c	dpmul	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00111CE0	dpdiv	80	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgcc/_div_df.c	dpdiv	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x00111E20	__fpcmp_parts_d	71	upstream	fp-bit gcc-2.95.2	df	__fpcmp_parts_d	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f2	main	0x00111F40	dpcmp	19	upstream	fp-bit gcc-2.95.2	df	dpcmp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
 f2	main	0x00111F90	litodp	46	upstream	fp-bit gcc-2.95.2	df	litodp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
@@ -184,16 +866,444 @@ f2	main	0x00112048	dptoli	39	upstream	fp-bit gcc-2.95.2	df	dptoli	ee-gcc2.96 -O2
 f2	main	0x001120E8	__make_dp	11	upstream	fp-bit gcc-2.95.2	df	__make_dp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f2	main	0x00112118	dptofp	21	upstream	fp-bit gcc-2.95.2	df	dptofp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f2	main	0x00112170	dptoul	40	upstream	fp-bit gcc-2.95.2	df	dptoul	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
-f2	main	0x00112210	sceGsResetGraph	100	decomp	Dorgengoa/RGDecomp	src/main/sdk/sceGsResetGraph_108110.c	sceGsResetGraph_108110	ee-gcc2.9-991111-01 -O2 -G0	asm
-f2	main	0x00114AB8	kill	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	kill	ee-gcc2.96 -O2 -G0	C
-f2	main	0x00116860	sceSifExitCmd	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifcmd.c	sceSifExitCmd	ee-gcc2.96 -O2 -G0	C
-f2	main	0x00116FD0	_sceRpcGetFPacket	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	_sceRpcGetFPacket	ee-gcc2.96 -O2 -G0	C
-f2	main	0x00117000	_sceRpcGetFPacket2	16	decomp	Dorgengoa/RGDecomp	src/main/sdk/_sceRpcGetFPacket2.c	_sceRpcGetFPacket2	ee-gcc2.9-991111-01 -O2 -G0	C
-f2	main	0x001186F8	sceFsReset	13	decomp	Dorgengoa/RGDecomp	src/main/sdk/sceFsReset.c	sceFsReset	ee-gcc2.9-991111-01 -O2 -G0	C
-f2	main	0x0011C8F0	sceSifIsAliveIop	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopreset.c	sceSifIsAliveIop	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00112210	sceGsResetGraph	100	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_resetgraph.c	sceGsResetGraph	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001123B0	sceGsResetPath	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_resetpath.c	sceGsResetPath	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00112418	func_001124B0	40	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgraph/graph003.c	checkModelVersion	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x001124C8	sceGsSetDefDispEnv	221	decomp	Komasia/sly2-decomp	src/lib/sceGsSetDefDispEnv.c	sceGsSetDefDispEnv	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00112840	sceGsPutDispEnv	47	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_putdispenv.c	sceGsPutDispEnv	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00112900	sceGszbufaddr	50	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_zbufaddr.c	sceGszbufaddr	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001129C8	sceGsSetDefDrawEnv	121	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_setdefdrawenv.c	sceGsSetDefDrawEnv	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00112BB0	sceGsSetDefClear	65	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_setdefclear.c	sceGsSetDefClear	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00112CB8	sceGsPutDrawEnv	58	decomp	Komasia/sly2-decomp	src/lib/sceGsPutDrawEnv.c	sceGsPutDrawEnv	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00112DA0	sceGsSetDefDBuff	166	decomp	Komasia/sly2-decomp	src/lib/sceGsSetDefDBuff.c	sceGsSetDefDBuff	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00113038	sceGsSwapDBuff	23	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libcdvd/func_00193008.c	func_00193008	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00113098	sceGsSyncV	37	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_syncv.c	sceGsSyncV	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00113130	sceGsSyncPath	197	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_syncpath.c	sceGsSyncPath	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00113448	sceGsSetDefLoadImage	121	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_setdefloadimage.c	sceGsSetDefLoadImage	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00113630	sceGsExecLoadImage	95	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_execloadimage.c	sceGsExecLoadImage	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001137B0	sceGsSyncVCallback	40	decomp	LucasPicoli/god-hand-decomp	src/cod/0031e8c0.c	sceGsSyncVCallback	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00113850	setD3_CHCR	29	decomp	DabDavis/socom2-decomp	src/lib/sdk/libipu.c	setD3_CHCR	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001138C8	func_00113960	29	decomp	DabDavis/socom2-decomp	src/lib/sdk/libipu.c	setD4_CHCR	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00113940	sceIpuStopDMA	57	decomp	DabDavis/socom2-decomp	src/lib/sdk/libipu.c	sceIpuStopDMA	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00113A28	sceIpuRestartDMA	84	decomp	DabDavis/socom2-decomp	src/lib/sdk/libipu.c	sceIpuRestartDMA	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00113B78	sceIpuSync	25	decomp	DabDavis/socom2-decomp	src/lib/sdk/libipu.c	sceIpuSync	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00113BE0	func_00113C78	29	decomp	DabDavis/socom2-decomp	src/lib/sdk/libipu.c	setD4_CHCR	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00113C58	sceIpuInit	142	decomp	DabDavis/socom2-decomp	src/lib/sdk/ipu_init.c	sceIpuInit	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00114770	VSync	36	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	VSync	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x00114800	VSync2	41	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	VSync2	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x001148A8	write	31	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	write	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00114928	read	29	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	read	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001149A0	func_001149A0	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	open	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001149E0	sbrk	43	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	sbrk	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00114AB8	kill	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	kill	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00114AE0	stat_glue	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	open	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00114B08	func_00114B08	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	open	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00114B30	_sceSDC	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/cache.c	_sceSDC	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x00114BD8	SyncDCache	31	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libkernl.c	SyncDCache	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x00114C70	_sceIDC	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/cache.c	_sceIDC	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x00114D18	InvalidDCache	31	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libkernl.c	SyncDCache	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x00114DC0	DisableIntc	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/intr.c	DisableIntc	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00114E28	EnableIntc	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/intr.c	DisableIntc	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00114E90	DisableDmac	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/intr.c	DisableIntc	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00114EF8	EnableDmac	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/intr.c	DisableIntc	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00114FE0	topThread	53	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	topThread	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x001150B8	InitThread	53	decomp	DabDavis/socom2-decomp	src/lib/sdk/thread.c	InitThread	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00115190	func_00115210	37	decomp	DabDavis/socom2-decomp	src/lib/sdk/thread.c	iWakeupThread	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00115228	func_001152A8	31	decomp	DabDavis/socom2-decomp	src/lib/sdk/thread.c	iRotateThreadReadyQueue	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001152A8	func_00115328	38	decomp	DabDavis/socom2-decomp	src/lib/sdk/thread.c	iSuspendThread	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00115340	DelayThread	50	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/thread.c	DelayThread	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00115408	_DelayThreadHandler	10	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/thread.c	_DelayThreadHandler	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00115430	sceDeci2Open	17	decomp	DabDavis/socom2-decomp	src/lib/sdk/deci2.c	sceDeci2Open	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001154A0	sceDeci2ReqSend	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/deci2.c	sceDeci2ReqSend	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001154F8	sceDeci2GrpOpen	12	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/deci2.c	sceDeci2GrpOpen	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00115550	sceDeci2ExRecv	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/deci2.c	sceDeci2ExRecv	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00115588	sceDeci2ExSend	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/deci2.c	sceDeci2ExSend	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001155C0	func_001155C0	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/deci2.c	sceDeci2ExReqSend	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00115690	QueuePeekWriteDone	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	QueuePeekWriteDone	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x001156D0	QueuePeekReadDone	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	QueuePeekReadDone	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x00115710	sceTtyHandler	101	decomp	DabDavis/socom2-decomp	src/lib/sdk/tty.c	sceTtyHandler	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001158A8	sceTtyWrite	93	decomp	OpenRAC/rac5-sm-decomp	src/boot/sceTtyWrite.c	sceTtyWrite	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00115A20	sceTtyRead	52	decomp	DabDavis/socom2-decomp	src/lib/sdk/tty.c	sceTtyRead	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00115AF0	sceTtyInit	47	decomp	DabDavis/socom2-decomp	src/lib/sdk/tty.c	sceTtyInit	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00115BB0	kputchar	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kputchar	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x00115BF0	deci2Putchar	44	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	deci2Putchar	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x00115CA0	serialPutchar	13	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	serialPutchar	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x00115CD8	ftoi	36	decomp	Voicedrew11/kfiv-decomp	src/sce/libkernl/kprintf.c	ftoi	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00115D70	printfloat	90	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	printfloat	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x00115ED8	kvprintf	381	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/kprintf2.c	kvprintf	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x001164D0	kprintf	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kprintf	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x00116508	scePrintf	24	decomp	DabDavis/socom2-decomp	src/lib/sdk/kprintf.c	scePrintf	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001165E0	sceSifInitCmd	160	decomp	Komasia/sly2-decomp	src/lib/sceSifInitCmd.c	sceSifInitCmd	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00116860	sceSifExitCmd	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifcmd.c	sceSifExitCmd	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001168C8	sceSifAddCmdHandler	30	decomp	Komasia/sly2-decomp	src/hand/sceSifAddCmdHandler.c	sceSifAddCmdHandler	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00116940	sceSifRemoveCmdHandler	19	decomp	Komasia/sly2-decomp	src/lib/sceSifRemoveCmdHandler.c	sceSifRemoveCmdHandler	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00116990	_sceSifSendCmd	77	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifcmd.c	_sceSifSendCmd	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00116AC8	sceSifSendCmd	15	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifcmd.c	sceSifSendCmd	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00116B08	isceSifSendCmd	15	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifcmd.c	isceSifSendCmd	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00116B48	_sceSifCmdIntrHdlr	82	decomp	Komasia/sly2-decomp	src/lib/_sceSifCmdIntrHdlr.c	_sceSifCmdIntrHdlr	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00116D40	sceSifInitRpc	103	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifInitRpc	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00116F08	_sceRpcGetPacket	42	decomp	DabDavis/socom2-decomp	src/lib/sdk/libmrpc.c	_sceRpcGetPacket	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00116FD0	_sceRpcGetFPacket	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	_sceRpcGetFPacket	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00117000	_sceRpcGetFPacket2	16	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	_sceRpcGetFPacket2	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00117040	_request_end	51	decomp	Subarasheese/pes6decomp	src/sdk/sifcmd/func_00108C20.c	func_00108C20	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00117110	_alarm_rdata	16	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/sifrpc.c	_alarm_rdata	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00117150	_request_rdata	52	decomp	Subarasheese/pes6decomp	src/sdk/sifcmd/func_00108D30.c	func_00108D30	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00117220	sceSifGetOtherData	86	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifGetOtherData	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00117378	_search_svdata	19	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	_search_svdata	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001173C8	_alarm_bind	16	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/sifrpc.c	_alarm_bind	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00117408	_request_bind	51	decomp	Subarasheese/pes6decomp	src/sdk/sifcmd/func_00108FF8.c	func_00108FF8	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001174D8	sceSifBindRpc	80	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifBindRpc	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00117618	_request_call	34	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	_request_call	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001176A8	sceSifCallRpc	125	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/sifrpc.c	sceSifCallRpc	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001178A0	sceSifCheckStatRpc	15	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifCheckStatRpc	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001178E0	sceSifSetRpcQueue	37	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifSetRpcQueue	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00117978	sceSifRegisterRpc	52	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifRegisterRpc	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00117A48	sceSifRemoveRpc	37	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifRemoveRpc	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00117AE0	sceSifRemoveRpcQueue	36	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifRemoveRpcQueue	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00117B70	sceSifGetNextRequest	22	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifGetNextRequest	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00117D90	sceSifRpcLoop	15	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	sceSifRpcLoop	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00117DD0	_sceFsIobSemaMK	23	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	_sceFsIobSemaMK	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00117E30	new_iob	34	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	new_iob	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x00117EB8	get_iob	27	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	get_iob	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x00117F28	_sceFs_Rcv_Intr	237	decomp	Komasia/sly2-decomp	src/lib/_sceFs_Rcv_Intr.c	_sceFs_Rcv_Intr	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x001182E0	_sceFsSemInit	19	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	_sceFsSemInit	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00118330	_sceFsWaitS	11	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	_sceFsWaitS	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00118418	_sceFs_Poff_Intr	17	decomp	Komasia/sly2-decomp	src/lib/_sceFs_Poff_Intr.c	_sceFs_Poff_Intr	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00118668	_fs_version	35	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	_fs_version	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x001186F8	sceFsReset	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceFsReset	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00118730	sceOpen	161	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceOpen	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001189B8	sceClose	95	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceClose	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00118D70	sceRead	152	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceRead	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00119290	sceIoctl	221	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceIoctl	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00119608	sceIoctl2	119	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceIoctl2	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001197E8	_sceCallCode	105	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	_sceCallCode	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001199B0	sceMkdir	107	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceMkdir	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00119B80	sceFormat	155	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceFormat	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00119DF0	sceAddDrv	72	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceAddDrv	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00119F30	sceDopen	50	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceDopen	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00119FF8	sceDclose	90	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceDclose	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011A160	sceDread	86	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceDread	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011A2B8	sceGetstat	104	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceGetstat	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011A458	sceChstat	143	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceChstat	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011A698	sceRename	124	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceRename	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011A8A8	sceSync	102	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceSync	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011AA40	sceMount	155	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceMount	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011AF08	sceDevctl	142	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceDevctl	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011B140	sceSymlink	120	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceSymlink	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011B320	sceReadlink	114	decomp	DabDavis/socom2-decomp	src/lib/sdk/fileio.c	sceReadlink	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011B570	sceSifAllocIopHeap	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifAllocIopHeap	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011B5E0	sceSifAllocSysMemory	32	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifAllocSysMemory	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011B660	sceSifFreeSysMemory	30	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifFreeSysMemory	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011B6F8	sceSifLoadIopHeap	60	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifLoadIopHeap	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011B7E8	func_0011B7E8	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifQueryMemSize	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011B858	func_0011B858	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifQueryMaxFreeMemSize	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011B8C8	func_0011B8C8	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifQueryTotalFreeMemSize	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011B938	func_0011B938	31	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifQueryBlockTopAddress	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011B9B8	func_0011B9B8	31	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopheap.c	sceSifQueryBlockSize	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011BB38	_lf_version	35	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	_fs_version	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x0011BBC8	sceSifLoadFileReset	14	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifLoadFileReset	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011C010	sceSifUnloadModule	36	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifUnloadModule	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011C0A0	sceSifSearchModuleByName	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifSearchModuleByName	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011C140	func_0011C140	36	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifSearchModuleByAddress	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011C478	_sceSifLoadElfPart	65	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	_sceSifLoadElfPart	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011C5A0	sceSifLoadElf	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifLoadElf	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011C5C8	sceSifGetIopAddr	59	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifGetIopAddr	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011C6B8	sceSifSetIopAddr	55	decomp	DabDavis/socom2-decomp	src/lib/sdk/loadfile.c	sceSifSetIopAddr	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011C798	sceSifResetIop	85	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/iopreset.c	sceSifResetIop	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011C8F0	sceSifIsAliveIop	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopreset.c	sceSifIsAliveIop	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011C918	sceSifSyncIop	20	decomp	Komasia/sly2-decomp	src/lib/sceSifSyncIop.c	sceSifSyncIop	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x0011C968	sceSifRebootIop	68	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopreset.c	sceSifRebootIop	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011CA78	SetTLBHandler	24	decomp	Megami-Decomps/dds-decomp	src/dds2/sdk/libkernl.c	SetTLBHandler	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011CAD8	SetDebugHandler	33	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	SetDebugHandler	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x0011CB70	func_0011CB70	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kCopy	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x0011CBC8	InitTLBFunctions	49	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	InitTLBFunctions	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x0011CCC0	SetTLBEntry	12	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	iPutTLBEntry	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x0011CD50	InitTLB	16	decomp	WadeWinningWilson/dmc3-decomp	src/lib/sce/libkernl/obj_00115C50.c	func_00116208	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x0011D320	DIntr	20	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/diei.c	DIntr	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011D390	supplement_crt0	18	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	supplement_crt0	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011D3F8	func_0011D478	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kCopy	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x0011D430	kFindAddress	16	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kFindAddress	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011D480	GetSystemCallEntry	13	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	GetSystemCallEntry	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011D4B8	InitSystemCallTableAddress	63	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	GetSystemCallTableEntry	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x0011D5C8	_InitSys	21	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/initsys.c	_InitSys	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011D640	func_0011D640	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kCopy	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x0011D688	PatchIsNeeded	26	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	PatchIsNeeded_0	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011D6F0	InitExecPS2	43	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	InitExecPS2	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011D7B0	func_0011D830	12	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kCopy_1	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011D7F0	SetArg	70	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	SetArg	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011D910	ExecPS2	28	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	ExecPS2	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011D980	LoadExecPS2	18	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	LoadExecPS2	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011D9C8	Exit	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011D9F0	ExecOSD	19	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	ExecOSD	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011DA60	func_0011DA60	14	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	kCopy	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x0011DAA8	InitAlarm	53	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	InitAlarm	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011DC20	InitTimer	85	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030f6c0	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011DD78	EndTimer	46	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030f818	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011DE30	GetTimerPreScaleFactor	11	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030f8d0	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011DE60	StartTimerSystemTime	36	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030f900	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011DEF0	StopTimerSystemTime	31	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030f990	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011DF70	SetNextComp	100	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030fa10	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E100	InsertAlarm	33	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030fba0	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E188	UnlinkAlarm	14	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030f688.c	func_0030fc28	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E460	iGetTimerSystemTime	18	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libkernl/libkernl_117040.c	iGetTimerSystemTime	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x0011E4B0	GetTimerSystemTime	31	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030ff58.c	func_0030ff58	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E530	iAllocTimerCounter	28	decomp	sh1ftmaker/kh2	src/sdk/libkernl_0030ffd8.c	func_0030ffd8	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E5A0	AllocTimerCounter	18	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310048	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E5E8	iFreeTimerCounter	40	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310090	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E688	FreeTimerCounter	19	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310130	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E6D8	iGetTimerUsedUnusedCounters	20	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310180	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E728	GetTimerUsedUnusedCounters	23	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_003101d0	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E788	iStartTimerCounter	43	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310230	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E838	StartTimerCounter	19	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310130	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E888	iStopTimerCounter	49	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310330	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011E950	func_0011E950	19	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310130	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011E9A0	SetTimerCount	51	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310448	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011EA70	isceTimerGetBaseTime	18	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310518	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011EAB8	func_0011EAB8	19	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310130	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011EB08	iGetTimerCount	27	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_003105b0	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011EB78	func_0011EB78	19	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310130	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011EBC8	iSetTimerHandler	61	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310670	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011ECC0	SetTimerHandler	31	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310768	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011ED40	TimerBusClock2USec	42	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_003107e8	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011EDE8	TimerUSec2BusClock	28	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310890	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011EE58	TimerBusClock2Freq	21	decomp	sh1ftmaker/kh2	src/sdk/libkernl_00310048.c	func_00310900	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0011EEB0	TimerFreq2BusClock	13	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timer.c	sceTimerFreq2BusClock	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x0011EEE8	_sceTimerAlarmInit	19	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timeralarm.c	_sceTimerAlarmInit	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011EF38	AlarmHandler	23	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timeralarm.c	AlarmHandler	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011EF98	SetTimerAlarm	75	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timeralarm.c	SetTimerAlarm	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011F0C8	iSetTimerAlarm	60	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timeralarm.c	iSetTimerAlarm	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011F1B8	ReleaseTimerAlarm	42	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timeralarm.c	ReleaseTimerAlarm	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011F260	iReleaseTimerAlarm	30	decomp	crashbashash/DW4_Decomp	src/sony/libkernl/timeralarm.c	iReleaseTimerAlarm	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011F300	sceSifSetRebootNotifyBuffer	31	decomp	dranLab/khrecom	src/lib/iopnotify.c	sceSifSetRebootNotifyBuffer	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011F380	sceSifAddRebootNotifyHandler	46	decomp	dranLab/khrecom	src/lib/iopnotify.c	sceSifAddRebootNotifyHandler	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011F438	sceSifRemoveRebootNotifyHandler	21	decomp	dranLab/khrecom	src/lib/iopnotify.c	sceSifRemoveRebootNotifyHandler	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0011F490	sceSifExecNotifyHandler	42	decomp	Komasia/sly2-decomp	src/lib/sceSifExecNotifyHandler.c	sceSifExecNotifyHandler	ee-gcc2.9-991111-01+as210 -O2 -G0	C
 f2	main	0x001201A0	Math_Atan2Kernel	265	upstream	newlib-libm newlib-1.10.0	ef_acos	__ieee754_acosf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x001205C8	__ieee754_atan2f	120	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_2.c	Math_Atan2Kernel	ee-gcc2.96 -O2 -G0	C
+f2	main	0x001207A8	__ieee754_rem_pio2f	236	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_11E950.c	Math_RemPio2	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00120B58	Math_Sqrtf	50	decomp	DabDavis/socom2-decomp	src/lib/libm/ef_sqrt.c	__ieee754_sqrtf	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00120C28	__kernel_cosf	84	upstream	newlib-libm newlib-1.10.0	kf_cos	__kernel_cosf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f2	main	0x00120D78	__kernel_rem_pio2f	537	upstream	newlib-libm newlib-1.10.0	kf_rem_pio2	__kernel_rem_pio2f	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
 f2	main	0x001215E0	__kernel_sinf	65	upstream	newlib-libm newlib-1.10.0	kf_sin	__kernel_sinf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00121BB0	fabs	12	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_3.c	Libc_Fabs	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00121BE8	floor	133	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_3.c	Libc_Floor	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00121E00	atanf	163	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libgcc/libgcc_3.c	Libc_Atanf	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00122090	cosf	53	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_cos.c	cosf	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00122168	fabsf	10	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_fabs.c	fabsf	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00122190	floorf	53	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_floor.c	floorf	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00122268	sinf	58	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_sin.c	sinf	ee-gcc2.96 -O2 -G0	C
+f2	main	0x001241A0	func_001241A0	13	decomp	Raikaru/Persona4-Decompilation	src/sce/rofs_state_8a80.c	func_004f8aa0	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x0012C160	func_0012C1E0	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x0012D748	func_0012D748	13	decomp	Raikaru/Persona4-Decompilation	src/sce/rofs_state_8a80.c	func_004f8aa0	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00141F00	_motionCompensation	148	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_motionCompensation	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00142150	_getAllRefs	449	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_getAllRefs	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00142858	_getRef0	263	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_getRef0	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00142C78	_doMC	135	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_doMC	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00142E98	_rix_000	28	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_000	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00142F10	_ri0_000	36	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_000	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00142FA8	_rix_001	44	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_001	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00143060	_ri0_001	50	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_001	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00143130	_rix_010	42	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_010	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001431E0	_ri0_010	45	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_010	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00143298	_rix_011	61	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_011	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00143390	_ri0_011	62	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_011	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00143490	_rix_100	38	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_100	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00143530	_ri0_100	42	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_100	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001435E0	_rix_101	54	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_101	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001436C0	_ri0_101	56	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_101	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001437A8	_rix_110	52	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_110	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00143880	_ri0_110	51	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_110	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00143950	_rix_111	71	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_rix_111	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00143A70	_ri0_111	68	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ri0_111	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00143B88	_copyAddRefImage	22	decomp	Voicedrew11/kfiv-decomp	src/sce/libmpeg/mpc.c	_copyAddRefImage	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00143C48	_ipuSetMpeg1	10	decomp	Voicedrew11/kfiv-decomp	src/sce/libmpeg/mpc.c	_ipuSetMPEG1	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00143C70	_waitBdec	165	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_waitBdec	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00143F28	_dualPrimeVector	97	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_dualPrimeVector	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001440B0	_getMacroblockAddressIncrement	68	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_getMacroblockAddressIncrement	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001441C0	_pictureData	70	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_pictureData	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001442D8	_sliceA0	75	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_sliceA0	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00144408	_slice0	127	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_slice0	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00144608	_skipMB0	47	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_skipMB0	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001446C8	_decMB0	298	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_decMB0	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00144B70	_decodeMotionVector	34	decomp	Voicedrew11/kfiv-decomp	src/sce/libmpeg/mpc.c	_decode_motion_vector	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00144BF8	_motionVectors	103	decomp	Subarasheese/pes6decomp	src/overlays/title/sdk/libmpeg/func_008F7BA0.c	func_008F7BA0	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00144D98	_motionVector	83	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_motionVector	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00144EE8	_ipuCommand	11	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ipuCommand	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00144F18	_sceMpegWaitIpuIdle	90	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_sceMpegWaitIpuIdle	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00145080	_ipuWaitResult	97	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ipuWaitResult	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00145208	_ipuVdec	155	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ipuVdec	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00145478	_ipuShowBits	71	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ipuShowBits	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00145598	_ipuFlushBits	67	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ipuFlushBits	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001456A8	_ipuGetBits	91	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_ipuGetBits	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00145818	_nextStartCode	32	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_nextStartCode	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00145898	_sliceHeader	25	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_sliceHeader	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00145900	_sceMpegNextHeader	71	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_sceMpegNextHeader	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00145A20	_pictureHeader	49	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_pictureHeader	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00145AE8	_extensionAndUserData	74	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_extensionAndUserData	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00145C10	_pictureCodingExtension	124	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_pictureCodingExtension	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00145E00	_extraBitInformation	18	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_extraBitInformation	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00145E48	_temporalOrder	29	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_temporalOrder	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00145EC0	_groupOfPicturesHeader	40	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_groupOfPicturesHeader	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00145F60	_quantMatrixExtension	49	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_quantMatrixExtension	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00146028	_pictureDisplayExtension	61	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_pictureDisplayExtension	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00146120	_copyrightExtension	36	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/ext.c	_copyrightExtension	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001461B0	_decPicture	51	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/picture.c	_decPicture	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00146280	_sceMpegOutputFrame	36	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/picture.c	_sceMpegOutputFrame	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00146310	_updateRefImage	173	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/picture.c	_updateRefImage	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001465C8	_checkImageBuffer	40	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_00108DF8.c	_isOutSizeOK	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00146668	_cpr8	164	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_00108E98.c	_cpr8	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001468F8	_endPicture	10	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_00109128.c	_markOutput	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00146920	_pictureTimeStamp	93	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_00109150.c	_getPtsDtsFlags	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00146A98	_outputFrame	68	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_001092C8.c	_dispRefImage	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00146BA8	_outputFieldPair	110	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_001093D8.c	_dispRefImageField	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00146ED0	_sprClear	33	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/csc.c	_sprClear	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00146F58	_doCSC	74	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/csc.c	_doCSC	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00147080	_ch3dmaCSC	82	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/csc.c	_ch3dmaCSC	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001471C8	_doCSC2	112	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/csc.c	_doCSC2	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00147388	_ch4dma	53	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/csc.c	_ch4dma	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00147460	_cscStoreImage	162	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/csc.c	_cscStoreImage	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001476E8	sceMpegInit	44	decomp	DabDavis/socom2-decomp	src/lib/sdk/mpeg_api.c	sceMpegInit	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00147798	sceMpegCreate	131	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010AFF8.c	sceMpegCreate	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001479B0	sceMpegAddBs	15	decomp	DabDavis/socom2-decomp	src/lib/sdk/mpeg_api.c	sceMpegAddBs	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00147B38	sceMpegReset	23	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010B398.c	sceMpegReset	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00147B98	sceMpegClearRefBuff	21	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpeg.c	sceMpegClearRefBuff	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00147BF0	sceMpegAddCallback	13	decomp	Komasia/sly2-decomp	src/lib/sceMpegAddCallback.c	sceMpegAddCallback	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00147C28	_sceMpegDispatchMpegCallback	29	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010B488.c	_dispatchMpegCallback	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00147CA0	_sceMpegDispatchMpegCbNodata	10	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010B500.c	_dispatchMpegCbNodata	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00147DA8	_sceMpegAlalcAlloc	27	decomp	Subarasheese/pes6decomp	src/overlays/title/sdk/libmpeg/func_008FC140.c	func_008FC140	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00147E30	_getpic	109	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010B690.c	_getpic	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00147FE8	_decodeOrSkipFrame	72	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010B848.c	_decodeOrSkipFrame	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00148150	_decodeOrSkipField	93	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010B9B0.c	_decodeOrSkipField	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001482C8	_sceMpegFlush	26	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BB28.c	_sceMpegFlush	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00148340	_flushLastPicture	31	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BBA0.c	_lastFrame	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001483C0	_initSpr	24	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BC20.c	_clearOnce	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00148420	_clearEach	50	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BC80.c	_clearEach	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001484F8	_sceMpegError1	13	decomp	kira-502/dotr-decomp	src/sdk/libcdvd_1.c	_Error1	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00148530	_sceMpegError	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BD90.c	func_0010BD90	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x00148588	_sendDataToIPU	64	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sendipu.c	_sendDataToIPU	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001486A8	_sequenceHeader	73	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_sequenceHeader	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001487D0	_initSeq	170	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_initSeq	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00148A78	_initRefImages	56	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_setFieldPointers	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00148B58	_loadQuantMatrix	56	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_loadQuantMatrix	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00148C38	_sequenceExtension	76	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_sequenceExtension	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00148D68	_sequenceDisplayExtension	35	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_sequenceDisplayExtension	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x0015E230	mwsffrm_AnalyTotalFrm	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_addr.c	func_001C1348	ee-gcc2.96 -O2 -G0	C
-f2	nethttp	0x006B97F8	xfree	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_sock.c	func_001C1D08	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00164398	MWSTM_ReqStop	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.96 -O2 -G0	C
+f2	main	0x001643C0	func_001643C0	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x001706B0	sfmpvps2_setD3_CHCR	25	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libipu.c	ipuWriteFromIpuChcr	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00170718	setD4_CHCR	25	decomp	Megami-Decomps/smt3-decomp	src/smt3/sdk/libipu.c	setD4_CHCR	ee-gcc2.96 -O2 -G0	C
+f2	main	0x001723B8	sfply_ExecOneSub	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x0017F0E8	_sceVu0ecossin	28	decomp	ethteck/kh1	src/lib/libvu0.c	_sceVu0ecossin	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0017F440	sceVu0RotMatrix	20	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0RotMatrix	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0017F518	sceVu0CameraMatrix	44	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0CameraMatrix	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0017F5C8	sceVu0NormalLightMatrix	48	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0NormalLightMatrix	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0017F688	sceVu0LightColorMatrix	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0LightColorMatrix	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x0017F6F0	sceVu0ViewScreenMatrix	65	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0ViewScreenMatrix	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x0017F7F8	sceVu0DropShadowMatrix	100	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0DropShadowMatrix	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x0017FF90	scePad2Init	16	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2Init	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x0017FFD0	scePad2End	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2End	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00180038	scePad2CreateSocket	66	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2CreateSocket	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00180140	scePad2DeleteSocket	21	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2DeleteSocket	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00180198	scePad2Read	53	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2Read	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00180270	scePad2GetButtonProfile	52	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2GetButtonProfile	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00180340	scePad2GetState	80	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2GetState	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00180480	scePad2GetButtonInfo	56	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	scePad2GetButtonInfo	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00180560	scePad2InitDmaDBuff	30	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	func_001BDB58	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001805D8	scePad2LinkDriver	21	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	func_001BDBD0	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00180630	scePad2GetSide	25	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	func_001BDC28	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00180698	scePad2GetSide2	25	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	func_001BDC90	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00180700	scePad2CheckDma	23	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	func_001BDCF8	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00180760	scePad2SetButtonOrder	44	decomp	DabDavis/socom2-decomp	src/lib/sdk/libpad2.c	func_001BDD58	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00180810	scePad2StateIntToStr	13	decomp	DabDavis/socom2-decomp	src/auto/main/001BDE08.c	scePadReqIntToStr	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00180C88	func_00180C88	14	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B5070.c	sceMc2ChangeThreadPriority	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00180CC0	func_00180CC0	14	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B5070.c	sceMc2ChangeThreadPriority	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00181D30	func_00181D30	41	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B5EA8.c	sceMc2Sync2	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001820E8	func_001820E8	15	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B6258.c	sceMc2Chmod	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001827F8	func_001827F8	24	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B69A0.c	_sceMcFatInit	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001829E0	func_001829E0	36	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B6B28.c	_sceMcFatFlushFatCache	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00182C38	func_00182C38	76	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B6D60.c	_sceMcFatWriteFatData	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00182E98	func_00182E98	53	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B6FF0.c	_sceMcFatGetFreeClustSize	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00183EA0	func_00183EA0	64	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002B8070.c	_sceMcFatUnFormat	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00186B90	func_00186B90	69	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BAA68.c	_sceMcpReadSysInfo	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00186CA8	func_00186CA8	71	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BAB88.c	_sceMcpWriteSysInfo	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00186EB8	func_00186EB8	229	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BADC0.c	_sceMcpWriteUserClustOnCache	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00187700	sceMc2SifCallback	11	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BB660.c	sceMc2SifCallback	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x001887D0	sceDbcGetModVersion	21	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	func_0018FCB8	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00188A68	sceDbcEnd	18	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcEnd	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00188AB0	sceDbcSetWorkAddr	27	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcSetWorkAddr	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00188B20	sceDbcCreateSocket	54	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcCreateSocket	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00188BF8	sceDbcDeleteSocket	34	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcDeleteSocket	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00188C80	sceDbcGetDepNumber	82	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcGetDepNumber	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00188DC8	sceDbcGetConnection	61	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	func_001902B0	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00188EC0	func_00188EC0	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcInitSocket	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00188F30	func_00188F30	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcResetSocket	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00188FA0	func_00188FA0	28	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcGetDeviceStatus	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00189010	sceDbcSearchPortSpecific	34	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	func_001904F8	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00189098	sceDbcSRData	82	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcSRData	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001891E0	sceDbcSendData	75	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcSendData	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00189310	sceDbcSendData2	87	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcSendData2	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00189470	sceDbcSendData3	89	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libdbc/libdbc.c	sceDbcSendData3	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001895D8	sceDbcReceiveData	59	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	sceDbcReceiveData	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001896C8	DPRINT	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/libdbc.c	func_00190BA0	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001896F0	sceVibGetProfile	32	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvib.c	sceVibGetProfile	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x00189770	sceVibSetActParam	59	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvib.c	sceVibSetActParam	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001C0EB0	GetRomName	28	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_001971A8.c	func_001971A8	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001C0F20	IsT10K	16	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_00197218.c	func_00197218	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x001C0F60	sceScfGetLanguage	24	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetLanguage	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001C0FE0	sceScfGetAspect	16	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetAspect	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001C1020	sceScfGetSpdif	15	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetSpdif	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001C1060	sceScfGetTimeZone	19	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetTimeZone	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001C10B0	sceScfGetDateNotation	25	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetDateNotation	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001C1118	sceScfGetSummerTime	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetSummerTime	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001C1180	sceScfGetTimeNotation	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetTimeNotation	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001C11E8	tobcd	11	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_001974E0.c	func_001974E0	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x001C1238	convertfrombcd	26	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_00197530.c	func_00197530	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x001C12A0	converttobcd	26	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_00197530.c	func_00197530	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x001C1308	adddate	45	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_00197600.c	func_00197600	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x001C1468	addhour	11	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_00197760.c	func_00197760	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001C14C0	AdjustTime	35	decomp	Subarasheese/pes6decomp	src/overlays/ntgui2eu/sdk/libmc/func_001977B8.c	func_001977B8	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x001C1558	sceScfGetLocalTimefromRTC	18	decomp	DabDavis/socom2-decomp	src/lib/sdk/libscf.c	sceScfGetLocalTimefromRTC	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001DC428	sceUsbKbEnd	50	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbEnd	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001DC4F0	sceUsbKbGetInfo	42	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbGetInfo	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001DC598	sceUsbKbRead	55	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbRead	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001DC678	sceUsbKbGetLocation	55	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbGetLocation	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001DC758	sceUsbKbSetLEDStatus	54	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbSetLEDStatus	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001DC830	sceUsbKbSetLEDMode	63	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbSetLEDMode	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001DC930	sceUsbKbSetRepeat	16	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbSetRepeat	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001DC978	sceUsbKbSetCodeType	19	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbSetCodeType	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001DCA18	sceUsbKbSync	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/libusbkb.c	sceUsbKbSync	ee-gcc2.9-991111 -O2 -G0	C
+f2	main	0x001DD470	sceUsbKbCnvRawCode	86	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/usbkb/func_00223DB8.c	sceUsbKbCnvRawCode	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001DD638	sceUsbKbSetReadMode	27	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/usbkb/usbkb_8.c	sceUsbKbSetReadMode	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x001DD6A8	sceUsbKbClearRbuf	58	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/usbkb/usbkb_8.c	sceUsbKbClearRbuf	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C5668	sceNetcnfifCreateMc2Thread	26	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_002BCA88.c	sceNetcnfifCreateMc2Thread	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	netwk	0x005C5798	sceNetcnfifInit	16	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C3D0.c	sceNetcnfifInit	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C57D8	sceNetcnfifCreateCallbackThread	49	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C410.c	sceNetcnfifCreateCallbackThread	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C58A0	sceNetcnfifDeleteCallbackThread	24	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C4D8.c	sceNetcnfifDeleteCallbackThread	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C5910	sceNetcnfifGetResult	52	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C548.c	sceNetcnfifGetResult	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	netwk	0x005C59F0	sceNetcnfifGetCount	25	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C628.c	sceNetcnfifGetCount	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	netwk	0x005C5A58	sceNetcnfifGetList	35	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C690.c	sceNetcnfifGetList	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	netwk	0x005C5AE8	sceNetcnfifLoadEntry	38	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C720.c	sceNetcnfifLoadEntry	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	netwk	0x005C5B80	sceNetcnfifLoadEntryAuto	241	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027C7B8.c	sceNetcnfifLoadEntryAuto	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	netwk	0x005C5F48	func_005C5F48	34	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CB80.c	sceNetcnfifAddEntry	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C5FD0	sceNetcnfifEditEntry	40	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CC08.c	sceNetcnfifEditEntry	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C6220	func_005C6220	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CE58.c	sceNetcnfifCheckAdditionalAT	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C6278	func_005C6278	34	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CEB0.c	sceNetcnfifCheckSpecialProvider	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C6300	func_005C6300	13	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CF38.c	sceNetcnfifGetAddr	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C6338	sceNetcnfifAllocWorkarea	16	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CF70.c	sceNetcnfifAllocWorkarea	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C6378	sceNetcnfifFreeWorkarea	13	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/main/func_0027CFB0.c	sceNetcnfifFreeWorkarea	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C63B0	sceNetcnfifSetEnv	19	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027CFE8.c	sceNetcnfifSetEnv	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	netwk	0x005C6400	sceNetcnfifTerm	15	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D038.c	sceNetcnfifTerm	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C6440	sce_callback	57	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D078.c	sce_callback	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	netwk	0x005C6528	sce_callback_function	28	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D160.c	sce_callback_function	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C6598	sce_create_callback_thread	42	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D1D0.c	sce_create_callback_thread	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	netwk	0x005C6640	sce_delete_callback_thread	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D278.c	sce_delete_callback_thread	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C6B28	sce_create_sema	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D2F8.c	sce_create_sema	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	netwk	0x005C6B80	sce_delete_sema	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D350.c	sce_delete_sema	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C6BD8	sce_call_rpc	36	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D3A8.c	sce_call_rpc	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	netwk	0x005C6C68	sce_sync	35	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/func_0027D438.c	sce_sync	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	nethttp	0x006AF080	sceBASE64Encoder	80	decomp	MatteoTurri/open-bn	src/http/scebase64.c	sceBASE64Encoder	ee-gcc2.9-991111 -O2 -G0	asm
+f2	nethttp	0x006AF1C0	sceBASE64LineDecoder	92	decomp	MatteoTurri/open-bn	src/http/scebase64.c	sceBASE64LineDecoder	ee-gcc2.9-991111 -O2 -G0	asm
+f2	nethttp	0x006B97C0	xmalloc	14	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_sock.c	func_001C1CD0	ee-gcc2.9-991111 -O2 -G0	C
+f2	nethttp	0x006B97F8	xfree	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_sock.c	func_001C1D08	ee-gcc2.9-991111 -O2 -G0	C
+f2	nethttp	0x006B9830	xrealloc	14	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_sock.c	func_001C1CD0	ee-gcc2.9-991111 -O2 -G0	C
+f2	nethttp	0x006F8530	sk_pop_free	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.9-991111-01 -O2 -G0	asm
