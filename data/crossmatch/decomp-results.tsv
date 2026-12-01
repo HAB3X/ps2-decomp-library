@@ -1,0 +1,112 @@
+decomp	status	needs	files	files_compiled	functions	functions_signed	first_error
+2gifts/george-decomp	guess		10	3	36	3	gcc/libgcc2.c:41: stdlib.h: No such file or directory
+Alaxend0l/HWVX-PS2-Decomp	guess		226	0	226	0	"progress/best/_sceFsSigSema.c:4: parse error before ""M2C_UNK"""
+ArnautDaniel/OpenHuey	guess		16	5	133	86	native/platform/intc.c:63:22: SDL3/SDL.h: No such file or directory
+AshfordFamily/recvx-decomp	guess	metrowerks	1	0	1	0	veronica/prog/ps2_NaDraw2D.c:1:53: ../../../ps2/veronica/prog/ps2_NaDraw2D.h: No such file or directory
+Batenkaitos-dev/mh2-decomp	guess	metrowerks	7	5	22	20	net_devices.c:34:33: sub_main/0046A508.inc: No such file or directory
+DabDavis/socom2-decomp	guess		122	122	608	604	
+DannyGT97/black-ps2-decomp	guess	gcc-2.95.2	3	0	46	0	"batch_0043.c:5: parse error before ""param_1"""
+Dorgengoa/RGDecomp	declared	metrowerks	204	103	209	103	gs/sceDmaPutStallAddr_10a028.c:8: parse error before `void'
+Ezmanw/PaRappa-the-decompiler	declared		1	0	1	0	include/labels.inc:4: Error: Can't open gte_macros.inc for reading.
+FastestMolasses/Extermination	declared	metrowerks	54	9	47	0	src/AddDmacHandler.c:7: parse error before '{' token
+GirianSeed/mgs2old	declared		4	1	58	1	module/jsifman/libmain.c:4:22: eekernel.h: No such file or directory
+Gmon20/makethedecomp	guess		2	0	75	0	smart5output/LIBSD.IRX.c:99: parse error before '=' token
+Harskov/fate-unlimited-codes-jp	guess	metrowerks	1	0	1	0	"include/types.h:12: parse error before ""u128"""
+JeanxPereira/CrystalOSD-Decomp-Legacy	declared		6	3	6	3	sceDmaPkReset.c:2: tamtypes.h: No such file or directory
+KidWizardOfTheWeb/SR2	guess	metrowerks	1	0	1	0	local/sce/ee/lib/libgraph/graph003.c:1:60: include\usr\local\sce\ee\lib\libgraph\graph003.h: No such file or directory
+KiskarFisk/shadow-tower-abyss	guess	metrowerks	1	0	1	0	"include/m2c.h:15: parse error before ""s128"""
+Koedkilla/CGT-Decomp	guess	gcc-2.95.3	15	12	3	0	"progress/src/func_003A38E8.c:2: parse error before ""s32"""
+Komasia/sly2-decomp	declared	gcc-2.95.2,gcc-2.95.3	203	195	200	191	include/m2c_prelude.h:19:24: m2c_macros.h: No such file or directory
+LawlessCowboy/ray3	guess	metrowerks	1	0	2	0	Disk_01/R3PS2_SCEA_engine_sources/sourcesV39/Ps2/tempgrp/rm3/overlib.c:42: parse error before '{' token
+LeLiamn/SW2EPC	guess		1	0	18	0	port/sw2e/ps2_kernel.c:16:17: upp.h: No such file or directory
+LivewireCB/Hero-s-Tail-Decomp	declared	metrowerks	2	1	3	1	include/GC/dolphin/os.h:187: parse error before `__declspec'
+LucasPicoli/god-hand-decomp	declared		124	124	142	140	
+MarkusMaal/FlipnicDecomp	guess		1	0	32	0	"SLES_520.65.c:173: parse error before ""StreamsFile"""
+MatteoTurri/open-bn	guess	gcc-2.95.2	62	28	347	123	scesd.c:10:23: sys/ioctl.h: No such file or directory
+Megami-Decomps/dds-decomp	candidates		12	12	463	461	sdk/libc.c:108: parse error before `va_list'
+Megami-Decomps/p3fes-decomp	guess	metrowerks	8	0	156	0	"loadfile.c:959: parse error before ""u32"""
+Megami-Decomps/raidou-decomp	candidates		100	100	572	560	sdk/libc/printf.c:120: parse error before `va_list'
+Megami-Decomps/smt3-decomp	candidates		20	20	662	649	sdk/libc.c:110: parse error before `va_list'
+Mikompilation/Himuro	declared		3	2	9	7	graph2d/effect_oth.c:4226: data/canal_bpos.h: No such file or directory
+Mikompilation/Mikompilation	guess		26	0	62	0	SDL_crc32.c:21:29: ../SDL_internal.h: No such file or directory
+NaGaa95/sly3-decomp	guess	gcc-2.95.3	39	39	32	28	
+Namek025/dw4-ps2-ai	declared	metrowerks	4	4	7	5	
+NathanFahey23/Shadow-of-the-Colossus-Decomp	guess		4	4	4	4	
+OpenGameWorks/OpenGodHand	guess	gcc-2.95.3	23	15	33	18	newlib/assert.c:8: parse error before '*' token
+OpenRAC/OpenRAC	candidates	gcc-2.95.3	6	3	32	3	types.h:15: cstddef: No such file or directory
+OpenRAC/rac-sac-decomp	guess		81	81	81	79	
+OpenRAC/rac1-decomp	candidates	ee-gcc2.9-991111b,gcc-2.95.3	41	19	199	1	/tmp/ccQrI7wb.s:10: Error: Can't open asm/handwritten/core_text/func_001208E8.s for reading.
+OpenRAC/rac2-decomp	candidates		67	50	154	2	ports/pal-functional/include/core/ee_memory.h:5: stdint.h: No such file or directory
+OpenRAC/rac3-decomp	candidates	gcc-2.95.3	23	17	90	53	/tmp/cccE8LSW.s:790: Error: Can't open asm/boot_elf/remnants/func_001267DC.s for reading.
+OpenRAC/rac4-decomp	candidates	gcc-2.95.3	1	1	3	0	
+OpenRAC/rac5-sm-decomp	declared		521	521	188	187	
+OpenSCCT/scct-decomp	guess		1	0	1	0	pc/src/crt_atexit.c:1: parse error before '*' token
+OpenThievius/sly2-decomp	declared		35	35	35	35	
+ProjectRYNO/ratchet-project	candidates	ee-gcc2.9-990721,gcc-2.95.3	11	1	15	4	dl/TESTS/sdk_dma_test.c:3:22: sys/mman.h: No such file or directory
+Promises/RC2-Going-Decompiled	declared		7	2	31	0	/tmp/ccUPfes8.s:5: Error: Can't open include/labels.inc for reading.
+Raikaru/Persona4-Decompilation	guess	metrowerks	26	14	85	27	"code1_0041.c:583: parse error before ""void"""
+ShawnDarr96/Kaido-Decomp-Racer	guess	mwcps2-2.4-001213	15	0	267	0	"decomp/iop/xvi_iop.c:24: parse error before ""param_1"""
+ShayVD/kh1-decomp	declared		113	112	321	308	"nonmatchings/session141/wm/func_00f7ad38.nofill.c:4: parse error before ""s32"""
+Silentwarior112/gt3-decomp	candidates	ee-gcc2.9-991111b	108	2	452	23	core_gt3enhanced/include/libc.h:26: stddef.h: No such file or directory
+Subarasheese/pes6decomp	declared		607	607	632	606	
+Tatsh/resonance	guess		38	8	576	81	sce/ee/runtime/newlib.c:7:22: sys/lock.h: No such file or directory
+Tatsh/wavelength	guess		44	8	643	86	sce/ee/runtime/newlib.c:7:22: sys/lock.h: No such file or directory
+TheOnlyZac/sly1	declared	gcc-2.95.2	1	0	5	0	"include/mq.h:50: parse error before ""MSGID"""
+TheRealestNwah/sotc-decomp	declared		38	37	34	33	port/tools/gsframe.c:12:20: gs_ref.h: No such file or directory
+USED255/artonelico2-decomp	declared		73	73	73	73	
+VX1D/Mulberry	declared	metrowerks,mwcps2-3.0b52-030722	1	0	1	0	"Seimei/src/Memory.h:24: parse error before ""__declspec"""
+ValakTurtle/Xenosaga-I-Decomp	guess		1	1	26	24	
+Valtekken/Amateur-Rallye	guess	gcc-2.95.2	59	0	2	0	"progress/best/func_002392C0.c:2: parse error before ""u8"""
+Voicedrew11/kfiv-decomp	candidates		184	184	662	650	
+WadeWinningWilson/dmc3-decomp	cc-lines	metrowerks,mwcps2-3.0b52-030722	6	6	7	7	
+WeAreTommyBruh/Legaia2-Decomp	declared		7	6	69	66	../../gcc/jump.c:3791: Internal compiler error in function mark_jump_label
+Xive080/project-blade-decomp	guess		2	0	36	0	port/m1/shim/sce_shim.c:3:22: sce_shim.h: No such file or directory
+YEperik/ff7-doc-decomp	guess		2	2	16	16	tests/shim.c:4: string.h: No such file or directory
+aaaaaaaaaaway/chulip-decomp	guess	gcc-2.95.3	3	2	42	30	tools/vendor/newlib-20000221/stdlib/mallocr.c:615:22: sys/mman.h: No such file or directory
+aap/osdbits	candidates		1	1	9	9	osdbits/tools/gsreplay/shims.c:17: stdio.h: No such file or directory
+adanft/TekkenTagDecomp	declared		15	0	188	0	port/src/plat_file.c:22: stdint.h: No such file or directory
+brtvvv/gt3towin	candidates	ee-gcc2.9-990721	15	14	65	40	newlib/stdlib/mallocr.c:615:22: sys/mman.h: No such file or directory
+crashbashash/DW4_Decomp	guess	metrowerks	193	172	745	684	libcdvd/cdvd000.c:7: string.h: No such file or directory
+crowded-street/3s-decomp	declared	metrowerks,mwcps2-3.0b38-030307	2	1	6	2	"include/structs.h:867: parse error before ""__int128"""
+dbalatoni13/nfsmw	declared	metrowerks	7	5	7	0	GameCube/Libs/stl/STLport-4.5/stlport/stl/_slist.c:30: parse error before `template'
+denzi-gh/crashwoc-decomp-ps2	guess		118	118	492	486	
+designgears/xsg-i-decomp	candidates		7	0	190	0	port/runtime/disc.c:15:26: xsg_settings.h: No such file or directory
+devin-thomas/guilty-gear-x	declared		67	67	437	420	
+devin-thomas/guilty-gear-x-plus	declared		81	77	481	443	nonmatching/sceGsSetDefDispEnv_kr.c:27: parse error before `*'
+dpusceddu/blackDecomp	candidates	gcc-2.95.3	49	49	75	75	
+dranLab/khrecom	candidates	ee-gcc2.9-990721,gcc-2.95.3	111	106	435	412	/tmp/ccNH75Lc.s:7302: Error: illegal operands `vrinit'
+dreamingmoths/memory-of-alessa	guess	metrowerks,mwcps2-2.3.3-000906,mwcps2-2.4-001213,mwcps2-3.0.3-020716	7	0	10	0	include/math.h:59: parse error before ')' token
+ensapra/champions-of-norrath	declared		52	2	55	0	"best/isceSifDmaStat_2.c:4: parse error before ""M2C_UNK"""
+ethteck/kh1	candidates		4	4	95	95	
+fwugdalton/Half-Life-1-Ps2-Decomp	guess	gcc-2.95.2	3	3	5	3	
+g-guthrie/mvc2-port-and-decomp	candidates	gcc-2.95.2,mwcps2-3.0-011126,mwcps2-3.0.3-020716,mwcps2-3.0b22-020926	12	11	19	10	port/host/libc_host.c:18:18: host.h: No such file or directory
+gekoii/grandia_xtreme	candidates		424	413	495	431	port/game/main/46D120.c:4:21: grx_vif.h: No such file or directory
+gitlab/Zusk__dotr-decompilation	guess		1	1	1	1	tests/duel_act.c:7: assert.h: No such file or directory
+got4n/rayman-revolution-decomp	declared		1	1	1	1	
+gustavocanepa/gt4-decomp	declared		7	7	7	7	
+itsbigcforme67/mh1-xbox	guess	metrowerks,mwcps2-3.0b52-030722	18	9	79	70	net/net_netcnf.c:14: stdint.h: No such file or directory
+khasinski/final-fantasy-x-decomp	declared		28	28	629	622	
+kira-502/dotr-decomp	guess	mwcps2-2.3.3-000906	24	19	648	472	include/macro.inc:6: Error: Unknown pseudo-op:  `.internal'
+klNuno/pk-decomp	guess	metrowerks	1	1	1	0	
+lombyte-project/Lombyte	declared	ee-gcc2.9-991111b,gcc-2.95.2	200	200	204	200	
+ltzChubbz/AG-RAC-COMPILE	declared	gcc-2.95.2	7	0	28	0	ps2_iop_hle.c:1: ps2_subsystems.h: No such file or directory
+m3cinat/nfsmw_	declared	metrowerks	7	5	7	0	GameCube/Libs/stl/STLport-4.5/stlport/stl/_slist.c:30: parse error before `template'
+manumastro/Budokai3Decomp	candidates	metrowerks	405	164	1001	165	"drafts/sdk/libcdvd/func_00118158.c:7: parse error before ""iSignalSema"""
+nathanialf/ico	declared		155	155	781	767	
+new-coke/rez-decomp	candidates	ee-gcc2.9-990721	116	116	466	463	
+open-goal/jak-project	guess		42	0	355	0	third-party/curl/lib/curlx/inet_ntop.c:19:24: curl_setup.h: No such file or directory
+parappadev/parappa2	candidates		1	0	1	0	include/labels.inc:4: Error: Can't open gte_macros.inc for reading.
+platypet2217-star/RAC2Decomp	guess		10	0	50	0	"src/boot_init.c:75: parse error before ""long"""
+retro-meister/ddpdoj-decomp	guess		8	0	47	0	pc/cdvd.c:1:18: cdvd.h: No such file or directory
+samuelcaldas/age-of-empires-2-decomp	declared	metrowerks	14	2	28	6	tests/native/kt_sound_test.c:1: stdio.h: No such file or directory
+sh1ftmaker/kh2	candidates		135	135	462	436	libc/printf.c:5: stdarg.h: No such file or directory
+skuza-oss/downhill-revived	guess		11	3	64	4	port/hle/dma.c:6:17: hle.h: No such file or directory
+snaku/Persona3-FES-Decompilation	candidates	metrowerks,mwcps2-3.0-011126,mwcps2-3.0.1b119-040914	12	12	12	12	
+st0rm94/mafia-ps2-decompiled	guess		1	0	491	0	SLUS_206.71.c:342: parse error before numeric constant
+verdite-project/eternal-ring-decomp	guess		296	296	557	546	
+verdite-project/sta-decomp	candidates	metrowerks	170	166	636	584	"libvu0/libvu0.c:351: parse error before ""sceVu0SinCoeff"""
+vetusmagnus/rac3-uya-decomp	declared	gcc-2.95.3	23	20	84	61	/tmp/ccVbgQ40.s:259: Error: Can't open asm/boot_elf/remnants/func_00129920.s for reading.
+weirdbeardgame/Mulberry	guess	metrowerks,mwcps2-3.0b52-030722	1	0	1	0	"Seimei/src/Memory.h:24: parse error before ""__declspec"""
+z3xox/Tenkaichi3Decomp	declared		10	3	96	36	gs_sony.c:11:26: ../port_addr.h: No such file or directory
+zaid-ismail031/WarOfTheMonsters_Decomp	guess		90	90	422	422	
+zm2283145/syphon-filter-omega-strain-decomp	declared	gcc-2.95.3,metrowerks,mwcps2-3.0.3-020716	531	529	967	923	"include/gui_grid_types.h:20: parse error before ""virtual"""

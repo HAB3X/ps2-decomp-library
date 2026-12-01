@@ -1,0 +1,112 @@
+decomp	compilers	flags	status	evidence	needs	includes	defines
+2gifts/george-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			src/runtime/sgi_resolver/include;src/runtime/sgi/include;src/runtime/include;src/runtime/gcc/include;src/runtime/gcc/cp/inc;include;src;.	
+Alaxend0l/HWVX-PS2-Decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			progress/include;include;src;.	
+ArnautDaniel/OpenHuey	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			include;src;include/sce;.	
+AshfordFamily/recvx-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	README.md	metrowerks	src;.	
+Batenkaitos-dev/mh2-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	tools/configure.py	metrowerks	include;src;.	
+DabDavis/socom2-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			src/lib/sdk;include;src;.	
+DannyGT97/black-ps2-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	README.md	gcc-2.95.2	include;src;.	
+Dorgengoa/RGDecomp	ee-gcc2.9-991111-01	-O2 -G0	declared	README.md	metrowerks	include;src;.	
+Ezmanw/PaRappa-the-decompiler	ee-gcc2.9-991111-01	-O2 -G0	declared	configure.py		include;src;include/rtl/common;include/rtl/ee;include/rtl/ee_gcc;include/rtl/ee_gcc/gcc-lib;src/iop_mdl/wp2cd/iop;include/rtl/iop;include/rtl/iop_gcc;include/rtl/iop_gcc/gcc-lib;src/prlib/vu1;.	VERSION_ VERSION_PAL
+FastestMolasses/Extermination	ee-gcc2.96	-O2 -G0	declared	tools/decomp/build.py	metrowerks	include;src;.	
+GirianSeed/mgs2old	ee-gcc2.96	-O2 -G0	declared	source/system/libgv/Makefile,source/system/libgcl/Makefile		tools/include;source/system/libmc;source/include;module/include;.	USE_MGS1_STRCODE_ONLY USE_MGS2_STRCODE_ONLY USE_ZOE1_STRCODE_ONLY ALLOW_DOT_IN_BASENAME
+Gmon20/makethedecomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			.	
+Harskov/fate-unlimited-codes-jp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	configure.py	metrowerks	include;src;.	
+JeanxPereira/CrystalOSD-Decomp-Legacy	ee-gcc2.9-991111	-O2 -G0	declared	Makefile,decomp.yaml		include;src;.	
+KidWizardOfTheWeb/SR2	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	configure.py	metrowerks	include;src;.	BUILD_VERSION BUILD_VERSION
+KiskarFisk/shadow-tower-abyss	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	configure.py	metrowerks	include;src;.	
+Koedkilla/CGT-Decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	progress/README.md	gcc-2.95.3	progress/include;include;.	
+Komasia/sly2-decomp	ee-gcc2.96	-O2 -G0	declared	README.md	gcc-2.95.2,gcc-2.95.3	include;src;.	
+LawlessCowboy/ray3	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	Makefile	metrowerks	src;.	
+LeLiamn/SW2EPC	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			src;.	
+LivewireCB/Hero-s-Tail-Decomp	ee-gcc2.9-991111	-O2 -G0	declared	configure.py	metrowerks	include;include/GC;include/PS2;.;include/GC/Spyro/Code;src	GEKKO VERSION EA_PLATFORM_GAMECUBE EA_REGION_AMERICA _USE_MATH_DEFINES BUILD_VERSION VERSION_ WRITABLE_VTABLES LUA_NUMBER=float SN_TARGET_NGC _STLP_VENDOR_EXCEPT_STD=std CLANGD_DAMNIT EA_PLATFORM_PLAYSTATION2 EA_BUILD_A124 _NOTHREADS BUILD_VERSION VERSION_ LUA_NUMBER=float MILESTONE_OPT
+LucasPicoli/god-hand-decomp	ee-gcc2.96	-O2 -G0	declared	README.md		include;src;.	
+MarkusMaal/FlipnicDecomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			.	
+MatteoTurri/open-bn	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	README.md,ref/README.md	gcc-2.95.2	.;src/bnx/include;ref/sslc-2.1.0/include;src	MAX_WBITS=14 MAX_MEM_LEVEL=7 TCLSH=1 TCLSH=1 SQLITE_TEST=1
+Megami-Decomps/dds-decomp	ee-gcc2.96,ee-gcc2.9-991111-01	-O2 -G0	candidates	configure.py		include;src;.;include/irx	ASM_ROOT VERSION_ SKIP_ASM ASM_ROOT VERSION_ DDS_DEV_BUILD ASM_ROOT VERSION_ DDS_DEV_BUILD
+Megami-Decomps/p3fes-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	configure.py,tools/build.py,tests/test_configure.py	metrowerks	include;include/sce;include/cri/ps2;src;.	
+Megami-Decomps/raidou-decomp	ee-gcc2.96,ee-gcc2.9-991111-01	-O2 -G0	candidates	configure.py		include;src;.	ASM_ROOT VERSION_ SKIP_ASM
+Megami-Decomps/smt3-decomp	ee-gcc2.96,ee-gcc2.9-991111-01	-O2 -G0	candidates	configure.py		include;src;.;include/irx	ASM_ROOT VERSION_ SKIP_ASM
+Mikompilation/Himuro	ee-gcc2.9-991111-01	-O2 -G0	declared	configure.py		include;src;.;include/sce;include/ee	MATCHING_DECOMP BUILD_
+Mikompilation/Mikompilation	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			.	
+NaGaa95/sly3-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	tools/configure.py	gcc-2.95.3	include;src;.	
+Namek025/dw4-ps2-ai	ee-gcc2.96	-O2 -G0	declared	configure.py	metrowerks	include;.;include/libc;src/lua;src/zlib;src/libpng;src	PNG_NO_READ_iCCP PNG_NO_WRITE_iCCP PNG_NO_PROGRESSIVE_READ long=int
+NathanFahey23/Shadow-of-the-Colossus-Decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			include;src;.	
+OpenGameWorks/OpenGodHand	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	tools/configure.py	gcc-2.95.3	include;src;.	
+OpenRAC/OpenRAC	ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	candidates	toolchains/README.md,games/rac4/README.md,games/rac3/README.md	gcc-2.95.3	launcher/ios/include;.	
+OpenRAC/rac-sac-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			src;.	
+OpenRAC/rac1-decomp	ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	candidates	src/libgcc/README.md	ee-gcc2.9-991111b,gcc-2.95.3	src/libgcc/include;include;src;.	
+OpenRAC/rac2-decomp	ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	candidates	tools/compiler/sdk/build.py		ports/pal-functional/include;include;src;.	_GNU_SOURCE
+OpenRAC/rac3-decomp	ee-gcc2.96,ee-gcc2.9-991111	-O2 -G0	candidates	Makefile,tools/build.py	gcc-2.95.3	.;include;src	INCLUDE_ASM_USE_MACRO_INC=1 OBJDIFF_BASE
+OpenRAC/rac4-decomp	ee-gcc2.96,ee-gcc2.9-991111	-O2 -G0	candidates	src/libm/README.md,src/libgcc/README.md	gcc-2.95.3	src/libgcc/include;include;src;.	
+OpenRAC/rac5-sm-decomp	ee-gcc2.9-991111	-O2 -G0	declared	config/README.md		src;.	
+OpenSCCT/scct-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			.	
+OpenThievius/sly2-decomp	ee-gcc2.9-991111-01	-O2 -G0	declared	configure.py		include;src;.	
+ProjectRYNO/ratchet-project	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01,ee-gcc2.9-991111a	-O2 -G0	candidates	src/games/dl/Makefile	ee-gcc2.9-990721,gcc-2.95.3	src/games/dl/code/include;src;.	
+Promises/RC2-Going-Decompiled	ee-gcc2.9-991111	-O2 -G0	declared	scripts/configure.py		going-decompiled/levels/usa/include;going-decompiled/include;.	
+Raikaru/Persona4-Decompilation	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	tools/build.py	metrowerks	include;include/rw/inc;include/rw/gcc/ee/include;include/cri/ps2;src;.	ecompilation ecompilation ecompilation
+ShawnDarr96/Kaido-Decomp-Racer	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	README.md	mwcps2-2.4-001213	include;decomp/include;src;.	
+ShayVD/kh1-decomp	ee-gcc2.96	-O2 -G0	declared	Makefile		include;src;ovl;include/sce;.	KH1_EN_TARGET
+Silentwarior112/gt3-decomp	ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	candidates	core_gt3enhanced/tools/build.py,core/tools/build.py,bootstrap/tools/build.py	ee-gcc2.9-991111b	core_gt3enhanced/include;core/include;bootstrap/include;.	
+Subarasheese/pes6decomp	ee-gcc2.96	-O2 -G0	declared	tools/build.py		include;src;.	
+Tatsh/resonance	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			sce/iop/include;sce/ee/include;3rdparty/Python-2.0/Include;src;.	
+Tatsh/wavelength	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			sce/iop/include;sce/ee/include;src;.	
+TheOnlyZac/sly1	ee-gcc2.96	-O2 -G0	declared	configure.py	gcc-2.95.2	include;reference/include;include/sdk;include/sdk/ee;include/sce;src;.	SKIP_ASM SKIP_ASM SKIP_ASM
+TheRealestNwah/sotc-decomp	ee-gcc2.96	-O2 -G0	declared	README.md		include;src;.	
+USED255/artonelico2-decomp	ee-gcc2.96	-O2 -G0	declared	config/README.md,config/README.zh-CN.md		src;.	
+VX1D/Mulberry	ee-gcc2.96	-O2 -G0	declared	configure.py	metrowerks,mwcps2-3.0b52-030722	src/cs4/Seimei/fslib;include;include/sce;include/ee;src;.	
+ValakTurtle/Xenosaga-I-Decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			include;src;.	
+Valtekken/Amateur-Rallye	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	progress/README.md	gcc-2.95.2	progress/include;include;src;.	
+Voicedrew11/kfiv-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	candidates	README.md,src/sce/README.md		src/sce/libmc;src/sce/libkernl;src/sce/libgraph;src/sce/libdma;src/sce/libcdvd;include;src;.	
+WadeWinningWilson/dmc3-decomp	ee-gcc2.96	-O2 -G0	cc-lines	configure.py,tools/build.py	metrowerks,mwcps2-3.0b52-030722	include;src;.	
+WeAreTommyBruh/Legaia2-Decomp	ee-gcc2.9-991111-01	-O2 -G0	declared	README.md		src;.	
+Xive080/project-blade-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			include;src;.	
+YEperik/ff7-doc-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			src/include;src;.	
+aaaaaaaaaaway/chulip-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	Makefile	gcc-2.95.3	include;tools/vendor/newlib-20000221/include;src;.	
+aap/osdbits	ee-gcc2.96,ee-gcc2.9-991111	-O2 -G0	candidates	matching/README.md		.	
+adanft/TekkenTagDecomp	ee-gcc2.9-991111-01	-O2 -G0	declared	configure.py		include;src;.	
+brtvvv/gt3towin	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01,ee-gcc2.9-991111a	-O2 -G0	candidates	README.md	ee-gcc2.9-990721	src/lib/newlib/include;src/lib/cp/inc;include;src;.	
+crashbashash/DW4_Decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	Makefile	metrowerks	include;include/dw4/support;include/dw4/sony;src;.	
+crowded-street/3s-decomp	ee-gcc2.96	-O2 -G0	declared	Makefile	metrowerks,mwcps2-3.0b38-030307	zlib;include;include/sdk;src;.	TARGET_PS2 XPT_TGT_EE
+dbalatoni13/nfsmw	ee-gcc2.9-991111	-O2 -G0	declared	configure.py	metrowerks	include;src/Speed/Indep/Libs/Support/stlgc;src/Speed/GameCube/Libs/stl/STLport-4.5/stlport;src/Speed/GameCube/bWare/GameCube/SN/include;src/Packages/eathread/1.1.0/include;src/Packages;src/Speed/GameCube/bWare/GameCube/SN;.;src;src/Speed/Indep/Libs/allocator/1.5.0;src/Speed/Indep/Libs/csis/dev/include;src/Speed/Indep/Libs/snd/9/include;src/Speed/Indep/Libs/spch/dev/include;src/Speed/Indep/Libs/path/5.01.04/include;src/Speed/Indep/Libs/realcore/6.24.00/include/common;src/Speed/Indep/Libs/endian/0.5.2/include;src/Speed/Indep/Libs/realgraph/6.09.01/include/common;src/Speed/Indep/Libs/rcmp/4.00.11/include;src/Packages/realmemcard/3.04.01-layer2/include/common;src/Speed/Indep/Libs/Support/stlps2;src/Speed/PSX2/Libs/stl/gpp;src/Speed/PSX2/bWare/src/ee/include;src/Speed/PSX2/bWare/src/ee/gcc/ee/include;src/Speed/PSX2/bWare/src/ee/gcc/lib/gcc-lib/ee/2.9-ee-991111/include;src/Speed/PSX2/bWare/src/ee/gcc/ee;src/Speed/PSX2/bWare/src/ee/gcc/lib/gcc-lib/ee/2.9-ee-991111;src/Speed/Indep/bWare/Inc;src/Speed/Indep/Tools/Inc	VERSION EA_PLATFORM_GAMECUBE EA_REGION_AMERICA GEKKO _USE_MATH_DEFINES BUILD_VERSION VERSION_ LUA_NUMBER=float DISABLE_RAIN DEFAULT_ALLOCATOR=0 SN_TARGET_NGC _STLP_VENDOR_EXCEPT_STD=std CLANGD_DAMNIT SDK_REVISION=2 _WCHAR_T_DEFINED EA_PLATFORM_PLAYSTATION2 EA_BUILD_A124 _NOTHREADS BUILD_VERSION VERSION_ LUA_NUMBER=float MILESTONE_BUILD DEFAULT_ALLOCATOR=0 EA_PLATFORM_PLAYSTATION2 _NOTHREADS BUILD_VERSION VERSION_ LUA_NUMBER=float MILESTONE_BUILD DEFAULT_ALLOCATOR=0 CLANGD_DAMNIT CLANGD_DAMNIT _WCHAR_T_DEFINED
+denzi-gh/crashwoc-decomp-ps2	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			include;src;.	ETERMINISTIC
+designgears/xsg-i-decomp	ee-gcc2.96,ee-gcc2.9-991111	-O2 -G0	candidates	README.md		include;.;src	
+devin-thomas/guilty-gear-x	ee-gcc2.9-991111	-O2 -G0	declared	build.py		libs/sony-sdk/include/sce;src;.	
+devin-thomas/guilty-gear-x-plus	ee-gcc2.9-991111	-O2 -G0	declared	build.py		src/sdk/sce;src;.	
+dpusceddu/blackDecomp	ee-gcc2.96,ee-gcc2.9-991111-01	-O2 -G0	candidates	config/SLUS_213.76/splits.yaml	gcc-2.95.3	include;src;.	selectors FULL_TU_CONTEXT FULL_TU_CONTEXT
+dranLab/khrecom	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	candidates	config/SLUS_217.99_retail/build.yaml,config/SLUS_217.99/build.yaml	ee-gcc2.9-990721,gcc-2.95.3	include;src;include/sdk;.	KH_RETAIL KH_RETAIL KH_RETAIL KH_RETAIL KH_RETAIL KH_RETAIL KH_RETAIL KH_RETAIL KH_RETAIL KH_RETAIL KH_RETAIL
+dreamingmoths/memory-of-alessa	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	Makefile,silent-hill-3/Makefile,silent-hill-3/config/SLUS_206.22/SLUS_206.22.yaml,silent-hill-2/Makefile	metrowerks,mwcps2-2.3.3-000906,mwcps2-2.4-001213,mwcps2-3.0.3-020716	silent-hill-3/include;silent-hill-2/include;include;include/sce;.	
+ensapra/champions-of-norrath	ee-gcc2.96	-O2 -G0	declared	README.md		src;.	
+ethteck/kh1	ee-gcc2.96,ee-gcc2.9-991111	-O2 -G0	candidates	configure.py,decomp.yaml		include;include/ee-as;include/cross-as;include/sdk;include/sdk/ee;src;.	
+fwugdalton/Half-Life-1-Ps2-Decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	Makefile	gcc-2.95.2	include;.;src	
+g-guthrie/mvc2-port-and-decomp	ee-gcc2.96,ee-gcc2.9-991111	-O2 -G0	candidates	README.md,build-inputs/README.md	gcc-2.95.2,mwcps2-3.0-011126,mwcps2-3.0.3-020716,mwcps2-3.0b22-020926	naomi/src/include;src;.	
+gekoii/grandia_xtreme	ee-gcc2.96,ee-gcc2.9-991111	-O2 -G0	candidates	Makefile		include;src;include/sdk;.	
+gitlab/Zusk__dotr-decompilation	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			src;.	DOTR_HOST_WARNINGS
+got4n/rayman-revolution-decomp	ee-gcc2.9-991111-01	-O2 -G0	declared	configure.py		include;src;.	
+gustavocanepa/gt4-decomp	ee-gcc2.96	-O2 -G0	declared	tools/build.py		include;src;.	
+itsbigcforme67/mh1-xbox	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	tools/build.py	metrowerks,mwcps2-3.0b52-030722	include;src;.	VERSION_MHG VERSION_MHG VERSION_MH2
+khasinski/final-fantasy-x-decomp	ee-gcc2.9-991111-01	-O2 -G0	declared	configure.py		include;src;.	INCLUDE_ASM_USE_MACRO_INC=0
+kira-502/dotr-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	config.mk	mwcps2-2.3.3-000906	.;include;src	
+klNuno/pk-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	Makefile	metrowerks	include;src;.	
+lombyte-project/Lombyte	ee-gcc2.9-991111-01	-O2 -G0	declared	configure.py	ee-gcc2.9-991111b,gcc-2.95.2	include;include/rnc/sdk;src;.	MATCHING_DECOMP MATCHING_DECOMP BUILD_US_VERSION MATCHING_DECOMP BUILD_US_VERSION MATCHING_DECOMP BUILD_US_VERSION MATCHING_DECOMP MATCHING_DECOMP MATCHING_DECOMP MATCHING_DECOMP
+ltzChubbz/AG-RAC-COMPILE	ee-gcc2.9-991111	-O2 -G0	declared	configure.py	gcc-2.95.2	include;src;.	INCLUDE_ASM_USE_MACRO_INC=1 INCLUDE_ASM_USE_MACRO_INC=1
+m3cinat/nfsmw_	ee-gcc2.9-991111	-O2 -G0	declared	configure.py	metrowerks	include;src/Speed/Indep/Libs/Support/stlgc;src/Speed/GameCube/Libs/stl/STLport-4.5/stlport;src/Speed/GameCube/bWare/GameCube/SN/include;src/Packages/eathread/1.1.0/include;src/Packages;src/Speed/GameCube/bWare/GameCube/SN;.;src;src/Speed/Indep/Libs/allocator/1.5.0;src/Speed/Indep/Libs/csis/dev/include;src/Speed/Indep/Libs/snd/9/include;src/Speed/Indep/Libs/spch/dev/include;src/Speed/Indep/Libs/path/5.01.04/include;src/Speed/Indep/Libs/realcore/6.24.00/include/common;src/Speed/Indep/Libs/endian/0.5.2/include;src/Speed/Indep/Libs/Support/stlps2;src/Speed/PSX2/Libs/stl/gpp;src/Speed/PSX2/bWare/src/ee/include;src/Speed/PSX2/bWare/src/ee/gcc/ee/include;src/Speed/PSX2/bWare/src/ee/gcc/lib/gcc-lib/ee/2.9-ee-991111/include;src/Speed/PSX2/bWare/src/ee/gcc/ee;src/Speed/PSX2/bWare/src/ee/gcc/lib/gcc-lib/ee/2.9-ee-991111;src/Speed/Indep/bWare/Inc;src/Speed/Indep/Tools/Inc	VERSION EA_PLATFORM_GAMECUBE EA_REGION_AMERICA GEKKO _USE_MATH_DEFINES BUILD_VERSION VERSION_ LUA_NUMBER=float DISABLE_RAIN DEFAULT_ALLOCATOR=0 SN_TARGET_NGC _STLP_VENDOR_EXCEPT_STD=std CLANGD_DAMNIT SDK_REVISION=2 _WCHAR_T_DEFINED EA_PLATFORM_PLAYSTATION2 EA_BUILD_A124 _NOTHREADS BUILD_VERSION VERSION_ LUA_NUMBER=float MILESTONE_OPT DEFAULT_ALLOCATOR=0 CLANGD_DAMNIT _WCHAR_T_DEFINED
+manumastro/Budokai3Decomp	ee-gcc2.96,ee-gcc2.9-991111-01	-O2 -G0	candidates	configure.py,config/SLUS_209.98.yaml	metrowerks	include;src;include/ext;include/ext/fz/include;.	
+nathanialf/ico	ee-gcc2.9-991111-01	-O2 -G0	declared	config/ico.pal.yaml		sce/libmc;sce/libkernl;sce/libgraph;sce/libdma;sce/libcdvd;ico2/sugipon/include;ico2/seki/include;ico2/script/include;ico2/omori/include;ico2/ito/include;ico2/fumi/include;ico2/common/include;.	
+new-coke/rez-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01,ee-gcc2.9-991111a	-O2 -G0	candidates	config/compilers.json	ee-gcc2.9-990721	src/include;src;.	
+open-goal/jak-project	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			game/sce;.	
+parappadev/parappa2	ee-gcc2.96,ee-gcc2.9-991111-01	-O2 -G0	candidates	configure.py		include;src;include/rtl/common;include/rtl/ee;include/rtl/ee_gcc;include/rtl/ee_gcc/gcc-lib;src/iop_mdl/wp2cd/iop;include/rtl/iop;include/rtl/iop_gcc;include/rtl/iop_gcc/gcc-lib;src/prlib/vu1;.	
+platypet2217-star/RAC2Decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			include;src;.	
+retro-meister/ddpdoj-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			include;include/sdk;src;.	DDPDOJ_BONUS_FEATURES ATE
+samuelcaldas/age-of-empires-2-decomp	ee-gcc2.9-991111	-O2 -G0	declared	configure.py	metrowerks	include;src;.	
+sh1ftmaker/kh2	ee-gcc2.96,ee-gcc2.9-991111	-O2 -G0	candidates	Makefile		src;.	
+skuza-oss/downhill-revived	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			include;src;.	
+snaku/Persona3-FES-Decompilation	ee-gcc2.96,ee-gcc2.9-991111	-O2 -G0	candidates	configure.py	metrowerks,mwcps2-3.0-011126,mwcps2-3.0.1b119-040914	include;include/sce;src;.	SKY2
+st0rm94/mafia-ps2-decompiled	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			.	
+verdite-project/eternal-ring-decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			src/sce/libmc;src/sce/libkernl;src/sce/libgraph;src/sce/libdma;src/sce/libcdvd;include;src;.	
+verdite-project/sta-decomp	ee-gcc2.96,ee-gcc2.9-991111-01	-O2 -G0	candidates	README.md,src/sce/README.md	metrowerks	src/sce/libmc;src/sce/libkernl;src/sce/libgraph;src/sce/libdma;src/sce/libcdvd;include;include/sdk;src;.	
+vetusmagnus/rac3-uya-decomp	ee-gcc2.9-991111	-O2 -G0	declared	Makefile,tools/build.py	gcc-2.95.3	.;include;src	INCLUDE_ASM_USE_MACRO_INC=1 OBJDIFF_BASE OBJDIFF_BASE
+weirdbeardgame/Mulberry	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess	configure.py	metrowerks,mwcps2-3.0b52-030722	src/cs4/Seimei/fslib;include;include/sce;include/ee;src;.	
+z3xox/Tenkaichi3Decomp	ee-gcc2.96	-O2 -G0	declared	configure.py		include;src;.	
+zaid-ismail031/WarOfTheMonsters_Decomp	ee-gcc2.96,ee-gcc2.9-991111,ee-gcc2.9-991111-01	-O2 -G0	guess			.	
+zm2283145/syphon-filter-omega-strain-decomp	ee-gcc2.96	-O2 -G0	declared	configure.py,tests/test_configure.py	gcc-2.95.3,metrowerks,mwcps2-3.0.3-020716	include;src;.	
