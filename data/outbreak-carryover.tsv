@@ -1,0 +1,199 @@
+game	target	address	outbreak_function	instructions	source	from	file	function	compiler_flags	in_decomp
+f1	main	0x00103820	atoi	10	upstream	newlib newlib-1.10.0	atoi	atoi	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00103868	Libc_Bsearch	51	upstream	newlib newlib-1.10.0	bsearch	bsearch	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00103938	bzero	12	upstream	newlib newlib-1.10.0	bzero	bzero	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00103AE8	Newlib_Quorem	139	upstream	newlib newlib-1.10.0	dtoa	quorem	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00104FA0	Libc_Exit	43	upstream	newlib newlib-1.10.0	exit	exit	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00105050	fclose	64	upstream	newlib newlib-1.10.0	fclose	fclose	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00105150	fflush	69	upstream	newlib newlib-1.10.0	fflush	fflush	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00105268	Libc_Fgets	78	upstream	newlib newlib-1.10.0	fgets	fgets	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x001053A0	std	23	upstream	newlib newlib-1.10.0	findfp	std	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00105400	__sfmoreglue	30	upstream	newlib newlib-1.10.0	findfp	__sfmoreglue	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00105478	__sfp	62	upstream	newlib newlib-1.10.0	findfp	__sfp	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x001055B0	__sinit	35	upstream	newlib newlib-1.10.0	findfp	__sinit	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00105640	Newlib_Sflags	46	upstream	newlib newlib-1.10.0	flags	__sflags	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x001056F8	Newlib_FopenR	55	upstream	newlib newlib-1.10.0	fopen	_fopen_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00105800	Libc_Fiprintf	21	upstream	newlib newlib-1.10.0	fiprintf	fiprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00105858	fread	71	upstream	newlib newlib-1.10.0	fread	fread	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00105DE0	Libc_Fseek	299	upstream	newlib newlib-1.8.2	fseek	fseek	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x001062F0	Libc_Ftell	65	upstream	newlib newlib-1.10.0	ftell	ftell	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x001063F8	__sfvwrite	248	upstream	newlib newlib-1.10.0	fvwrite	__sfvwrite	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x001067D8	_fwalk	37	upstream	newlib newlib-1.10.0	fwalk	_fwalk	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00106870	Libc_Fwrite	33	upstream	newlib newlib-1.10.0	fwrite	fwrite	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00106920	getenv	10	upstream	newlib newlib-1.10.0	getenv	getenv	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00106948	_findenv_r	82	upstream	newlib newlib-1.10.0	getenv_r	_findenv_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00106AB0	_setlocale_r	35	upstream	newlib newlib-1.10.0	locale	_setlocale_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00106BF8	__smakebuf	85	upstream	newlib newlib-1.10.0	makebuf	__smakebuf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x001079A0	_mbtowc_r	13	upstream	newlib newlib-1.10.0	mbtowc_r	_mbtowc_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00107E98	_Balloc	41	upstream	newlib newlib-1.10.0	mprec	_Balloc	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00107F40	_Bfree	10	upstream	newlib newlib-1.10.0	mprec	_Bfree	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00107F70	_multadd	66	upstream	newlib newlib-1.10.0	mprec	_multadd	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108078	_s2b	76	upstream	newlib newlib-1.10.0	mprec	_s2b	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x001081A8	_hi0bits	31	upstream	newlib newlib-1.10.0	mprec	_hi0bits	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108228	_lo0bits	46	upstream	newlib newlib-1.10.0	mprec	_lo0bits	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x001082E8	_i2b	14	upstream	newlib newlib-1.10.0	mprec	_i2b	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108320	_multiply	131	upstream	newlib newlib-1.10.0	mprec	_multiply	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108530	_pow5mult	63	upstream	newlib newlib-1.10.0	mprec	_pow5mult	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108630	_lshift	86	upstream	newlib newlib-1.10.0	mprec	_lshift	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108788	__mcmp	25	upstream	newlib newlib-1.10.0	mprec	__mcmp	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x001087F0	__mdiff	100	upstream	newlib newlib-1.10.0	mprec	__mdiff	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108A50	_b2d	102	upstream	newlib newlib-1.10.0	mprec	_b2d	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108BE8	_d2b	97	upstream	newlib newlib-1.10.0	mprec	_d2b	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108E40	_mprec_log10	28	upstream	newlib newlib-1.10.0	mprec	_mprec_log10	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x00108F10	_printf_r	23	upstream	newlib newlib-1.10.0	printf	_printf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00108F70	printf	28	upstream	newlib newlib-1.10.0	iprintf	iprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00108FE0	qsort	635	upstream	newlib newlib-1.10.0	qsort	qsort	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x001099E8	rand	25	upstream	newlib newlib-1.10.0	rand	rand	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x0010A0B8	lflush	13	upstream	newlib newlib-1.10.0	refill	lflush	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x0010A0F0	__srefill	95	upstream	newlib newlib-1.10.0	refill	__srefill	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x0010A350	copysignf	15	upstream	newlib-libm newlib-1.10.0	sf_copysign	copysignf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010A390	modff	35	upstream	newlib-libm newlib-1.10.0	sf_modf	modff	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010A4E8	_sprintf_r	34	upstream	newlib newlib-1.10.0	sprintf	_sprintf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010A570	sprintf	36	upstream	newlib newlib-1.10.0	siprintf	siprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010A608	sscanf	42	upstream	newlib newlib-1.8.2	sscanf	sscanf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010A6B0	__sread	25	upstream	newlib newlib-1.10.0	stdio	__sread	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010A718	__swrite	32	upstream	newlib newlib-1.10.0	stdio	__swrite	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010A798	__sseek	25	upstream	newlib newlib-1.10.0	stdio	__sseek	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010AE18	strcspn	31	upstream	newlib newlib-1.10.0	strcspn	strcspn	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010B4F8	strrchr	20	upstream	newlib newlib-1.8.2	strrchr	strrchr	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010B548	strstr	33	upstream	newlib newlib-1.10.0	strstr	strstr	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010C558	strtok_r	49	upstream	newlib newlib-1.10.0	strtok_r	strtok_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010C620	_strtol_r	142	upstream	newlib newlib-1.10.0	strtol	_strtol_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x0010C858	strtol	11	upstream	newlib newlib-1.10.0	setenv	setenv	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010C888	_strtoul_r	139	upstream	newlib newlib-1.10.0	strtoul	_strtoul_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x0010CAB8	strtoul	11	upstream	newlib newlib-1.10.0	setenv	setenv	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010CB38	__submore	58	upstream	newlib newlib-1.10.0	ungetc	__submore	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010CC20	ungetc	98	upstream	newlib newlib-1.10.0	ungetc	ungetc	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010CDA8	__sprint	18	upstream	newlib newlib-1.10.0	vfprintf	__sprint	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010CDF0	__sbprintf	45	upstream	newlib newlib-1.10.0	vfprintf	__sbprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010CEA8	vfprintf	29	upstream	newlib newlib-1.10.0	vfprintf	vfprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f1	main	0x0010E750	exponent	55	upstream	newlib newlib-1.8.2	vfprintf	exponent	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010F4C0	__sccl	63	upstream	newlib newlib-1.10.0	vfscanf	__sccl	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010F5C0	vsprintf	21	upstream	newlib newlib-1.10.0	vsprintf	vsprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010F618	Newlib_VsprintfR	21	upstream	newlib newlib-1.8.2	vsprintf	vsprintf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010F6D0	__swsetup	67	upstream	newlib newlib-1.10.0	wsetup	__swsetup	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0010F7E0	UInt64_Multiply	29	upstream	libgcc gcc-2.95.2	L_muldi3	__muldi3	ee-gcc2.96 -O2 -G0 -DIN_LIBGCC2 -DIN_GCC -DL_muldi3	C
+f1	main	0x001115C8	__make_fp	11	upstream	fp-bit gcc-2.95.2	sf	__make_fp	ee-gcc2.96 -O2 -G0 -DFLOAT -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
+f1	main	0x001115F8	fptodp	15	upstream	fp-bit gcc-2.95.2	sf	fptodp	ee-gcc2.96 -O2 -G0 -DFLOAT -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
+f1	main	0x001117D0	_fpadd_parts	150	upstream	fp-bit gcc-2.95.2	df	_fpadd_parts	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f1	main	0x00111A30	dpadd	22	upstream	fp-bit gcc-2.95.2	df	dpadd	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f1	main	0x00111A88	dpsub	25	upstream	fp-bit gcc-2.95.2	df	dpsub	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f1	main	0x00111EB8	__fpcmp_parts_d	71	upstream	fp-bit gcc-2.95.2	df	__fpcmp_parts_d	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f1	main	0x00111FD8	dpcmp	19	upstream	fp-bit gcc-2.95.2	df	dpcmp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
+f1	main	0x00112028	litodp	46	upstream	fp-bit gcc-2.95.2	df	litodp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f1	main	0x001120E0	dptoli	39	upstream	fp-bit gcc-2.95.2	df	dptoli	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f1	main	0x00112180	__make_dp	11	upstream	fp-bit gcc-2.95.2	df	__make_dp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f1	main	0x001121B0	dptofp	21	upstream	fp-bit gcc-2.95.2	df	dptofp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f1	main	0x00112208	dptoul	40	upstream	fp-bit gcc-2.95.2	df	dptoul	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f1	main	0x001122A8	sceGsResetGraph	100	decomp	Dorgengoa/RGDecomp	src/main/sdk/sceGsResetGraph_108110.c	sceGsResetGraph_108110	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00114B38	kill	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	kill	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001168E0	sceSifExitCmd	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifcmd.c	sceSifExitCmd	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00117050	_sceRpcGetFPacket	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	_sceRpcGetFPacket	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00117080	_sceRpcGetFPacket2	16	decomp	Dorgengoa/RGDecomp	src/main/sdk/_sceRpcGetFPacket2.c	_sceRpcGetFPacket2	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x00118778	sceFsReset	13	decomp	Dorgengoa/RGDecomp	src/main/sdk/sceFsReset.c	sceFsReset	ee-gcc2.9-991111-01 -O2 -G0	C
+f1	main	0x0011C970	sceSifIsAliveIop	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopreset.c	sceSifIsAliveIop	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00120220	Math_Atan2Kernel	265	upstream	newlib-libm newlib-1.10.0	ef_acos	__ieee754_acosf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00120CA8	__kernel_cosf	84	upstream	newlib-libm newlib-1.10.0	kf_cos	__kernel_cosf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00120DF8	__kernel_rem_pio2f	537	upstream	newlib-libm newlib-1.10.0	kf_rem_pio2	__kernel_rem_pio2f	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x00121660	__kernel_sinf	65	upstream	newlib-libm newlib-1.10.0	kf_sin	__kernel_sinf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f1	main	0x0015E2B0	mwsffrm_AnalyTotalFrm	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_addr.c	func_001C1348	ee-gcc2.96 -O2 -G0	C
+f1	nethttp	0x006CA7F8	xfree	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_sock.c	func_001C1D08	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00103788	atoi	10	upstream	newlib newlib-1.10.0	atoi	atoi	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x001037D0	Libc_Bsearch	51	upstream	newlib newlib-1.10.0	bsearch	bsearch	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x001038A0	bzero	12	upstream	newlib newlib-1.10.0	bzero	bzero	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00103A50	Newlib_Quorem	139	upstream	newlib newlib-1.10.0	dtoa	quorem	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00104F08	Libc_Exit	43	upstream	newlib newlib-1.10.0	exit	exit	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00104FB8	fclose	64	upstream	newlib newlib-1.10.0	fclose	fclose	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x001050B8	fflush	69	upstream	newlib newlib-1.10.0	fflush	fflush	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x001051D0	Libc_Fgets	78	upstream	newlib newlib-1.10.0	fgets	fgets	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00105308	std	23	upstream	newlib newlib-1.10.0	findfp	std	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00105368	__sfmoreglue	30	upstream	newlib newlib-1.10.0	findfp	__sfmoreglue	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x001053E0	__sfp	62	upstream	newlib newlib-1.10.0	findfp	__sfp	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00105518	__sinit	35	upstream	newlib newlib-1.10.0	findfp	__sinit	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x001055A8	Newlib_Sflags	46	upstream	newlib newlib-1.10.0	flags	__sflags	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00105660	Newlib_FopenR	55	upstream	newlib newlib-1.10.0	fopen	_fopen_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00105768	Libc_Fiprintf	21	upstream	newlib newlib-1.10.0	fiprintf	fiprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x001057C0	fread	71	upstream	newlib newlib-1.10.0	fread	fread	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00105D48	Libc_Fseek	299	upstream	newlib newlib-1.8.2	fseek	fseek	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00106258	Libc_Ftell	65	upstream	newlib newlib-1.10.0	ftell	ftell	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00106360	__sfvwrite	248	upstream	newlib newlib-1.10.0	fvwrite	__sfvwrite	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00106740	_fwalk	37	upstream	newlib newlib-1.10.0	fwalk	_fwalk	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x001067D8	Libc_Fwrite	33	upstream	newlib newlib-1.10.0	fwrite	fwrite	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00106888	getenv	10	upstream	newlib newlib-1.10.0	getenv	getenv	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x001068B0	_findenv_r	82	upstream	newlib newlib-1.10.0	getenv_r	_findenv_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00106A18	_setlocale_r	35	upstream	newlib newlib-1.10.0	locale	_setlocale_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00106B60	__smakebuf	85	upstream	newlib newlib-1.10.0	makebuf	__smakebuf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00107908	_mbtowc_r	13	upstream	newlib newlib-1.10.0	mbtowc_r	_mbtowc_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00107E00	_Balloc	41	upstream	newlib newlib-1.10.0	mprec	_Balloc	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00107EA8	_Bfree	10	upstream	newlib newlib-1.10.0	mprec	_Bfree	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00107ED8	_multadd	66	upstream	newlib newlib-1.10.0	mprec	_multadd	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00107FE0	_s2b	76	upstream	newlib newlib-1.10.0	mprec	_s2b	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00108110	_hi0bits	31	upstream	newlib newlib-1.10.0	mprec	_hi0bits	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00108190	_lo0bits	46	upstream	newlib newlib-1.10.0	mprec	_lo0bits	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00108250	_i2b	14	upstream	newlib newlib-1.10.0	mprec	_i2b	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00108288	_multiply	131	upstream	newlib newlib-1.10.0	mprec	_multiply	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00108498	_pow5mult	63	upstream	newlib newlib-1.10.0	mprec	_pow5mult	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00108598	_lshift	86	upstream	newlib newlib-1.10.0	mprec	_lshift	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x001086F0	__mcmp	25	upstream	newlib newlib-1.10.0	mprec	__mcmp	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00108758	__mdiff	100	upstream	newlib newlib-1.10.0	mprec	__mdiff	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x001089B8	_b2d	102	upstream	newlib newlib-1.10.0	mprec	_b2d	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00108B50	_d2b	97	upstream	newlib newlib-1.10.0	mprec	_d2b	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00108DA8	_mprec_log10	28	upstream	newlib newlib-1.10.0	mprec	_mprec_log10	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00108E78	_printf_r	23	upstream	newlib newlib-1.10.0	printf	_printf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00108ED8	printf	28	upstream	newlib newlib-1.10.0	iprintf	iprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00108F48	qsort	635	upstream	newlib newlib-1.10.0	qsort	qsort	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00109950	rand	25	upstream	newlib newlib-1.10.0	rand	rand	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x0010A020	lflush	13	upstream	newlib newlib-1.10.0	refill	lflush	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x0010A058	__srefill	95	upstream	newlib newlib-1.10.0	refill	__srefill	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x0010A2B8	copysignf	15	upstream	newlib-libm newlib-1.10.0	sf_copysign	copysignf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010A2F8	modff	35	upstream	newlib-libm newlib-1.10.0	sf_modf	modff	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010A450	_sprintf_r	34	upstream	newlib newlib-1.10.0	sprintf	_sprintf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010A4D8	sprintf	36	upstream	newlib newlib-1.10.0	siprintf	siprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010A570	sscanf	42	upstream	newlib newlib-1.8.2	sscanf	sscanf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010A618	__sread	25	upstream	newlib newlib-1.10.0	stdio	__sread	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010A680	__swrite	32	upstream	newlib newlib-1.10.0	stdio	__swrite	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010A700	__sseek	25	upstream	newlib newlib-1.10.0	stdio	__sseek	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010AD80	strcspn	31	upstream	newlib newlib-1.10.0	strcspn	strcspn	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010B460	strrchr	20	upstream	newlib newlib-1.8.2	strrchr	strrchr	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010B4B0	strstr	33	upstream	newlib newlib-1.10.0	strstr	strstr	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010C4C0	strtok_r	49	upstream	newlib newlib-1.10.0	strtok_r	strtok_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x0010C588	_strtol_r	142	upstream	newlib newlib-1.10.0	strtol	_strtol_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x0010C7C0	strtol	11	upstream	newlib newlib-1.10.0	setenv	setenv	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010C7F0	_strtoul_r	139	upstream	newlib newlib-1.10.0	strtoul	_strtoul_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x0010CA20	strtoul	11	upstream	newlib newlib-1.10.0	setenv	setenv	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010CAA0	__submore	58	upstream	newlib newlib-1.10.0	ungetc	__submore	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010CB88	ungetc	98	upstream	newlib newlib-1.10.0	ungetc	ungetc	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010CD10	__sprint	18	upstream	newlib newlib-1.10.0	vfprintf	__sprint	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010CD58	__sbprintf	45	upstream	newlib newlib-1.10.0	vfprintf	__sbprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010CE10	vfprintf	29	upstream	newlib newlib-1.10.0	vfprintf	vfprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x0010E6B8	exponent	55	upstream	newlib newlib-1.8.2	vfprintf	exponent	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010F428	__sccl	63	upstream	newlib newlib-1.10.0	vfscanf	__sccl	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010F528	vsprintf	21	upstream	newlib newlib-1.10.0	vsprintf	vsprintf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010F580	Newlib_VsprintfR	21	upstream	newlib newlib-1.8.2	vsprintf	vsprintf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010F638	__swsetup	67	upstream	newlib newlib-1.10.0	wsetup	__swsetup	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x0010F748	UInt64_Multiply	29	upstream	libgcc gcc-2.95.2	L_muldi3	__muldi3	ee-gcc2.96 -O2 -G0 -DIN_LIBGCC2 -DIN_GCC -DL_muldi3	C
+f2	main	0x00111530	__make_fp	11	upstream	fp-bit gcc-2.95.2	sf	__make_fp	ee-gcc2.96 -O2 -G0 -DFLOAT -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
+f2	main	0x00111560	fptodp	15	upstream	fp-bit gcc-2.95.2	sf	fptodp	ee-gcc2.96 -O2 -G0 -DFLOAT -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
+f2	main	0x00111738	_fpadd_parts	150	upstream	fp-bit gcc-2.95.2	df	_fpadd_parts	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f2	main	0x00111998	dpadd	22	upstream	fp-bit gcc-2.95.2	df	dpadd	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f2	main	0x001119F0	dpsub	25	upstream	fp-bit gcc-2.95.2	df	dpsub	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f2	main	0x00111E20	__fpcmp_parts_d	71	upstream	fp-bit gcc-2.95.2	df	__fpcmp_parts_d	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f2	main	0x00111F40	dpcmp	19	upstream	fp-bit gcc-2.95.2	df	dpcmp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
+f2	main	0x00111F90	litodp	46	upstream	fp-bit gcc-2.95.2	df	litodp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f2	main	0x00112048	dptoli	39	upstream	fp-bit gcc-2.95.2	df	dptoli	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f2	main	0x001120E8	__make_dp	11	upstream	fp-bit gcc-2.95.2	df	__make_dp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f2	main	0x00112118	dptofp	21	upstream	fp-bit gcc-2.95.2	df	dptofp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f2	main	0x00112170	dptoul	40	upstream	fp-bit gcc-2.95.2	df	dptoul	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
+f2	main	0x00112210	sceGsResetGraph	100	decomp	Dorgengoa/RGDecomp	src/main/sdk/sceGsResetGraph_108110.c	sceGsResetGraph_108110	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	main	0x00114AB8	kill	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/glue.c	kill	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00116860	sceSifExitCmd	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifcmd.c	sceSifExitCmd	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00116FD0	_sceRpcGetFPacket	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/sifrpc.c	_sceRpcGetFPacket	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00117000	_sceRpcGetFPacket2	16	decomp	Dorgengoa/RGDecomp	src/main/sdk/_sceRpcGetFPacket2.c	_sceRpcGetFPacket2	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x001186F8	sceFsReset	13	decomp	Dorgengoa/RGDecomp	src/main/sdk/sceFsReset.c	sceFsReset	ee-gcc2.9-991111-01 -O2 -G0	C
+f2	main	0x0011C8F0	sceSifIsAliveIop	10	decomp	DabDavis/socom2-decomp	src/lib/sdk/iopreset.c	sceSifIsAliveIop	ee-gcc2.96 -O2 -G0	C
+f2	main	0x001201A0	Math_Atan2Kernel	265	upstream	newlib-libm newlib-1.10.0	ef_acos	__ieee754_acosf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
+f2	main	0x00120C28	__kernel_cosf	84	upstream	newlib-libm newlib-1.10.0	kf_cos	__kernel_cosf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x00120D78	__kernel_rem_pio2f	537	upstream	newlib-libm newlib-1.10.0	kf_rem_pio2	__kernel_rem_pio2f	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x001215E0	__kernel_sinf	65	upstream	newlib-libm newlib-1.10.0	kf_sin	__kernel_sinf	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	asm
+f2	main	0x0015E230	mwsffrm_AnalyTotalFrm	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_addr.c	func_001C1348	ee-gcc2.96 -O2 -G0	C
+f2	nethttp	0x006B97F8	xfree	13	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_sock.c	func_001C1D08	ee-gcc2.96 -O2 -G0	C

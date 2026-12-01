@@ -55,6 +55,7 @@ newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSI
 newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	stdio	__swrite	f1	main	__swrite	0x0010A718	32
 newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	stdio	__sseek	f1	main	__sseek	0x0010A798	25
 newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	strcspn	strcspn	f1	main	strcspn	0x0010AE18	31
+newlib	newlib-1.8.2	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	strrchr	strrchr	f1	main	strrchr	0x0010B4F8	20
 newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	strstr	strstr	f1	main	strstr	0x0010B548	33
 newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	strtok_r	strtok_r	f1	main	strtok_r	0x0010C558	49
 newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	strtol	_strtol_r	f1	main	_strtol_r	0x0010C620	142
@@ -144,6 +145,7 @@ newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSI
 newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	stdio	__swrite	f2	main	__swrite	0x0010A680	32
 newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	stdio	__sseek	f2	main	__sseek	0x0010A700	25
 newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	strcspn	strcspn	f2	main	strcspn	0x0010AD80	31
+newlib	newlib-1.8.2	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	strrchr	strrchr	f2	main	strrchr	0x0010B460	20
 newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	strstr	strstr	f2	main	strstr	0x0010B4B0	33
 newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	strtok_r	strtok_r	f2	main	strtok_r	0x0010C4C0	49
 newlib	newlib-1.10.0	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	strtol	_strtol_r	f2	main	_strtol_r	0x0010C588	142
