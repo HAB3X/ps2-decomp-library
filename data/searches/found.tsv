@@ -1,0 +1,1643 @@
+repo	query
+05bit/peewee-async	code: "ee-as" filename:Makefile
+0BAB1/cva6-hackathon-2024	code: "-march=r5900"
+0xJoeMama/riscpu	code: "ee-as" filename:Makefile
+0xbbdd/Scratch	code: "-march=r5900"
+1OrdinaryUser/ManiaPS2	playstation 2 decompilation
+220488/Sorting-Hat	code: "mips-linux-gnu-" "r5900"
+2Tie/mh1j	ps2 decompilation
+2ez4gcx/ff7-ps1-decomp	code: "SCUS_" "target_path" extension:yaml
+2gifts/george-decomp	ps2 decomp
+2myaus/shrimp	code: "ee-as" filename:Makefile
+3UCubed/Instrument-Software-GUI	code: "ee-as" filename:Makefile
+3sx-testing/3sx-arm64	"PlayStation 2" decompilation in:readme
+5hif7y/lithtech	code: "ee-gcc" extension:mk
+5u623l20/freebsd-ports-ci	code: "ee-as" filename:Makefile
+66RING/learn-vgpu-the-hard-way	code: "-march=r5900"
+72ak/sh4-nx	earlier run
+95lux/neorv32_iceduino	code: "ee-as" filename:Makefile
+9ptelecom/binutils	code: "-march=r5900"
+AAL-TNRP-TRIBA/TriBA	"PlayStation 2" decompilation in:readme
+AGENTSUBHRA007/PS26008_DIGITAL_TWIN	splat ps2
+ANSSI-FR/IPECC	code: "ee-as" filename:Makefile
+AVP8586/Baremetal-C	code: "ee-as" filename:Makefile
+AaronWard/game-modder	earlier run
+AberrantWolf/retro-junk	code: "platform: ps2" extension:yaml
+AcidReach/The-HALO-PS2-Project	"PlayStation 2" decompilation in:readme
+AdamKarvon/crash-tag-team-racing-us-ps2-decompilation	ps2 decomp
+Adolini1715/AVP-Extinction-Decomp	"PlayStation 2" decompilation in:readme
+Adolini1715/AVP-Extinction-Port	"PlayStation 2" decompilation in:readme
+Adubbz/chronicletwo	"PlayStation 2" decompilation in:readme
+Adubbz/splat-ps2	splat ps2
+AhmedTahaAtiya/universal-modder-unrestricted	code: earlier run
+Ailyth99/RetroGameLocalization	code: "-march=r5900"
+Alaxend0l/HWVX-PS2-Decomp	ps2 decomp
+Alaxend0l/HWVX-PS2Proto-Decomp	ps2 decomp
+Alaxend0l/HWVX-SDL	earlier run
+Alberto12345678999/all_my_github_stars	code: earlier run
+AlexFW16/rearch	code: "ee-as" filename:Makefile
+Alexbeav/syphon_filter_redux	code: earlier run
+Alexbeav/syphon_filter_redux_psxrecomp	code: "-march=r5900"
+Almamu/MotoRacerWorldTour-decomp	code: "SCES_" "target_path" extension:yaml
+Almamu/gtasa-pc-matching	"PlayStation 2" decompilation in:readme
+Alpharid/Super_Toolbox	code: earlier run
+Ananya-Ananda/CS_6501	code: "-march=r5900"
+AndresSanchez12323/Cubo-PS2-	code: "ee-gcc" filename:Makefile
+AndresSanchez12323/Snake-MIPS-PS2	code: "ee-gcc" filename:Makefile
+AngheloAlf/dbz-bt3	code: "platform: ps2" extension:yaml
+AngheloAlf/goin_quackers	code: "platform: ps2" extension:yaml
+AngheloAlf/hit_and_run	code: "platform: ps2" extension:yaml
+AngheloAlf/megaman_anniversary_collection	code: "platform: ps2" extension:yaml
+AngheloAlf/new_groove_psx	code: "SCUS_" "target_path" extension:yaml
+Arawn-Davies/kernelreloaded	code: "ee-gcc" filename:Makefile
+Arawn-Davies/ps2linux	code: "-march=r5900"
+Arch61s/Baroque-Decomp	"PlayStation 2" decompilation in:readme
+ArchipelaGOAL/ArchipelaGOAL	earlier run
+ArchiverXP/NeutronDecomp	ps2 decomp
+Arkada64/TMBO-Decomp	code: "platform: ps2" extension:yaml
+ArnautDaniel/OpenHuey	ps2 decompilation
+ArtfulRascal8/rage-wars-recompiled	code: "-march=r5900"
+Ashar2shahid/Digimon-Rumble-Arena-Decomp-USA	code: "SLUS_" "target_path" extension:yaml
+AshfordFamily/recvx-decomp	ps2 decomp
+AshlingMicrosystems/binutils-gdb	code: "-march=r5900"
+Astolfothetrapgod/DDS1-Randomizer	"PlayStation 2" decompilation in:readme
+Atom120/Cerebro_IA	code: earlier run
+AvavaAYA/ctf-writeup-collection	code: "-march=r5900"
+AwesomeTornado/PlayStationVR2App	playstation 2 decompilation
+Ayaanyx7/old-sa1-and-2-port	"PlayStation 2" decompilation in:readme
+BPI-SINOVOIP/BPI-1296-Android7	code: "-march=r5900"
+BPI-SINOVOIP/BPI-H3-New-Android7	code: "-march=r5900"
+BRS-PSP-Research-Initiative/BRS-Psptoolchain-Binutils	code: "-march=r5900"
+BTTFForever/rc-revenge-pro-re-amped	ps2 decompilation
+Batenkaitos-dev/mh2-decomp	ps2 decomp
+Batenkaitos-dev/openmh2	ps2 decomp
+BeMg/riscv-bintuils	code: "-march=r5900"
+BeZide93/KH2FM-Bleach-Mod-MM	code: "platform: ps2" extension:yml
+BeZide93/KH2FM-Bleach-Mod-RF-Patch	code: "platform: ps2" extension:yml
+BerkmKuzu1/digital_design_drills	code: "ee-as" filename:Makefile
+Blightwidow/ps2-decomp-assist	ps2 decomp
+Blizz127/Brave-Fencer-Musashi-decomp-port	code: "SLUS_" "target_path" extension:yaml
+Blizz127/xenogears-decomp-ai	SLUS decomp
+BonhomieBG/gcc-15.1.0-source	code: "ee-as" filename:Makefile
+Br1skyy/lsddecomp	code: "SLPS_" "target_path" extension:yaml
+BrendleFly/Hyper-Street-Fighter-Zero-Gold	ps2 decompilation
+Brook-sys/ps2dev-bridge	code: "ee-gcc" extension:py
+BrothaOnAcid/SYPHON-FILTER-2-PSX-SCUS_944.51---MAD-SKILLZ-DECOMP	SCUS decomp
+C-GBL/P3FES-Decompilation	code: "-march=r5900"
+C00pster/PokeGame	code: "ee-as" filename:Makefile
+C0mposer/C-Game-Modding-Utility	code: "ee-gcc" extension:py
+CJ-2123/KH2-Vanilla-Seed	code: "platform: ps2" extension:yml
+CMU-SAFARI/MetaSys	code: "-march=r5900"
+CMU-SAFARI/PiDRAM	code: "-march=r5900"
+CNEX-Labs/qemu-nvme	code: "-march=r5900"
+COCSI-MG/eevee	code: "ee-as" filename:Makefile
+CTurt/FreeDVDBoot	code: "ee-gcc" extension:mk
+CTurt/PS2-Yabasic-Exploit	code: "ee-gcc" filename:Makefile
+Campfirecrucifix/sly2-bevy-of-thieves	ps2 decompilation
+CanCebeci/state-merging	code: "ee-gcc" filename:Makefile
+CanuckAussieKev/thug2-decomp	earlier run
+Carl-Llewellyn/ps2_sm64_three_player_usbnetx	code: "mips-linux-gnu-" "r5900"
+Carter54git/Greates-Games-Decompilations-List	"PlayStation 2" decompilation in:readme
+Carter54git/Ultimate-Catalog-Of-Web-Game-Ports	earlier run
+CeeSafe/CeeSafe	code: "ee-gcc" extension:py
+CelestialAmber/kf4	code: "platform: ps2" extension:yaml
+Chaosnap/TOFU	code: "ee-as" filename:Makefile
+Charles-J97/run-linux-with-riscv-emulators	code: "-march=r5900"
+CharlotteCross1998/awesome-game-decompilations	"PlayStation 2" decompilation in:readme
+ChaseLab-PKU/ScalaAFA	code: "-march=r5900"
+CheatoOfficial/gta-san-andreas-3ds-port	code: "-march=r5900"
+ChimeraGaming/PixelNavigator	"PlayStation 2" decompilation in:readme
+ChrisNonyminus/mml1	code: "SLUS_" "target_path" extension:yaml
+ChristopherJMiller/matohero	code: "ee-gcc" extension:py
+Cinibonswirl26/Pac-Man-Vs	code: earlier run
+Clingto/HeapAFL	code: "-march=r5900"
+ClockworkBlack/Compiler	code: earlier run
+Clou67/nonono	code: "platform: ps2" extension:yaml
+CloudStrife29/EnterElectro-Recomp	code: "-march=r5900"
+CoastRedWood/splashdown	ps2 decompilation
+Coolaid003/xqemu	code: "-march=r5900"
+CosmicScribe64/tokimemo-ps1-decomp	code: "SLPM_" "target_path" extension:yaml
+Cuttlefishthesage/Og-ModBase-Rockpool	earlier run
+Cwf1997/ben10alienforce	ps2 decompilation
+Cwf1997/ben10protectorofearth	ps2 decompilation
+Cwf1997/defjamvendetta	ps2 decompilation
+Cwf1997/disneysstitchexperiment626	ps2 decompilation
+Cwf1997/hauntingground	ps2 decompilation
+Cwf1997/havencalloftheking	ps2 decompilation
+Cwf1997/kimpossiblewhatstheswitch	ps2 decompilation
+Cwf1997/kuon	ps2 decompilation
+Cwf1997/monsterhouse	ps2 decompilation
+Cwf1997/monstersinc	ps2 decompilation
+Cwf1997/nicktoonsattackofthetoybots	ps2 decompilation
+Cwf1997/nicktoonsbattleforvolcanoisland	ps2 decompilation
+Cwf1997/nicktoonsunite	ps2 decompilation
+Cwf1997/pkoutoftheshadows	ps2 decompilation
+Cwf1997/ruleofrose	ps2 decompilation
+Cwf1997/shaunpalmersprosnowboarder	ps2 decompilation
+Cwf1997/supermanshadowofapokolips	ps2 decompilation
+Cwf1997/takandtheguardiansofgross	ps2 decompilation
+Cwf1997/takandthepowerofjuju	ps2 decompilation
+Cwf1997/tarzanuntamed	ps2 decompilation
+Cwf1997/thegrimadventuresofbillyandmandy	ps2 decompilation
+Cwf1997/themummyreturns	ps2 decompilation
+Cwf1997/thescorpionkingriseoftheakkadian	ps2 decompilation
+Cwf1997/thesecretsaturdaysbeastsofthe5thsun	ps2 decompilation
+Cwf1997/treasureplanet	ps2 decompilation
+Cwf1997/xmenmutantacademy2	playstation 2 decompilation
+CyberGrandChallenge/binutils	code: "-march=r5900"
+CybersecurityUnitn/PISTIS	code: "-march=r5900"
+D-Programming-GDC/gcc	code: "ee-as" filename:Makefile
+DKU-StarLab/ACE-analog-cell-emulator	code: "-march=r5900"
+DRLEdition19/Batocera-Custom-x86-64-Builds	code: "platform: ps2" extension:yml
+DabDavis/eqoa-decomp	ps2 decomp
+DabDavis/eqoa-rust-client-vanilla	earlier run
+DabDavis/eqoa-server	ps2 decompilation
+DabDavis/socom2-decomp	ps2 decomp
+Daniel-McCarthy/SPPS	code: "platform: ps2" extension:yaml
+DanielGuoVT/symsc	code: "ee-gcc" filename:Makefile
+DanielSant0s/AthenaEnv	code: "-march=r5900"
+DannyGT97/black-ps2-decomp	ps2 decomp
+DarkRTA/rb3	code: "ee-gcc" filename:Makefile
+DarkShadowNemo/old-ttgames-GSCMeshFaceDecompile	ps2 decomp
+DataPlusProgram/asm-matcher	code: "ee-gcc" extension:py
+DavidClawson/ripcord	code: earlier run
+Decompollaborate/rabbitizer	code: "mips-linux-gnu-" "r5900"
+Decompollaborate/spimdisasm	code: mwccps2 extension:py
+DeprivedPeasant/ape-escape-decomp-port	SCUS decomp
+DevCaf/binutils-uber	code: "-march=r5900"
+DevFoxyApollyon/recvx-ptbr	earlier run
+DexterfreaK/DRAM-pvt-mk	code: "ee-as" filename:Makefile
+Dimanuk/SCP-Secret-Laboratory-Decompilation	SCPS decomp
+Distrotech/fltk	code: "ee-as" filename:Makefile
+DoctorGoat/FFTDecompPlayaround	code: "SCUS_" "target_path" extension:yaml
+DomazinUS/RaceWave46	code: "mips-linux-gnu-" "r5900"
+Dongdongshe/K-Scheduler	code: "-march=r5900"
+Dorgengoa/RGDecomp	"PlayStation 2" decompilation in:readme
+Dosalock/sled-storm-decomp	code: "SLUS_" "target_path" extension:yaml
+DrItanium/binutils-i960-2.38	code: "-march=r5900"
+DragonFlyBSD/DPorts	code: "ee-as" filename:Makefile
+Druthulu/BFM-decomp	SLUS decomp
+EEESlab/tricore-binutils-gdb	code: "-march=r5900"
+EdnessP/scripts	earlier run
+ElectricRCAircraftGuy/Microchip_XC32_Compiler	code: "-march=r5900"
+EmulatorArchive/pcsx2-rr	code: "ee-gcc" filename:Makefile
+Epic0522/REGTA-3DSPort-Complete	code: "platform: ps2" extension:yml
+Erizur/slpm86183	code: "SLPM_" "target_path" extension:yaml
+Ezmanw/PaRappa-the-decompiler	SCES decomp
+FFT-RE/FFT-1997-Decomp	SCUS decomp
+FIZL0/openmx	topic:ps2-decomp
+FIZL0/ps2-decomp-kit-linux	ps2 decomp
+FIZL0/ps2-decomp-kit-windows	ps2 decomp
+FIZL0/ps2-float	earlier run
+FOffline/FOnline-rev-840	code: "ee-as" filename:Makefile
+FPGA-Research/FABulous-demo-projects	code: "ee-as" filename:Makefile
+FairyJoke/fairyjoke-api	code: "platform: ps2" extension:yaml
+Fantaskink/SOTC	ps2 decompilation
+FastestMolasses/Extermination	ps2 decompilation
+FastestMolasses/extermination-recomp	ps2 decomp
+FirecatFG/lsddecomp	code: "SLPS_" "target_path" extension:yaml
+Fixed-Seed/game-changer	code: earlier run
+FlexodMR/Simpsons	code: "ee-gcc" filename:Makefile
+FlyPhantomFly/Function_2_C_Decompiler	code: "ee-gcc" extension:py
+FoxCoderGit/AstraGram	code: "ee-gcc" filename:Makefile
+FrankTheRagnetto/colin-mcrae-rally-2-decomp	playstation 2 decomp
+FridiNaTor1/SafeHouse	"PlayStation 2" decompilation in:readme
+Frostie77/Tooie-Recompiled	code: "-march=r5900"
+FunKey-Project/picodrive-irixxxx	code: "ee-gcc" filename:Makefile
+Fuuzetsu/tenchu-2-decomp	playstation 2 decomp
+Fuuzetsu/tenchu-decomp	code: "SLPS_" "target_path" extension:yaml
+Fysh-Fyve/fysh	code: "ee-as" filename:Makefile
+GSI-CS-CO/bel_projects	code: "ee-as" filename:Makefile
+GabeRealB/parasite-eve-2-decomp	playstation 2 decomp
+Gabriel-TwoBits/crash2-decomp	code: "SCUS_" "target_path" extension:yaml
+Gageformer/Open-Source-Pops	"PlayStation 2" decompilation in:readme
+GalaxyNostalgia/Outbreak-PC	code: earlier run
+GalaxyNostalgia/Outbreak-decomp	"PlayStation 2" decompilation in:readme
+GameHackingDotOrg/artemis-ps2-archive	code: "ee-gcc" filename:Makefile
+GeneralAtrox/PhantomCrash_Xbox_NativePort	earlier run
+GinNoOokami/ffx-rearc	code: "platform: ps2" extension:yaml
+GioPixelGH/Crash-Twinsanity-Windows	ps2 decompilation
+GirianSeed/globe	playstation 2 decompilation
+GirianSeed/mgs2old	code: "platform: ps2" extension:yaml
+Gmon20/makethedecomp	ps2 decompilation
+Gorilli09/Vicarious-Visions-Alchemy	"PlayStation 2" decompilation in:readme
+GovanifY/kh2	code: "ee-gcc" extension:py
+Grad566/auto-backend-trainee-assignment	code: "ee-as" filename:Makefile
+GreenWaves-Technologies/riscv-binutils-gdb	code: "-march=r5900"
+GreigHuth/greighuth.github.io	code: "platform: ps2" extension:yaml
+Gui-Tora/dmc-recomp	code: "mips-linux-gnu-" "r5900"
+HAB3X/Biohazard-1-2-Decomp	ps2 decomp
+HAB3X/Crash-Twinsanity-Mac	code: "platform: ps2" extension:yaml
+HDevices/psretrox	playstation 2 decompilation
+HalmyLyseas/VandalHearts-PcPort	code: "SLUS_" "target_path" extension:yaml
+HalmyLyseas/VandalHearts-decomp-SLPM-86007	SLPM decomp
+Hamzaxx370/Ogre-Decomp	code: "platform: ps2" extension:yaml
+HandsomeStrife/dirge-of-cerberus-pc-port	code: earlier run
+HaozheH3/awesome-rea-games	"PlayStation 2" decompilation in:readme
+HardenedBSD/ports	code: "ee-as" filename:Makefile
+Harskov/fate-unlimited-codes-jp	playstation 2 decompilation
+Harskov/stretch-panic-usa	playstation 2 decompilation
+Harvey-OS/binutils	code: "-march=r5900"
+Hat-Kid/og-orange-demon	earlier run
+HayatoG/ps2_recomp	code: earlier run
+Helias/Crash-Bandicoot-Resources	earlier run
+HenriqZimer/argocd-k8s-homelab	code: "platform: ps2" extension:yaml
+HenryKun55/celosia	ps2 decompilation
+Hyp-ed/mac-crosscompiler	code: "-march=r5900"
+Hyperbog/Ys-Decomp	code: earlier run
+ICSE2020-MemLock/MemLock_Benchmark	code: "-march=r5900"
+IIJ-NetBSD/netbsd-src	code: "-march=r5900"
+IMaxi9/NeptUno2	code: "ee-as" filename:Makefile
+INTI-CMNB-FPGA/fpga_lib	code: "ee-as" filename:Makefile
+INTI-CMNB/AVR_for_iCE40_IP_Core	code: "ee-as" filename:Makefile
+IWILLCRAFT-M0d/dogcomp	code: "platform: ps2" extension:yaml
+Icegrave0391/lb-py-playground	code: "-march=r5900"
+Icey1717/Kya	"PlayStation 2" decompilation in:readme
+InconspicuousCactus/SotC-XFF-Analyzer	earlier run
+Intelinsidecom/Simpsons-Hit-And-Run-Fixed	code: "ee-gcc" filename:Makefile
+IvanDSM/grafX2-ps2	code: "ee-gcc" filename:Makefile
+JCantu311/CykOS-x86	code: "-march=r5900"
+JRickey/SLaDe-AGBCC	code: earlier run
+Jackcarzy/pyscf_cshao_pbc	code: "ee-gcc" extension:py
+JasonBreen/project-swallow	code: "SLPS_" "target_path" extension:yaml
+JeanxPereira/CrystalOSD	"PlayStation 2" decompilation in:readme
+JeanxPereira/CrystalOSD-Decomp-Legacy	ps2 decomp
+Jeffiest/DC_Web	"PlayStation 2" decompilation in:readme
+Jeffsteelflex/nightfire-port	"PlayStation 2" decompilation in:readme
+JesusArcasCarrera/decomp-mcp-server	code: earlier run
+JimmyMcThiccus/Shadow-Hearts-Covenant-Slop-Decomp-Recomp	earlier run
+Joaoantonio04/PortHub-games	"PlayStation 2" decompilation in:readme
+Joe-Degler/Lion-Sora-OpenKH	code: "platform: ps2" extension:yml
+JoeMoloney/TheSimsBustinOut-Recomp	"PlayStation 2" decompilation in:readme
+Jon-Crow/crowlib	code: "ee-as" filename:Makefile
+Jonhline/MoonEngine	code: "platform: ps2" extension:yaml
+JoseXD2/Tenkaichi3Decomp	code: "platform: ps2" extension:yaml
+Jovinull/sonicheroes	code: earlier run
+Jstackzz/MK-3D-rollback	earlier run
+Jstar269/LBP-PSP-Decomp	code: earlier run
+Juansolo457/jackass-ps2-recomp	"PlayStation 2" decompilation in:readme
+JuliaComputing/gdb-solib-wine	code: "-march=r5900"
+KH2FM-Mods-Num/GoA-ROM-Edition	code: "platform: ps2" extension:yml
+KH2FM-Mods-Num/GoA-Reverse-ROM	code: "platform: ps2" extension:yml
+KIexster/god-of-war-recomp	ps2 decompilation
+KKotlicki/Uni-Excercises-JiTP2	code: "ee-as" filename:Makefile
+Ka3baAnanas/peakguard	code: "ee-as" filename:Makefile
+Ken5998/road-trip-arm64	"PlayStation 2" decompilation in:readme
+Ketbome/decomp-skills	ps2 decomp
+Ketbome/gh3-decomp	ps2 decomp
+Khaos2022/Khaos-master	code: "-march=r5900"
+KidWizardOfTheWeb/SR2	"PlayStation 2" decompilation in:readme
+KieronJ/akao	code: "SCUS_" "target_path" extension:yaml
+KilianKegel/binutils-for-Torito-C-Library	code: "-march=r5900"
+KiratoncitoKimo/sc52-decomp	code: "ee-gcc" extension:py
+KiskarFisk/shadow-tower-abyss	ps2 decompilation
+Kochise/dreamcast-docs	code: "ee-gcc" filename:Makefile
+Koedkilla/CGT-Decomp	ps2 decomp
+Komasia/sly2-decomp	code: "platform: ps2" extension:yaml
+Kostr2007/Obsidian-level-maker-extended	code: "ee-as" filename:Makefile
+Krowe-moh/Unreal-Engine-Sources	code: "ee-gcc" filename:Makefile
+Kyagara/tactical-decomp	code: "SCUS_" "target_path" extension:yaml
+Kymie131/openportsgames	code: earlier run
+LANCommander/THPS	code: earlier run
+LLONSIT/Wave-Race-64	code: mwccps2 extension:py
+LM2481/traod-decomp	ps2 decomp
+LasVola/godhand-recomp	earlier run
+LasVola/hauntingground-recomp	"PlayStation 2" decompilation in:readme
+LawlessCowboy/ray3	ps2 decompilation
+LeCoyote/optware	code: "ee-gcc" extension:mk
+LeLiamn/SW2EPC	"PlayStation 2" decompilation in:readme
+LearningOS/rust-rustlings-2023-autumn-8848taihejin	code: "-march=r5900"
+LeeSawyer/ElmaMazeSolver	code: "ee-as" filename:Makefile
+Leeyiiii/PathPlanningPlatform	code: "ee-as" filename:Makefile
+LemonHaze420/usm	code: "platform: ps2" extension:yaml
+Linkyoshi90/mhrs-pc	ps2 decompiled
+LinuxJessi/decomp-compat-kit	ps2 decomp
+LinuxJessi/xsg-i-decomp-detached	ps2 decomp
+LivewireCB/Hero-s-Tail-Decomp	code: "platform: ps2" extension:yml
+LivewireCB/bfbb-ps2	code: "platform: ps2" extension:yaml
+Loubear111/PS2FreeMCBootGuide	code: "ee-gcc" extension:mk
+Lucas-Tito/bt3xbx	"PlayStation 2" decompilation in:readme
+LucasPicoli/god-hand-decomp	ps2 decomp
+LuizORAS/fft-decomp	SCUS decomp
+LuminescentSky/Speedway-Mod	code: earlier run
+LunchFrist/recompedia	"PlayStation 2" decompilation in:readme
+MCApollo/repo	code: "ee-as" filename:Makefile
+MFDGaming/YADE	code: "-march=r5900"
+MIPS/gcc	code: "ee-as" filename:Makefile
+MIPS/toolchain-binutils	code: "-march=r5900"
+MJoergen/Wishbone	code: "ee-as" filename:Makefile
+MPSLab-ASU/CCF-20.04	code: "-march=r5900"
+MPSLab-ASU/ccf	code: "-march=r5900"
+MaChInEgUn3/ygofm-decomp	playstation 2 decomp
+Maginnovision/Slash-RC-Car	code: "ee-as" filename:Makefile
+Malckyor/MH2-Quest-Checklist	"PlayStation 2" decompilation in:readme
+Mango77x/MHForever	earlier run
+MannJain1609/pintos_user_prog_sys_calls	code: "-march=r5900"
+ManoloEightBits/whirl-tour-ps2-decomp	ps2 decomp
+Manya3084/3s-decomp-ogxb	"PlayStation 2" decompilation in:readme
+Manya3084/SF33RDSXBRecompo	"PlayStation 2" decompilation in:readme
+MarekPikula/binutils-gdb	code: "-march=r5900"
+MarkZwolinski/IPECC-Claude-Verification	code: "ee-as" filename:Makefile
+MarkusMaal/FlipnicDecomp	ps2 decomp
+MarkusMaal/Ps2BiosDecompressor	ps2 decomp
+MartinHWolch/universal-modder	code: earlier run
+MassimilianoPili/claude-code-config	code: earlier run
+MasterKPG/conception_mat	code: "ee-as" filename:Makefile
+MatteoTurri/open-bn	"PlayStation 2" decompilation in:readme
+MatyMeatBoy/ReKHCoM	earlier run
+MatzeLoCal/NOLF2	code: "ee-gcc" extension:mk
+Mc-muffin/kain2-splatdisasm	code: "SLUS_" "target_path" extension:yaml
+Mcsd7/OffTec-PortAI	code: "ee-gcc" extension:py
+Mcsock/Mcsock-AI-repo	code: earlier run
+MediEvilDecompilation/medievil-decomp	code: "SCUS_" "target_path" extension:yaml
+Megami-Decomps/dds-decomp	ps2 decomp
+Megami-Decomps/p3fes-decomp	ps2 decomp
+Megami-Decomps/raidou-decomp	"PlayStation 2" decompilation in:readme
+Megami-Decomps/smt3-decomp	ps2 decomp
+MeganGrass/bio2-ds	playstation 2 decomp
+MeganGrass/bio2-proto	playstation 2 decomp
+Melodieshusband/MeloScript	code: "-march=r5900"
+MeltyPlayer/MeltyTool	earlier run
+Melvin-Molder/bt3-rust-rewrite	"PlayStation 2" decompilation in:readme
+Meos4/Sly-2-Debug-Menu	code: "-march=r5900"
+Meralis40/gt2-ap	code: "SCUS_" "target_path" extension:yaml
+Metrological/stblinux-4.1	code: "-march=r5900"
+MiSTer-devel/SNES_MiSTer	code: "ee-as" filename:Makefile
+MiSTer-devel/VideoBrain_MiSTer	code: "ee-as" filename:Makefile
+MidnightChems/MidnightChems	"PlayStation 2" decompilation in:readme
+MiguelQueiroz010/Decomp-no-Me-UN5Decomp	"PlayStation 2" decompilation in:readme
+Mikompilation/Himuro	code: "platform: ps2" extension:yaml
+Mikompilation/Mikompilation	ps2 decompilation
+MnkyArts/ProjectAvalanche	"PlayStation 2" decompilation in:readme
+MoShepherd/syp24	code: "ee-as" filename:Makefile
+MoatLab/Cylon	code: "-march=r5900"
+MoleOrbitalHybridAnalyst/resent_density	code: "ee-gcc" extension:py
+Molecolab-Pisa/pyscf-openmmpol	code: "ee-gcc" extension:py
+Molecular-lang/Molecular-x86_64	code: "ee-as" filename:Makefile
+MooPuu/droid-recomp	"PlayStation 2" decompilation in:readme
+MrCheese5/project-zoo-decomp	ps2 decomp
+MrGoodGuy2144/OpenGT4	code: "platform: ps2" extension:yaml
+MrMilenko/Theseus	earlier run
+MrPowerUp82/superman_returns_recomp	code: earlier run
+MrPrinceYL/tekken5-recomp	ps2 decompilation
+MyMel2001/historical-2	code: "-march=r5900"
+MzMira/melty-mashup-skills	code: earlier run
+NaGaa95/sly3-decomp	SCUS decomp
+NamasteJasutin/ps2-bios-ghidra	ps2 decompiled
+Namek025/dw4-ps2-ai	code: "platform: ps2" extension:yaml
+Nathan-R-Og/ghs	ps2 decompilation
+NathanFahey23/Shadow-of-the-Colossus-Decomp	ps2 decomp
+NauTaro/DBZ-BT4-Tag-Team-Decomp	code: "platform: ps2" extension:yaml
+NayCheno/diagcodec	code: "ee-gcc" extension:py
+Nekiplay/gold-client-sdk	code: earlier run
+Nephrite-Project/Nephrite	code: "-march=r5900"
+New-Creta/Rex	code: "ee-as" filename:Makefile
+Nezara/ACNB-Decomp	ps2 decomp
+Nezara/NineBreaker-PC	ps2 decompilation
+NikLeberg/neorv32_soc	code: "ee-as" filename:Makefile
+Nio03/unricopie	earlier run
+Nivekiba/qcow2-snapshots	code: "-march=r5900"
+NobodyCatchMe-AZ92/CVX60---60fps-Patch-for-Resident-Evil-CODE-Veronica-PS2-and-GC	earlier run
+Olsens11/PS-to-VNC	code: "-march=r5900"
+Open-Ape/ae3-decomp	ps2 decomp
+Open-Ape/reape3	"PlayStation 2" decompilation in:readme
+Open-Champions/champions-return-to-arms	ps2 decompilation
+Open-Champions/champions-return-to-arms-re	ps2 decompilation
+Open-FoM/fom-emulator	code: "ee-gcc" extension:mk
+OpenChannelSSD/qemu-nvme	code: "-march=r5900"
+OpenDriver2/REDRIVER2	playstation 2 decompilation
+OpenE2K/binutils-gdb	code: "-march=r5900"
+OpenGameWorks/OpenGNG	code: mwccps2 extension:py
+OpenGameWorks/OpenGodHand	"PlayStation 2" decompilation in:readme
+OpenNuvoton/NuEclipse_8051_GDB	code: "-march=r5900"
+OpenPOWERFoundation/Searchboat	code: "ee-as" filename:Makefile
+OpenRAC/OpenRAC	"PlayStation 2" decompilation in:readme
+OpenRAC/openrac-site	earlier run
+OpenRAC/rac-sac-decomp	"PlayStation 2" decompilation in:readme
+OpenRAC/rac1-decomp	ps2 decomp
+OpenRAC/rac2-decomp	ps2 decomp
+OpenRAC/rac3-decomp	ps2 decomp
+OpenRAC/rac4-decomp	ps2 decomp
+OpenRAC/rac5-sm-decomp	ps2 decomp
+OpenSCCT/OpenSCCT	ps2 decompilation
+OpenSCCT/OpenSCCT-Unreal	code: "ee-gcc" extension:py
+OpenSCCT/scct-decomp	ps2 decomp
+OpenSource-Infinix/android_toolchain	code: "-march=r5900"
+OpenThievius/sly1-decomp	ps2 decomp
+OpenThievius/sly2-decomp	ps2 decomp
+OpenThievius/sly3-decomp	"PlayStation 2" decompilation in:readme
+OpenTrac/tm1_Re-Arc	code: earlier run
+OpenTrac/tmb_Re-Arc	"PlayStation 2" decompilation in:readme
+Openchip-Software/riscv-ime-gcc	code: "ee-as" filename:Makefile
+OpokXeno/xsg-i-decomp	ps2 decomp
+OpokXeno/xsg-ii-decomp	ps2 decomp
+OpokXeno/xsg-iii-decomp	ps2 decomp
+Optware/Optware	code: "ee-gcc" extension:mk
+Optware/Optware-ng	code: "ee-gcc" extension:mk
+Ordi94/bblit	SLUS decomp
+OtherCrashOverride/mgba-libretro-go2	code: "ee-gcc" filename:Makefile
+Oxmose/QEMTrace	code: "-march=r5900"
+PLASinCNU/CrashFilter	code: "-march=r5900"
+POETSII/jordmorr-tinsel	code: "ee-as" filename:Makefile
+POETSII/tinsel	code: "ee-as" filename:Makefile
+PSP-Archive/DGEN	code: "ee-gcc" filename:Makefile
+PSP-Archive/DGEN-RX	code: "ee-gcc" filename:Makefile
+PSP-Archive/HuE-for-PSP	code: "ee-gcc" filename:Makefile
+PSP-Archive/PSPVice	code: "ee-gcc" filename:Makefile
+PSP-Archive/csdlibrary	code: "ee-gcc" filename:Makefile
+PSP-Archive/deflatelib	code: "ee-gcc" filename:Makefile
+PSP-Archive/e-mulator-PSP	code: "ee-gcc" filename:Makefile
+PSP-Archive/fMSX-for-PSP	code: "ee-gcc" filename:Makefile
+PSP-Archive/libmad	code: "ee-gcc" filename:Makefile
+PSP-Archive/pSwan	code: "ee-gcc" filename:Makefile
+Pac-Kart/Pac-Kart	earlier run
+PacoReinaCampo/MPSoC-DBG	code: "ee-as" filename:Makefile
+PacoReinaCampo/MPSoC-DMA	code: "ee-as" filename:Makefile
+PacoReinaCampo/MPSoC-DNC	code: "ee-as" filename:Makefile
+PacoReinaCampo/MPSoC-GPIO	code: "ee-as" filename:Makefile
+PacoReinaCampo/MPSoC-MPI	code: "ee-as" filename:Makefile
+PacoReinaCampo/MPSoC-MPRAM	code: "ee-as" filename:Makefile
+PacoReinaCampo/MPSoC-MSI	code: "ee-as" filename:Makefile
+PacoReinaCampo/MPSoC-NTM	code: "ee-as" filename:Makefile
+PacoReinaCampo/MPSoC-RISCV	code: "ee-as" filename:Makefile
+PacoReinaCampo/MPSoC-SPRAM	code: "ee-as" filename:Makefile
+PacoReinaCampo/MPSoC-UART	code: "ee-as" filename:Makefile
+PacoReinaCampo/OSVVM	code: "ee-as" filename:Makefile
+PacoReinaCampo/PU-DNC	code: "ee-as" filename:Makefile
+PacoReinaCampo/PU-MSP430	code: "ee-as" filename:Makefile
+PacoReinaCampo/PU-NTM	code: "ee-as" filename:Makefile
+PacoReinaCampo/PU-OR1K	code: "ee-as" filename:Makefile
+PacoReinaCampo/PU-RISCV	code: "ee-as" filename:Makefile
+PacoReinaCampo/SoC-DNC	code: "ee-as" filename:Makefile
+PacoReinaCampo/SoC-MSP430	code: "ee-as" filename:Makefile
+PacoReinaCampo/SoC-NTM	code: "ee-as" filename:Makefile
+PacoReinaCampo/SoC-OR1K	code: "ee-as" filename:Makefile
+PacoReinaCampo/SoC-RISCV	code: "ee-as" filename:Makefile
+PacoReinaCampo/UVM	code: "ee-as" filename:Makefile
+PacoReinaCampo/verilog2vhdl	code: "ee-as" filename:Makefile
+PacoReinaCampo/vhdl2verilog	code: "ee-as" filename:Makefile
+Pernosco/binutils-gdb	code: "-march=r5900"
+PiBOH/cleanmcmod	code: earlier run
+PikminGuts92/GHEX	ps2 decompilation
+PolyArch/dsa-riscv-binutils-gdb	code: "-march=r5900"
+Polyphase-Labs/com.polyphase.build.target.ps2	code: "ee-gcc" filename:Makefile
+Pratikn03/Capstone_Projects	code: "ee-as" filename:Makefile
+ProjectRYNO/ratchet-project	ps2 decompiled
+Promises/RC2-Going-Decompiled	"PlayStation 2" decompilation in:readme
+Pronink/jak-2-bar-crew-vrchat	"PlayStation 2" decompilation in:readme
+PureFusionTC/binutils	code: "-march=r5900"
+PureFusionTC/binutils-new	code: "-march=r5900"
+RAC-Native/rac1-native-game	"PlayStation 2" decompilation in:readme
+RHNT-FX/THDJ-RECOMP	"PlayStation 2" decompilation in:readme
+RMezSa/8-Bit-processor-VHDL	code: "ee-as" filename:Makefile
+ROCm/ROCgdb	code: "-march=r5900"
+RTAGlass/RTAGlass	ps2 decompilation
+RWTH-OS/binutils	code: "-march=r5900"
+Rabattini/Junjou-Romantica-LZSS-decompressor	ps2 decomp
+Rage-lab/Dragonball-Z-Infinite-World-Decomp	ps2 decomp
+Raihwy3/Conker3DSRecomp	code: "mips-linux-gnu-" "r5900"
+Raikaru/Izanagi	"PlayStation 2" decompilation in:readme
+Raikaru/Persona4-Decompilation	ps2 decomp
+Raikaru/mwccps2-debugger	ps2 decompilation
+Raikaru/romwright	"PlayStation 2" decompilation in:readme
+Randomno/pinballcore	"PlayStation 2" decompilation in:readme
+Ravenslofty/biostation	code: "ee-gcc" filename:Makefile
+Ravenslofty/prussia	code: "-march=r5900"
+RayneDuarte/NFS-Most-Wanted--Original-JDLZ-Compressor	ps2 decompiled
+ReGame-Labs/dcb_decomp	code: "SLES_" "target_path" extension:yaml
+ReGame-Labs/dtbe_decomp	code: "SLUS_" "target_path" extension:yaml
+ReGame-Labs/dw3_decomp	code: "SLUS_" "target_path" extension:yaml
+RealOfficialKraken/updated-HeroModePlus	earlier run
+RedTTG/gcc-reddyos	code: "ee-as" filename:Makefile
+Redin00/BT-TagTeam-Web	code: "platform: ps2" extension:yaml
+Renzo-MGRR/Tenkaichi3Decomp	"PlayStation 2" decompilation in:readme
+RetroPortingToolKit/psxrecomp	code: "-march=r5900"
+RetroReversing/decomp-repair	code: earlier run
+Rev-ice/target-0523	code: "-march=r5900"
+RexxColder/BT2-Recomp	code: "platform: ps2" extension:yaml
+ReyFxck/SNESstation-Decomp	playstation 2 decomp
+ReyFxck/SNESticleRevive	code: "ee-gcc" filename:Makefile
+RgeditV1/ROR-Recomp	ps2 decompilation
+RhanCandia/decky-sidedeck	"PlayStation 2" decompilation in:readme
+Richard080481/csci520-assign2	code: "ee-as" filename:Makefile
+RobiasTheTieper/open-blood-money	earlier run
+RohSiHyun/PiMsimulation	code: "-march=r5900"
+RolphWoggom/shr.tar	code: "ee-gcc" filename:Makefile
+RonyxDumb/silent-hill-nds	code: "ee-gcc" extension:py
+RossyDoubleUnderscore/ICO-decomp	ps2 decomp
+Rozelette/ffx	code: "platform: ps2" extension:yaml
+Rust-GCC/gccrs	code: "ee-as" filename:Makefile
+Ryzellx/godhand-port	ps2 decomp
+SAT-R/sa2	"PlayStation 2" decompilation in:readme
+SIGFAI/um-gta5-passthrough	code: earlier run
+SSXModding/ml2	code: "ee-gcc" extension:mk
+SSXModding/ps2-ee-toolchain	earlier run
+SSXModding/ssxog	"PlayStation 2" decompilation in:readme
+SSZero88/apes-escaped	code: "SCUS_" "target_path" extension:yaml
+STMicroelectronics/gnu-tools-for-stm32	code: "-march=r5900"
+SZU-SE/MemLock_Benchmark	code: "-march=r5900"
+SZU-SE/Stack-overflow-Fuzzer-TestSuite	code: "-march=r5900"
+SZU-SE/UAF-Fuzzer-TestSuite	code: "-march=r5900"
+SZU-SE/Uncontrolled-allocation-Fuzzer-TestSuite	code: "-march=r5900"
+SadBoxMan/ringsmith	"PlayStation 2" decompilation in:readme
+SalsaAlex/mathengine-karma-121e	code: "ee-gcc" filename:Makefile
+SamidyFR/Game-Decompilations	earlier run
+Samuel-SSLabs/Port-Integration	earlier run
+SamuelFontes/play2launcher	code: "ee-gcc" filename:Makefile
+SanDisk-Open-Source/binutils-gdb	code: "-march=r5900"
+SanctusLocalHost/ENG.REVERSA-TOOLKIT	earlier run
+SandstoneDev/PS2RC	code: "-march=r5900"
+Sap4Sec/path-aware-fuzzing	code: "-march=r5900"
+Scotho/socom-unzipped	code: earlier run
+SeaXen/agentskills	code: earlier run
+SenjuWoo/Ultimate-AI-Starter-Bundle	code: earlier run
+SergioAle210/NLP-SemanticLit	code: "platform: ps2" extension:yaml
+Sezzary/SilentEngine	earlier run
+Shaid/seer	code: earlier run
+ShawnDarr96/Kaido-Decomp-Racer	"PlayStation 2" decompilation in:readme
+ShayVD/kh1-decomp	earlier run
+ShayVD/spyro-vita	code: earlier run
+ShingekiNoRex/SCPSL-Decompiled	SCPS decomp
+ShizCalev/recvx-decomp-ps2_sdk	ps2 decomp
+ShulkMaster/mk-deception	code: mwccps2 extension:py
+Shupian0510/Ludonimbus	code: "platform: ps2" extension:yaml
+Silentwarior112/GT3-PC-ENHANCED	"PlayStation 2" decompilation in:readme
+Silentwarior112/gt3-decomp	"PlayStation 2" decompilation in:readme
+Sisyph/embRando	code: "-march=r5900"
+SlickAmogus/silent-hill-decomp	code: "SLUS_" "target_path" extension:yaml
+Sliu772/Tenkaichi3DecompIOS	SLUS decomp
+SlyC00per/sly1-nx	ps2 decompilation
+SlyCooperReloadCoded/esgc_ps2_hostfs_db	"PlayStation 2" decompilation in:readme
+Smartkin/twinsanity-reversed	"PlayStation 2" decompilation in:readme
+SomeoneIsWorking/ctr-decomp	SCUS decomp
+SomeoneIsWorking/psx-toy-story-2	SLUS decomp
+SomeoneIsWorking/psx-vagrant-story	SLUS decomp
+SomeoneIsWorking/tomba1-decomp	SCUS decomp
+SomeoneIsWorking/tomba2-decomp	SCUS decomp
+SomeoneIsWorking/toystory2-decomp	SLUS decomp
+SonZon2896/Project	code: "ee-as" filename:Makefile
+Soutzzx/Downhill-Port	code: "platform: ps2" extension:yaml
+SpinalHDL/SpinalHDL	code: "ee-as" filename:Makefile
+SquareMan/xenosaga	code: "platform: ps2" extension:yaml
+StephenCao422/mpsafe	code: "-march=r5900"
+StreamResearch/CrownDepths-ForsakenIsle-SlateOne-02-Decomp	SLUS decomp
+StreamResearch/MeadowValley-BackToEarth-SlateOne-04-Decomp	SLUS decomp
+Subarasheese/pes6decomp	ps2 decomp
+SubhanHabib/OpenRAC-iOS	code: "platform: ps2" extension:yaml
+SubmitGame/awesome-decomp-games	"PlayStation 2" decompilation in:readme
+Sumaiter/PS2DECOMP	ps2 decomp
+SuperChange001/HWLib	code: "ee-as" filename:Makefile
+SvenGDK/PSX-XMB-Manager	earlier run
+TCA-ISCAS/HTFuzz-ase-2022	code: "-march=r5900"
+TaehyunKimLL/scummvm-i18n	code: "ee-gcc" filename:Makefile
+Taeung/binutils-gdb	code: "-march=r5900"
+Tatsh/resonance	playstation 2 decompilation
+Tatsh/wavelength	playstation 2 decompilation
+Team-Atlanta/aixcc-afc-atlantis	code: "-march=r5900"
+Team-Atlanta/aixcc-asc-atlantis	code: "-march=r5900"
+Team-Atlanta/atlantis-multilang-snapshot	code: "-march=r5900"
+TharakaUJ/PintOS--Operating-Systems	code: "-march=r5900"
+ThareeqZiadRamadhan/PBO---Virtual-Pet-Managemant-	code: "ee-as" filename:Makefile
+TheBozos/Amplitude_Recomp	ps2 decompilation
+TheBozos/BozoEngine	ps2 decompilation
+TheBozos/JC2_Recomp	ps2 decompilation
+TheBozos/Shinobido_WOTN_Recomp	ps2 decompilation
+TheBozos/Steambot_Chronicles_Recomp	ps2 decompilation
+TheBozos/VP2S_Recomp	code: earlier run
+TheGh0stShip/BattleTanx-Global-Assault-PS1	code: "SLUS_" "target_path" extension:yaml
+TheGh0stShip/N64-Decomp-Kit	code: earlier run
+TheMobyCollective/spyro-2	code: "SCUS_" "target_path" extension:yaml
+TheMobyCollective/spyro-3	code: "SCUS_" "target_path" extension:yaml
+TheMoonPeople/Chronicle	playstation 2 decompilation
+TheMoonPeople/ChronicleTwo	playstation 2 decompilation
+TheMoonPeople/Kazarov	ps2 decompilation
+TheOnlyZac/sly1	ps2 decomp
+ThePerfectVale/Resident-Evil-Directors-Cut-Dualshock-Decompilation	code: "SLUS_" "target_path" extension:yaml
+TheRealestNwah/sotc-decomp	ps2 decomp
+TheSaltyLiquorice/MasterThesisNoelV	code: "ee-as" filename:Makefile
+TheSoraHD/DrivePlando	code: "platform: ps2" extension:yml
+ThemeParkWorldDecomp/tpw-mods	earlier run
+TheochemUI/gpr_sella_repro	code: "ee-gcc" extension:py
+ThorbenMoos/Cloneless1	code: "ee-as" filename:Makefile
+ThroatyMumbo/Dreamcart	code: "-march=r5900"
+TianXIA88/UNPU-Emulator	code: "-march=r5900"
+TimeFlex1/pcsx2-netplay-reborn-update	code: "ee-gcc" filename:Makefile
+TingxuanTang-TxT/TribeCTF-2025-Challenges	code: "-march=r5900"
+TingxuanTang-TxT/TribeCTF2025_NYU-Agent-Format	code: "-march=r5900"
+TinkerBoard-Android/rockchip-android-toolchain-binutils	code: "-march=r5900"
+TinkerEdgeR-Android/toolchain_binutils	code: "-march=r5900"
+Tokatta007/OpenTM2	playstation 2 decompilation
+Tomba247/psxrecomp-ios	code: "-march=r5900"
+Tororoi/Chronicle-Expanded	"PlayStation 2" decompilation in:readme
+TribeWarez/ssx3	"PlayStation 2" decompilation in:readme
+TriwindBryan/fulton	earlier run
+TronRin/Lithtech-WorldEdit	code: "ee-gcc" extension:mk
+UBERTC/binutils	code: "-march=r5900"
+USED255/artonelico2-decomp	"PlayStation 2" decompilation in:readme
+UnaiFernandez/Ranger-Decision-Tree-Accelerator	code: "ee-as" filename:Makefile
+UnsignedChad/ghdl-wasm	code: "ee-as" filename:Makefile
+VELD-Dev/Pyrocitor	ps2 decompilation
+VHDL-Coding/GHDL	code: "ee-as" filename:Makefile
+VX1D/Mulberry	code: "platform: ps2" extension:yaml
+ValakTurtle/Xenosaga-I-Decomp	ps2 decomp
+Valtekken/Amateur-Rallye	code: "platform: ps2" extension:yaml
+ValveSoftware/steamlink-sdk	code: "-march=r5900"
+VelocityRa/awesome-game-file-format-reversing	code: earlier run
+Veradictus/Thief3-Decomp	code: earlier run
+Villemoes/binutils-gdb	code: "-march=r5900"
+Vincenzo-Petrolo/xarcane_xcarus_binutils_gdb	code: "-march=r5900"
+ViolentlyVia/recvx-pc	"PlayStation 2" decompilation in:readme
+Virtual-AK/fes-pc-recomp	"PlayStation 2" decompilation in:readme
+Voicedrew11/holyland	"PlayStation 2" decompilation in:readme
+Voicedrew11/kfiv-decomp	"PlayStation 2" decompilation in:readme
+Voicedrew11/kings-field-2-decomp	SLUS decomp
+Voicedrew11/kings-field-3-decomp	SLUS decomp
+VortexHyperBeast/Area-51-Clean-Game	"PlayStation 2" decompilation in:readme
+WOOSEOK99/mame-2003-plus-kaze	code: "ee-gcc" filename:Makefile
+WadeWinningWilson/dmc3-decomp	ps2 decomp
+Wallz/UnrealEngineSRC	code: "ee-gcc" filename:Makefile
+WeAreTommyBruh/Legaia2-Decomp	ps2 decomp
+WeaveITMeta/Voltec-Operating-System	code: "ee-as" filename:Makefile
+Windows-on-ARM-Experiments/binutils-woarm64	code: "-march=r5900"
+WistfulHopes/ggx	code: "platform: ps2" extension:yaml
+WojciechMigda/binutils	code: "-march=r5900"
+Wyrelade/Armored-Core-Decomp	SCUS decomp
+Wyrelade/DW2-PC	code: "ee-gcc" extension:py
+Wyrelade/Digimon-World-2-Decomp	SLUS decomp
+Xeeynamo/sotn-decomp	code: "SLUS_" "target_path" extension:yaml
+Xiaoyin-L/QuardAMP	code: "-march=r5900"
+Xive080/project-blade-decomp	ps2 decomp
+Xive080/project-stake-decomp	ps2 decomp
+Y0oshi/lain-psx-decompiled	code: "SLPS_" "target_path" extension:yaml
+YEperik/1945-Decomp	SLES decomp
+YEperik/HMSTH-Decomp	"PlayStation 2" decompilation in:readme
+YEperik/Project-ClockUp	"PlayStation 2" decompilation in:readme
+YEperik/ff7-doc-decomp	ps2 decomp
+YEperik/shibito-decomp	SCUS decomp
+YacaloX-Studios/cnk-decomp	ps2 decomp
+Yakuru-43/dq8-decomp	ps2 decomp
+Yash-Singh1/wipeout-xl-decomp	code: "SLES_" "target_path" extension:yaml
+YggdrasziI/mhfu-decomp	code: earlier run
+Yiruma96/Binuitls-Orig	code: "-march=r5900"
+Yiruma96/MLARandom-repo	code: "-march=r5900"
+YodaMMM/NightfirePort	"PlayStation 2" decompilation in:readme
+YousefAshraf4/ps2xdecompile	ps2 decompilation
+YukunEthanZhou/PhysicalSimulationProjects	code: "ee-as" filename:Makefile
+Zackmon/lunar2-psx-decomp	code: "SLUS_" "target_path" extension:yaml
+ZakyPew/ReCompLauncher	earlier run
+ZapolyarnyDev/gsKit3d	code: "ee-gcc" filename:Makefile
+ZenkaiPower/ZenkaiPower-Project	"PlayStation 2" decompilation in:readme
+ZhengYuTiiing/csd-sync	code: "-march=r5900"
+Ziemas/ee-kernel	code: "platform: ps2" extension:yaml
+ZloiKILLER/nfshp2-port-win	code: "ee-gcc" extension:py
+Zurphing/DDDSora	code: "platform: ps2" extension:yml
+Zurphing/KH1-Keyblades	code: "platform: ps2" extension:yml
+Zurphing/KH1Keyblades-With-Effects	code: "platform: ps2" extension:yml
+Zurphing/KH1Sora	code: "platform: ps2" extension:yml
+Zurphing/KH1SoraKH2Outfit	code: "platform: ps2" extension:yml
+Zurphing/KH1SoraKH3Outfit	code: "platform: ps2" extension:yml
+aaaaaaaaaaway/chulip-decomp	ps2 decomp
+aacs521/rvedgedet	code: "ee-as" filename:Makefile
+aap/libgpu2	code: "ee-gcc" filename:Makefile
+aap/librw	code: "ee-gcc" filename:Makefile
+aap/mdma	code: "ee-gcc" filename:Makefile
+aap/osdbits	code: "ee-gcc" extension:py
+aap/xtc	code: "ee-gcc" filename:Makefile
+acklavidian/decomp_wots2	ps2 decomp
+adanft/TekkenTagDecomp	ps2 decomp
+adonis-singh/re4	earlier run
+afsenovilla/Tombi-Decomp	code: "SCUS_" "target_path" extension:yaml
+agentdavo/rpc_dram	code: "ee-as" filename:Makefile
+agormley3424/Joint-Interpolation	code: "ee-as" filename:Makefile
+ahmedalqamzi/classicomp	code: earlier run
+ahmethrassoul/riscv_3a	code: "ee-as" filename:Makefile
+ahyangyi/flat-chipyard	code: "-march=r5900"
+aidp2/tssm-decomp-fork	"PlayStation 2" decompilation in:readme
+aidp2/tssm-ports	"PlayStation 2" decompilation in:readme
+aikatore/recvx-enhanced-port	earlier run
+aitorcachero/silent-hill-recomp	code: "SLUS_" "target_path" extension:yaml
+akaprilplus-afk/recomp-catalogue	"PlayStation 2" decompilation in:readme
+aki237/tide	code: "ee-as" filename:Makefile
+akitaonrails/distrobox-gaming	code: "platform: ps2" extension:yml
+akratch/n64-decomp-workbench	code: earlier run
+akratch/ssb64-ovl8-irix4	code: earlier run
+al4xdev/digimon-world-3-definitive-edition	code: "SLES_" "target_path" extension:yaml
+alainlacroix102/dressphere	ps2 decompilation
+alam0rt/breaking-the-mold	code: "SLES_" "target_path" extension:yaml
+alewman/rom-farmer	code: "platform: ps2" extension:yaml
+alexander-95/ps2-samples	code: "ee-gcc" filename:Makefile
+alexgaoth/awesome-reverse-engineered	code: earlier run
+alexmurray/spectrev1-scanner	code: "-march=r5900"
+alexsharkey32-cyber/mvp2005-recomp-releases	ps2 decompilation
+alfaiotadev/recomp.party	code: "platform: ps2" extension:yaml
+aliaksei-ivanou-by/Home_Accounting	code: "ee-as" filename:Makefile
+alisw/gcc-toolchain	code: "-march=r5900"
+almoghamdani/binutils-gdb-influx	code: "-march=r5900"
+alphanu1/msg-twinsnakes-recomp	"PlayStation 2" decompilation in:readme
+alxdrl/binutils-tic6x-dis-16bits-old	code: "-march=r5900"
+ams/cadr4	code: "ee-as" filename:Makefile
+amt911/gran-turismo-decomp	code: earlier run
+andersfischernielsen/ssx3-decomp	"PlayStation 2" decompilation in:readme
+andestech/binutils	code: "-march=r5900"
+andreacampanella/meta-playstation2	code: "-march=r5900"
+andrebrumdev/gow2-recomp	"PlayStation 2" decompilation in:readme
+andresj-sanchez/amrts-decomp	"PlayStation 2" decompilation in:readme
+andressbarajas/kos-tool	code: "-march=r5900"
+andrewnakas/thrasher-skate-decomp	SLUS decomp
+andrewnakas/thug-decomp	ps2 decomp
+andrewpeck/me0sf	code: "ee-as" filename:Makefile
+andyvand/binutils-woarm32	code: "-march=r5900"
+angelalonso/sysangel	code: "ee-as" filename:Makefile
+annngineer/grlib	code: "ee-as" filename:Makefile
+anon767/Otter	code: "ee-gcc" filename:Makefile
+anthoo582/retrace-mcp	code: "mips-linux-gnu-" "r5900"
+anxiousintrovert/Chronicle-Mod-Framework	"PlayStation 2" decompilation in:readme
+apache/incubator-toree	code: "ee-as" filename:Makefile
+arastella625/castaway-ps2-decomp	ps2 decomp
+aravindgp/IHP__SoC2611	code: "ee-as" filename:Makefile
+arellanoalexisgabriel25-spec/gt4-evolution	code: "ee-gcc" extension:toml
+arjuncr/Linux-from-scratch	code: "-march=r5900"
+arnabdev1/binutils-2.37	code: "-march=r5900"
+arxgy/Palantir	code: "-march=r5900"
+asakous/scummvm	code: "ee-gcc" filename:Makefile
+aschi2403/RA-Projekt	code: "ee-as" filename:Makefile
+assimilat/copilot_data	code: "mips-linux-gnu-" "r5900"
+atsidaev/gdb-z80	code: "-march=r5900"
+aurakingfunk/tenkaichi3decomp	"PlayStation 2" decompilation in:readme
+autc04/Retro68	code: "-march=r5900"
+avatarone/news2e	code: "ee-as" filename:Makefile
+avikola/motion-capture-interpolation	code: "ee-as" filename:Makefile
+axollyon/sin-cleaning-plumber	SCPS decomp
+ayrtondenner/ReverseApoc	code: earlier run
+b3dllc/burnout2	"PlayStation 2" decompilation in:readme
+balabit-deps/balabit-os-7-binutils	code: "-march=r5900"
+bashalarmistdecomp/eternal-silver-sssc-decomp	code: "SLUS_" "target_path" extension:yaml
+bayshier/awesome-decomp-games-zh	earlier run
+beagleboard/ti-msp430-gcc	code: "-march=r5900"
+benaissazaki/benaissazaki.github.io	code: "platform: ps2" extension:yaml
+benjirer/conference-finder	code: "ee-gcc" extension:py
+berkus/pedigree	code: "ee-gcc" filename:Makefile
+beruanglaut-com/backtonature-decompiled	SLUS decomp
+besm6/micro-besm	code: "ee-as" filename:Makefile
+bibendovsky/ltjs	code: "ee-gcc" extension:mk
+biggestsonicfan/ages-c	earlier run
+bit0fun/fusion-core-binutils	code: "-march=r5900"
+bitm4ncer/s2x3	ps2 decomp
+bittervan/auth-binutils	code: "-march=r5900"
+bkruskie/Wave-Race-64	code: mwccps2 extension:py
+blackgamma7/n64_ghidra	code: earlier run
+blackhellvelz-prog/ERA-Transcendence	code: earlier run
+blacknand/binutils-gdb	code: "-march=r5900"
+blegal/ENSSAT-SNum2-VHDL-design-student	code: "ee-as" filename:Makefile
+bobyu89/skill-bank	code: earlier run
+bongjunj/gcc	code: "ee-as" filename:Makefile
+bordplate/RC1	code: "platform: ps2" extension:yaml
+botovq/ports-opaque-strings	code: "ee-as" filename:Makefile
+bowoheru37-crypto/SectIdle	code: "ee-gcc" extension:py
+braheezy/vjoe-unmasked	"PlayStation 2" decompilation in:readme
+branung/LTCallisto	code: "ee-gcc" extension:mk
+brian-oblivion/lsddecomp	code: "SLPS_" "target_path" extension:yaml
+brianblakely/xenogears-ex-machina	code: "SLUS_" "target_path" extension:yaml
+brtvvv/gt3towin	"PlayStation 2" decompilation in:readme
+bsd-hacker/freebsd-ports	code: "ee-as" filename:Makefile
+bsdjhb/gdb	code: "-march=r5900"
+btelwy/awesome-romhacking	"PlayStation 2" decompilation in:readme
+bullocke/AREA2	code: "ee-as" filename:Makefile
+c834606877/padavan-arm	code: "-march=r5900"
+cScarletter/Drakan-The-Ancient-Gates-Decompilation-	ps2 decomp
+cakehonolulu/Bullseye	playstation 2 decomp
+calmsacibis995/crash-ps2	ps2 decompilation
+caprado/REOF2	ps2 decompilation
+catdevgame/z-axis	code: "platform: ps2" extension:yaml
+cawfee/lsd_decompiled	code: "SLPS_" "target_path" extension:yaml
+cblackler19/shox-rr-decomp	ps2 decomp
+cblock85/GoldenEye64Recomp	code: "mips-linux-gnu-" "r5900"
+cc-ats/pyscf	code: "ee-gcc" extension:py
+ccw-1/zosasm	code: "ee-as" filename:Makefile
+cdlewis/snowboardkids-decomp	code: earlier run
+cdlewis/snowboardkidsplus-decomp	code: "SLPS_" "target_path" extension:yaml
+celophi/lom-decomp	code: "SLUS_" "target_path" extension:yaml
+celophi/so3-decomp	ps2 decomp
+changhong94/cricket	code: "-march=r5900"
+chaoticgd/ghidra-emotionengine-reloaded	"PlayStation 2" decompilation in:readme
+chaoticgd/racdoor	code: "ee-gcc" extension:mk
+chenhengqi/binutils-gdb	code: "-march=r5900"
+chien1219/Motion-Capture-Interpolator	code: "ee-as" filename:Makefile
+chiyanglin-AStar/qemu-org	code: "-march=r5900"
+chongshengB/rt-n56u-old	code: "-march=r5900"
+chris-romanov/os	code: "-march=r5900"
+chrisking1981/CrashWOC-PS2-Decomp	ps2 decomp
+chrissotraidis/ottsel	ps2 decompilation
+chyyuu/ucore_tool_s2e	code: "ee-as" filename:Makefile
+citronalco/ps2-libvorbis	code: "ee-gcc" filename:Makefile
+clone2727/cabal	code: "ee-gcc" filename:Makefile
+cloud-zby/PPPCode_CPlusPlus	code: "ee-as" filename:Makefile
+codacy-open-source-projects-scans/ostree	code: "ee-as" filename:Makefile
+codepdbh/conker-bad-fur-day-pc	code: mwccps2 extension:py
+codetang-2417/tc_newman	code: "-march=r5900"
+coenig/very-fast-math	code: "ee-as" filename:Makefile
+coffeeconleche/winning-eleven-3-final-ver-decomp	code: "SLPM_" "target_path" extension:yaml
+cojocar/bin2llvm	code: "ee-as" filename:Makefile
+comex/vm-binutils-gdb	code: "-march=r5900"
+conor-sometimes/bokura-no-kazoku-decomp	ps2 decomp
+conor-sometimes/workbench	earlier run
+copslock/binutils-2.24	code: "-march=r5900"
+copslock/gcc-4.9.3	code: "-march=r5900"
+cpldcpu/PCBFlow	code: "ee-as" filename:Makefile
+cranebeaker/coop-anything	code: earlier run
+crashbashash/DW4_Decomp	ps2 decomp
+cross-native/cross	code: "-march=r5900"
+crowded-street/3s-decomp	playstation 2 decomp
+crowded-street/3sx	"PlayStation 2" decompilation in:readme
+cssl-unist/patch-validator	code: "-march=r5900"
+cssl-unist/priv-code-lock	code: "-march=r5900"
+cualquiercosa327/psretrox	playstation 2 decompilation
+cuviper/binutils-gdb	code: "-march=r5900"
+cwfletcher/oisa	code: "-march=r5900"
+czxvan/FirmAFLNet	code: "-march=r5900"
+daanhenke/persona-psx	code: "SLUS_" "target_path" extension:yaml
+daemonsynryx-source/DCDecomps	"PlayStation 2" decompilation in:readme
+danibiker/Salvia	code: "ee-gcc" filename:Makefile
+danielfilipe41/twinsanity-native	code: "platform: ps2" extension:yaml
+danielgomesvieira2000/beetle-adventure-racing-recomp	code: mwccps2 extension:py
+danielgomesvieira2000/burnout3-pc	ps2 decompilation
+danielgomesvieira2000/ps2-port-engine	ps2 decompilation
+danielnuld/smg-ps2	ps2 decompilation
+danimalforlife/Modder-Brainrot	code: "platform: ps2" extension:yml
+danny199012/Aura-Decomp-Tool	earlier run
+dantekall/Over-The-Hedge---Decompilation	playstation 2 decomp
+darlinghq/darling-gdb	code: "-march=r5900"
+dbalatoni13/nfsmw	topic:playstation2 topic:decompilation
+dbalatoni13/nfsuc	code: "ee-gcc" extension:py
+dcaruso/PES	code: "ee-as" filename:Makefile
+deanm1278/blackfin-plus-gnu	code: "-march=r5900"
+deavers/re-dojo	code: earlier run
+decomp-meadow/ee-gcc-macos	earlier run
+decompals/binutils-mips-ps2-decompals	ps2 decomp
+decompme/compilers	code: "platform: ps2" extension:yaml
+decompme/decomp.me	code: mwccps2 extension:py
+dee4v3/Simpsons	code: "ee-gcc" filename:Makefile
+deepin-community/binutils	code: "-march=r5900"
+deepin-community/fltk1.3	code: "ee-as" filename:Makefile
+deepin-community/libkdtreeplusplus	code: "ee-gcc" filename:Makefile
+deepin-community/ostree	code: "ee-as" filename:Makefile
+delphix/gdb-python	code: "-march=r5900"
+dennis95/dennix-binutils	code: "-march=r5900"
+denwarenjii/Hardware303	code: "ee-as" filename:Makefile
+denwarenjii/ee188	code: "ee-as" filename:Makefile
+denzi-gh/crashwoc-decomp-ps2	ps2 decomp
+denzi-gh/crashwoc-nuworld	ps2 decompilation
+designgears/xsg-i-decomp	ps2 decomp
+devin-thomas/guilty-gear-x	"PlayStation 2" decompilation in:readme
+devin-thomas/guilty-gear-x-plus	ps2 decompilation
+devin-thomas/mvc2-dc	"PlayStation 2" decompilation in:readme
+dingjingmaster/binutils	code: "-march=r5900"
+divadnauj-GB/UPTC-Teaching	code: "ee-as" filename:Makefile
+divadnauj-GB/shadowfi	code: "ee-as" filename:Makefile
+djanice1980/VF4-Final-Tuned-Rev-B-Recomp	"PlayStation 2" decompilation in:readme
+dmarszk/leon3-grlib	code: "ee-as" filename:Makefile
+dmitrodem/grlib-kconfig	code: "ee-as" filename:Makefile
+dnllnoe/pokeemerald-ps2	ps2 decompilation
+dnobori/DN-OSS-Learn	code: "-march=r5900"
+dobin/xrop-esp32	code: "-march=r5900"
+doldecomp/mweppc	"PlayStation 2" decompilation in:readme
+donnaken15/Fuji-SVN	code: "ee-gcc" filename:Makefile
+dorya-studio/ttt-native	code: "-march=r5900"
+dothacktranslate/dothack-decompilation	playstation 2 decomp
+dpusceddu/blackDecomp	ps2 decomp
+dranLab/khrecom	ps2 decompilation
+draperlaboratory/hope-riscv-binutils-gdb	code: "-march=r5900"
+dreamingmoths/alessastruct	"PlayStation 2" decompilation in:readme
+dreamingmoths/memory-of-alessa	"PlayStation 2" decompilation in:readme
+dreikk91/persona4-psp	"PlayStation 2" decompilation in:readme
+drhelius/Gearboy	code: "-march=r5900"
+drhelius/Geardox	code: "-march=r5900"
+drhelius/Geargrafx	code: "-march=r5900"
+drhelius/Gearlynx	code: "-march=r5900"
+drhelius/Gearsystem	code: "-march=r5900"
+drhelius/Geartowns	code: "-march=r5900"
+ds2dev/binutils	code: "-march=r5900"
+dscrawford/GamesOnTheGo	code: "platform: ps2" extension:yaml
+dslab-epfl/cloud9	code: "ee-gcc" filename:Makefile
+dslab-epfl/dimmunix	code: "ee-gcc" filename:Makefile
+dslab-epfl/state-merging	code: "ee-gcc" filename:Makefile
+dubrovskiy-yevhen-stakelogic/vice-city-vr	code: "platform: ps2" extension:yml
+dubrovskiy-yevhen-stakelogic/vice-city-vr-quest	code: "platform: ps2" extension:yml
+duduclx/PS2DEV	code: "ee-gcc" filename:Makefile
+dvilelaf/battlestadium-don	code: earlier run
+dylking2381/dylk-sotc-decomp	ps2 decomp
+dzwdz/camellia-binutils	code: "-march=r5900"
+ebe-forks/binutils-gdb	code: "-march=r5900"
+eclipsebladestudioficial/oot-PS2	code: "mips-linux-gnu-" "r5900"
+ed-slopper/SSX-TRICKY-RUST-REWRITE	earlier run
+eddyxu/kdtree-serialization	code: "ee-gcc" filename:Makefile
+edgytoast/avp-ports-index	code: "platform: ps2" extension:yaml
+ekansh28/downhill-web	"PlayStation 2" decompilation in:readme
+embecosm/riscv-binutils-gdb	code: "-march=r5900"
+embecosm/riscv-gdb	code: "-march=r5900"
+emblem-mod/xxx	code: "platform: ps2" extension:yml
+emcmanus/FlashNES-nesemu	code: "ee-gcc" filename:Makefile
+emrah1818/dw2-pc-port	code: "ee-gcc" extension:py
+encounter/objdiff	code: earlier run
+endlessm/ostree	code: "ee-as" filename:Makefile
+endofexclusive/deniser	code: "ee-as" filename:Makefile
+enryutddxd/Tenkaichi3Decomp-TrimUI-R36S	"PlayStation 2" decompilation in:readme
+ensapra/champions-of-norrath	ps2 decompilation
+entriphy/kl2_lv	code: "platform: ps2" extension:yml
+entriphy/kl2_lv_decomp	ps2 decomp
+erinxocon/gitaroo-man-native	code: "-march=r5900"
+es-ude/elastic-ai.creator	code: "ee-as" filename:Makefile
+espressif/binutils-esp32ulp	code: "-march=r5900"
+ethteck/kh1	ps2 decompilation
+ethteck/splat	code: mwccps2 extension:py
+evadot/freebsd-ports	code: "ee-as" filename:Makefile
+everfeel/rayman-revolution-decomp	ps2 decomp
+ewancg/CSE2-Archive	code: "ee-as" filename:Makefile
+extremq/spg	code: "ee-as" filename:Makefile
+fabioc9675/ICTP_SOC_Course	code: "ee-as" filename:Makefile
+fabioc9675/KRIA_Starter_Guide	code: "ee-as" filename:Makefile
+fahmi0812/Lumitome	code: earlier run
+fam-emu/OCEAN	code: "-march=r5900"
+felipe-dos-santos81/ghidra-bundle	"PlayStation 2" decompilation in:readme
+fheder/binutils-toolchain	code: "-march=r5900"
+filippgl/xena-psx-decomp	SLUS decomp
+flatpak/ppa-ostree	code: "ee-as" filename:Makefile
+flavioc/binutils-gdb	code: "-march=r5900"
+flexdinero/REA-Playbook	code: earlier run
+flitai-io/gpuworks	code: "ee-as" filename:Makefile
+fmil95/dinostalkRE	ps2 decompilation
+fmil95/recvx-gc-decomp	earlier run
+fmil95/santamonica	code: "platform: ps2" extension:yaml
+fmil95/soul-re	code: "SLUS_" "target_path" extension:yaml
+forestbelton/azure	code: "SLUS_" "target_path" extension:yaml
+foss-for-mips-arc-processors/gcc	code: "ee-as" filename:Makefile
+fpelliccioni/gcc	code: "ee-as" filename:Makefile
+fpetrot/qemu-riscv128	code: "-march=r5900"
+fpoussin/esp-binutils	code: "-march=r5900"
+frankischilling/robotron64	code: earlier run
+freebsd/freebsd-ports-gnome	code: "ee-as" filename:Makefile
+freebsd/freebsd-ports-kde	code: "ee-as" filename:Makefile
+freenas/iocage-ports	code: "ee-as" filename:Makefile
+freeqaz/dc3-decomp	code: "ee-gcc" filename:Makefile
+freeqaz/rb3	code: "ee-gcc" filename:Makefile
+freeqaz/rb3-xenon	code: "ee-gcc" filename:Makefile
+freewilll/wcc	code: "ee-gcc" filename:Makefile
+frioux/xenogears-decomp	code: "SLUS_" "target_path" extension:yaml
+frolv/radix-binutils	code: "-march=r5900"
+fs-c/jku	code: "ee-as" filename:Makefile
+fugu-helper/android_toolchain_binutils	code: "-march=r5900"
+fwugdalton/Half-Life-1-Ps2-Decomp	ps2 decomp
+g-guthrie/mvc2-naomi-decomp	earlier run
+g-guthrie/mvc2-port-and-decomp	ps2 decomp
+gabrielmoreira/agent-skills-mirror	code: earlier run
+gajgeospatial/fltk-1.3.2	code: "ee-as" filename:Makefile
+gamedevps2crazy/ps2devcrazy	code: "ee-gcc" filename:Makefile
+gamedevps2crazys/ps2devcrazy	code: "ee-gcc" filename:Makefile
+gascarcella/ddcb-pc_port	code: "SLES_" "target_path" extension:yaml
+gascarcella/dw2003recomp	playstation 2 decompilation
+gekoii/grandia_xtreme	ps2 decompilation
+gentoo/binutils-gdb	code: "-march=r5900"
+gerisson1996/RESIDENT-CODE-VERONICA-NX-PORT	ps2 decompilation
+gevico/GW100	code: "-march=r5900"
+gff-cw/dnp3fuzz	code: "-march=r5900"
+ghdl/ghdl	code: "ee-as" filename:Makefile
+ghh1125/MCP	code: "ee-gcc" extension:py
+ghostbsd/ghostbsd-ports	code: "ee-as" filename:Makefile
+gibletto/sfIII3-cps3-decomp	earlier run
+ginryuoku/gt2-reversing	code: "SCUS_" "target_path" extension:yaml
+gipson-dev/64CBFD	code: "ee-gcc" extension:py
+gitGNU/gnu_as	code: "-march=r5900"
+gitGNU/gnu_ld	code: "-march=r5900"
+github0null/binutils-mcs51	code: "-march=r5900"
+giveen/decomp.anything	"PlayStation 2" decompilation in:readme
+gmarkall/binutils-gdb	code: "-march=r5900"
+gmarkall/riscv-gdb-tmp	code: "-march=r5900"
+gmejia11/UMK3-Vita	playstation 2 decompilation
+gmh5225/awesome-game-security	"PlayStation 2" decompilation in:readme
+gmh5225/ygofm-decomp	SLUS decomp
+gmh5225/ygofm-decomp-	SLUS decomp
+gnoling/updateapps-definitions	"PlayStation 2" decompilation in:readme
+gnutools/gcc	code: "ee-as" filename:Makefile
+got4n/rayman-revolution-decomp	ps2 decomp
+got4n/rayman2-revolution-pc	code: "platform: ps2" extension:yaml
+guillermedev75/gh3-nx	code: earlier run
+guimaraf/3sxw	"PlayStation 2" decompilation in:readme
+gushi84/rk3588_cfg	code: "-march=r5900"
+gustavocanepa/gt3-decomp	ps2 decomp
+gustavocanepa/gt4-decomp	ps2 decomp
+gustavocanepa/gt4-native	ps2 decomp
+gustavocanepa/tt-decomp	ps2 decomp
+gyrovorbis/sh4zam	earlier run
+haidangvu79/usb_host_gaisler	code: "ee-as" filename:Makefile
+haiku/buildtools	code: "-march=r5900"
+hansbonini/psx_tomba	code: "SCUS_" "target_path" extension:yaml
+hassanaleem/CFMSE	code: "-march=r5900"
+hcbt/tbuddies-decomp	SLUS decomp
+hdeller/qemu-hppa	code: "-march=r5900"
+headshot2017/3dpinball-ps2	ps2 decompilation
+hevs-isi/SpinalLab	code: "ee-as" filename:Makefile
+hexa0/pmw2-chaos	code: "-march=r5900"
+hiroshiyui/netbsd-labs	code: "-march=r5900"
+historicalsource/kelly-slaters-pro-surfer	code: "ee-gcc" filename:Makefile
+hmofet/unodos	code: "ee-gcc" filename:Makefile
+holodnak/nesemu	code: "ee-gcc" filename:Makefile
+hopsypopsy8/OpenSource-Library	"PlayStation 2" decompilation in:readme
+houzhanwu/fltk1.4	code: "ee-as" filename:Makefile
+howerj/bit-serial	code: "ee-as" filename:Makefile
+howerj/forth-cpu	code: "ee-as" filename:Makefile
+howerj/lfsr-vhdl	code: "ee-as" filename:Makefile
+hthuong2111/UAF-FuzzBench	code: "-march=r5900"
+hughub392/Tenkaichi3Decomp-macOS	"PlayStation 2" decompilation in:readme
+hugorsgarcia/PS2SNESticle	code: "-march=r5900"
+humbertodias/BennuGD64	code: "platform: ps2" extension:yml
+hyeonminmo/DCFuzz-1114	code: "-march=r5900"
+hyperkin-game/hyperkin-gb	code: "ee-gcc" filename:Makefile
+hypersimplex/parallel	code: "ee-as" filename:Makefile
+hyu-sslab/AIMFuzz	code: "-march=r5900"
+hzcqmwwk/QEMU_RISCV64	code: "-march=r5900"
+i12bp8/decomp.wtf	"PlayStation 2" decompilation in:readme
+iabdullahW/SpaceCadetPinball-Cpp-Windows	"PlayStation 2" decompilation in:readme
+iaddis/SNESticle	code: "ee-gcc" filename:Makefile
+iains/gcc-16-branch	code: "ee-as" filename:Makefile
+iains/gcc-cxx-coroutines	code: "ee-as" filename:Makefile
+iains/gcc-darwin-arm64	code: "ee-as" filename:Makefile
+iains/gcc-git	code: "ee-as" filename:Makefile
+iamliuwenjun/lwjos	code: "-march=r5900"
+iantoniolo/somadorpf-vhdl-de10lite	code: "ee-as" filename:Makefile
+ieee802dot11ac/amp	code: "platform: ps2" extension:yaml
+iliasdodoros/ntua-oslab	code: "-march=r5900"
+ilovezfs/fltk	code: "ee-as" filename:Makefile
+im-va-3/pyscf-master	code: "ee-gcc" extension:py
+imyourhuckleberryponcho/Decomp-Toolkit	earlier run
+inclavare-containers/TNG	code: "ee-as" filename:Makefile
+indieindie7/black-decomp	ps2 decomp
+indieindie7/killzone-decomp	ps2 decomp
+isaki68k/netbsd-src	code: "-march=r5900"
+ishandutta2007/Awesome-Game-Engine-Recompilation-Emulation	"PlayStation 2" decompilation in:readme
+ishandutta2007/Awesome-Game-Porting-Reverse-Engineering	code: earlier run
+ishitatsuyuki/binutils	code: "-march=r5900"
+ismaelcaraballo-afk/ps2-decompiler	ps2 decomp
+ithron/libkdtree	code: "ee-gcc" filename:Makefile
+itsbigcforme67/mh1-xbox	ps2 decompilation
+itsgrimetime/decomp-me-mcp	code: earlier run
+ivanno4317/dw4-gc	earlier run
+j-core/gnss-baseband	code: "ee-as" filename:Makefile
+jacobleeharris/tmhc	ps2 decomp
+jagger1407/Ps2ElfTool	"PlayStation 2" decompilation in:readme
+jake-r-r-w/crash_bash_decomp	code: "SCUS_" "target_path" extension:yaml
+jameelkaisar/binutils-gdb	code: "-march=r5900"
+jamesbraid/qemu-sgi-origami	code: "-march=r5900"
+jammyfu/reverse-engineering-atlas	"PlayStation 2" decompilation in:readme
+janwilmans/cpp4z80	code: "-march=r5900"
+jarhead888/libretro-mame2003plus	code: "ee-gcc" filename:Makefile
+jasoncmyers/mame2003-plus-custom	code: "ee-gcc" filename:Makefile
+jaysonvirissimo/psyq-wasm	playstation 2 decompilation
+jaytheham/body-harvest-decompilation	code: "ee-gcc" extension:py
+jcmvbkbc/binutils-gdb-xtensa	code: "-march=r5900"
+jdog252/scummvm	code: "ee-gcc" filename:Makefile
+jdperos/chrono-cross-decomp	code: "SLPS_" "target_path" extension:yaml
+jeandet/VHD_Lib	code: "ee-as" filename:Makefile
+jeejfaafq1-deu/shsm-decomp	earlier run
+jefer02/Elyndra	code: "platform: ps2" extension:yaml
+jefer02/elyndra-ports	code: "platform: ps2" extension:yaml
+jeff-strutb/brally	code: earlier run
+jeffsponaugle/roscoe	code: "-march=r5900"
+jeppeter/binutils	code: "-march=r5900"
+jeremydecola/Mystic-Nights-Online	"PlayStation 2" decompilation in:readme
+jerrygreenberg2/sdsc	code: "ee-gcc" extension:py
+jim-wilson/riscv-linux-native-gdb	code: "-march=r5900"
+jirgais/grlib-extra	code: "ee-as" filename:Makefile
+jmacato/VistaRenewed	code: "-march=r5900"
+jmerdich/binutils_greyfox	code: "-march=r5900"
+jmeubank/tdm-binutils-gdb	code: "-march=r5900"
+johna23-lab/HxCFloppyEmulator	code: "ee-as" filename:Makefile
+johnjanik/Beryllium	code: "ee-as" filename:Makefile
+johnnydcat/sakura-wars-v-pc-port	"PlayStation 2" decompilation in:readme
+josepilas/LilSmokeOS	code: "ee-gcc" filename:Makefile
+jpmlima/FPGA-Single-Cycle-Datapath-and-Control	code: "ee-as" filename:Makefile
+jpnodev/ff7-decomp	code: "SCES_" "target_path" extension:yaml
+jrb00013/asmOS	code: "ee-gcc" filename:Makefile
+jrcalgo/halo-ps2-evolved	ps2 decompilation
+jserv/rbtree	code: "ee-as" filename:Makefile
+jsj2008/lithtech	code: "ee-gcc" extension:mk
+jsonn/src	code: "-march=r5900"
+juanjp600/SCPCB-Multiplayer-decompiled	SCPS decomp
+juanjp600/SCPCB-Remastered-decompiled	SCPS decomp
+juanjp600/SCPCB-decompiled	SCPS decomp
+julianhuangtwn/SPO600-Project-Stage-2	code: "ee-as" filename:Makefile
+julianhuangtwn/SPO600-Project-Stage-3	code: "ee-as" filename:Makefile
+julianxhokaxhiu/FFNx	earlier run
+june-beatitudes/TinyCrypT	code: "-march=r5900"
+junxzm1990/ASAN--	code: "-march=r5900"
+junxzm1990/afl-pt	code: "-march=r5900"
+junxzm1990/x86-sok	code: "-march=r5900"
+jupyter-server/enterprise_gateway	code: "ee-as" filename:Makefile
+jur/ps2-u-boot	code: "-march=r5900"
+justxor/awesome-decomp-games-ru	"PlayStation 2" decompilation in:readme
+jype0/dw_decomp	code: "SLUS_" "target_path" extension:yaml
+k4zmu2a/SpaceCadetPinball	"PlayStation 2" decompilation in:readme
+k64ret/cv64	code: earlier run
+kaikecarlos/philemon	code: "SLPS_" "target_path" extension:yaml
+kaixinbaba/awesome-rea	"PlayStation 2" decompilation in:readme
+kakashisanfox-hue/Ps2decomp	ps2 decomp
+katholt/RedDog	code: "ee-gcc" extension:py
+katsuster/binutils-gdb	code: "-march=r5900"
+kauhat/bevy-playstation2	"PlayStation 2" decompilation in:readme
+kayju/fltk	code: "ee-as" filename:Makefile
+kazuyette/rr-decomp	SLPS decomp
+kbranigan/libkdtree	code: "ee-gcc" filename:Makefile
+kctan0805/vdpm	code: "ee-as" filename:Makefile
+kdrag0n/netbsd_easel	code: "-march=r5900"
+kenanay/AykenOS	code: "-march=r5900"
+kev-cam/smak	code: "ee-as" filename:Makefile
+kevin-coyle/harrys-revenge	code: "SLUS_" "target_path" extension:yaml
+khadas/android_toolchain_binutils	code: "-march=r5900"
+khajit2412/SilentVitaHill	code: "SLUS_" "target_path" extension:yaml
+khasinski/crash-bandicoot-decomp	SCUS decomp
+khasinski/final-fantasy-x-decomp	playstation 2 decomp
+khasinski/parasite-eve-decomp	code: "SLUS_" "target_path" extension:yaml
+khasinski/rage-racer-decomp	code: "SCES_" "target_path" extension:yaml
+khasinski/ridge-racer-type-4-decomp	code: "SCES_" "target_path" extension:yaml
+kimchiman52/3s-mister-arm	"PlayStation 2" decompilation in:readme
+kingmyth314/Summoner-Reverse-	"PlayStation 2" decompilation in:readme
+kira-502/decomp-kit	ps2 decomp
+kira-502/dotr-decomp	ps2 decomp
+kira-502/dotr-pc	ps2 decomp
+kira97-fdroid/SpaceCadetPinball-upstream-snapshot	"PlayStation 2" decompilation in:readme
+kirby-letsgo/nightmare-creatures-decomp	code: "SLUS_" "target_path" extension:yaml
+kkv0n/CTR-Matching	code: "SCUS_" "target_path" extension:yaml
+klNuno/germs-decomp	SLPS decomp
+klNuno/klNuno	earlier run
+klNuno/lsd-decomp	code: "SLPS_" "target_path" extension:yaml
+klNuno/pk-decomp	ps2 decomp
+koaque/Metropolismania-PC	ps2 decompilation
+koenhendriks/SSX3-recomp	earlier run
+kokolika/ps2recomp_eternal_ring_ps2	ps2 decompiled
+komh/scummvmkor-os2	code: "ee-gcc" filename:Makefile
+kongjiadongyuan/ld_hook	code: "-march=r5900"
+krimbopple/Containment-Breach-2-decompiled	SCPS decomp
+krystalgamer/Yu-Gi-Oh-Forbidden-Memories-Recompiled	code: "SLUS_" "target_path" extension:yaml
+krystalgamer/kelly-decomp	"PlayStation 2" decompilation in:readme
+krystalgamer/krystalgamer.github.io	code: earlier run
+krystalgamer/memories-decomp	code: "SLUS_" "target_path" extension:yaml
+krystalgamer/psp-fws	code: "ee-gcc" extension:py
+kschauwecker/gatemate_parallel_rgb	code: "ee-as" filename:Makefile
+kyleckroeger/moh-frontline-decomp	code: earlier run
+l-nic/binutils-gdb	code: "-march=r5900"
+lagando/MKSM	ps2 decompilation
+laines-it/Physic-Simulator	code: "ee-as" filename:Makefile
+larsks/ostree	code: "ee-as" filename:Makefile
+lastweek/source-binutils	code: "-march=r5900"
+lcbcFoo/ReonV	code: "ee-as" filename:Makefile
+leizhang9/masking_activation	code: "ee-as" filename:Makefile
+lemiur/Game-Decompilation-Skill-For-Claude	earlier run
+lemiur/alien-trilogy-decomp	SLUS decomp
+leonardo-spy/psxrecomp-private	code: "mips-linux-gnu-" "r5900"
+lezzidan/spack	code: "ee-gcc" extension:py
+lhtin/binutils-gdb	code: "-march=r5900"
+libertine-linux-packages/binutils	code: "-march=r5900"
+libretro/mame2003-libretro	code: "ee-gcc" filename:Makefile
+libretro/mame2003-plus-libretro	code: "ee-gcc" filename:Makefile
+lifewillbeokay/moh-rising-sun	earlier run
+lindsayad/gdb	code: "-march=r5900"
+liquiddeath13/crossfire_base	code: "ee-gcc" extension:mk
+literalynn/BurnoutDominatorReversed	ps2 decompilation
+lith0419/mypyscf	code: "ee-gcc" extension:py
+liujiny/Salvia	code: "ee-gcc" filename:Makefile
+llesieur99/daxter-psp-decomp	"PlayStation 2" decompilation in:readme
+llnl/cardioid	code: "ee-gcc" filename:Makefile
+lmcad-unicamp/NativeKit	code: "-march=r5900"
+lnds/kaikai	code: "ee-as" filename:Makefile
+loicreynier/awesome-modding.bak	"PlayStation 2" decompilation in:readme
+lombyte-project/Lombyte	ps2 decompilation
+lombyte-project/lombyte-project.github.io	ps2 decompilation
+lombyte-project/toolchain-mirror	ps2 decompilation
+loongson-community/binutils-gdb	code: "-march=r5900"
+loopyd/bof3-decompilation	code: "SLUS_" "target_path" extension:yaml
+lotoohe-space/mkrtos-real	code: "-march=r5900"
+lowRISC/binutils	code: "-march=r5900"
+lsuhpchelp/lsuhpcspack	code: "ee-gcc" extension:py
+ltzChubbz/AG-RAC-COMPILE	earlier run
+lualiliu/RG351P-mgba	code: "ee-gcc" filename:Makefile
+lualiliu/libretro_opk_core_make	code: "ee-gcc" filename:Makefile
+luke-evans-liu/ppp-cpp	code: "ee-as" filename:Makefile
+lukechampine/melee-harness	code: "ee-gcc" extension:py
+luser/binutils-gdb	code: "-march=r5900"
+lwhsu/freebsd-ports-failsauce	code: "ee-as" filename:Makefile
+m3cinat/nfsmw_	code: "platform: ps2" extension:yml
+maci0/rebrew	code: mwccps2 extension:py
+maci0/recompile-toolchains	code: "ee-gcc" extension:py
+mad0xStrixhadorami/nfsu2-native	ps2 decompilation
+madnessw/thesnow	code: "ee-gcc" filename:Makefile
+madpai/game-decomp-compendium	code: "ee-gcc" extension:py
+makmal0962/th06-ps2	ps2 decompilation
+malkavi/optware	code: "ee-gcc" extension:mk
+maluramichael/awesome-reverse-engineer-anything	"PlayStation 2" decompilation in:readme
+manotecnologia37-a11y/PES-2014-Recomp-progress	ps2 decompilation
+manstie/open-rac-engine	code: earlier run
+manumastro/Budokai3Decomp	ps2 decomp
+marcovoc/spyro2-decomp	SCES decomp
+mark-a-potts/ncep-spack	code: "ee-gcc" extension:py
+mark-temporary/Bunbrush	code: "ee-gcc" filename:Makefile
+martinbean/nitro	code: "SLUS_" "target_path" extension:yaml
+martinbean/smackdown2	playstation 2 decompilation
+martinbean/thunder	code: "SLUS_" "target_path" extension:yaml
+matpdev/SaintSeiyaRecomp	ps2 decompilation
+matt-kempster/m2c	code: "ee-gcc" extension:py
+matt-teufel/kernel	code: "-march=r5900"
+matthewfcarlson/thunderclap	code: earlier run
+matthewperiut/night100	earlier run
+mattstock/bexkat1-binutils	code: "-march=r5900"
+maurizi/ff9-decomp	code: "SLUS_" "target_path" extension:yaml
+mavy/PS2_SDK	code: "ee-gcc" filename:Makefile
+max31000/SpaceCadetPinball	"PlayStation 2" decompilation in:readme
+mbracali/prj-gd-engine	"PlayStation 2" decompilation in:readme
+mbriney/Homepage	code: "ee-gcc" extension:py
+mcfi/MCFI	code: "-march=r5900"
+mdecicco/ps2dec	"PlayStation 2" decompilation in:readme
+mechaivan/gex-enter-the-gecko-rezengineered	code: earlier run
+memeboi24/Garfield-a-tail-of-two-kitties-PC-Decompilation	"PlayStation 2" decompilation in:readme
+menaman123/TwinsanityEvolved	code: "platform: ps2" extension:yaml
+menaman123/antonio_mena.github.io	"PlayStation 2" decompilation in:readme
+mfitz21/pcsx2-rr	code: "ee-gcc" filename:Makefile
+mholeys/choroq-hg2-decomp	ps2 decomp
+michaelsbarnesmb-collab/Tenkaichi3Decomp	"PlayStation 2" decompilation in:readme
+mickael-guene/binutils	code: "-march=r5900"
+migthymax/binutils-gdb.obsolet	code: "-march=r5900"
+mikayle855/CTTR-Recomp	ps2 decompilation
+mike7c2/NessSDR	code: "ee-as" filename:Makefile
+mikegoforth/summoner-2-decomp	ps2 decomp
+mikesart/fltk	code: "ee-as" filename:Makefile
+milkboylyf/tianchi_OGeek	earlier run
+minoumao/Motion-Capture-Interpolation	code: "ee-as" filename:Makefile
+miree/gvi	code: "ee-as" filename:Makefile
+mirkorean/SNES_MiSTer	code: "ee-as" filename:Makefile
+mirror/pcsx2	code: "ee-gcc" filename:Makefile
+miselin/pedigree	code: "ee-gcc" extension:py
+miselin/pedigree-apps	code: "ee-gcc" extension:py
+miselin/pedigree-apps-legacy	code: "ee-gcc" extension:py
+mlafeldt/ps2rd	code: "ee-gcc" filename:Makefile
+mlapaj/FPGAStuff	code: "ee-as" filename:Makefile
+mntmn/scummvm-amigaos3	code: "ee-gcc" filename:Makefile
+modeco80/ps2patchsdk	code: "ee-gcc" extension:mk
+modeco80/sly2-cxxinject	code: "ee-gcc" extension:mk
+modeco80/sly2-seq-enhancement	code: "ee-gcc" extension:mk
+modeco80/ssx-chaos	code: "ee-gcc" extension:mk
+modeco80/threecam	code: "ee-gcc" extension:mk
+moesuito/gt4-staticrecomp	earlier run
+moistman42069/JakAndDaxter-Quest-VR	ps2 decompilation
+moistman42069/RatchetAndClank-Quest-VR	ps2 decompilation
+momo1212221/openrac-rtx-test	"PlayStation 2" decompilation in:readme
+monahanc/binutils-rsrc	code: "-march=r5900"
+monteslu/romdev	code: "mips-linux-gnu-" "r5900"
+monyarm/outmatch	code: "ee-gcc" extension:py
+moogway82/JamSoftElectronULA	code: "ee-as" filename:Makefile
+morbidly-obese-thanh/old-happiness	code: "-march=r5900"
+morganthomas/nix-lfs	code: "-march=r5900"
+mpbelhorn/olcf-spack	code: "ee-gcc" extension:py
+mpi-sv/mpi-sv-src	code: "ee-gcc" filename:Makefile
+ms1ee/TrigFuzz-exp	code: "-march=r5900"
+mthsk/Saru3VfiTool	"PlayStation 2" decompilation in:readme
+murachue/binutils-gdb	code: "-march=r5900"
+murr2k/ADIN2111	code: "-march=r5900"
+nabla-containers/qemu-virtiofs	code: "-march=r5900"
+name1esshero/Marchen-Awakens-Romance-PS2	ps2 decompilation
+namelessnoone/Mocap-Interpolation	code: "ee-as" filename:Makefile
+nanvix/binutils	code: "-march=r5900"
+nasimstg/myos-cross	code: "-march=r5900"
+nate-santos/ps2-recompilation-guide	ps2 decompilation
+natebag/Sims2DECOMP	code: earlier run
+nathanbowness/MSR2023_MiningProject	code: earlier run
+nathanialf/ico	ps2 decompilation
+nathanialf/ico-pc	ps2 decompilation
+nawaf-al-hussain/Tenkaichi3Decomp	"PlayStation 2" decompilation in:readme
+nbfalcon/spack-packages	code: "ee-gcc" extension:py
+ncjokerdev/battlestadium-don-decomp	ps2 decomp
+nehalem501/open-tgm	code: "ee-gcc" extension:mk
+nekomancer01/DarkSoulsPS2	ps2 decompilation
+nemomobile-apps/scummvm	code: "ee-gcc" filename:Makefile
+neofodere/sly2-decomp	ps2 decomp
+neofodere/sly3-decomp	ps2 decomp
+neofodere/spyro-aht-decomp	ps2 decomp
+neptuno-fpga/fpgaGEN	code: "ee-as" filename:Makefile
+netux79/zc210-libretro	code: "ee-gcc" filename:Makefile
+netux79/zc250x-libretro	code: "ee-gcc" filename:Makefile
+new-coke/rez-decomp	ps2 decomp
+nexgen999/evoX-CoreOS	"PlayStation 2" decompilation in:readme
+nfroggy/soniccddecompilation	code: mwccps2 filename:Makefile
+nicolas-fer/AnyPS2	code: "-march=r5900"
+nikitastaf1996/civ2_decomp	SLUS decomp
+nit-yaaa/MAC_ethernet	code: "ee-as" filename:Makefile
+njanne19/ps2-software	code: "ee-gcc" filename:Makefile
+njohnyk/csci520_mocapInterpolation	code: "ee-as" filename:Makefile
+no-lith/Jupiter	code: "ee-gcc" extension:mk
+nolffan/lithtools	code: "ee-gcc" extension:mk
+nomodev-xd/SCPSL-Decompilation	SCPS decomp
+nonoche2/the-macOS-game-workaround-repo	"PlayStation 2" decompilation in:readme
+noprompt/rood-boi	code: "SLUS_" "target_path" extension:yaml
+notmanrivera/ruleofrose-decomp	"PlayStation 2" decompilation in:readme
+novapkgs/binutils	code: "-march=r5900"
+noword/Emu4VitaPlus	code: "ee-gcc" filename:Makefile
+npe9/binutils-gdb	code: "-march=r5900"
+npiriou/ssx3-decomp-VR-3p	"PlayStation 2" decompilation in:readme
+nstroustrup/lifespan	code: "ee-as" filename:Makefile
+nullnilaki/NetBSD-mips64	code: "-march=r5900"
+nullnilaki/NetBSDsgimips64	code: "-march=r5900"
+nvmd/libkdtree	code: "ee-gcc" filename:Makefile
+nxp-auto-tools/gdb_apex	code: "-march=r5900"
+nxp-auto-tools/gdb_bbe32	code: "-march=r5900"
+nxp-auto-tools/gdb_isp	code: "-march=r5900"
+nxp-auto-tools/gdb_spf2	code: "-march=r5900"
+nxp-auto-tools/gdb_spt	code: "-march=r5900"
+nxp-qoriq-yocto-sdk/gdb	code: "-march=r5900"
+nzp-team/vril-engine	code: "platform: ps2" extension:yml
+o-o-overflow/dc2021q-pza999-public	code: "-march=r5900"
+obaidr1/hercules-recompiled	code: "SCES_" "target_path" extension:yaml
+obsidian-level-maker/Obsidian	code: "ee-as" filename:Makefile
+odevpedro/ico-reconstruction	code: "platform: ps2" extension:yaml
+ogdanimal/HybridHeaven-Decomp	code: earlier run
+oh-ashen-one/decompiling-games-skill	code: earlier run
+ohdh95/Cylon	code: "-march=r5900"
+ohrz/fpga-mister	code: "ee-as" filename:Makefile
+old-games/ScummVM-russian-translations-fork	code: "ee-gcc" filename:Makefile
+olink9/driver1-decomp	code: "SLUS_" "target_path" extension:yaml
+omnibor/binutils-omnibor	code: "-march=r5900"
+ooooorion/Luna-s-Decompilation-List	"PlayStation 2" decompilation in:readme
+open-goal/jak-project	earlier run
+open-vela/prebuilts_gcc_linux_tricore-binutils-gdb	code: "-march=r5900"
+open64-compiler/open64	code: "-march=r5900"
+openXC7/demo-projects	code: "ee-as" filename:Makefile
+openbraininstitute/spack	code: "ee-gcc" extension:py
+openbsd/ports	code: "ee-as" filename:Makefile
+openivimobility/ostree	code: "ee-as" filename:Makefile
+opensagadev/saga-pc	code: "ee-gcc" extension:py
+or1000b/Rayman-Revolutionized	earlier run
+oreilly-japan/binary-hacks-rebooted	code: "ee-as" filename:Makefile
+orlandodavidnina/sf64-ps2-port	ps2 decompiled
+ostreedev/ostree	code: "ee-as" filename:Makefile
+overjt/knidl	code: earlier run
+pablonolascoo/nfs-mw-2005-ps2-port	ps2 decompilation
+palves/gdb	code: "-march=r5900"
+parappadev/parappa2	ps2 decomp
+patmaddox/test-subtree	code: "ee-as" filename:Makefile
+patricklarose/awesome-game-revivals	"PlayStation 2" decompilation in:readme
+pcs801/IsPurePC-matching	code: "platform: ps2" extension:yaml
+pearmannick-prog/sfiii3-cps3-decomp	earlier run
+pendiego/harness	code: earlier run
+peteut/ghdl	code: "ee-as" filename:Makefile
+pexip/os-gcc-pex-future	code: "ee-as" filename:Makefile
+peymanx/pinball	"PlayStation 2" decompilation in:readme
+pfalcon/optware	code: "ee-gcc" extension:mk
+pfsense/FreeBSD-ports	code: "ee-as" filename:Makefile
+phil-opp/x86_64-binutils	code: "-march=r5900"
+platonovns/sh-3ds	code: "SLUS_" "target_path" extension:yaml
+platypet2217-star/RAC2Decomp	"PlayStation 2" decompilation in:readme
+playbar/readelf	code: "-march=r5900"
+playstation2-development/ps2dev-world	code: "ee-gcc" filename:Makefile
+plinkr/Wild9-Decompilation	playstation 2 decomp
+plum-umd/fuzzing-benchmarks	code: "-march=r5900"
+pocokhc/pcsx2-1.4.0-rr	code: "ee-gcc" filename:Makefile
+pombredanne/stblinux-3.14	code: "-march=r5900"
+portretrogames/yugiohps1praps2	code: "SLUS_" "target_path" extension:yaml
+prakalya-ganesh/STL-Decomposition	SLPS decomp
+project-cabal/cabal	code: "ee-gcc" filename:Makefile
+prosyslab-warehouse/binutils-2.28	code: "-march=r5900"
+prosyslab-warehouse/binutils-2.29	code: "-march=r5900"
+prosyslab-warehouse/binutils-2.30	code: "-march=r5900"
+prosyslab-warehouse/readelf-2.24	code: "-march=r5900"
+ps2dev/ps2stuff	code: "ee-gcc" filename:Makefile
+ps2devnoob/ps2-decomp-toolkit	ps2 decomp
+ps2homebrew/dreamgl	code: "ee-gcc" filename:Makefile
+ps2homebrew/ps2debug	code: "ee-gcc" filename:Makefile
+ps2re/osdsys_re	code: "platform: ps2" extension:yml
+pulp-platform/pulp-riscv-binutils-gdb	code: "-march=r5900"
+pulp-platform/riscv-binutils-gdb	code: "-march=r5900"
+pyscf/pyscf	code: "ee-gcc" extension:py
+qq502233945/qemu-virtiofs-ebpf	code: "-march=r5900"
+qtumproject/x86-toolchain	code: "-march=r5900"
+radek-sprta/awesome-game-remakes	earlier run
+radicalten/Actions-Minutes	code: "-march=r5900"
+rageworx/fltk-custom	code: "ee-as" filename:Makefile
+ramaaonly/nfs-most-wanted-mac	topic:playstation2 topic:decompilation
+ramjet-labs/avr-toolchain	code: "-march=r5900"
+ran-j/PS2Recomp	earlier run
+ranj063/gdb	code: "-march=r5900"
+raydelto/eelinux	code: "ee-gcc" extension:py
+reacher-z/Awesome-REA	"PlayStation 2" decompilation in:readme
+red031000/katamaridamacy	playstation 2 decompilation
+refractionpcsx2/pcsx2-oldcvs	code: "ee-gcc" filename:Makefile
+rehan-remade/universal-modder	code: earlier run
+retro-meister/ddpdoj-decomp	ps2 decomp
+retro-vault/xyz	code: "-march=r5900"
+retrocrypta/Adam-Computer-COLECO-poseidon	code: "ee-as" filename:Makefile
+retrocrypta/Adam-SiDi128	code: "ee-as" filename:Makefile
+retrocrypta/ZX8X-poseidon	code: "ee-as" filename:Makefile
+rflpazini/retroheat	code: "platform: ps2" extension:yaml
+richard1222/Manhunt-2-Native-PC	"PlayStation 2" decompilation in:readme
+rickdgray/MegaManLegendsDecomp	code: "SLUS_" "target_path" extension:yaml
+rickgaiser/kernelloader	code: "-march=r5900"
+rickgaiser/ps2-rw-speed	code: "ee-gcc" filename:Makefile
+rita0222/FK	code: "ee-as" filename:Makefile
+riyadparvez/symdrive	code: "ee-as" filename:Makefile
+rjbizsolution23-wq/rj-ultimate-gaming-hub	"PlayStation 2" decompilation in:readme
+rjkiv/dc3-decomp	code: "ee-gcc" filename:Makefile
+robbym/xc-dsc	code: "-march=r5900"
+robinsonb5/EightThirtyTwo	code: "ee-as" filename:Makefile
+robopeak/laserkbd	code: "ee-gcc" filename:Makefile
+robzilla10001/SwitchPorts	earlier run
+rockenrooster/Smash64DS_Port	code: mwccps2 extension:py
+roengstrom/ff8-decomp	code: "SLUS_" "target_path" extension:yaml
+rolandbernard/binutils	code: "-march=r5900"
+ronaldtbriggs-blip/antigravity-agentic-workflows	code: earlier run
+ronaldtbriggs-blip/universal-modder	code: earlier run
+root670/ddrex2-decomp	"PlayStation 2" decompilation in:readme
+roscopeco/anos-binutils-2.42	code: "-march=r5900"
+rs3lab/mage-artifact	code: "-march=r5900"
+rudolfstepan/6502-sbc-fpga	code: "ee-as" filename:Makefile
+ryan-haver/retron-sq-cfw	code: "ee-gcc" filename:Makefile
+saaadhu/dcpu16-as	code: "-march=r5900"
+saagarjha/binutils-gdb	code: "-march=r5900"
+sammwyy/jellyfish	code: "ee-gcc" filename:Makefile
+sammwyy/th06-ps2	"PlayStation 2" decompilation in:readme
+samuelcaldas/age-of-empires-2-decomp	ps2 decomp
+samuelcaldas/aoe2-ps2-recomp	code: "ee-gcc" extension:py
+sayoridev/PS2-NANA-decomp	ps2 decomp
+scale-lab/la-core	code: "-march=r5900"
+scarface-decomp/scarface_decomp	code: mwccps2 extension:py
+seank/FreeScale-s12x-binutils	code: "-march=r5900"
+seanrb93/ts-rust	ps2 decompilation
+sefcom/ghqemu5	code: "-march=r5900"
+seilc/hidwarfs	"PlayStation 2" decompilation in:readme
+sepalani/uloader-sp	code: "ee-gcc" filename:Makefile
+ser-pounce/rood-reverse	code: "SLUS_" "target_path" extension:yaml
+sergev/bk0012	code: "ee-as" filename:Makefile
+sergiomanzur/Ashfords-Halberd	earlier run
+sh1ftmaker/kh2	ps2 decompilation
+shaderw1tch/airi-graphics-programming	code: "ee-as" filename:Makefile
+shananas/LionSoraCompanions	code: "platform: ps2" extension:yml
+shananas/LionSoraSephiroth	code: "platform: ps2" extension:yml
+shananas/QuickChest	code: "platform: ps2" extension:yml
+shanto462/cadillacs-and-dinosaurs-rust-remake	code: earlier run
+shao113/vh	code: "SLUS_" "target_path" extension:yaml
+sharedata21/HTFuzz	code: "-march=r5900"
+shdecompilations/silent-hill-decomp	code: "SLUS_" "target_path" extension:yaml
+shohamc1/nascar98	code: "SLUS_" "target_path" extension:yaml
+shreyabhaumik/CSCI520-MotionCaptureInterpolation	code: "ee-as" filename:Makefile
+siddharthakumar-98/Burnout3	ps2 decompilation
+siddharthakumar-98/MC3DER	ps2 decompilation
+sifadil/PCSX2	code: "ee-gcc" filename:Makefile
+sigmaco/rwsdk-v3.5-ps2	code: "ee-gcc" filename:Makefile
+silentsudin/RoadTripAdventure-recomp	earlier run
+sjudson/soid	code: "ee-as" filename:Makefile
+skristiansson/or1k-src	code: "-march=r5900"
+skunkwerks/ports	code: "ee-as" filename:Makefile
+skuza-oss/downhill-revived	ps2 decompilation
+slfx77/neversoft-multitool	"PlayStation 2" decompilation in:readme
+slviewer-3p/3p-fltk	code: "ee-as" filename:Makefile
+snaku/Persona3-FES-Decompilation	ps2 decomp
+sneid1/ratchet3-pc-remaster	earlier run
+sobecapaklebs-dev/project-titan-magenta-edition	code: "-march=r5900"
+socom-cc/reCOM	"PlayStation 2" decompilation in:readme
+sol-vin/cradare2	"PlayStation 2" decompilation in:readme
+solarfren69420/GameDecompLibrary	"PlayStation 2" decompilation in:readme
+soldieg/ReBlack-PS2	earlier run
+someone2639/azumanga	code: "SLPS_" "target_path" extension:yaml
+somhi/gowin_stuff	code: "ee-as" filename:Makefile
+somhi/xilinx_stuff	code: "ee-as" filename:Makefile
+song2J/SMDK-QEMU	code: "-march=r5900"
+sormondocom/forever-text	code: "mips-linux-gnu-" "r5900"
+sozud/mmx4	code: "SLUS_" "target_path" extension:yaml
+sozud/mwcc-decomp	ps2 decomp
+spacemanspiff/uLoader	code: "ee-gcc" filename:Makefile
+spack/spack-packages	code: "ee-gcc" extension:py
+spl01nkuh/3DS-Strike	"PlayStation 2" decompilation in:readme
+squirmen/alto	code: "ee-as" filename:Makefile
+sslab-gatech/aslr-guard	code: "-march=r5900"
+ssxdecomp/ssx	"PlayStation 2" decompilation in:readme
+ssxdecomp/ssx3	"PlayStation 2" decompilation in:readme
+ssxdecomp/ssxtricky	"PlayStation 2" decompilation in:readme
+st0rm94/mafia-ps2-decompiled	ps2 decomp
+st4rwhx/Resident-Evil-4-Native-Port	"PlayStation 2" decompilation in:readme
+stephen-cli/rac-editions	"PlayStation 2" decompilation in:readme
+strijar/flowdsp-wip	code: "ee-as" filename:Makefile
+strongcourage/uafbench	code: "-march=r5900"
+strongyloides-stercoralis/DBT4-decompiler	"PlayStation 2" decompilation in:readme
+swigger/gdb-ios	code: "-march=r5900"
+syncemu/syncemu	code: "-march=r5900"
+sys-ravenmki98/IPECC	code: "ee-as" filename:Makefile
+taba256/PCSX2-rr-lua	code: "ee-gcc" filename:Makefile
+tactcomplabs/xbgas-tools	code: "-march=r5900"
+tahafkh/tahafkh.github.io	code: "platform: ps2" extension:yml
+tahasoomra9/OpenFD	code: "platform: ps2" extension:yaml
+takagisangmie/binutils_for_android	code: "-march=r5900"
+tamaroning/wasm-gcc	code: "ee-as" filename:Makefile
+tanakornsss/HitNRunSRC	code: "ee-gcc" filename:Makefile
+tanepiper/game-frame	code: earlier run
+tanihad/Sly-2-Native-Pc-port	earlier run
+tascell/sc-tascell	code: "ee-gcc" filename:Makefile
+tclamb/mhp2g-decomp	code: mwccps2 extension:py
+teclilla18/sonic-riders-recomp	code: earlier run
+teiram/Tatung-Einstein-TC01-poseidon	code: "ee-as" filename:Makefile
+telyn/ps2-cunit-port	code: "ee-gcc" filename:Makefile
+telyn/ps2runner	code: "ee-gcc" filename:Makefile
+tenstorrent-riscv-software/gcc	code: "ee-as" filename:Makefile
+tenstorrent-riscv-software/qemu	code: "-march=r5900"
+tenstorrent/sfpi	code: "-march=r5900"
+terryg/fulltick	code: "ee-as" filename:Makefile
+tge-was-taken/psp-gcc-4.0.4a	code: earlier run
+tgeorgiadis/quiver-community-app-catalog	"PlayStation 2" decompilation in:readme
+tgg12321/ReBushido	playstation 2 decomp
+tgsm/pbg	earlier run
+th-otto/binutils	code: "-march=r5900"
+th-otto/rpmint	code: "-march=r5900"
+the-recreationist/re1-decomp	SLUS decomp
+theMagicalKarp/open-spyro	code: "SCUS_" "target_path" extension:yaml
+thearchivalone/YabaDaba-Bowling-Decomp	code: "SLUS_" "target_path" extension:yaml
+thebabyhippo303/kintoun	ps2 decompilation
+thebabyhippo303/nimbus-recompilation-project	"PlayStation 2" decompilation in:readme
+thebardockgames/Precursor	ps2 decompilation
+theclub654/ProjectCane	ps2 decompilation
+thelamer/retrostash	code: "ee-gcc" filename:Makefile
+themoretheless/space-scanner	code: "mips-linux-gnu-" "r5900"
+thesmokesession-bit/frequency-remaster	ps2 decompilation
+theswordemperorleonhardtz-star/DBZT4-PC	"PlayStation 2" decompilation in:readme
+theunknownyt-real/Cuphead-Decomp	earlier run
+thingstuffs/azure-dreams-decomp	SLUS decomp
+tiamson02/PainEngine-Source	code: "ee-gcc" filename:Makefile
+till-s/mecatica-usb	code: "ee-as" filename:Makefile
+timm-lueders/Nested_Confidential_Virtualization	code: "-march=r5900"
+tmcleroy/sf3comp	"PlayStation 2" decompilation in:readme
+tmeissner/gatemate_experiments	code: "ee-as" filename:Makefile
+tonykastaneda/dmc3psp	earlier run
+totalspectrum/binutils-propeller	code: "-march=r5900"
+trilex07/SingularityVR	code: earlier run
+truenas/ports	code: "ee-as" filename:Makefile
+tsaveski/ps2dev-dreamgl	code: "ee-gcc" filename:Makefile
+tutsdev2507/mm-ps2	"PlayStation 2" decompilation in:readme
+u0rhs/burnout3-native	code: "mips-linux-gnu-" "r5900"
+u0rhs/burnout3-retail-decomp	ps2 decomp
+u0rhs/burnout3-symbols	code: earlier run
+uclcrypto/small-pSquare	code: "ee-as" filename:Makefile
+uhub/awesome-c	"PlayStation 2" decompilation in:readme
+uhub/awesome-cpp	"PlayStation 2" decompilation in:readme
+unclejahjah/sf3-vita	"PlayStation 2" decompilation in:readme
+uppercut-labs/game-kit	"PlayStation 2" decompilation in:readme
+utds3lab/pemu	code: "-march=r5900"
+utechnique/universal_tools	code: "ee-as" filename:Makefile
+uwsampa/inputcovsched	code: "ee-gcc" filename:Makefile
+vagrantxiao/PldRiscvToolchainArchive	code: "-march=r5900"
+vairacing-tech/GT2-DECOMP	playstation 2 decomp
+valour01/ecmo	code: "-march=r5900"
+verdite-project/eternal-ring-decomp	ps2 decomp
+verdite-project/shadow-tower-decomp	SLUS decomp
+verdite-project/sta-decomp	"PlayStation 2" decompilation in:readme
+vetusmagnus/project-solana	earlier run
+vetusmagnus/rac3-uya-decomp	ps2 decomp
+vfp2/fltk	code: "ee-as" filename:Makefile
+vidsinghal/Cornucopia	code: "-march=r5900"
+vmallet/ida-plugins	"PlayStation 2" decompilation in:readme
+vs-sr-dev/pc-rpgmaker3	ps2 decompilation
+wagrenier/AlyssaPan	code: "ee-gcc" extension:py
+wagrenier/RosePan	code: "ee-gcc" extension:py
+wagrenier/YamiPan	code: "ee-gcc" extension:py
+wangxiaoxiang5599/recompiled-games-list	"PlayStation 2" decompilation in:readme
+wardboumans/dd2-psx-decomp	playstation 2 decomp
+waterrr1389/valkyrie-profile-decomp	code: "SLPM_" "target_path" extension:yaml
+wcventure/UAF-Fuzzer-TestSuite	code: "-march=r5900"
+weirdbeardgame/Fatal-Frame-1	code: "platform: ps2" extension:yaml
+weirdbeardgame/Mulberry	code: "platform: ps2" extension:yaml
+weka-io/binutils-gdb	code: "-march=r5900"
+wesleytakatsu/TooieRecomp	code: "mips-linux-gnu-" "r5900"
+wessles/myos	code: "-march=r5900"
+whitehatty/Programming-Principles-and-Practice-Using-Cpp	code: "ee-as" filename:Makefile
+willijar/LearnVHDL	code: "ee-as" filename:Makefile
+windwangustc/USTC-CS-Coureses	code: "ee-as" filename:Makefile
+wnsah814/HyZNS-public	code: "-march=r5900"
+wshyao/fltk	code: "ee-as" filename:Makefile
+wyvernSemi/pcievhost	code: "ee-as" filename:Makefile
+xCENTx/reCOM	"PlayStation 2" decompilation in:readme
+xaskasdf/biw_engine	code: "ee-gcc" extension:py
+xcasadio/dbz-legends-decomp	SLPS decomp
+xenosagaport/xenosaga-ep1-port	ps2 decompilation
+xenosagaport/xenosaga-trilogy-port	ps2 decompilation
+xmoezzz/rfvp	code: "platform: ps2" extension:yml
+xsyetopz/skills	code: earlier run
+yamahuser/mhfz-decomp	earlier run
+yan00png/Fire-Emblem-8-DX	earlier run
+yan00png/Metroid-zero-mission-DX	ps2 decompilation
+yanm1103/War_of_the_Monsters_recomp	code: "platform: ps2" extension:yaml
+yash0530/nfsmw-ps2-remaster	"PlayStation 2" decompilation in:readme
+yath/optware	code: "ee-gcc" extension:mk
+yibie/awesome-rea	"PlayStation 2" decompilation in:readme
+yol/ethernet_mac	code: "ee-as" filename:Makefile
+yukamurata27/CSCI520-MocapInterpolation	code: "ee-as" filename:Makefile
+yzgyyang/freebsd-ports	code: "ee-as" filename:Makefile
+z3xox/BT3-Decompiled	ps2 decomp
+z3xox/Tenkaichi3Decomp	"PlayStation 2" decompilation in:readme
+zaid-ismail031/WarOfTheMonsters_Decomp	ps2 decomp
+zeha/xc32	code: "-march=r5900"
+zguoch/conti2d	code: "ee-as" filename:Makefile
+zm2283145/syphon-filter-omega-strain-decomp	ps2 decomp
+zombihello/The-Simpsons-Hit-And-Run	code: "ee-gcc" filename:Makefile
+zonbrisad/Tester	code: "ee-as" filename:Makefile
+zutshi/S3CAMX	code: "ee-gcc" extension:py

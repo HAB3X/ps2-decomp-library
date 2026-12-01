@@ -32,6 +32,20 @@ them with your game's.
 The compilers are not included. The Sony libraries were built with Sony's ee-gcc (2.9-991111, 2.9-991111-01 or 2.96);
 CRI's with ee-gcc 2.96 in most games.
 
+## Finding more: the PS2 decomp downloader
+
+The collection grows by matching library code across every public PS2 decompilation. `tools/downloader/ps2_decomps.py`
+finds them on GitHub, decides which are PS2 game decomps, and clones their source:
+
+```sh
+python3 -I tools/downloader/ps2_decomps.py all      # search, meta, classify, clone, index
+```
+
+It needs the GitHub CLI (`gh`, signed in) and git, and only clones and reads code; it never builds or runs it. The
+decomps go into `decomps/` (not committed: other people's code, several GB). `data/` holds the search hits, every
+candidate's details, the keep or drop verdict with its reason (`classified.tsv`, where hand-written verdicts override
+the script's), and `INDEX.md`, the list of what was downloaded. Each step only adds to what earlier runs found.
+
 ## Licences
 
 The functions were gathered with permission. Two files in `LICENSES/` are MIT licence notices that must travel with
