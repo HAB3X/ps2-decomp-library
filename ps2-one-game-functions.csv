@@ -1,0 +1,903 @@
+library,unit,function,compiler,flags
+cri,one-game/adx,ADX_DecodeInfo,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adx,ADX_DecodeInfo,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adx,ADX_DecodeInfoAinf,ee-gcc2.96,-O2 -G0 -g2 -Wunused
+cri,one-game/adx,ADX_DecodeMonoFloat,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adx,ADX_DecodeSteFloat,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adx,ADX_DecodeSteFloatAsMono,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adx,ADX_DecodeSteFloatAsSte,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adx,adx_now_playend,mwcps2-3.0b52-030722,"-O0,p -sdatathreshold 128 -sym on -str readonly -fl divbyzerocheck"
+cri,one-game/adx,adx_now_playing,mwcps2-3.0b52-030722,"-O0,p -sdatathreshold 128 -sym on -str readonly -fl divbyzerocheck"
+cri,one-game/adx,adx_qtbl.c,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adx,ADX_ScanInfoCode,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adx,ADX_SetDecodeSteAsMonoSw,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_Ac3TermSupply,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxb,ADXB_AhxTermSupply,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxb,ADXB_CheckSpsd,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_CheckWav,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_CopyExtraBufMono,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_Create,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_Create,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxb,ADXB_DecodeHeaderAdx,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxb,ADXB_DecodeHeaderAdx,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_DecodeHeaderAiff,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_DecodeHeaderAu,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_DecodeHeaderSpsd,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_DecodeHeaderWav,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_Destroy,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_EndDecode,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_EndDecode,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxb,ADXB_EntryAddWrFunc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_EntryData,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_EntryData,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxb,ADXB_EntryGetWrFunc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_EvokeDecode,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_EvokeDecode,ee-gcc2.96,-O2 -G0 -g2 -Wunused
+cri,one-game/adxb,ADXB_EvokeExpandMono,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_ExecHndl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_ExecHndl,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxb,ADXB_ExecOneAdx,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_ExecOneAdx,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxb,ADXB_ExecOneAiff16,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_ExecOneAiff8,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_ExecOneAu16,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_ExecOneAu8,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_ExecOneSpsd,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_ExecOneWav,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_ExecOneWav16,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_ExecServer,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetAdxpd,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetBlkLen,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetBlkSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetCof,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetDecDtLen,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetDecNumSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetDefPan,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxb,ADXB_GetFmtBps,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetFormat,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetLpEndOfst,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetLpEndPos,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetLpInsNsmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetLpStartOfst,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetLpStartPos,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetNumChan,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetNumChan,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxb,ADXB_GetNumLoop,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetOutBps,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetPcmBuf,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetSfreq,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetStat,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_GetTotalNumSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_SetAc3DecSmpl,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxb,ADXB_SetAhxDecSmpl,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxb,ADXB_Start,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxb,ADXB_Start,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxb,ADXB_Stop,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxcrs,ADXCRS_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxcrs,ADXCRS_Lock,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxcrs,ADXCRS_Unlock,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxerr,ADXERR_EntryErrFunc,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxerr,ADXERR_EntryErrFunc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxerr,ADXERR_Finish,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxerr,ADXERR_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxerr,ADXERR_Init,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxerr,ADXERR_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxf,ADXF_AddPartition,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_Close,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_Close,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_CloseAll,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxf,ADXF_CloseAll,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_CloseAll,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_ExecServer,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_ExecServer,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_Finish,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_GetFnameFromPt,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_GetFsizeByte,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_GetFsizeSct,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_GetFsizeSct,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_GetPtinfoSize,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_GetPtStat,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_GetPtStat,ee-gcc2.9-991111-01-dtls13010,-O2 -g2 -G0 -Wunused
+cri,one-game/adxf,ADXF_GetPtStat,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_GetPtStatEx,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_GetStat,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_GetStat,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_Init,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_Init,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_LoadPartition,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_LoadPartitionNw,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_LoadPartitionNw,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_Ocbi,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxf,ADXF_Ocbi,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxf,ADXF_Ocbi,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_Open,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_Open,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_OpenAfs,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_OpenAfs,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_ReadNw32,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_ReadNw32,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_Seek,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxf,ADXF_Seek,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_SetOcbiSw,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_Stop,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxf,ADXF_Stop,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxf,ADXF_StopNw,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxm,ADXM_IsSetupThrd,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_Destroy,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxpd,ADXPD_Destroy,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxpd,ADXPD_Destroy,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_EntryMono,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxpd,ADXPD_EntryMono,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxpd,ADXPD_EntryMono,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_EntryPl2,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_Finish,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_GetDly,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_GetExtPrm,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_GetNumBlk,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxpd,ADXPD_GetNumBlk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxpd,ADXPD_GetNumBlk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_GetStat,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxpd,ADXPD_GetStat,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxpd,ADXPD_GetStat,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxpd,ADXPD_Init,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_Reset,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxpd,ADXPD_Reset,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxpd,ADXPD_Reset,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_SetCoef,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxpd,ADXPD_SetCoef,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_SetDly,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_SetExtPrm,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_SetMode,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxpd,ADXPD_SetMode,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxpd,ADXPD_SetMode,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_Start,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxpd,ADXPD_Start,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxpd,ADXPD_Start,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxpd,ADXPD_Stop,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxpd,ADXPD_Stop,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxpd,ADXPD_Stop,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxps2,ADXPS2_ExecServer,ee-gcc2.9-991111-01,-O2 -g2 -G8
+cri,one-game/adxps2,ADXPS2_Lock,ee-gcc2.9-991111-01,-O2 -g2 -G8
+cri,one-game/adxps2,ADXPS2_RestoreVsyncCallback,ee-gcc2.9-991111-01,-O2 -g2 -G8
+cri,one-game/adxps2,ADXPS2_SetupHostFs,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxps2,ADXPS2_SetupUsvr,ee-gcc2.9-991111-01,-O2 -g2 -G8
+cri,one-game/adxps2,ADXPS2_Shutdown,ee-gcc2.9-991111-01,-O2 -g2 -G8
+cri,one-game/adxps2,ADXPS2_ShutdownThrd,ee-gcc2.9-991111-01,-O2 -g2 -G8
+cri,one-game/adxps2,ADXPS2_Unlock,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxps2,ADXPS2_Unlock,ee-gcc2.9-991111-01,-O2 -g2 -G8
+cri,one-game/adxps2,ADXPS2_VsyncCallback,ee-gcc2.9-991111-01,-O2 -g2 -G8
+cri,one-game/adxrna,ADXRNA_ClearBuf,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_Create,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_Destroy,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_DiscardData,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_ExecServer,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_GetBitPerSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_GetNumData,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_GetNumRoom,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_GetOutPan,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_GetOutVol,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_GetSfreq,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_GetTime,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_Init,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxrna,ADXRNA_SetBitPerSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_SetNumChan,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_SetOutPan,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_SetOutVol,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_SetPcmType,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_SetPlaySw,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_SetSfreq,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_SetStartSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_SetStmHdInfo,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_SetTotalNumSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_SetTransSw,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_SetWavFname,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_Start,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxrna,ADXRNA_Stop,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_Create,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_Create,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxsjd,ADXSJD_Destroy,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_Destroy,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxsjd,ADXSJD_EntryFltFunc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_EntryTrapFunc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_EntryTrapFunc,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxsjd,ADXSJD_ExecHndl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_ExecServer,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_ExecServer,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxsjd,ADXSJD_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_Finish,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxsjd,ADXSJD_GetBlkLen,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetBlkSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetCof,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetDecDtLen,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetDecNumSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetDecPos,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetDecPos,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxsjd,ADXSJD_GetFmtBps,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetFormat,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetFormat,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxsjd,ADXSJD_GetHdrLen,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxsjd,ADXSJD_GetLpEndOfst,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetLpEndPos,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetLpInsNsmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetLpStartPos,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetNumChan,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetNumChan,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxsjd,ADXSJD_GetNumLoop,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetOutBps,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetSfreq,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetSpsdInfo,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetStat,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetStat,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxsjd,ADXSJD_GetTotalNumSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetTrapCnt,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetTrapDtLen,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_GetTrapNumSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_Init,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxsjd,ADXSJD_SetDecPos,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_SetInSj,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_SetInSj,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxsjd,ADXSJD_SetMaxDecSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_SetMaxDecSmpl,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxsjd,ADXSJD_SetOutSj,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_SetTrapCnt,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_SetTrapDtLen,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_SetTrapNumSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxsjd,ADXSJD_TakeSnapshot,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_BindFile,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_BindFileNw,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_Close,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_Create,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_Destroy,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_EntryEosFunc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_EntryErrFunc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_ExecServer,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_ExecServer,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_GetBufSize,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_GetCurOfst,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_GetFad,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_GetFileLen,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_GetFsizeByte,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_GetReadFlg,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_GetSj,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_GetStat,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_Init,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_OpenCvfs,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_OpenFileRange,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_OpenFileRangeEx,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_OpenFileRangeExRt,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_OpenFname,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_OpenFnameEx,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_ReleaseFile,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_ReleaseFileNw,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_Reset,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_Seek,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_Seek,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_SetBufSize,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_SetBufSize,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_SetEos,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_SetEos,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_SetOfst,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_SetRdSct,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_SetReqRdSize,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_SetSj,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_SetSj,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_Start,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_Start,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_Start2,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_Stop,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_Stop,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_StopNw,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstm,ADXSTM_Tell,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstm,ADXSTM_Tell,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstmf,ADXSTMF_CreateCvfs,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstmf,ADXSTMF_CreateCvfs,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstmf,ADXSTMF_CreateCvfsRt,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstmf,ADXSTMF_CreateCvfsRt,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxstmf,ADXSTMF_Destroy,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstmf,ADXSTMF_ExecHndl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxstmf,ADXSTMF_SetupHandleMember,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_CloseAllHandles,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_ConfigVsyncSvr,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_ConfigVsyncSvr,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_Create,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_Create,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_Destroy,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_Destroy,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_DiscardSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_EntryErrFunc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_EntryFltFunc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_ExecErrChkPS2,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_ExecFsSvr,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_ExecFsSvr,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_ExecHndl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_ExecHndl,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_ExecServer,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_ExecServer,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_Finish,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_GetDecNumSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxt,ADXT_GetDecNumSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_GetErrCode,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_GetFmtBps,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_GetHdrLen,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_GetIbufRemainTime,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_GetLnkSw,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_GetNumChan,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_GetNumSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_GetOutVol,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_GetSfreq,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_GetStat,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxt,ADXT_GetStat,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_GetTime,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_GetTime,ee-gcc2.96,-O2 -g2 -G0
+cri,one-game/adxt,ADXT_GetTimeSfreq2,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_GetTimeSfreq2,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_LoadFpCacheDvd,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_LoadFpCacheHost,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_Pause,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_Pause,mwcps2-2.3.3-000906,"-sdatathreshold 0 -O3,p -sym on"
+cri,one-game/adxt,ADXT_ResetLibrary,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_ResetLibrary,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_SetAutoRcvr,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetLnkSw,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetLnkSw,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_SetNumRetry,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxt,ADXT_SetOpMode,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetOutPan,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/adxt,ADXT_SetOutPan,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetOutputMono,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetOutputMono,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_SetPauseBuf,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetRdMode,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetReloadSct,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetReloadTime,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxt,ADXT_SetReloadTime,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetSvrFreq,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetTimeOfst,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetupDvdFs,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetupHostFs,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetupNrmlNumStm,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_SetupRtimeNumStm,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_StartAfs,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_StartAfs,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_StartFname,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_StartFname,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_StartMem,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_StartMem,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_StartMem2,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_StartMem2,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_StartMemIdx,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/adxt,ADXT_StartMemIdx,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_StartSj,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_Stop,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_Stop,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/adxt,ADXT_StopWithoutLsc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/adxt,ADXT_StopWithoutLsc,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/cvfsadddev,cvFsAddDev,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/cvfsadddev,cvFsAddDev,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/cvfscallusrerrfn,cvFsCallUsrErrFn,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfscallusrerrfn,cvFsCallUsrErrFn,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/cvfschangedir,cvFsChangeDir,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsclose,cvFsClose,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsclose,cvFsClose,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/cvfsdeletefile,cvFsDeleteFile,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsentryerrfunc,cvFsEntryErrFunc,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsentryerrfunc,cvFsEntryErrFunc,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/cvfserror,cvFsError,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfserror,cvFsError,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/cvfsgetdefdev,cvFsGetDefDev,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsgetfilesize,cvFsGetFileSize,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsgetfilesizeex,cvFsGetFileSizeEx,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/cvfsgetfilesizeex,cvFsGetFileSizeEx,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsgetfreesize,cvFsGetFreeSize,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/cvfsgetfreesize,cvFsGetFreeSize,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsgetnumfiles,cvFsGetNumFiles,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsgetstat,cvFsGetStat,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsgetstat,cvFsGetStat,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/cvfsmakedir,cvFsMakeDir,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsremovedir,cvFsRemoveDir,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsreqrd,cvFsReqRd,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsreqrd,cvFsReqRd,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/cvfsseek,cvFsSeek,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfsseek,cvFsSeek,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/cvfstell,cvFsTell,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/cvfstell,cvFsTell,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dtr,DTR_ExecHndl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtr,DTR_ExecHndl,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dtr,DTR_ExecServer,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtr,DTR_ExecServer,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dtr,DTR_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtr,DTR_Start,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtr,DTR_Start,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dtx,DTX_Close,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtx,DTX_Create,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtx,DTX_Create,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dtx,dtx_def_rcvcbf,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtx,dtx_def_rcvcbf,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dtx,DTX_ExecServer,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtx,DTX_ExecServer,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dtx,DTX_Finish,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/dtx,DTX_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtx,DTX_Finish,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dtx,DTX_Open,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtx,dtx_rpc_func,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/dtx,dtx_rpc_func,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtx,DTX_SetRcvCbf,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtx,DTX_SetSndCbf,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dtx,dtx_svr_proc,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/dtx,dtx_svr_proc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/dvci,dvci_call_errfn,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvci,dvci_call_errfn,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvci,dvci_charicmp,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvci,dvci_conv_fname,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvci,dvci_conv_fname,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvci,dvci_filesize_lower,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvci,dvci_filesize_upper,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvci,dvci_free,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvci,dvci_free,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvci,dvci_get_fstate,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvci,dvci_get_fstate,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvci,dvci_getfilesize32,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvci,dvci_init_flist,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvci,dvci_init_flist,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvci,dvci_stricmp,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvci,dvci_wait,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvcientryerrfunc,dvCiEntryErrFunc,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvcientryerrfunc,dvCiEntryErrFunc,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvcigetfilesize,dvCiGetFileSize,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvcigetfilesize,dvCiGetFileSize,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvcigetinterface,dvCiGetInterface,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvcigetnumtr,dvCiGetNumTr,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvcigetnumtr,dvCiGetNumTr,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvcigetsctlen,dvCiGetSctLen,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvcigetsctlen,dvCiGetSctLen,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvcigetstat,dvCiGetStat,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvcigetstat,dvCiGetStat,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvciloadfcache,dvCiLoadFcache,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvciloadfpcache,dvCiLoadFpCache,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvciopen,dvCiOpen,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/dvciopen,dvCiOpen,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvciopen,dvCiOpen,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvcioptfn1,dvCiOptFn1,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvcireqrd,dvCiReqRd,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvcireqrd,dvCiReqRd,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvcisetrdmode,dvCiSetRdMode,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvcisetrdmode,dvCiSetRdMode,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvcistoptr,dvCiStopTr,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/dvcistoptr,dvCiStopTr,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvcistoptr,dvCiStopTr,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/dvcitell,dvCiTell,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/dvcitell,dvCiTell,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/htciclose,htCiClose,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/htcientryerrfunc,htCiEntryErrFunc,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/htcigetfilesize,htCiGetFileSize,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/htcigetfilesize,htCiGetFileSize,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/htcigetnumtr,htCiGetNumTr,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/htcigetsctlen,htCiGetSctLen,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/htcigetstat,htCiGetStat,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/htciloadfpcache,htCiLoadFpCache,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/htciopen,htCiOpen,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/htcistoptr,htCiStopTr,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/htcitell,htCiTell,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/m2verr,M2VERR_Init,ee-gcc2.96,-O2 -G0
+cri,one-game/m2verr,M2VERR_InitErrInf,ee-gcc2.96,-O2 -G0
+cri,one-game/misc,_svm_lock,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/misc,_svm_unlock,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/mpverr,MPVERR_Init,ee-gcc2.96,-O2 -G0
+cri,one-game/mpverr,MPVERR_InitErrInf,ee-gcc2.96,-O2 -g2
+cri,one-game/mwplycalcworksofdec,mwPlyCalcWorkSofdec,mwcps2-2.3.3-000906,"-sdatathreshold 0 -O3,p -sym on"
+cri,one-game/mwplyexecserver,mwPlyExecServer,mwcps2-2.3.3-000906,"-sdatathreshold 0 -O3,p -sym on"
+cri,one-game/mwplyfinishsofdec,mwPlyFinishSofdec,mwcps2-2.3.3-000906,"-sdatathreshold 0 -O3,p -sym on"
+cri,one-game/mwplyfxgetcompomode,mwPlyFxGetCompoMode,ee-gcc2.96,-O2 -G0
+cri,one-game/mwplyfxgetoutbufsize,mwPlyFxGetOutBufSize,ee-gcc2.96,-O2
+cri,one-game/mwplyfxgetoutzoffset,mwPlyFxGetOutZoffset,ee-gcc2.96,-O2
+cri,one-game/mwplyfxgetoutzscale,mwPlyFxGetOutZscale,ee-gcc2.96,-O2
+cri,one-game/mwplyfxsetcompomode,mwPlyFxSetCompoMode,ee-gcc2.96,-O2 -G0
+cri,one-game/mwplyfxsetoutbufsize,mwPlyFxSetOutBufSize,ee-gcc2.96,-O2
+cri,one-game/mwplyfxsetoutzoffset,mwPlyFxSetOutZoffset,ee-gcc2.96,-O2
+cri,one-game/mwplyfxsetoutzscale,mwPlyFxSetOutZscale,ee-gcc2.96,-O2
+cri,one-game/mwplygetbright,mwPlyGetBright,mwcps2-2.3.3-000906,"-sdatathreshold 0 -O3,p -sym on"
+cri,one-game/mwplygetsfdhn,mwPlyGetSfdHn,ee-gcc2.96,-O2 -G0 -g3
+cri,one-game/mwplyinitsfdfx,mwPlyInitSfdFx,ee-gcc2.96,-O2 -G0
+cri,one-game/mwplyinitsofdec,mwPlyInitSofdec,mwcps2-2.3.3-000906,"-sdatathreshold 0 -O3,p -sym on"
+cri,one-game/mwplypreinitsofdec,mwPlyPreInitSofdec,mwcps2-2.3.3-000906,"-sdatathreshold 0 -O3,p -sym on"
+cri,one-game/mwplysetaudioch,mwPlySetAudioCh,ee-gcc2.96,-O2
+cri,one-game/mwplysetaudiosw,mwPlySetAudioSw,ee-gcc2.96,-O2
+cri,one-game/mwplysetdispmode,mwPlySetDispMode,mwcps2-2.3.3-000906,"-sdatathreshold 0 -O3,p -sym on"
+cri,one-game/mwplysetdisppos,mwPlySetDispPos,mwcps2-2.3.3-000906,"-sdatathreshold 0 -O3,p -sym on"
+cri,one-game/mwplysetdispsize,mwPlySetDispSize,mwcps2-2.3.3-000906,"-sdatathreshold 0 -O3,p -sym on"
+cri,one-game/mwplysetfasthalfpel,mwPlySetFastHalfpel,mwcps2-2.3.3-000906,"-sdatathreshold 0 -O3,p -sym on"
+cri,one-game/mwplysetlimittime,mwPlySetLimitTime,ee-gcc2.96,-O2
+cri,one-game/mwplysetvideoch,mwPlySetVideoCh,ee-gcc2.96,-O2
+cri,one-game/mwplysfdfinish,mwPlySfdFinish,ee-gcc2.96,-O2
+cri,one-game/mwplysfdinit,mwPlySfdInit,ee-gcc2.96,-O2 -g2 -G0
+cri,one-game/mwplystartframe,mwPlyStartFrame,mwcps2-2.3.3-000906,"-sdatathreshold 0 -O3,p -sym on"
+cri,one-game/mwsfd,MWSFD_GetErrCode,ee-gcc2.96,-O2
+cri,one-game/mwsfd,MWSFD_GetPauseBdr,ee-gcc2.96,-O2
+cri,one-game/mwsfd,MWSFD_GetUsePicUsr,ee-gcc2.96,-O2
+cri,one-game/mwsfd,MWSFD_IsEnableHndl,ee-gcc2.96,-O2
+cri,one-game/mwsfd,MWSFD_SetColAdj,ee-gcc2.96,-O2
+cri,one-game/mwsfd,MWSFD_SetCond,ee-gcc2.96,-O2 -g2
+cri,one-game/mwsfd,MWSFD_SetPauseBdr,ee-gcc2.96,-O2
+cri,one-game/mwsflib,MWSFLIB_GetLibWorkPtr,ee-gcc2.96,-O2 -g2 -G0
+cri,one-game/mwsflib,MWSFLIB_GetSeekFlg,ee-gcc2.96,-O2
+cri,one-game/mwsflib,mwsflib_GetVersionStr,ee-gcc2.96,-O2 -G0
+cri,one-game/mwsflib,mwsflib_InitLibWork,ee-gcc2.96,-O2 -g2 -G0
+cri,one-game/mwsflib,MWSFLIB_Lock,ee-gcc2.96,-O2
+cri,one-game/mwsflib,mwsflib_LscErrFunc,ee-gcc2.96,-O2
+cri,one-game/mwsflib,MWSFLIB_SetErrCode,ee-gcc2.96,-O2
+cri,one-game/mwsflib,mwsflib_SetSvrFunc,ee-gcc2.96,-O2 -g3 -G0
+cri,one-game/mwsflib,MWSFLIB_Unlock,ee-gcc2.96,-O2
+cri,one-game/mwsfrna,MWSFRNA_GetOutPan,ee-gcc2.96,-O2
+cri,one-game/mwsfrna,MWSFRNA_GetOutVol,ee-gcc2.96,-O2
+cri,one-game/mwsfrna,MWSFRNA_SetOutPan,ee-gcc2.96,-O2
+cri,one-game/mwsfrna,MWSFRNA_SetOutVol,ee-gcc2.96,-O2
+cri,one-game/mwsfsfx,MWSFSFX_CalcHnWorkSiz,ee-gcc2.96,-O2
+cri,one-game/mwsfsfx,MWSFSFX_Create,ee-gcc2.96,-O2
+cri,one-game/mwsfsfx,MWSFSFX_Destroy,ee-gcc2.96,-O2
+cri,one-game/mwsfsfx,MWSFSFX_Finish,ee-gcc2.96,-O2
+cri,one-game/mwsfsfx,MWSFSFX_GetSfxHn,ee-gcc2.96,-O2
+cri,one-game/mwsfsfx,MWSFSFX_SetColAdj,ee-gcc2.96,-O2
+cri,one-game/mwsfsfx,MWSFSFX_SetCompoMode,ee-gcc2.96,-O2
+cri,one-game/mwsfsfx,MWSFSFX_SetSfxHn,ee-gcc2.96,-O2
+cri,one-game/mwsfsfx,mwsfsfx_SfxErrCbFn,ee-gcc2.96,-O2
+cri,one-game/mwsftag,MWSFTAG_CreateAinfSj,ee-gcc2.96,-O2 -G0 -g3
+cri,one-game/mwsftag,MWSFTAG_DestroyAinfSj,ee-gcc2.96,-O2
+cri,one-game/mwsftag,mwsftag_IsPlayM1V,ee-gcc2.96,-O2
+cri,one-game/ps2rna,PS2RNA_ClearBuf,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_ClearOverflow,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_Create,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_Create,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_Destroy,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_Destroy,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_DiscardData,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_ExecHndl,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/ps2rna,PS2RNA_ExecHndl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_ExecHndl,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_ExecServer,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_ExecServer,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_Finish,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_FinishIopSnd,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_Flush,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,ps2rna_get_psj,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,ps2rna_get_psj,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_GetBitPerSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_GetNumData,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_GetNumData,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_GetNumRoom,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_GetNumRoom,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_GetOutPan,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_GetOutVol,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_GetSfreq,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_GetSjiop,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_GetSjtmp,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_GetStartSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_GetTime,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_Init,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,ps2rna_init_psj,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,ps2rna_init_psj,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_InitIopSnd,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_IsOverflow,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_IsPlySwOff,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,ps2rna_release_psj,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_SetBitPerSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_SetBitPerSmpl,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_SetNumChan,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_SetOutPan,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_SetOutPan,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_SetOutVol,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_SetOutVol,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_SetPcmType,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_SetPlaySw,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_SetSfreq,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_SetSfreq,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_SetStartSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_SetStmHdInfo,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_SetTotalNumSmpl,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_SetTransSw,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/ps2rna,PS2RNA_SetTransSw,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_SetTransSw,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,ps2rna_sndcbf,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/ps2rna,ps2rna_sndcbf,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,ps2rna_sndcbf,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/ps2rna,PS2RNA_Start,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/ps2rna,PS2RNA_Stop,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sfbuf,SFBUF_AddRtotSj,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_GetPrepFlg,ee-gcc2.96,-O2 -g2
+cri,one-game/sfbuf,SFBUF_GetRingBufSiz,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_GetRingSj,ee-gcc2.96,-O2 -g2
+cri,one-game/sfbuf,SFBUF_GetRTot,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_GetTermFlg,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_GetWTot,ee-gcc2.96,-O2 -g2
+cri,one-game/sfbuf,SFBUF_InitHn,ee-gcc2.96,-O2 -g2
+cri,one-game/sfbuf,sfbuf_MoveChunk,ee-gcc2.96,-O2 -g2
+cri,one-game/sfbuf,SFBUF_RingAddRead,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_RingAddWrite,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_RingGetDataSiz,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_RingGetDlm,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_RingGetFreeSiz,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_RingGetRead,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_RingGetSj,ee-gcc2.96,-O2 -g2
+cri,one-game/sfbuf,sfbuf_RingGetSub,ee-gcc2.96,-O2 -g3
+cri,one-game/sfbuf,SFBUF_RingGetWrite,ee-gcc2.96,-O2 -g2
+cri,one-game/sfbuf,SFBUF_SetPrepFlg,ee-gcc2.96,-O2 -g2
+cri,one-game/sfbuf,SFBUF_SetTermFlg,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_VfrmAddRead,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_VfrmAddWrite,ee-gcc2.96,-O2
+cri,one-game/sfbuf,SFBUF_VfrmGetRead,ee-gcc2.96,-O2
+cri,one-game/sfd,SFD_GetSofdecHeader,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sfd,SFD_GetVersionStr,ee-gcc2.96,-O2 -G0
+cri,one-game/sfd,SFD_IsHnSvrWait,ee-gcc2.96,-O2 -G0 -g3
+cri,one-game/sfd,SFD_IsSvrWait,ee-gcc2.96,-O2 -G0
+cri,one-game/sfd,SFD_IsVersionCompatible,ee-gcc2.96,-O2
+cri,one-game/sfd,SFD_VbIn,ee-gcc2.96,-O2 -G0 -g3
+cri,one-game/sfh,SFH_AnalyHdrComment,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyByteRate,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyElemBitRate,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyElemChNum,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyElemCodecAud,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyElemCodecVid,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyElemFname,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyElemLayer,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyElemPicRate,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyElemPicSz,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyElemSmpHz,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyElemTimStmp,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyFtrColType,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyFtrExpand,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyFtrFixFlg,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyFtrFxType,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyFtrGopM,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyFtrGopN,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyFtrPicType,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyFtrShcFixFlg,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyHdrSiz,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyHdrToolInf,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyHdrToolVer,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyMaxFrmNum,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyMaxPlyLenAud,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyMaxPlyLenVid,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyNumElemAud,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyNumElemPrv,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyNumElemTot,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyNumElemVid,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_AnlyPackSiz,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyPackType,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlyPketSizLen,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlySfdFname,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_AnlySfdTimStmp,ee-gcc2.96,-O2 -g2
+cri,one-game/sfh,SFH_CheckStructSiz,ee-gcc2.96,-O2
+cri,one-game/sfh,SFH_GetSbverStr,ee-gcc2.96,-O2
+cri,one-game/sfhds,SFHDS_Finish,ee-gcc2.96,-O2
+cri,one-game/sfhds,SFHDS_FinishFhd,ee-gcc2.96,-O2
+cri,one-game/sfhds,SFHDS_GetColType,ee-gcc2.96,-O2 -G0 -g3
+cri,one-game/sfhds,SFHDS_GetMuxVerNum,ee-gcc2.96,-O2 -G0 -g3
+cri,one-game/sfhds,SFHDS_GetPketLenField,ee-gcc2.96,-O2
+cri,one-game/sfhds,SFHDS_Init,ee-gcc2.96,-O2
+cri,one-game/sfhds,SFHDS_InitFhd,ee-gcc2.96,-O2
+cri,one-game/sflib,sflib_InitLibWork,ee-gcc2.96,-O2 -g2
+cri,one-game/sflib,SFLIB_LockCs,ee-gcc2.96,-O2
+cri,one-game/sflib,SFLIB_UnlockCs,ee-gcc2.96,-O2
+cri,one-game/sfply,SFPLY_Init,ee-gcc2.96,-O2 -G0 -g3
+cri,one-game/sfply,SFPLY_IsPeriodVbin,ee-gcc2.96,-O2 -G0
+cri,one-game/sfset,SFSET_GetCond,ee-gcc2.96,-O2 -G0
+cri,one-game/sfset,SFSET_SetCond,ee-gcc2.96,-O2 -g2 -G0
+cri,one-game/sftim,SFTIM_GetAudioStartSample,ee-gcc2.96,-O2 -g2 -G0
+cri,one-game/sftim,SFTIM_Init,ee-gcc2.96,-O2 -g2
+cri,one-game/sftim,SFTIM_InitTcode,ee-gcc2.96,-O2 -g2
+cri,one-game/sftim,SFTIM_InitTtu,ee-gcc2.96,-O2 -g2
+cri,one-game/sftim,SFTIM_SetSpeed,ee-gcc2.96,-O2
+cri,one-game/sftim,SFTIM_SetStartTime,ee-gcc2.96,-O2 -g2
+cri,one-game/sfx,SFX_Destroy,ee-gcc2.96,-O2 -G0 -g3
+cri,one-game/sfx,SFX_GetCnvTable,ee-gcc2.96,-O2
+cri,one-game/sfx,SFX_GetCompoMode,ee-gcc2.96,-O2
+cri,one-game/sfx,SFX_GetOutBufSize,ee-gcc2.96,-O2
+cri,one-game/sfx,SFX_GetTypeCcs,ee-gcc2.96,-O2
+cri,one-game/sfx,SFX_GetTypeDivField,ee-gcc2.96,-O2
+cri,one-game/sfx,sfx_GetVersionStr,ee-gcc2.96,-O2
+cri,one-game/sfx,sfx_InitHn,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sfx,sfx_InitLibWork,ee-gcc2.96,-O2 -g3 -G0
+cri,one-game/sfx,SFX_IsEnablePicUsr,ee-gcc2.96,-O2
+cri,one-game/sfx,sfx_IsEnoughHnWorkSize,ee-gcc2.96,-O2
+cri,one-game/sfx,SFX_SetCnvTable,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sfx,SFX_SetCompoMode,ee-gcc2.96,-O2
+cri,one-game/sfx,SFX_SetOutBufSize,ee-gcc2.96,-O2
+cri,one-game/sfx,SFX_SetPicUsrDat,ee-gcc2.96,-O2
+cri,one-game/sfx,SFX_SetZclip,ee-gcc2.96,-O2 -G0
+cri,one-game/sfxa,SFXA_Create,ee-gcc2.96,-O2 -g2
+cri,one-game/sfxa,SFXA_Destroy,ee-gcc2.96,-O2
+cri,one-game/sfxa,SFXA_Finish,ee-gcc2.96,-O2
+cri,one-game/sfxa,SFXA_GetLumiPrm,ee-gcc2.96,-O2 -g2
+cri,one-game/sfxa,SFXA_Init,ee-gcc2.96,-O2
+cri,one-game/sfxa,SFXA_IsNeedUpdateLumiTbl,ee-gcc2.96,-O2 -g2
+cri,one-game/sfxa,SFXA_MakeAlp3Tbl,ee-gcc2.96,-O2
+cri,one-game/sfxa,SFXA_MakeAlpLumiTbl,ee-gcc2.96,-O2 -g2
+cri,one-game/sfxinf,SFXINF_GetStmInf,ee-gcc2.96,-O2
+cri,one-game/sfxset,SFXSET_GetTblPtn,ee-gcc2.96,-O2
+cri,one-game/sfxset,SFXSET_SetTblPtn,ee-gcc2.96,-O2 -G0
+cri,one-game/sfxsud,SFXSUD_Finish,ee-gcc2.96,-O2
+cri,one-game/sfxsud,SFXSUD_Init,ee-gcc2.96,-O2
+cri,one-game/sfxz,SFXZ_Create,ee-gcc2.96,-O2 -g2
+cri,one-game/sfxz,SFXZ_Destroy,ee-gcc2.96,-O2 -g2
+cri,one-game/sfxz,SFXZ_GetTagInf,ee-gcc2.96,-O2 -g2
+cri,one-game/sfxz,SFXZ_GetZbufType,ee-gcc2.96,-O2
+cri,one-game/sfxz,SFXZ_GetZclip,ee-gcc2.96,-O2
+cri,one-game/sfxz,SFXZ_GetZfrmRange,ee-gcc2.96,-O2 -g2
+cri,one-game/sfxz,SFXZ_Init,ee-gcc2.96,-O2
+cri,one-game/sfxz,SFXZ_SetZbufType,ee-gcc2.96,-O2
+cri,one-game/sfxz,SFXZ_SetZclip,ee-gcc2.96,-O2 -g2
+cri,one-game/sjcrs,SJCRS_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjcrs,SJCRS_Lock,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjcrs,SJCRS_Unlock,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_Destroy,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_Destroy,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjmem,SJMEM_EntryErrFunc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_Finish,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjmem,SJMEM_GetBufPtr,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_GetBufSize,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_GetChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_GetChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjmem,SJMEM_GetUuid,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_Init,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjmem,SJMEM_IsGetChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_IsGetChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjmem,SJMEM_PutChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_PutChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjmem,SJMEM_Reset,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_UngetChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjmem,SJMEM_UngetChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjrbf,SJRBF_Create,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_Create,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjrbf,SJRBF_Destroy,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_Destroy,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjrbf,SJRBF_EntryErrFunc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_Finish,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjrbf,SJRBF_GetBufPtr,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_GetBufSize,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_GetChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_GetChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjrbf,SJRBF_GetUuid,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_GetXtrSize,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_IsGetChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_IsGetChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjrbf,SJRBF_PutChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_PutChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjrbf,SJRBF_Reset,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_Reset,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjrbf,SJRBF_UngetChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjrbf,SJRBF_UngetChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjrmt,SJRMT_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G0
+cri,one-game/sjrmt,SJRMT_Finish,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjuni,SJUNI_Destroy,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_Destroy,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjuni,SJUNI_EntryErrFunc,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_Finish,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_Finish,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjuni,SJUNI_GetChunk,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/sjuni,SJUNI_GetChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_GetChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjuni,SJUNI_GetNumChainPool,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_GetNumChainPool,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjuni,SJUNI_GetNumChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_GetNumChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjuni,SJUNI_GetNumData,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_GetNumData,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjuni,SJUNI_GetUuid,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_Init,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjuni,SJUNI_IsGetChunk,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/sjuni,SJUNI_IsGetChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_IsGetChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjuni,SJUNI_PutChunk,ee-gcc2.9-991111-01,-O2 -g2
+cri,one-game/sjuni,SJUNI_PutChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_PutChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjuni,SJUNI_Reset,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_Reset,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjuni,SJUNI_UngetChunk,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjuni,SJUNI_UngetChunk,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjx,SJX_ExecServer,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjx,SJX_ExecServer,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjx,SJX_Init,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjx,SJX_Init,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sjx,SJX_Reset,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjx,sjx_sndcbf,ee-gcc2.9-991111-01,-O2 -g2 -G4
+cri,one-game/sjx,sjx_sndcbf,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/sud,SUD_Finish,ee-gcc2.96,-O2 -G0
+cri,one-game/sud,sud_GetVersionStr,ee-gcc2.96,-O2 -G0
+cri,one-game/sud,SUD_MakePicUsrDat,ee-gcc2.96,-O2 -G0 -g3
+cri,one-game/sud,SUD_SetFmtTypeToBuf,ee-gcc2.96,-O2 -G0
+cri,one-game/svm,SVM_CallErr,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/svm,SVM_ExecSvrFs,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/svm,SVM_ExecSvrMain,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/svm,SVM_ExecSvrVint,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/svm,SVM_ExecSvrVsync,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/svm,SVM_Lock,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/svm,SVM_LockVar,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/svm,svm_reset_variable,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/svm,SVM_SetCbTestAndSet,ee-gcc2.96,-O2 -G0 -g2
+cri,one-game/svm,SVM_UnlockVar,ee-gcc2.96,-O2 -G0 -g2
+renderware,one-game/rw,_rpGeometryClose,ee-gcc2.9-991111-01,-O2
+renderware,one-game/rw,RpGeometryLock,ee-gcc2.9-991111-01,-O2
+renderware,one-game/rw,RwEngineGetCurrentSubSystem,ee-gcc2.95.3-136,-O2 -G8
+renderware,one-game/rw,RwEngineGetVersion,mwcps2-2.4-001213,-O3
+renderware,one-game/rw,RwIm2DGetFarScreenZ,ee-gcc2.9-991111-01,-O2 -G8
+renderware,one-game/rw,RwV3dLength,ee-gcc2.9-991111a,-O3 -ffast-math
+sony,one-game/deci2,sceDeci2ExWakeupThread,iop-gcc2.8.1,-O2 -G0 -g
+sony,one-game/libc,close,mwcps2-3.0-011126,"-O3,p -inline on -Cpp_exceptions off -lang=c++"
+sony,one-game/libc,getpid,mwcps2-3.0-011126,"-O3,p -inline on -Cpp_exceptions off -lang=c++"
+sony,one-game/libc,isatty,mwcps2-3.0-011126,"-O3,p -inline on -Cpp_exceptions off -lang=c++"
+sony,one-game/libc,lseek,mwcps2-3.0-011126,"-O3,p -inline on -Cpp_exceptions off -lang=c++"
+sony,one-game/libc,strchr,ee-gcc2.95.2-273a,-x c++ -O2 -g3
+sony,one-game/libc,strcpy,ee-gcc2.95.2-273a,-x c++ -O2 -G0
+sony,one-game/libc,strlen,ee-gcc2.95.2-273a,-x c++ -O2 -G0
+sony,one-game/libc,strlen,iop-gcc2.8.1,-O2
+sony,one-game/libc,vprintf,ee-gcc2.95.2-273a,-x c++ -O2 -G0
+sony,one-game/libcdvd,sceCdCallback,ee-gcc2.9-991111-01,-O2 -G0
+sony,one-game/libcdvd,sceCdCallback,ee-gcc2.9-991111-01,-O2 -g2 -G0
+sony,one-game/libcdvd,sceCdStInit,ee-gcc2.9-991111-01,-O2 -g2 -G0
+sony,one-game/libcdvd,sceCdStSeek,ee-gcc2.9-991111-01,-O2 -g2 -G0
+sony,one-game/libcdvd,sceCdStSeekF,ee-gcc2.9-991111-01,-O2 -g2 -G0
+sony,one-game/libcdvd,sceCdStStart,ee-gcc2.9-991111-01,-O2 -g2 -G0
+sony,one-game/libcdvd,sceCdStStop,ee-gcc2.9-991111-01,-O2 -g2 -G0
+sony,one-game/libdev,sceDevConsAttribute,mwcps2-3.0-011126,"-O3,p -inline on -Cpp_exceptions off -lang=c++"
+sony,one-game/libkernl,CreateThread,ee-gcc2.95.3-107,-O2
+sony,one-game/libkernl,DeleteSema,ee-gcc2.95.3-107,-O2 -G0
+sony,one-game/libkernl,DeleteThread,ee-gcc2.95.3-107,-O2 -G0
+sony,one-game/libkernl,GsPutIMR,ee-gcc2.9-991111,-O2 -G0
+sony,one-game/libmpeg,sceMpegDelete,mwcps2-3.0-011126,"-O3,p -inline on -Cpp_exceptions off -lang=c++"
+sony,one-game/libpkt,sceGifPkInit,mwcps2-3.0-011126,"-O3,p -inline on -Cpp_exceptions off -lang=c++"
+sony,one-game/libpkt,sceVif1PkInit,mwcps2-3.0-011126,"-O3,p -inline on -Cpp_exceptions off -lang=c++"
+sony,one-game/libvu0,sceRotMatrixXYZ,ee-gcc2.9-991111-01,-O2 -g2
+sony,one-game/loadfile,SifLoadModule,mwcps2-3.0b52-030722,"-O3,p -sym on -sdatathreshold 0"
+sony,one-game/misc,sceChk01,ee-gcc2.9-991111-01,-G0 -O2
+sony,one-game/sifrpc,sceSifExitRpc,ee-gcc2.9-991111-01,-O2 -G0
+sony,one-game/sifrpc,sif_check_status,ee-gcc2.9-991111-01,-G0 -O2 -Wall -fsigned-char -fno-strict-aliasing
+sony,one-game/sifrpc,sif_check_status,iop-gcc2.8.1,-G0 -O2 -Wall -fsigned-char
+sony,one-game/sifrpc,sif_check_status,iop-gcc2.8.1,-Wall -O2 -G0
+sony,one-game/sifrpc,sif_get_mem,ee-gcc2.9-991111-01,-G0 -O2 -Wall -fsigned-char
+sony,one-game/sifrpc,sif_get_mem,iop-gcc2.8.1,-G0 -O2 -Wall -fsigned-char
+sony,one-game/sifrpc,sif_get_mem,iop-gcc2.8.1,-Wall -O2 -G0
+sony,one-game/sifrpc,sif_init_rv_man,iop-gcc2.8.1,-Wall -O2 -G0
+sony,one-game/sifrpc,sif_rv_call_func,ee-gcc2.9-991111-01,-G0 -O2 -Wall -fsigned-char
+sony,one-game/sifrpc,sif_rv_call_func,iop-gcc2.8.1,-G0 -O2 -Wall -fsigned-char
+sony,one-game/sifrpc,sif_rv_call_func,iop-gcc2.8.1,-Wall -O2 -G0
+sony,one-game/sifrpc,sif_rv_get_queue,iop-gcc2.8.1,-Wall -O2 -G0
+sony,one-game/sifrpc,sif_rv_release_queue,ee-gcc2.9-991111-01,-G0 -O2 -Wall -fsigned-char
+sony,one-game/sifrpc,sif_rv_release_queue,iop-gcc2.8.1,-G0 -O2 -Wall -fsigned-char
+sony,one-game/sifrpc,sif_rv_release_queue,iop-gcc2.8.1,-Wall -O2 -G0
+sony,one-game/sifrpc,sif_rv_return_value,ee-gcc2.9-991111-01,-G0 -O2 -Wall -fsigned-char
+sony,one-game/sifrpc,sif_rv_return_value,ee-gcc2.96,-G0 -Wall -Wextra -fno-strict-aliasing -g0 -O2
+sony,one-game/sifrpc,sif_rv_return_value,iop-gcc2.8.1,-G0 -O2 -Wall -fsigned-char
+sony,one-game/sifrpc,sif_rv_return_value,iop-gcc2.8.1,-Wall -O2 -G0
+sony,one-game/sifrpc,sif_send_direct,ee-gcc2.9-991111-01,-G0 -O2 -fsigned-char -Wall
+sony,one-game/sifrpc,sif_send_direct,ee-gcc2.9-991111-01,-G0 -O2 -fsigned-char -Wall -fno-strict-aliasing
+sony,one-game/sifrpc,sif_send_direct,ee-gcc2.96,-G0 -Wall -fno-strict-aliasing -g0 -O2
+sony,one-game/sifrpc,sif_send_direct,iop-gcc2.8.1,-G0 -O2 -Wall -fsigned-char
+sony,one-game/sifrpc,sif_send_direct,iop-gcc2.8.1,-Wall -O2 -G0
+sony,one-game/sifrpc,sif_send_mem,ee-gcc2.9-991111-01,-G0 -O2 -Wall -fsigned-char -fno-strict-aliasing
+sony,one-game/sifrpc,sif_send_mem,iop-gcc2.8.1,-G0 -O2 -Wall -fsigned-char
+sony,one-game/sifrpc,sif_send_packet_and_data,iop-gcc2.8.1,-Wall -O2 -G0
+zlib,one-game/infblock,inflate_blocks_free,ee-gcc2.96,-O2 -Wall
+zlib,one-game/infblock,inflate_blocks_new,ee-gcc2.96,-O2 -Wall -Wextra
+zlib,one-game/infcodes,inflate_codes_new,ee-gcc2.96,-O2 -Wall -Wextra
+zlib,one-game/inffast,inflate_fast,ee-gcc2.96,-O2 -Wall -Wextra
+zlib,one-game/inflate,inflateReset,ee-gcc2.96,-G0 -Wall -Wextra -g0 -O2
+zlib,one-game/inflate,inflateReset,mwcps2-3.0b38-030307,"-O0,p -sdatathreshold 128 -sym on -str readonly -fl divbyzerocheck -DDEBUG"
+zlib,one-game/inftrees,inflate_trees_bits,ee-gcc2.96,-O2 -Wall -G0 -g2
+zlib,one-game/inftrees,inflate_trees_dynamic,ee-gcc2.96,-O2 -Wall -G0 -g2
+zlib,one-game/infutil,inflate_flush,ee-gcc2.96,-Wall -Wextra -O2

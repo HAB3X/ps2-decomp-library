@@ -34,13 +34,14 @@ these functions. Take them from here instead of decompiling them again.
 | What | Where | Functions |
 |---|---|---|
 | PS2 library C proven against retail games (Sony SDK, CRI ADX/Sofdec) | [`src/ps2/`](src/ps2) | 1,251 |
+| PS2 library C that rebuilds one retail game exactly, not yet checked against a second (CRI, Sony SDK, libc, zlib, RenderWare), with each compiler version found | `src/ps2/*/one-game/` | 694 in 902 versions |
 | PS2 functions proven identical across decomps (Sony SDK, libc, libgcc, libm, zlib), with every version found | [`data/crossmatch/`](data/crossmatch/SUMMARY.md) | 1,352 in 7,593 versions |
 | Original open-source libgcc (GCC 2.95), newlib 1.8–1.12 and zlib 1.1.3–1.2.3, the versions PS2 games shipped | [`upstream/`](upstream) | whole libraries |
 | PS1 library C (PsyQ, libc, zlib, CRI) from PS1 decomps, not yet cross-matched | [`src/ps1/`](src/ps1) | 4,003 |
 | Every library function found in 334 public decomps, with how many have it as C | [`data/catalog/`](data/catalog/SUMMARY.md) | ~44,800 names |
 | The list of every public PS2 and PS1 decomp, by game | [`data/INDEX.md`](data/INDEX.md) | 315 decomps |
 
-Indexes for scripts: [`ps2-functions.csv`](ps2-functions.csv), [`ps1-functions.csv`](ps1-functions.csv),
+Indexes for scripts: [`ps2-functions.csv`](ps2-functions.csv), [`ps2-one-game-functions.csv`](ps2-one-game-functions.csv), [`ps1-functions.csv`](ps1-functions.csv),
 [`data/crossmatch/matches.tsv`](data/crossmatch/matches.tsv).
 
 Layout: one folder per console, then per library (`src/ps2/sony/`, `src/ps2/cri/`, `src/ps1/sony_sdk/`...). As

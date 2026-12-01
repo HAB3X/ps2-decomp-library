@@ -34,6 +34,10 @@ def main():
         add("ps2", {"sony": "Sony SDK", "cri": "CRI"}.get(r["library"], r["library"]), r["function"],
             cc=[r["compiler"]], src=f"src/ps2/{r['library']}/{r['unit']}.c", p=3,
             s=f"matches retail games ({r['instructions']} instructions)")
+    for r in csv.DictReader(open(ROOT / "ps2-one-game-functions.csv")):
+        add("ps2", {"sony": "Sony SDK", "cri": "CRI", "zlib": "zlib", "renderware": "RenderWare"}[r["library"]],
+            r["function"], cc=[f"{r['compiler']} {r['flags']}".strip()], src=f"src/ps2/{r['library']}/{r['unit']}.c",
+            p=3, s="matches one retail game")
     agg = defaultdict(lambda: {"cc": set(), "agree": 0, "versions": 0, "lib": ""})
     for r in csv.DictReader(open(ROOT / "data/crossmatch/matches.tsv"), delimiter="\t"):
         a = agg[r["function"]]

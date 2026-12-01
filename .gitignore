@@ -2,3 +2,5 @@
 __pycache__/
 tools/compilers/
 /build/
+data/decompme/*.json*
+data/decompme/watch.log
