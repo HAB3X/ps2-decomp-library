@@ -9,13 +9,17 @@ not affiliated with or endorsed by either company. It is C written to rebuild ga
 
 ## What's here
 
+One folder per console, then per library: `src/ps2/<library>/` and `src/ps1/<library>/`. When cross-matching
+identifies which library version a function belongs to, it goes in a version folder below its library
+(`src/ps2/sony/<SDK version>/`), so every version variation is kept.
+
 | Folder | What | Functions |
 |---|---|---|
-| `src/sony/` | Sony's runtime libraries: kernel, DMA, graphics, controller, disc, IPU, VU0, libc | 339 |
-| `src/cri/` | CRI's ADX audio and Sofdec video libraries, grouped by module prefix (ADXT, ADXF, SFD, MPV...) | 912 |
+| `src/ps2/sony/` | Sony's runtime libraries: kernel, DMA, graphics, controller, disc, IPU, VU0, libc | 339 |
+| `src/ps2/cri/` | CRI's ADX audio and Sofdec video libraries, grouped by module prefix (ADXT, ADXF, SFD, MPV...) | 912 |
 
 Every function was matched exactly (10 or more instructions, identical once the fields the linker fills in are hidden)
-in at least two games, so it is the library's code rather than one game's. `functions.csv` lists each one with its
+in at least two games, so it is the library's code rather than one game's. `ps2-functions.csv` lists each one with its
 compiler and flags, its size, and the games it matches in. Each function in `src/` starts with a comment line:
 
 ```c

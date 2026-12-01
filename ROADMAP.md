@@ -22,7 +22,7 @@ these functions instead of decompiling them again.
    | Sony kernel and SIF (threads, IOP calls) | 30 | 749 |
    | Sony disc, memory card and controller (libcdvd, libmc, libmc2, libpad, libmtap) | 29 | 457 |
    | Sony graphics (libgraph, libgp, libgs, libdma, libvu0, libvif) | 27 | 264 |
-   | CRI ADX and Sofdec (more versions than `src/cri/` has now) | 22 | 3,291 |
+   | CRI ADX and Sofdec (more versions than `src/ps2/cri/` has now) | 22 | 3,291 |
    | Sony video (libipu, libmpeg) | 21 | 359 |
    | zlib | 16 | 150 |
    | Sony sound (libsd, libsdr, libsnd, libspu2) | 13 | 23 |
