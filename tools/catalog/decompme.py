@@ -42,6 +42,8 @@ def main():
             if not (s.get("score") == 0 or s.get("match_override")):
                 continue
             platform = s.get("platform") or path.name.split("-")[1]
+            if platform not in ("ps1", "psx", "ps2"):   # PSP and PS3 downloads are kept, not catalogued here
+                break
             source = s.get("source") or ""
             names = [m.group(1) for m in DEF.finditer(source) if m.group(1) not in KEYWORDS]
             group = "ps1" if platform in ("ps1", "psx") else "ps2"
