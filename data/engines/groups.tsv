@@ -1,0 +1,22 @@
+group	game	decomp	compilers	flags
+atlus-gcc	Shin Megami Tensei III: Nocturne	Megami-Decomps/smt3-decomp	ee-gcc2.96	-O2
+atlus-gcc	Digital Devil Saga	Megami-Decomps/dds-decomp	ee-gcc2.96	-O2
+atlus-gcc	Devil Summoner: Raidou Kuzunoha	Megami-Decomps/raidou-decomp	ee-gcc2.96	-O2
+square	Final Fantasy X	khasinski/final-fantasy-x-decomp	ee-gcc2.9-991111-01	-O2 -G0
+square	Kingdom Hearts	ShayVD/kh1-decomp	ee-gcc2.96,ee-gcc2.9-991111a	-O2 -G0
+square	Kingdom Hearts	ethteck/kh1	ee-gcc2.96,ee-gcc2.9-991111	-O2 -G0
+square	Kingdom Hearts II Final Mix	sh1ftmaker/kh2	ee-gcc2.96	-O2 -G0
+square	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	ee-gcc2.96	-O2 -G0
+fromsoft	King's Field IV	Voicedrew11/kfiv-decomp	ee-gcc2.9-991111	-O2 -G8
+fromsoft	Eternal Ring	verdite-project/eternal-ring-decomp	ee-gcc2.9-991111	-O2 -G8
+fromsoft	Shadow Tower Abyss	verdite-project/sta-decomp	ee-gcc2.96	-O2 -G8
+arcsys	Guilty Gear X	devin-thomas/guilty-gear-x	ee-gcc2.96,ee-gcc2.9-991111	-O2 -G0
+arcsys	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	ee-gcc2.9-991111-01	-O2 -G8
+arcsys	Guilty Gear X Plus	WistfulHopes/ggx	ee-gcc2.9-991111-01	-O2 -G8
+monolith	Xenosaga Episode I	designgears/xsg-i-decomp	ee-gcc2.9-991111	-O2 -G0
+monolith	Xenosaga Episode I	OpokXeno/xsg-i-decomp	ee-gcc2.9-991111	-O2 -G0
+monolith	Xenosaga Episode II	OpokXeno/xsg-ii-decomp	ee-gcc2.9-991111	-O2 -G0
+monolith	Xenosaga Episode III	OpokXeno/xsg-iii-decomp	ee-gcc2.9-991111	-O2 -G0
+polyphony	Gran Turismo 3	gustavocanepa/gt3-decomp	ee-gcc2.96	-O2 -G0
+polyphony	Tourist Trophy	gustavocanepa/tt-decomp	ee-gcc2.96	-O2 -G0
+polyphony	Gran Turismo 4	gustavocanepa/gt4-decomp	ee-gcc2.96	-O2 -G0
