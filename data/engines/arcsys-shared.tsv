@@ -1,0 +1,1372 @@
+signature	instructions	games	game	decomp	file	function	compiler_flags
+002ecf2ff27b972c	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	replay_mode_exit	ee-gcc2.9-991111 -O2 -G0
+002ecf2ff27b972c	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/gallery.c	gallery_mode_exit	ee-gcc2.9-991111-01 -O2 -G8
+002ecf2ff27b972c	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	replay_mode_exit	ee-gcc2.9-991111-01 -O2 -G8
+00ac0a4daa1de2e4	45	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMFKAct_4	ee-gcc2.9-991111 -O2 -G0
+00ac0a4daa1de2e4	45	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMFKAct_4	ee-gcc2.9-991111-01 -O2 -G8
+00c2090ce808e355	38	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/game.c	ObjFileLink	ee-gcc2.9-991111 -O2 -G0
+00c2090ce808e355	38	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/game.c	ObjFileLink	ee-gcc2.9-991111-01 -O2 -G8
+01e3ebe7c4cfed62	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYIGAct_Pengin	ee-gcc2.9-991111 -O2 -G0
+01e3ebe7c4cfed62	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYIGAct_Pengin	ee-gcc2.9-991111-01 -O2 -G8
+022dcf610091f8b6	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/objwork.c	SearchObjectWorkActno	ee-gcc2.9-991111 -O2 -G0
+022dcf610091f8b6	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/objwork.c	SearchObjectWorkActno	ee-gcc2.9-991111-01 -O2 -G8
+02f69993d2234913	191	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	PXF_Entry	ee-gcc2.9-991111 -O2 -G0
+02f69993d2234913	191	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	PXF_Entry	ee-gcc2.9-991111-01 -O2 -G8
+030649e51cdce7dc	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bk_act.c	BKAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+030649e51cdce7dc	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dz_act.c	DZAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+030649e51cdce7dc	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JYAct_Respect1	ee-gcc2.9-991111 -O2 -G0
+030649e51cdce7dc	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ml_act.c	MLAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+030649e51cdce7dc	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/po_act.c	POAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+030649e51cdce7dc	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sl_act.c	SLAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+030649e51cdce7dc	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ts_act.c	TSAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+030649e51cdce7dc	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/zt_act.c	ZTAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+030649e51cdce7dc	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bk_act.c	BKAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+030649e51cdce7dc	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dz_act.c	DZAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+030649e51cdce7dc	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	JYAct_Respect1	ee-gcc2.9-991111-01 -O2 -G8
+030649e51cdce7dc	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ml_act.c	MLAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+030649e51cdce7dc	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/po_act.c	POAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+030649e51cdce7dc	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sl_act.c	SLAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+030649e51cdce7dc	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ts_act.c	TSAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+030649e51cdce7dc	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/zt_act.c	ZTAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+03112813532f75ca	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mle_act.c	MLKRAct_Circle3	ee-gcc2.9-991111 -O2 -G0
+03112813532f75ca	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sle_act.c	SLVIVVAct_2	ee-gcc2.9-991111 -O2 -G0
+03112813532f75ca	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mle_act.c	MLKRAct_Circle3	ee-gcc2.9-991111-01 -O2 -G8
+03112813532f75ca	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sle_act.c	SLVIVVAct_2	ee-gcc2.9-991111-01 -O2 -G8
+03783d955b94bcd7	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsYoga	ee-gcc2.9-991111 -O2 -G0
+03783d955b94bcd7	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsYoga	ee-gcc2.9-991111-01 -O2 -G8
+040c2d73143990d3	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsITIGEKI	ee-gcc2.9-991111 -O2 -G0
+040c2d73143990d3	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsITIGEKI	ee-gcc2.9-991111-01 -O2 -G8
+045ede79681208dd	142	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	read_pix8	ee-gcc2.9-991111 -O2 -G0
+045ede79681208dd	142	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	read_pix8	ee-gcc2.9-991111-01 -O2 -G8
+0466ea953838527e	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bke_act.c	BKEntryB_EF2	ee-gcc2.9-991111 -O2 -G0
+0466ea953838527e	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bke_act.c	BKEntryB_EF2	ee-gcc2.9-991111-01 -O2 -G8
+04a34fd9ad1b22ea	60	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cockpit.c	font_entry	ee-gcc2.9-991111 -O2 -G0
+04a34fd9ad1b22ea	60	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cockpit.c	font_entry	ee-gcc2.9-991111-01 -O2 -G8
+04bc20e9a4512b10	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	replay_recording	ee-gcc2.9-991111 -O2 -G0
+04bc20e9a4512b10	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	replay_recording	ee-gcc2.9-991111-01 -O2 -G8
+0582921f6b786a95	65	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	Score_AddByCombo	ee-gcc2.9-991111 -O2 -G0
+0582921f6b786a95	65	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	Score_AddByCombo	ee-gcc2.9-991111-01 -O2 -G8
+059aa31491592334	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsGRAY	ee-gcc2.9-991111 -O2 -G0
+059aa31491592334	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsGRAY	ee-gcc2.9-991111-01 -O2 -G8
+064dfe75895f9e1f	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	HighScore_Entry	ee-gcc2.9-991111 -O2 -G0
+064dfe75895f9e1f	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	HighScore_Entry	ee-gcc2.9-991111-01 -O2 -G8
+06adf64765bde5e7	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMHSAct_0	ee-gcc2.9-991111 -O2 -G0
+06adf64765bde5e7	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYFUAct_0	ee-gcc2.9-991111 -O2 -G0
+06adf64765bde5e7	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMHSAct_0	ee-gcc2.9-991111-01 -O2 -G8
+06adf64765bde5e7	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYFUAct_0	ee-gcc2.9-991111-01 -O2 -G8
+06d434ccde56200a	22	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/g_strip.c	gStripDraw_BGFast	ee-gcc2.9-991111 -O2 -G0
+06d434ccde56200a	22	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_strip.c	gStripDraw_BGFast	ee-gcc2.9-991111-01 -O2 -G8
+07141ac6b47e3315	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/gcalc.c	G_GetDist	ee-gcc2.9-991111 -O2 -G0
+07141ac6b47e3315	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/gcalc.c	G_GetDist	ee-gcc2.9-991111-01 -O2 -G8
+08127a0209b939fd	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsDownTAMEUp45	ee-gcc2.9-991111 -O2 -G0
+08127a0209b939fd	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsDownTAMEUp60	ee-gcc2.9-991111 -O2 -G0
+08127a0209b939fd	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	func_0013E138	ee-gcc2.9-991111 -O2 -G0
+08127a0209b939fd	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsDownTAMEUp	ee-gcc2.9-991111-01 -O2 -G8
+08127a0209b939fd	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsDownTAMEUp45	ee-gcc2.9-991111-01 -O2 -G8
+08127a0209b939fd	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsDownTAMEUp60	ee-gcc2.9-991111-01 -O2 -G8
+08c7b7f76060195d	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsGCancel	ee-gcc2.9-991111 -O2 -G0
+08c7b7f76060195d	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsHighJump	ee-gcc2.9-991111 -O2 -G0
+08c7b7f76060195d	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsStdLeft	ee-gcc2.9-991111 -O2 -G0
+08c7b7f76060195d	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsGCancel	ee-gcc2.9-991111-01 -O2 -G8
+08c7b7f76060195d	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsHighJump	ee-gcc2.9-991111-01 -O2 -G8
+08c7b7f76060195d	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsStdLeft	ee-gcc2.9-991111-01 -O2 -G8
+09797b68cc7228f6	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_StandDamage3	ee-gcc2.9-991111 -O2 -G0
+09797b68cc7228f6	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_StandDamage3	ee-gcc2.9-991111-01 -O2 -G8
+09e61912dc5d68d2	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketPointerGet	ee-gcc2.9-991111 -O2 -G0
+09e61912dc5d68d2	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketPointerGet	ee-gcc2.9-991111-01 -O2 -G8
+0a24bf520ffca86a	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/colli.c	CollisionExecute	ee-gcc2.9-991111 -O2 -G0
+0a24bf520ffca86a	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/colli.c	CollisionExecute	ee-gcc2.96 -O2 -G0
+0a24bf520ffca86a	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/colli.c	CollisionExecute	ee-gcc2.9-991111-01 -O2 -G8
+0a5385cf4a659d30	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dz_act.c	DZ_NoCancelAttackCheck	ee-gcc2.9-991111 -O2 -G0
+0a5385cf4a659d30	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dz_act.c	DZ_NoCancelAttackCheck	ee-gcc2.96 -O2 -G0
+0a5385cf4a659d30	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/plcolchk.c	CounterCheck	ee-gcc2.9-991111 -O2 -G0
+0a5385cf4a659d30	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/plcolchk.c	CounterCheck	ee-gcc2.96 -O2 -G0
+0a5385cf4a659d30	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dz_act.c	DZ_NoCancelAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+0a5385cf4a659d30	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_grasys.c	IST_Load_Bt	ee-gcc2.9-991111-01 -O2 -G8
+0a5385cf4a659d30	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_grasys.c	PVR_Load	ee-gcc2.9-991111-01 -O2 -G8
+0a5385cf4a659d30	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_grasys.c	PVR_ReLoad	ee-gcc2.9-991111-01 -O2 -G8
+0a5385cf4a659d30	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_grasys.c	get_paladdr	ee-gcc2.9-991111-01 -O2 -G8
+0a5385cf4a659d30	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/plcolchk.c	CounterCheck	ee-gcc2.9-991111-01 -O2 -G8
+0a5385cf4a659d30	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sound.c	FTO_Exe	ee-gcc2.9-991111-01 -O2 -G8
+0a5385cf4a659d30	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sound.c	GetSoundVolume	ee-gcc2.9-991111-01 -O2 -G8
+0a5385cf4a659d30	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sound.c	IsAdvertiseOff	ee-gcc2.9-991111-01 -O2 -G8
+0a5385cf4a659d30	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sound.c	SetSoundVolume	ee-gcc2.9-991111-01 -O2 -G8
+0a8610c51ee0828b	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sin.c	Cos	ee-gcc2.9-991111 -O2 -G0
+0a8610c51ee0828b	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sin.c	Cos	ee-gcc2.9-991111-01 -O2 -G8
+0b0c9e5b93515b8c	45	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	IsLimitPassword	ee-gcc2.9-991111 -O2 -G0
+0b0c9e5b93515b8c	45	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	IsLimitPassword	ee-gcc2.9-991111-01 -O2 -G8
+0c85ff6c2922fc7f	41	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	Score_AddScorerate	ee-gcc2.9-991111 -O2 -G0
+0c85ff6c2922fc7f	41	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	Score_AddScorerate	ee-gcc2.9-991111-01 -O2 -G8
+0dd863093c47446f	26	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/finish.c	KakuseiFinishCalcMain	ee-gcc2.9-991111 -O2 -G0
+0dd863093c47446f	26	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/finish.c	KakuseiFinishCalcMain	ee-gcc2.9-991111-01 -O2 -G8
+0e546b47984301e3	20	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/vee_act.c	VEBLAct_Del	ee-gcc2.9-991111 -O2 -G0
+0e546b47984301e3	20	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/vee_act.c	VETBAct_Del	ee-gcc2.9-991111 -O2 -G0
+0e546b47984301e3	20	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/vee_act.c	VEBLAct_Del	ee-gcc2.9-991111-01 -O2 -G8
+0e546b47984301e3	20	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/vee_act.c	VETBAct_Del	ee-gcc2.9-991111-01 -O2 -G8
+0ec898b334e01cc6	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_Down2	ee-gcc2.9-991111 -O2 -G0
+0ec898b334e01cc6	4	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_Down2	ee-gcc2.9-991111-01 -O2 -G8
+0f0f9c7595c1f37f	94	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/polydraw.c	polydraw_Frm	ee-gcc2.9-991111 -O2 -G0
+0f0f9c7595c1f37f	94	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/polydraw.c	polydraw_Frm	ee-gcc2.9-991111-01 -O2 -G8
+0f9ac09aa791b00a	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	KeyRight	ee-gcc2.9-991111 -O2 -G0
+0f9ac09aa791b00a	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	KeyRight	ee-gcc2.9-991111-01 -O2 -G8
+103e9d8348a4a231	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMFEAct_1	ee-gcc2.9-991111 -O2 -G0
+103e9d8348a4a231	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMFEAct_1	ee-gcc2.9-991111-01 -O2 -G8
+10551651306fa599	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/g_strip.c	gStripDraw_BGFastSkipY_OPQ	ee-gcc2.9-991111 -O2 -G0
+10551651306fa599	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/g_strip.c	gStripDraw_BGFastSkipY_TRS	ee-gcc2.9-991111 -O2 -G0
+10551651306fa599	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_strip.c	gStripDraw_BGFastSkipY_OPQ	ee-gcc2.9-991111-01 -O2 -G8
+10551651306fa599	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_strip.c	gStripDraw_BGFastSkipY_TRS	ee-gcc2.9-991111-01 -O2 -G8
+10f7e73c9943c6d4	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/an_act.c	ANAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+10f7e73c9943c6d4	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/an_act.c	ANAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+110bdec1bd22b125	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYIKAct_3	ee-gcc2.9-991111 -O2 -G0
+110bdec1bd22b125	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYIKAct_3	ee-gcc2.9-991111-01 -O2 -G8
+117e6ceb587f0b90	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/an_act.c	AN_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+117e6ceb587f0b90	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/an_act.c	AN_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+11dcdffe370f503f	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/po_act.c	PO_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+11dcdffe370f503f	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/po_act.c	PO_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+124dfba3ab23bc59	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jm_act.c	JMWinB_KeyHook	ee-gcc2.9-991111 -O2 -G0
+124dfba3ab23bc59	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jm_act.c	JMWinB_KeyHook	ee-gcc2.9-991111-01 -O2 -G8
+1289b64e52e563a1	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memory.c	MemoryCheck	ee-gcc2.9-991111 -O2 -G0
+1289b64e52e563a1	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memory.c	MemoryCheck	ee-gcc2.9-991111-01 -O2 -G8
+12c16d64ca64ee08	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JYAct_Respect5	ee-gcc2.9-991111 -O2 -G0
+12c16d64ca64ee08	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/po_act.c	POAct_LongHair4	ee-gcc2.9-991111 -O2 -G0
+12c16d64ca64ee08	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	JYAct_Respect5	ee-gcc2.9-991111-01 -O2 -G8
+12c16d64ca64ee08	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/po_act.c	POAct_LongHair4	ee-gcc2.9-991111-01 -O2 -G8
+12fb298be7ad6037	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SitDamage2	ee-gcc2.9-991111 -O2 -G0
+12fb298be7ad6037	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SitDamage2	ee-gcc2.9-991111-01 -O2 -G8
+131277f825a2f561	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cpu.c	SetCPUFunc	ee-gcc2.9-991111 -O2 -G0
+131277f825a2f561	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cpu.c	SetCPUFunc	ee-gcc2.9-991111-01 -O2 -G8
+156959dee1649d48	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JY_HW7_CmdChk	ee-gcc2.9-991111 -O2 -G0
+156959dee1649d48	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	JY_HW7_CmdChk	ee-gcc2.9-991111-01 -O2 -G8
+159e72d23a9feaa9	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jye_act.c	JYCOAct_Create	ee-gcc2.9-991111 -O2 -G0
+159e72d23a9feaa9	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jye_act.c	JYCOAct_Create	ee-gcc2.9-991111-01 -O2 -G8
+17eb5e7c889e589e	19	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cpu.c	CPUTableChange	ee-gcc2.9-991111 -O2 -G0
+17eb5e7c889e589e	19	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cpu.c	CPUTableChange	ee-gcc2.9-991111-01 -O2 -G8
+188e74e0147e642f	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SitDamage	ee-gcc2.9-991111 -O2 -G0
+188e74e0147e642f	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SitDamage	ee-gcc2.9-991111-01 -O2 -G8
+1948805ee564732a	110	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	PXF_SetPaletteMain	ee-gcc2.9-991111 -O2 -G0
+1948805ee564732a	110	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	PXF_SetPaletteMain	ee-gcc2.9-991111-01 -O2 -G8
+19ac1d0837c9374d	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bke_act.c	BKEntryC_EF1	ee-gcc2.9-991111 -O2 -G0
+19ac1d0837c9374d	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bke_act.c	BKEntryC_EF1	ee-gcc2.9-991111-01 -O2 -G8
+1a7f4fa6938f477c	107	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	Score_GetComboBase	ee-gcc2.9-991111 -O2 -G0
+1a7f4fa6938f477c	107	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	Score_GetComboBase	ee-gcc2.9-991111-01 -O2 -G8
+1a9ec92d4bfa5acc	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/kye_act.c	KYSEAct_30	ee-gcc2.9-991111 -O2 -G0
+1a9ec92d4bfa5acc	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/kye_act.c	KYSEAct_30	ee-gcc2.9-991111-01 -O2 -G8
+1b5e6328838f2e9b	76	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/finish.c	KakuseiBG_Clear	ee-gcc2.9-991111 -O2 -G0
+1b5e6328838f2e9b	76	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/finish.c	KakuseiBG_Clear	ee-gcc2.9-991111-01 -O2 -G8
+1bcd5de03382e040	26	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/game.c	g_main_End	ee-gcc2.9-991111 -O2 -G0
+1bcd5de03382e040	26	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/game.c	g_main_End	ee-gcc2.96 -O2 -G0
+1bcd5de03382e040	26	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/game.c	g_main_End	ee-gcc2.9-991111-01 -O2 -G8
+1d5df3c1e90349c0	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	PXF_GetFreePaletteEnd	ee-gcc2.9-991111 -O2 -G0
+1d5df3c1e90349c0	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	PXF_GetFreePaletteEnd	ee-gcc2.9-991111-01 -O2 -G8
+1d8280c7b8174bb8	24	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	Diagram_WriteResult	ee-gcc2.9-991111 -O2 -G0
+1d8280c7b8174bb8	24	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	Diagram_WriteResult	ee-gcc2.9-991111-01 -O2 -G8
+1db21b8f8d4e6bf2	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketPackReg	ee-gcc2.9-991111 -O2 -G0
+1db21b8f8d4e6bf2	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketPackReg	ee-gcc2.9-991111-01 -O2 -G8
+1e4e499f963de2b3	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMHSAct_1	ee-gcc2.9-991111 -O2 -G0
+1e4e499f963de2b3	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMHSAct_1	ee-gcc2.9-991111-01 -O2 -G8
+1e8120e6e6bdf2f8	33	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	replay_chk_connect_all	ee-gcc2.9-991111 -O2 -G0
+1e8120e6e6bdf2f8	33	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	replay_chk_connect_all	ee-gcc2.9-991111-01 -O2 -G8
+1f6635bbdc4cdef5	18	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mle_act.c	MLKRAct_Circle4	ee-gcc2.9-991111 -O2 -G0
+1f6635bbdc4cdef5	18	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mle_act.c	MLKRAct_Circle4	ee-gcc2.9-991111-01 -O2 -G8
+1ff6283b42f20adf	26	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memory.c	strmarge	ee-gcc2.9-991111 -O2 -G0
+1ff6283b42f20adf	26	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memory.c	strmarge	ee-gcc2.9-991111-01 -O2 -G8
+2038fb8d38c631e0	86	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/text.c	TextRead	ee-gcc2.9-991111 -O2 -G0
+2038fb8d38c631e0	86	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/text.c	TextRead	ee-gcc2.9-991111-01 -O2 -G8
+20644bfc1ab07fad	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/select.c	SelectGetOtherFlag	ee-gcc2.9-991111 -O2 -G0
+20644bfc1ab07fad	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/select.c	SelectGetOtherFlag	ee-gcc2.96 -O2 -G0
+20644bfc1ab07fad	4	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/select.c	SelectGetOtherFlag	ee-gcc2.9-991111-01 -O2 -G8
+21100047481ea871	55	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/graph.c	GraphSetOffset	ee-gcc2.9-991111 -O2 -G0
+21100047481ea871	55	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/graph.c	GraphSetOffset	ee-gcc2.9-991111-01 -O2 -G8
+212ae34b25b000e3	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	rep_file_exist_check	ee-gcc2.9-991111 -O2 -G0
+212ae34b25b000e3	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	rep_file_exist_check	ee-gcc2.9-991111-01 -O2 -G8
+217802ce72a0d293	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/system.c	memcopy	ee-gcc2.9-991111 -O2 -G0
+217802ce72a0d293	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/system.c	memcopy	ee-gcc2.9-991111-01 -O2 -G8
+218c8f896d4abe0c	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_LBoyJump	ee-gcc2.9-991111 -O2 -G0
+218c8f896d4abe0c	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_LBoyJump	ee-gcc2.9-991111-01 -O2 -G8
+22c2fd3f93d9b1b6	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketGifTag	ee-gcc2.9-991111 -O2 -G0
+22c2fd3f93d9b1b6	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketGifTag	ee-gcc2.9-991111-01 -O2 -G8
+22e2c7a66b9bf10d	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SkyDamage	ee-gcc2.9-991111 -O2 -G0
+22e2c7a66b9bf10d	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SkyDamage	ee-gcc2.9-991111-01 -O2 -G8
+235ad5fbdbacebd8	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/an_act.c	AN_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+235ad5fbdbacebd8	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jm_act.c	JM_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+235ad5fbdbacebd8	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ve_act.c	VE_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+235ad5fbdbacebd8	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/an_act.c	AN_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+235ad5fbdbacebd8	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jm_act.c	JM_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+235ad5fbdbacebd8	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ve_act.c	VE_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+256fe29fb02b57f2	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/g_strip.c	gCurrentColorClear	ee-gcc2.9-991111 -O2 -G0
+256fe29fb02b57f2	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_strip.c	gCurrentColorClear	ee-gcc2.9-991111-01 -O2 -G8
+25ae8b2a224c690f	25	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/axe_act.c	AXCHAct_ItigekiAttackColli3	ee-gcc2.9-991111 -O2 -G0
+25ae8b2a224c690f	25	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/axe_act.c	AXCHAct_ItigekiAttackColli3	ee-gcc2.9-991111-01 -O2 -G8
+25c9a5c5f7736980	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	CreditExecute	ee-gcc2.9-991111 -O2 -G0
+25c9a5c5f7736980	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	CreditExecute	ee-gcc2.9-991111-01 -O2 -G8
+2616457890daac6d	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	replay_local_init	ee-gcc2.9-991111 -O2 -G0
+2616457890daac6d	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	replay_local_init	ee-gcc2.9-991111-01 -O2 -G8
+26e90b5835118aff	99	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/objwork.c	DeleteEffectByItigeki	ee-gcc2.9-991111 -O2 -G0
+26e90b5835118aff	99	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/objwork.c	DeleteEffectByItigeki	ee-gcc2.9-991111-01 -O2 -G8
+29133fbaad9ac630	20	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_Bite3	ee-gcc2.9-991111 -O2 -G0
+29133fbaad9ac630	20	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_Bite3	ee-gcc2.9-991111-01 -O2 -G8
+29291119b2d87dc2	63	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketEnd	ee-gcc2.9-991111 -O2 -G0
+29291119b2d87dc2	63	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketEnd	ee-gcc2.9-991111-01 -O2 -G8
+297746a44535be38	35	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cockpit.c	CockpitExecute	ee-gcc2.9-991111 -O2 -G0
+297746a44535be38	35	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cockpit.c	CockpitExecute	ee-gcc2.9-991111-01 -O2 -G8
+29aacff7ec88be75	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/system.c	G_sprintf_arg2	ee-gcc2.9-991111 -O2 -G0
+29aacff7ec88be75	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/system.c	G_sprintf_arg2	ee-gcc2.9-991111-01 -O2 -G8
+2a496b72518b0495	19	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_MCExplosion	ee-gcc2.9-991111 -O2 -G0
+2a496b72518b0495	19	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_MCExplosion	ee-gcc2.9-991111-01 -O2 -G8
+2a51c093207f3b65	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_GetCreditMsg	ee-gcc2.9-991111 -O2 -G0
+2a51c093207f3b65	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_GetCreditMsg	ee-gcc2.96 -O2 -G0
+2a51c093207f3b65	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/screen.c	GetScreenRect	ee-gcc2.9-991111 -O2 -G0
+2a51c093207f3b65	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/screen.c	GetScreenRect	ee-gcc2.96 -O2 -G0
+2a51c093207f3b65	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	Cr_GetCreditMsg	ee-gcc2.9-991111-01 -O2 -G8
+2a51c093207f3b65	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/screen.c	GetScreenRect	ee-gcc2.9-991111-01 -O2 -G8
+2a9b65745003fab4	91	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/poly_eff.c	CircleDrawTex	ee-gcc2.9-991111 -O2 -G0
+2a9b65745003fab4	91	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/poly_eff.c	CircleDrawTex	ee-gcc2.9-991111-01 -O2 -G8
+2b36abb4330d6d05	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/training.c	mark_dataclear	ee-gcc2.9-991111 -O2 -G0
+2b36abb4330d6d05	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/training.c	mark_dataclear	ee-gcc2.96 -O2 -G0
+2b36abb4330d6d05	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/training.c	mark_dataclear	ee-gcc2.9-991111-01 -O2 -G8
+2e5b8d023bccf475	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_se.c	ReqCmnSE_Ukemi	ee-gcc2.9-991111 -O2 -G0
+2e5b8d023bccf475	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_se.c	ReqCmnSE_Ukemi	ee-gcc2.9-991111-01 -O2 -G8
+2f3ac1f955d2b7fc	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	ClearScore	ee-gcc2.9-991111 -O2 -G0
+2f3ac1f955d2b7fc	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	ClearScore	ee-gcc2.9-991111-01 -O2 -G8
+2ff35171d2817998	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_WallBound	ee-gcc2.9-991111 -O2 -G0
+2ff35171d2817998	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_WallBound	ee-gcc2.9-991111-01 -O2 -G8
+30aa6e34ed4bfb4d	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cockpit.c	SetRightPos	ee-gcc2.9-991111 -O2 -G0
+30aa6e34ed4bfb4d	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cockpit.c	SetRightPos	ee-gcc2.9-991111-01 -O2 -G8
+32245f23d074053c	46	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_Request_Start	ee-gcc2.9-991111 -O2 -G0
+32245f23d074053c	46	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	Cr_Request_Start	ee-gcc2.9-991111-01 -O2 -G8
+322c40a805a4d488	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsUkemi	ee-gcc2.9-991111 -O2 -G0
+322c40a805a4d488	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsUkemi	ee-gcc2.9-991111-01 -O2 -G8
+33bb3ff8bd93547b	28	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	replay_mode_init	ee-gcc2.9-991111 -O2 -G0
+33bb3ff8bd93547b	28	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	replay_mode_init	ee-gcc2.9-991111-01 -O2 -G8
+344bbc6df62052f4	31	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/nameentr.c	getchardatabycode	ee-gcc2.9-991111 -O2 -G0
+344bbc6df62052f4	31	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/nameentr.c	getchardatabycode	ee-gcc2.96 -O2 -G0
+344bbc6df62052f4	31	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/nameentr.c	getchardatabycode	ee-gcc2.9-991111-01 -O2 -G8
+345bba53d6092d23	48	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/polydraw.c	polydraw_FBox	ee-gcc2.9-991111 -O2 -G0
+345bba53d6092d23	48	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/polydraw.c	polydraw_FBox	ee-gcc2.9-991111-01 -O2 -G8
+34714957469cdd1b	6	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	HighScore_EntryName	ee-gcc2.9-991111 -O2 -G0
+34714957469cdd1b	6	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	HighScore_EntryName	ee-gcc2.9-991111-01 -O2 -G8
+34e68090364fd3e9	25	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bk_act.c	func_00172730	ee-gcc2.9-991111 -O2 -G0
+34e68090364fd3e9	25	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bk_act.c	BKGuardDash	ee-gcc2.9-991111-01 -O2 -G8
+36f6d9b58287cac2	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/playdat.c	SkipInstExtInfo	ee-gcc2.9-991111 -O2 -G0
+36f6d9b58287cac2	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/playdat.c	SkipInstExtInfo	ee-gcc2.9-991111-01 -O2 -G8
+37faac97d811ed99	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jye_act.c	JYSMAct_2	ee-gcc2.9-991111 -O2 -G0
+37faac97d811ed99	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jye_act.c	JYSMAct_2	ee-gcc2.9-991111-01 -O2 -G8
+3805627f57b7dc10	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/nameentr.c	NameEntryInit	ee-gcc2.9-991111 -O2 -G0
+3805627f57b7dc10	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/nameentr.c	NameEntryInit	ee-gcc2.96 -O2 -G0
+3805627f57b7dc10	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/nameentr.c	NameEntryInit	ee-gcc2.9-991111-01 -O2 -G8
+3887f1de7e61e4ad	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	set_random_seed_abs	ee-gcc2.9-991111 -O2 -G0
+3887f1de7e61e4ad	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	set_random_seed_abs	ee-gcc2.9-991111-01 -O2 -G8
+38a657f27c861cde	64	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ending.c	SetRightPosPr	ee-gcc2.9-991111 -O2 -G0
+38a657f27c861cde	64	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ending.c	SetRightPosPr	ee-gcc2.9-991111-01 -O2 -G8
+3944532d17b4568c	30	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Credit_Init	ee-gcc2.9-991111 -O2 -G0
+3944532d17b4568c	30	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	Credit_Init	ee-gcc2.9-991111-01 -O2 -G8
+3a5f3fe9a81ca3a8	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsGyakuHaouSyoko	ee-gcc2.9-991111 -O2 -G0
+3a5f3fe9a81ca3a8	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsGyakuHaouSyoko	ee-gcc2.9-991111-01 -O2 -G8
+3ae8d56669b50b47	26	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/polydraw.c	polydraw_EX	ee-gcc2.9-991111 -O2 -G0
+3ae8d56669b50b47	26	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/polydraw.c	polydraw_EX	ee-gcc2.9-991111-01 -O2 -G8
+3b47ba5a62df4caf	40	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/polydraw.c	polydraw_FBoxOPQ	ee-gcc2.9-991111 -O2 -G0
+3b47ba5a62df4caf	40	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/polydraw.c	polydraw_FBoxOPQ	ee-gcc2.9-991111-01 -O2 -G8
+3c765991f4f57635	20	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	CheckScoreCounterStop	ee-gcc2.9-991111 -O2 -G0
+3c765991f4f57635	20	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	CheckScoreCounterStop	ee-gcc2.9-991111-01 -O2 -G8
+3d5e25a6396e4e3f	58	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/text.c	TextPutD	ee-gcc2.9-991111 -O2 -G0
+3d5e25a6396e4e3f	58	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/text.c	TextPutD	ee-gcc2.9-991111-01 -O2 -G8
+3d7959ee7f9ac40d	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sobj_act.c	SSLObj4_Loop	ee-gcc2.9-991111 -O2 -G0
+3d7959ee7f9ac40d	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sobj_act.c	SSLObj4_Loop	ee-gcc2.9-991111-01 -O2 -G8
+3ea6572654e219c4	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	HighScore_EntryNameSub	ee-gcc2.9-991111 -O2 -G0
+3ea6572654e219c4	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	HighScore_EntryNameSub	ee-gcc2.9-991111-01 -O2 -G8
+3ecbe4dcd84cee02	28	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	Score_ExecuteScorerate	ee-gcc2.9-991111 -O2 -G0
+3ecbe4dcd84cee02	28	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	Score_ExecuteScorerate	ee-gcc2.9-991111-01 -O2 -G8
+3efedcb37b3ff756	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memory.c	MemoryOpen	ee-gcc2.9-991111 -O2 -G0
+3efedcb37b3ff756	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memory.c	MemoryOpen	ee-gcc2.9-991111-01 -O2 -G8
+3f743d715549e3cc	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_IsContenue	ee-gcc2.9-991111 -O2 -G0
+3f743d715549e3cc	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	Cr_IsContenue	ee-gcc2.9-991111-01 -O2 -G8
+3f9a097fb01a90f1	21	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/actsub2.c	SetAnten	ee-gcc2.9-991111 -O2 -G0
+3f9a097fb01a90f1	21	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/actsub2.c	SetAnten	ee-gcc2.9-991111-01 -O2 -G8
+3ff26ff82a22afb8	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_se.c	ReqCmnSE_SkyDash	ee-gcc2.9-991111 -O2 -G0
+3ff26ff82a22afb8	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_se.c	ReqCmnSE_SkyDash	ee-gcc2.9-991111-01 -O2 -G8
+4004b6b2bee35f3f	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_LBoy	ee-gcc2.9-991111 -O2 -G0
+4004b6b2bee35f3f	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_LBoy	ee-gcc2.9-991111-01 -O2 -G8
+412bbe488e8b5e9f	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ch_act.c	CHAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+412bbe488e8b5e9f	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fa_act.c	FAAct_LongHair4	ee-gcc2.9-991111 -O2 -G0
+412bbe488e8b5e9f	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ch_act.c	CHAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+412bbe488e8b5e9f	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/fa_act.c	FAAct_LongHair4	ee-gcc2.9-991111-01 -O2 -G8
+4181d75aecb24bba	29	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketDmaTagCnt	ee-gcc2.9-991111 -O2 -G0
+4181d75aecb24bba	29	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketDmaTagCnt	ee-gcc2.9-991111-01 -O2 -G8
+431ca3bb17613e5c	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/an_act.c	ANAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+431ca3bb17613e5c	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ax_act.c	AXAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+431ca3bb17613e5c	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ch_act.c	CHAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+431ca3bb17613e5c	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fa_act.c	FAAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+431ca3bb17613e5c	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jm_act.c	JMAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+431ca3bb17613e5c	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ky_act.c	KYAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+431ca3bb17613e5c	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/my_act.c	MYAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+431ca3bb17613e5c	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ve_act.c	VEAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+431ca3bb17613e5c	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/an_act.c	ANAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+431ca3bb17613e5c	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ax_act.c	AXAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+431ca3bb17613e5c	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ch_act.c	CHAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+431ca3bb17613e5c	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/fa_act.c	FAAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+431ca3bb17613e5c	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jm_act.c	JMAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+431ca3bb17613e5c	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/js_act.c	JSAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+431ca3bb17613e5c	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/kr_act.c	KRAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+431ca3bb17613e5c	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ky_act.c	KYAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+431ca3bb17613e5c	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/my_act.c	MYAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+431ca3bb17613e5c	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ve_act.c	VEAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+43cb58ff4136bedd	39	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	GetScoreInfo	ee-gcc2.9-991111 -O2 -G0
+43cb58ff4136bedd	39	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	GetScoreInfo	ee-gcc2.9-991111-01 -O2 -G8
+4439a30c03c569e5	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bk_act.c	func_00171E50	ee-gcc2.9-991111 -O2 -G0
+4439a30c03c569e5	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JY_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+4439a30c03c569e5	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ml_act.c	ML_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+4439a30c03c569e5	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sl_act.c	SL_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+4439a30c03c569e5	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/zt_act.c	ZT_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+4439a30c03c569e5	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bk_act.c	BK_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+4439a30c03c569e5	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	JY_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+4439a30c03c569e5	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ml_act.c	ML_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+4439a30c03c569e5	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sl_act.c	SL_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+4439a30c03c569e5	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/zt_act.c	ZT_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+44559ac65613073f	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ml_act.c	ML_GuardSpecialAttackCheck	ee-gcc2.9-991111 -O2 -G0
+44559ac65613073f	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ml_act.c	ML_GuardSpecialAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+44cfc1ba7c8f6785	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/screen.c	ResetScreen	ee-gcc2.9-991111 -O2 -G0
+44cfc1ba7c8f6785	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/screen.c	ResetScreen	ee-gcc2.96 -O2 -G0
+44cfc1ba7c8f6785	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/screen.c	ResetScreen	ee-gcc2.9-991111-01 -O2 -G8
+450257532e121cd0	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/afterimg.c	InitAfterImage	ee-gcc2.9-991111 -O2 -G0
+450257532e121cd0	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/afterimg.c	InitAfterImage	ee-gcc2.9-991111-01 -O2 -G8
+45a07eaa079d5660	57	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/graph.c	GraphConv	ee-gcc2.9-991111 -O2 -G0
+45a07eaa079d5660	57	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/graph.c	GraphConv	ee-gcc2.9-991111-01 -O2 -G8
+487b0443cb00e14d	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ax_act.c	AX_GuardSpecialAttackCheck	ee-gcc2.9-991111 -O2 -G0
+487b0443cb00e14d	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ax_act.c	AX_GuardSpecialAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+48b420b22a952835	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_VertDownLand	ee-gcc2.9-991111 -O2 -G0
+48b420b22a952835	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_VertDownLand	ee-gcc2.9-991111-01 -O2 -G8
+4940059efcb5cc59	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memory.c	MemorySlotClear	ee-gcc2.9-991111 -O2 -G0
+4940059efcb5cc59	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memory.c	MemorySlotClear	ee-gcc2.9-991111-01 -O2 -G8
+496f5e86b600f6e7	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsGeiza	ee-gcc2.9-991111 -O2 -G0
+496f5e86b600f6e7	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsGeiza	ee-gcc2.9-991111-01 -O2 -G8
+4a2909f90d3c27af	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/po_act.c	PO_GuardSpecialAttackCheck	ee-gcc2.9-991111 -O2 -G0
+4a2909f90d3c27af	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/po_act.c	PO_GuardSpecialAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+4b422b4c14f43d06	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsSita	ee-gcc2.9-991111 -O2 -G0
+4b422b4c14f43d06	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsSitaSita	ee-gcc2.9-991111 -O2 -G0
+4b422b4c14f43d06	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsSita	ee-gcc2.9-991111-01 -O2 -G8
+4b422b4c14f43d06	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsSitaSita	ee-gcc2.9-991111-01 -O2 -G8
+4c3f58614bd24f64	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/po_act.c	PO_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+4c3f58614bd24f64	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/po_act.c	PO_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+4c996bd6145985a6	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsKaen	ee-gcc2.9-991111 -O2 -G0
+4c996bd6145985a6	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsKaen	ee-gcc2.9-991111-01 -O2 -G8
+4d870fde2c015655	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bk_act.c	BKAct_LongHair4	ee-gcc2.9-991111 -O2 -G0
+4d870fde2c015655	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ch_act.c	CHAct_LongHair4	ee-gcc2.9-991111 -O2 -G0
+4d870fde2c015655	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dz_act.c	DZAct_LongHair4	ee-gcc2.9-991111 -O2 -G0
+4d870fde2c015655	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JYAct_Respect2	ee-gcc2.9-991111 -O2 -G0
+4d870fde2c015655	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ml_act.c	MLAct_LongHair4	ee-gcc2.9-991111 -O2 -G0
+4d870fde2c015655	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/my_act.c	MYAct_LongHair4	ee-gcc2.9-991111 -O2 -G0
+4d870fde2c015655	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ts_act.c	TSAct_LongHair4	ee-gcc2.9-991111 -O2 -G0
+4d870fde2c015655	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/zt_act.c	ZTAct_LongHair4	ee-gcc2.9-991111 -O2 -G0
+4d870fde2c015655	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bk_act.c	BKAct_LongHair4	ee-gcc2.9-991111-01 -O2 -G8
+4d870fde2c015655	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ch_act.c	CHAct_LongHair4	ee-gcc2.9-991111-01 -O2 -G8
+4d870fde2c015655	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dz_act.c	DZAct_LongHair4	ee-gcc2.9-991111-01 -O2 -G8
+4d870fde2c015655	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	JYAct_Respect2	ee-gcc2.9-991111-01 -O2 -G8
+4d870fde2c015655	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ml_act.c	MLAct_LongHair4	ee-gcc2.9-991111-01 -O2 -G8
+4d870fde2c015655	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/my_act.c	MYAct_LongHair4	ee-gcc2.9-991111-01 -O2 -G8
+4d870fde2c015655	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ts_act.c	TSAct_LongHair4	ee-gcc2.9-991111-01 -O2 -G8
+4d870fde2c015655	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/zt_act.c	ZTAct_LongHair4	ee-gcc2.9-991111-01 -O2 -G8
+4d91dc28cc89c210	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	read_clut16	ee-gcc2.9-991111 -O2 -G0
+4d91dc28cc89c210	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	read_clut16	ee-gcc2.9-991111-01 -O2 -G8
+4eadd5ec166e29cd	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	HighScore_GetName	ee-gcc2.9-991111 -O2 -G0
+4eadd5ec166e29cd	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	HighScore_GetName	ee-gcc2.9-991111-01 -O2 -G8
+4ee57117dd9140bf	32	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketPackRegsWithTag	ee-gcc2.9-991111 -O2 -G0
+4ee57117dd9140bf	32	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketPackRegsWithTag	ee-gcc2.9-991111-01 -O2 -G8
+4f14d151f21c49af	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	set_replay_sound	ee-gcc2.9-991111 -O2 -G0
+4f14d151f21c49af	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	set_replay_sound	ee-gcc2.96 -O2 -G0
+4f14d151f21c49af	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	set_replay_sound	ee-gcc2.9-991111-01 -O2 -G8
+4faae510cd728950	19	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_Back	ee-gcc2.9-991111 -O2 -G0
+4faae510cd728950	19	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_Back	ee-gcc2.9-991111-01 -O2 -G8
+506b4af9de05b605	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fae_act.c	FALHAct	ee-gcc2.9-991111 -O2 -G0
+506b4af9de05b605	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jye_act.c	JYEFAct_2	ee-gcc2.9-991111 -O2 -G0
+506b4af9de05b605	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/fae_act.c	FALHAct	ee-gcc2.9-991111-01 -O2 -G8
+506b4af9de05b605	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jye_act.c	JYEFAct_2	ee-gcc2.9-991111-01 -O2 -G8
+509b97b83de4b271	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	HighScore_ClearSub	ee-gcc2.9-991111 -O2 -G0
+509b97b83de4b271	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	HighScore_ClearSub	ee-gcc2.9-991111-01 -O2 -G8
+518ce0c27cfb2cb3	51	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	encode_replaydat	ee-gcc2.9-991111 -O2 -G0
+518ce0c27cfb2cb3	51	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	encode_replaydat	ee-gcc2.9-991111-01 -O2 -G8
+51c608d324638f8f	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/gcalc.c	g_roundmin	ee-gcc2.9-991111 -O2 -G0
+51c608d324638f8f	4	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/gcalc.c	g_roundmin	ee-gcc2.9-991111-01 -O2 -G8
+523761052b742672	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/file.c	FileReset	ee-gcc2.9-991111 -O2 -G0
+523761052b742672	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/file.c	FileReset	ee-gcc2.96 -O2 -G0
+523761052b742672	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	InitScore	ee-gcc2.9-991111 -O2 -G0
+523761052b742672	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	InitScore	ee-gcc2.96 -O2 -G0
+523761052b742672	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/file.c	FileReset	ee-gcc2.9-991111-01 -O2 -G8
+523761052b742672	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	InitScore	ee-gcc2.9-991111-01 -O2 -G8
+523761052b742672	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sound.c	ForeStellVoiceLoad	ee-gcc2.9-991111-01 -O2 -G8
+5284dee2f091cf07	30	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_CenterFontDraw	ee-gcc2.9-991111 -O2 -G0
+5284dee2f091cf07	30	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	Cr_CenterFontDraw	ee-gcc2.9-991111-01 -O2 -G8
+529c76ab6cb96bd9	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fa_act.c	FA_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+529c76ab6cb96bd9	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/fa_act.c	FA_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+5304131c201d645b	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMCpObjFunc	ee-gcc2.9-991111 -O2 -G0
+5304131c201d645b	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMCpObjFunc	ee-gcc2.9-991111-01 -O2 -G8
+5321e9bfe3523913	45	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	replay_mode_disp	ee-gcc2.9-991111 -O2 -G0
+5321e9bfe3523913	45	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	replay_mode_disp	ee-gcc2.9-991111-01 -O2 -G8
+532795d90db4e11f	73	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	PXF_WhiteSet	ee-gcc2.9-991111 -O2 -G0
+532795d90db4e11f	73	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	PXF_WhiteSet	ee-gcc2.9-991111-01 -O2 -G8
+536a986f8654e974	6	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memory.c	MemoryErrClear	ee-gcc2.9-991111 -O2 -G0
+536a986f8654e974	6	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memory.c	MemoryErrClear	ee-gcc2.96 -O2 -G0
+536a986f8654e974	6	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memory.c	MemoryErrClear	ee-gcc2.9-991111-01 -O2 -G8
+538047d00bc710cc	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/poly_eff.c	FillPoint3Z	ee-gcc2.9-991111 -O2 -G0
+538047d00bc710cc	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/poly_eff.c	FillPoint3Z	ee-gcc2.96 -O2 -G0
+538047d00bc710cc	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/poly_eff.c	FillPoint3Z	ee-gcc2.9-991111-01 -O2 -G8
+53b68b1d1ac1d1fd	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/stgsel.c	StgSelDC	ee-gcc2.9-991111 -O2 -G0
+53b68b1d1ac1d1fd	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/stgsel.c	StgSelDC	ee-gcc2.9-991111-01 -O2 -G8
+53b7946a2a44406a	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_GLLOOP	ee-gcc2.9-991111 -O2 -G0
+53b7946a2a44406a	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_GLLOOP	ee-gcc2.9-991111-01 -O2 -G8
+544a067b9c9d37a0	54	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/polydraw.c	polydraw_WLine	ee-gcc2.9-991111 -O2 -G0
+544a067b9c9d37a0	54	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/polydraw.c	polydraw_WLine	ee-gcc2.9-991111-01 -O2 -G8
+54dc8760aa6136f8	23	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	Diagram_GetWinnerCount	ee-gcc2.9-991111 -O2 -G0
+54dc8760aa6136f8	23	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	Diagram_GetWinnerCount	ee-gcc2.9-991111-01 -O2 -G8
+54e57d97aa87b6c6	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/my_act.c	MYHW5_LandInterruptProc	ee-gcc2.9-991111 -O2 -G0
+54e57d97aa87b6c6	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/my_act.c	MYHW5_LandInterruptProc	ee-gcc2.9-991111-01 -O2 -G8
+559ee755fb4cdc5d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dcfont.c	load_font	ee-gcc2.9-991111 -O2 -G0
+559ee755fb4cdc5d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dcfont.c	load_font	ee-gcc2.96 -O2 -G0
+559ee755fb4cdc5d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dcfont.c	load_font	ee-gcc2.9-991111-01 -O2 -G8
+56368ad7c1332738	22	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketCopy	ee-gcc2.9-991111 -O2 -G0
+56368ad7c1332738	22	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketCopy	ee-gcc2.9-991111-01 -O2 -G8
+56487c6b479a0c1d	28	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/finish.c	KakuseiFinishDrawMain	ee-gcc2.9-991111 -O2 -G0
+56487c6b479a0c1d	28	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/finish.c	KakuseiFinishDrawMain	ee-gcc2.9-991111-01 -O2 -G8
+584537e8afffe26f	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/graph.c	GraphBegin	ee-gcc2.9-991111 -O2 -G0
+584537e8afffe26f	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/graph.c	GraphBegin	ee-gcc2.96 -O2 -G0
+584537e8afffe26f	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/graph.c	GraphBegin	ee-gcc2.9-991111-01 -O2 -G8
+58bd2e409aed4f5d	5	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	get_ggmode	ee-gcc2.9-991111 -O2 -G0
+58bd2e409aed4f5d	5	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	get_ggmode	ee-gcc2.9-991111-01 -O2 -G8
+59143a800263ed98	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ve_act.c	VE_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+59143a800263ed98	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ve_act.c	VE_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+5a8d434a3e044628	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/kye_act.c	KYSEAct_20	ee-gcc2.9-991111 -O2 -G0
+5a8d434a3e044628	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/kye_act.c	KYSEAct_20	ee-gcc2.9-991111-01 -O2 -G8
+5ac4be8bfcb7b2e5	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsROMANCHANSEL	ee-gcc2.9-991111 -O2 -G0
+5ac4be8bfcb7b2e5	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsROMANCHANSEL	ee-gcc2.9-991111-01 -O2 -G8
+5b5e774e140b00df	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/an_act.c	AN_GuardSpecialAttackCheck	ee-gcc2.9-991111 -O2 -G0
+5b5e774e140b00df	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/an_act.c	AN_GuardSpecialAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+5bda0b2e101711f1	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_VertDown	ee-gcc2.9-991111 -O2 -G0
+5bda0b2e101711f1	4	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_VertDown	ee-gcc2.9-991111-01 -O2 -G8
+5c2d837d0d7317e0	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/soundnew.c	SnDrvStop	ee-gcc2.9-991111 -O2 -G0
+5c2d837d0d7317e0	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/soundnew.c	SnDrvStop	ee-gcc2.9-991111-01 -O2 -G8
+5c79f0d305bc0e5e	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/tension.c	Tension_Add_ByLongHair	ee-gcc2.9-991111 -O2 -G0
+5c79f0d305bc0e5e	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/tension.c	Tension_Add_ByLongHair	ee-gcc2.96 -O2 -G0
+5c79f0d305bc0e5e	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/tension.c	Tension_Add_ByLongHair	ee-gcc2.9-991111-01 -O2 -G8
+5e09c3d39a149b88	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsHard1	ee-gcc2.9-991111 -O2 -G0
+5e09c3d39a149b88	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsHard1	ee-gcc2.9-991111-01 -O2 -G8
+5ea2452bbbb2469a	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/system.c	G_sprintf_arg1	ee-gcc2.9-991111 -O2 -G0
+5ea2452bbbb2469a	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/system.c	G_sprintf_arg1	ee-gcc2.9-991111-01 -O2 -G8
+5fc31eff0906a648	38	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/select.c	qsel_disp_name	ee-gcc2.9-991111 -O2 -G0
+5fc31eff0906a648	38	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/select.c	qsel_disp_name	ee-gcc2.9-991111-01 -O2 -G8
+6194f3d34c542a9b	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_StandDamage2	ee-gcc2.9-991111 -O2 -G0
+6194f3d34c542a9b	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_StandDamage2	ee-gcc2.9-991111-01 -O2 -G8
+61b0a010e273dea5	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ax_act.c	AXAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+61b0a010e273dea5	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ax_act.c	AXAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+62b99576f7f884d5	24	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	PXF_GetSysSprite	ee-gcc2.9-991111 -O2 -G0
+62b99576f7f884d5	24	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	PXF_GetSysSprite	ee-gcc2.9-991111-01 -O2 -G8
+62bcd5ff0f3758be	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_DustAttack	ee-gcc2.9-991111 -O2 -G0
+62bcd5ff0f3758be	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_DustAttack	ee-gcc2.9-991111-01 -O2 -G8
+63870c4126c16b9a	21	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/opening.c	Opening_Flash	ee-gcc2.9-991111 -O2 -G0
+63870c4126c16b9a	21	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/opening.c	Opening_Flash	ee-gcc2.9-991111-01 -O2 -G8
+644f44011f45aedd	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/poe_act.c	POBMAct_PBFire1	ee-gcc2.9-991111 -O2 -G0
+644f44011f45aedd	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/poe_act.c	POBMAct_PBFire1	ee-gcc2.9-991111-01 -O2 -G8
+64cb46d8875abba6	24	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketPackRegWithTag	ee-gcc2.9-991111 -O2 -G0
+64cb46d8875abba6	24	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketPackRegWithTag	ee-gcc2.9-991111-01 -O2 -G8
+64fba24393d628a6	30	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	disp_koron_one	ee-gcc2.9-991111 -O2 -G0
+64fba24393d628a6	30	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	disp_koron_one	ee-gcc2.9-991111-01 -O2 -G8
+655bd9ee61aad57f	483	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	PXF_SendPalette	ee-gcc2.9-991111 -O2 -G0
+655bd9ee61aad57f	483	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	PXF_SendPalette	ee-gcc2.9-991111-01 -O2 -G8
+67498541a7981e75	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_StandLowDamage	ee-gcc2.9-991111 -O2 -G0
+67498541a7981e75	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_StandLowDamage	ee-gcc2.9-991111-01 -O2 -G8
+6751b0be1c20eac4	40	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/finish.c	KakuseiFinishParticlePointClear	ee-gcc2.9-991111 -O2 -G0
+6751b0be1c20eac4	40	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/finish.c	KakuseiFinishParticlePointClear	ee-gcc2.9-991111-01 -O2 -G8
+675a2ae1c69ccb0e	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/plcolchk.c	ReqHitEffectSlashV	ee-gcc2.9-991111 -O2 -G0
+675a2ae1c69ccb0e	4	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/plcolchk.c	ReqHitEffectSlashV	ee-gcc2.9-991111-01 -O2 -G8
+67c1174df9ca8019	77	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/game.c	ObjLinkSub	ee-gcc2.9-991111 -O2 -G0
+67c1174df9ca8019	77	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/game.c	ObjLinkSub	ee-gcc2.9-991111-01 -O2 -G8
+67e6efcb43e91cd4	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_se.c	ReqCmnSE_PerfectGuard	ee-gcc2.9-991111 -O2 -G0
+67e6efcb43e91cd4	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_se.c	ReqCmnSE_PerfectGuard	ee-gcc2.9-991111-01 -O2 -G8
+681ab47a678f4894	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_Down	ee-gcc2.9-991111 -O2 -G0
+681ab47a678f4894	4	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_Down	ee-gcc2.9-991111-01 -O2 -G8
+685c08d5cd34f9dc	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/gcalc.c	g_round	ee-gcc2.9-991111 -O2 -G0
+685c08d5cd34f9dc	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/gcalc.c	g_round	ee-gcc2.9-991111-01 -O2 -G8
+68f46da2d42d7792	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bk_act.c	BKAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+68f46da2d42d7792	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JYAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+68f46da2d42d7792	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ml_act.c	MLAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+68f46da2d42d7792	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sl_act.c	SLAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+68f46da2d42d7792	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/zt_act.c	ZTAct_LongHair2	ee-gcc2.9-991111 -O2 -G0
+68f46da2d42d7792	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bk_act.c	BKAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+68f46da2d42d7792	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	JYAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+68f46da2d42d7792	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ml_act.c	MLAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+68f46da2d42d7792	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sl_act.c	SLAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+68f46da2d42d7792	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/zt_act.c	ZTAct_LongHair2	ee-gcc2.9-991111-01 -O2 -G8
+697d1fcdf87f569b	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	HighScore_GetScore	ee-gcc2.9-991111 -O2 -G0
+697d1fcdf87f569b	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	HighScore_GetScore	ee-gcc2.9-991111-01 -O2 -G8
+6a0d19fac47785f7	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_StandDamage	ee-gcc2.9-991111 -O2 -G0
+6a0d19fac47785f7	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_StandDamage	ee-gcc2.9-991111-01 -O2 -G8
+6b506286c3b595b4	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	Score_GetScorerate	ee-gcc2.9-991111 -O2 -G0
+6b506286c3b595b4	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	Score_GetScorerate	ee-gcc2.9-991111-01 -O2 -G8
+6b5c21d43861c378	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYFUAct_3	ee-gcc2.9-991111 -O2 -G0
+6b5c21d43861c378	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYFUAct_3	ee-gcc2.9-991111-01 -O2 -G8
+6b828703ff0406cb	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SkyGuard2	ee-gcc2.9-991111 -O2 -G0
+6b828703ff0406cb	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SkyGuard2	ee-gcc2.9-991111-01 -O2 -G8
+6c50a7e28d2d4e6e	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JYAct_Respect4	ee-gcc2.9-991111 -O2 -G0
+6c50a7e28d2d4e6e	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	JYAct_Respect4	ee-gcc2.9-991111-01 -O2 -G8
+6c5b0f2b82199e9b	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYIKAct_5	ee-gcc2.9-991111 -O2 -G0
+6c5b0f2b82199e9b	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYIKAct_5	ee-gcc2.9-991111-01 -O2 -G8
+6c64601d4129360e	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	PXF_SysSpriteClear	ee-gcc2.9-991111 -O2 -G0
+6c64601d4129360e	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	PXF_SysSpriteClear	ee-gcc2.9-991111-01 -O2 -G8
+6c99e876f2bf7c79	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	replay_chk_connect	ee-gcc2.9-991111 -O2 -G0
+6c99e876f2bf7c79	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	replay_chk_connect	ee-gcc2.9-991111-01 -O2 -G8
+6db1bd7fe229bd07	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsFireWheel	ee-gcc2.9-991111 -O2 -G0
+6db1bd7fe229bd07	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsFireWheel	ee-gcc2.9-991111-01 -O2 -G8
+6e666b306e049e01	43	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/screen.c	PosChaseExe	ee-gcc2.9-991111 -O2 -G0
+6e666b306e049e01	43	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/screen.c	PosChaseExe	ee-gcc2.9-991111-01 -O2 -G8
+6ee66c2ca1d89eca	48	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketSendNow	ee-gcc2.9-991111 -O2 -G0
+6ee66c2ca1d89eca	48	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketSendNow	ee-gcc2.9-991111-01 -O2 -G8
+6f89ff3fd7f7251f	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memory.c	MemoryDir	ee-gcc2.9-991111 -O2 -G0
+6f89ff3fd7f7251f	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memory.c	MemoryDir	ee-gcc2.9-991111-01 -O2 -G8
+70212220b1a77432	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cpu.c	get_cpulvl	ee-gcc2.9-991111 -O2 -G0
+70212220b1a77432	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cpu.c	get_cpulvl	ee-gcc2.9-991111-01 -O2 -G8
+70f3d1063d0440ac	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/my_act.c	MYAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+70f3d1063d0440ac	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/my_act.c	MYAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+719106b624cf10a5	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/throw.c	SetThrowDamageStatus	ee-gcc2.9-991111 -O2 -G0
+719106b624cf10a5	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/throw.c	SetThrowDamageStatus	ee-gcc2.9-991111-01 -O2 -G8
+72229493902049ce	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_se.c	ReqCmnSE_Sousai	ee-gcc2.9-991111 -O2 -G0
+72229493902049ce	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_se.c	ReqCmnSE_Sousai	ee-gcc2.96 -O2 -G0
+72229493902049ce	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_se.c	ReqCmnSE_Sousai	ee-gcc2.9-991111-01 -O2 -G8
+7268d8fda1acce9a	50	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	PasswordDecode	ee-gcc2.9-991111 -O2 -G0
+7268d8fda1acce9a	50	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	PasswordDecode	ee-gcc2.9-991111-01 -O2 -G8
+72b5827552fabdcd	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/zt_act.c	ZTHW6ExCommandCheck2	ee-gcc2.9-991111 -O2 -G0
+72b5827552fabdcd	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/zt_act.c	ZTHW6ExCommandCheck2	ee-gcc2.9-991111-01 -O2 -G8
+72b94fb90dd7a333	28	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sle_act.c	SLTRAct_1	ee-gcc2.9-991111 -O2 -G0
+72b94fb90dd7a333	28	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sle_act.c	SLTRAct_1	ee-gcc2.9-991111-01 -O2 -G8
+7319ba51b0fceb5c	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SkyDamage2	ee-gcc2.9-991111 -O2 -G0
+7319ba51b0fceb5c	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SkyDamage2	ee-gcc2.9-991111-01 -O2 -G8
+73407d9665f26bf8	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_StandLowDamage2	ee-gcc2.9-991111 -O2 -G0
+73407d9665f26bf8	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_StandLowDamage2	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/an_act.c	ANAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ax_act.c	AXAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bk_act.c	BKAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ch_act.c	CHAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dz_act.c	DZAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fa_act.c	FAAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jm_act.c	JMAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JYAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ky_act.c	KYAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ml_act.c	MLAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/my_act.c	MYAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/po_act.c	POAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sl_act.c	SLAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ve_act.c	VEAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/zt_act.c	ZTAct_LongHair1	ee-gcc2.9-991111 -O2 -G0
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/an_act.c	ANAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ax_act.c	AXAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bk_act.c	BKAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ch_act.c	CHAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dz_act.c	DZAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/fa_act.c	FAAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jm_act.c	JMAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	JYAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ky_act.c	KYAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ml_act.c	MLAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/my_act.c	MYAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/po_act.c	POAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sl_act.c	SLAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ve_act.c	VEAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73b854ce44a78c76	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/zt_act.c	ZTAct_LongHair1	ee-gcc2.9-991111-01 -O2 -G8
+73cdba40c638f45b	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sobj_act.c	STSObj2_Main	ee-gcc2.9-991111 -O2 -G0
+73cdba40c638f45b	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sobj_act.c	STSObj2_Main	ee-gcc2.9-991111-01 -O2 -G8
+74ae7fbc7e2b65b0	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMHSAct_2	ee-gcc2.9-991111 -O2 -G0
+74ae7fbc7e2b65b0	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMHSAct_2	ee-gcc2.9-991111-01 -O2 -G8
+74ce9707257a3242	38	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	PXF_SetPalette	ee-gcc2.9-991111 -O2 -G0
+74ce9707257a3242	38	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	PXF_SetPalette	ee-gcc2.9-991111-01 -O2 -G8
+7682959e7606f2c9	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYFUAct_HoopShoot	ee-gcc2.9-991111 -O2 -G0
+7682959e7606f2c9	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYFUAct_HoopShoot	ee-gcc2.9-991111-01 -O2 -G8
+770f825edd1baaef	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fa_act.c	FAAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+770f825edd1baaef	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/fa_act.c	FAAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+776a996bb8cb804a	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jye_act.c	JYSMAct_1	ee-gcc2.9-991111 -O2 -G0
+776a996bb8cb804a	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jye_act.c	JYSMAct_1	ee-gcc2.9-991111-01 -O2 -G8
+7831be2cde32a2b4	33	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	Score_GetScoreByDamage	ee-gcc2.9-991111 -O2 -G0
+7831be2cde32a2b4	33	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	Score_GetScoreByDamage	ee-gcc2.9-991111-01 -O2 -G8
+7908717fdba62803	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	AddScore	ee-gcc2.9-991111 -O2 -G0
+7908717fdba62803	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	AddScore	ee-gcc2.9-991111-01 -O2 -G8
+79435b757f51eb3a	32	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	rep_id_get	ee-gcc2.9-991111 -O2 -G0
+79435b757f51eb3a	32	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	rep_id_get	ee-gcc2.9-991111-01 -O2 -G8
+7a0866bbebd09153	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sin.c	G_Cos	ee-gcc2.9-991111 -O2 -G0
+7a0866bbebd09153	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sin.c	nlCos	ee-gcc2.9-991111 -O2 -G0
+7a0866bbebd09153	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sin.c	G_Cos	ee-gcc2.9-991111-01 -O2 -G8
+7a0866bbebd09153	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sin.c	nlCos	ee-gcc2.9-991111-01 -O2 -G8
+7a08c7c18453b6cc	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/objwork.c	SearchEffectWorkActno	ee-gcc2.9-991111 -O2 -G0
+7a08c7c18453b6cc	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/objwork.c	SearchEffectWorkActno	ee-gcc2.9-991111-01 -O2 -G8
+7bb0cd357b97e49d	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/opt_vm.c	MemAccess_Init	ee-gcc2.9-991111 -O2 -G0
+7bb0cd357b97e49d	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/opt_vm.c	MemAccess_Init	ee-gcc2.9-991111-01 -O2 -G8
+7c597630f41d6800	60	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/polydraw.c	polydraw_PBox	ee-gcc2.9-991111 -O2 -G0
+7c597630f41d6800	60	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/polydraw.c	polydraw_PBox	ee-gcc2.9-991111-01 -O2 -G8
+7cb5af0604b66e79	47	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memacc.c	vm_error	ee-gcc2.9-991111 -O2 -G0
+7cb5af0604b66e79	47	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memacc.c	vm_error	ee-gcc2.9-991111-01 -O2 -G8
+7f915c842d7798a7	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsYogax2	ee-gcc2.9-991111 -O2 -G0
+7f915c842d7798a7	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsYogax2	ee-gcc2.9-991111-01 -O2 -G8
+813cfad6a20752f2	42	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketDmaTagRefs	ee-gcc2.9-991111 -O2 -G0
+813cfad6a20752f2	42	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketDmaTagRefs	ee-gcc2.9-991111-01 -O2 -G8
+8469869c6a08bc2e	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_ForwardDown	ee-gcc2.9-991111 -O2 -G0
+8469869c6a08bc2e	4	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_ForwardDown	ee-gcc2.9-991111-01 -O2 -G8
+8486f637228ba546	21	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/plcolchk.c	RequestGuard	ee-gcc2.9-991111 -O2 -G0
+8486f637228ba546	21	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/plcolchk.c	RequestGuard	ee-gcc2.9-991111-01 -O2 -G8
+8526a5361522de40	72	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/objwork.c	LoadFrameBufferObject	ee-gcc2.9-991111 -O2 -G0
+8526a5361522de40	72	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/objwork.c	LoadFrameBufferObject	ee-gcc2.9-991111-01 -O2 -G8
+861df40071dc1cba	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ch_act.c	CH_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+861df40071dc1cba	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ch_act.c	CH_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+86df32e9689a1bc7	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ax_act.c	AX_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+86df32e9689a1bc7	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dz_act.c	DZ_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+86df32e9689a1bc7	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jm_act.c	JM_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+86df32e9689a1bc7	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ax_act.c	AX_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+86df32e9689a1bc7	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dz_act.c	DZ_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+86df32e9689a1bc7	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jm_act.c	JM_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+8769e3263d3e2042	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsHadou	ee-gcc2.9-991111 -O2 -G0
+8769e3263d3e2042	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsHadou	ee-gcc2.9-991111-01 -O2 -G8
+876f1e44fed54af7	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_ForwardDownLand	ee-gcc2.9-991111 -O2 -G0
+876f1e44fed54af7	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_ForwardDownLand	ee-gcc2.9-991111-01 -O2 -G8
+8867cc8133b16815	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/tension.c	Tension_Add_Guard	ee-gcc2.9-991111 -O2 -G0
+8867cc8133b16815	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/tension.c	Tension_Add_Guard	ee-gcc2.9-991111-01 -O2 -G8
+89d6e9f5bb7a88cb	19	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_Bite1	ee-gcc2.9-991111 -O2 -G0
+89d6e9f5bb7a88cb	19	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_Bite2	ee-gcc2.9-991111 -O2 -G0
+89d6e9f5bb7a88cb	19	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_Bite4	ee-gcc2.9-991111 -O2 -G0
+89d6e9f5bb7a88cb	19	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	func_00176EF0	ee-gcc2.9-991111 -O2 -G0
+89d6e9f5bb7a88cb	19	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_Bite1	ee-gcc2.9-991111-01 -O2 -G8
+89d6e9f5bb7a88cb	19	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_Bite2	ee-gcc2.9-991111-01 -O2 -G8
+89d6e9f5bb7a88cb	19	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_Bite4	ee-gcc2.9-991111-01 -O2 -G8
+8c62ea5bb5e5f2b8	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	clrl_commanddat	ee-gcc2.9-991111 -O2 -G0
+8c62ea5bb5e5f2b8	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	clrl_commanddat	ee-gcc2.9-991111-01 -O2 -G8
+8c68a6efe9cb86da	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jye_act.c	JYCOAct_Bound	ee-gcc2.9-991111 -O2 -G0
+8c68a6efe9cb86da	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jye_act.c	JYCOAct_Bound	ee-gcc2.9-991111-01 -O2 -G8
+8d4f467a2ea9420e	72	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/stgsel.c	DrawIcon	ee-gcc2.9-991111 -O2 -G0
+8d4f467a2ea9420e	72	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/stgsel.c	DrawIcon	ee-gcc2.9-991111-01 -O2 -G8
+8d7522d26c1f2588	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sin.c	Sin	ee-gcc2.9-991111 -O2 -G0
+8d7522d26c1f2588	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sin.c	Sin	ee-gcc2.9-991111-01 -O2 -G8
+8d768fb5f6648554	29	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/system.c	mmalloc	ee-gcc2.9-991111 -O2 -G0
+8d768fb5f6648554	29	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/system.c	mmalloc	ee-gcc2.9-991111-01 -O2 -G8
+8e4043e89722c935	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMTMAct_0	ee-gcc2.9-991111 -O2 -G0
+8e4043e89722c935	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMTMAct_0	ee-gcc2.9-991111-01 -O2 -G8
+8f29410197f9ce42	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketPointerSet	ee-gcc2.9-991111 -O2 -G0
+8f29410197f9ce42	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketPointerSet	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/axe_act.c	AXVQAct_ITHahen	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bke_act.c	BKSA_Act	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/che_act.c	CHKHAct_1	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_Create	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/eff_act.c	CMNEFFActH17_H	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/eff_act.c	CMNEFFActH17_V	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/eff_act.c	EFFK25ActDead	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jye_act.c	JYCOAct_Dead	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/kye_act.c	KYSEAct_EntryC	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYIKAct_Entry	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sle_act.c	SLVIVVAct_1	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sle_act.c	SLVVAct_1	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/tse_act.c	TSKR_Act_Leave	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/vee_act.c	VEKTAct_Def	ee-gcc2.9-991111 -O2 -G0
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/axe_act.c	AXVQAct_ITHahen	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bke_act.c	BKSA_Act	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/che_act.c	CHKHAct_1	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_Create	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/eff_act.c	CMNEFFActH17_H	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/eff_act.c	CMNEFFActH17_V	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/eff_act.c	EFFK25ActDead	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jse_act.c	JSEFAct_Hissatu4_Effect	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jse_act.c	JSEXAct_ITHahen	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jye_act.c	JYCOAct_Dead	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/kye_act.c	KYSEAct_EntryC	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYIKAct_Entry	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sle_act.c	SLVIVVAct_1	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sle_act.c	SLVVAct_1	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/tse_act.c	TSKR_Act_Leave	ee-gcc2.9-991111-01 -O2 -G8
+8fad804e67b9ad2d	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/vee_act.c	VEKTAct_Def	ee-gcc2.9-991111-01 -O2 -G8
+9051405e8299e208	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ax_act.c	AX_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+9051405e8299e208	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ax_act.c	AX_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+92881ecb0d9b9e7d	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/finish.c	KakuseiBG_GetFadeVal	ee-gcc2.9-991111 -O2 -G0
+92881ecb0d9b9e7d	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/finish.c	KakuseiBG_GetFadeVal	ee-gcc2.96 -O2 -G0
+92881ecb0d9b9e7d	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bg.c	GetBGFade	ee-gcc2.9-991111-01 -O2 -G8
+92881ecb0d9b9e7d	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/finish.c	KakuseiBG_GetFadeVal	ee-gcc2.9-991111-01 -O2 -G8
+9328ccbd2f829838	20	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	BauckUpChkChank	ee-gcc2.9-991111 -O2 -G0
+9328ccbd2f829838	20	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	BauckUpChkChank	ee-gcc2.9-991111-01 -O2 -G8
+955e2a393f780a42	39	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/text.c	TextPutX	ee-gcc2.9-991111 -O2 -G0
+955e2a393f780a42	39	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/text.c	TextPutX	ee-gcc2.9-991111-01 -O2 -G8
+95c86cbb8388f5a0	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bke_act.c	BKMJ_Def	ee-gcc2.9-991111 -O2 -G0
+95c86cbb8388f5a0	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/che_act.c	CHBBAct_1	ee-gcc2.9-991111 -O2 -G0
+95c86cbb8388f5a0	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMFKAct_0	ee-gcc2.9-991111 -O2 -G0
+95c86cbb8388f5a0	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/poe_act.c	POBMAct_POE2_1	ee-gcc2.9-991111 -O2 -G0
+95c86cbb8388f5a0	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bke_act.c	BKMJ_Def	ee-gcc2.9-991111-01 -O2 -G8
+95c86cbb8388f5a0	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/che_act.c	CHBBAct_1	ee-gcc2.9-991111-01 -O2 -G8
+95c86cbb8388f5a0	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMFKAct_0	ee-gcc2.9-991111-01 -O2 -G8
+95c86cbb8388f5a0	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/poe_act.c	POBMAct_POE2_1	ee-gcc2.9-991111-01 -O2 -G8
+961b7923d2d8c01b	57	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	vram_sort	ee-gcc2.9-991111 -O2 -G0
+961b7923d2d8c01b	57	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	vram_sort	ee-gcc2.9-991111-01 -O2 -G8
+96426b949a7df72c	35	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	Diagram_GetScore	ee-gcc2.9-991111 -O2 -G0
+96426b949a7df72c	35	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	Diagram_GetScore	ee-gcc2.9-991111-01 -O2 -G8
+966fa49ea0d0a215	81	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/nameentr.c	NameEntryDecision	ee-gcc2.9-991111 -O2 -G0
+966fa49ea0d0a215	81	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/nameentr.c	NameEntryDecision	ee-gcc2.9-991111-01 -O2 -G8
+98ab17e54d84a098	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_GetCrditCnt	ee-gcc2.9-991111 -O2 -G0
+98ab17e54d84a098	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_GetCrditCnt	ee-gcc2.96 -O2 -G0
+98ab17e54d84a098	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_IsCreditEnough	ee-gcc2.9-991111 -O2 -G0
+98ab17e54d84a098	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_IsCreditEnough	ee-gcc2.96 -O2 -G0
+98ab17e54d84a098	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	Cr_GetCrditCnt	ee-gcc2.9-991111-01 -O2 -G8
+98ab17e54d84a098	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	Cr_IsCreditEnough	ee-gcc2.9-991111-01 -O2 -G8
+99a71b661efef4b5	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JY_GuardSpecialAttackCheck	ee-gcc2.9-991111 -O2 -G0
+99a71b661efef4b5	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	JY_GuardSpecialAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+9a57214ead1a84e9	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/plcolchk.c	ReqHitEffectSlashH	ee-gcc2.9-991111 -O2 -G0
+9a57214ead1a84e9	4	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/plcolchk.c	ReqHitEffectSlashH	ee-gcc2.9-991111-01 -O2 -G8
+9b8f46e09aa8bd3b	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SkyGuard	ee-gcc2.9-991111 -O2 -G0
+9b8f46e09aa8bd3b	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SkyGuard	ee-gcc2.9-991111-01 -O2 -G8
+9c6f0c0246e66a79	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jm_act.c	JM_GuardSpecialAttackCheck	ee-gcc2.9-991111 -O2 -G0
+9c6f0c0246e66a79	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sl_act.c	SL_GuardSpecialAttackCheck	ee-gcc2.9-991111 -O2 -G0
+9c6f0c0246e66a79	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jm_act.c	JM_GuardSpecialAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+9c6f0c0246e66a79	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sl_act.c	SL_GuardSpecialAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+9cc79711a64bbdf9	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/che_act.c	CHCBAct_0	ee-gcc2.9-991111 -O2 -G0
+9cc79711a64bbdf9	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/che_act.c	CHCBAct_0	ee-gcc2.9-991111-01 -O2 -G8
+9cd64d6d520fa8e5	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	PXF_GetSize	ee-gcc2.9-991111 -O2 -G0
+9cd64d6d520fa8e5	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	PXF_GetSize	ee-gcc2.9-991111-01 -O2 -G8
+9d445405358fbce7	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dz_act.c	DZ_GuardSpecialAttackCheck	ee-gcc2.9-991111 -O2 -G0
+9d445405358fbce7	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dz_act.c	DZ_GuardSpecialAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+9d6f3043ecf3bcaa	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ml_act.c	MLAct_EntryC_Damage	ee-gcc2.9-991111 -O2 -G0
+9d6f3043ecf3bcaa	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ml_act.c	MLAct_EntryC_Damage	ee-gcc2.9-991111-01 -O2 -G8
+9d701b9586dd4255	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsTatsumaki	ee-gcc2.9-991111 -O2 -G0
+9d701b9586dd4255	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsTatsumaki	ee-gcc2.9-991111-01 -O2 -G8
+9d72985a868a9859	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sl_act.c	SL_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+9d72985a868a9859	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sl_act.c	SL_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+9ddab1f35badc306	26	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/file.c	FileReadSelect	ee-gcc2.9-991111 -O2 -G0
+9ddab1f35badc306	26	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/file.c	FileReadSelect	ee-gcc2.9-991111-01 -O2 -G8
+9ee62f6c81c79c39	23	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	set_random_seed	ee-gcc2.9-991111 -O2 -G0
+9ee62f6c81c79c39	23	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	set_random_seed	ee-gcc2.9-991111-01 -O2 -G8
+9ef9df578b16749b	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/kye_act.c	KYSEAct_00	ee-gcc2.9-991111 -O2 -G0
+9ef9df578b16749b	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mle_act.c	MLRSAct_0	ee-gcc2.9-991111 -O2 -G0
+9ef9df578b16749b	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/poe_act.c	POBMAct_PBFire2	ee-gcc2.9-991111 -O2 -G0
+9ef9df578b16749b	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sle_act.c	SLTRAct_0	ee-gcc2.9-991111 -O2 -G0
+9ef9df578b16749b	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/kye_act.c	KYSEAct_00	ee-gcc2.9-991111-01 -O2 -G8
+9ef9df578b16749b	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mle_act.c	MLRSAct_0	ee-gcc2.9-991111-01 -O2 -G8
+9ef9df578b16749b	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/poe_act.c	POBMAct_PBFire2	ee-gcc2.9-991111-01 -O2 -G8
+9ef9df578b16749b	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sle_act.c	SLTRAct_0	ee-gcc2.9-991111-01 -O2 -G8
+9f16370b913a5e79	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/select.c	SelectLoad	ee-gcc2.9-991111 -O2 -G0
+9f16370b913a5e79	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/select.c	SelectLoad	ee-gcc2.96 -O2 -G0
+9f16370b913a5e79	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/select.c	SelectLoad	ee-gcc2.9-991111-01 -O2 -G8
+9f16370b913a5e79	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/story.c	StoryLoad	ee-gcc2.9-991111-01 -O2 -G8
+a0208194be216ba2	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsPG	ee-gcc2.9-991111 -O2 -G0
+a0208194be216ba2	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsPG	ee-gcc2.9-991111-01 -O2 -G8
+a06750480237c469	19	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/screen.c	World2ScreenX	ee-gcc2.9-991111 -O2 -G0
+a06750480237c469	19	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/screen.c	World2ScreenY	ee-gcc2.9-991111 -O2 -G0
+a06750480237c469	19	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/screen.c	World2ScreenX	ee-gcc2.9-991111-01 -O2 -G8
+a06750480237c469	19	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/screen.c	World2ScreenY	ee-gcc2.9-991111-01 -O2 -G8
+a0aabc4a7b5c6404	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYIBAct_BABA2	ee-gcc2.9-991111 -O2 -G0
+a0aabc4a7b5c6404	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYIBAct_BABA2	ee-gcc2.9-991111-01 -O2 -G8
+a14a06cf2d749c81	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketSendIt	ee-gcc2.9-991111 -O2 -G0
+a14a06cf2d749c81	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketSendIt	ee-gcc2.9-991111-01 -O2 -G8
+a260c88f9d944245	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	get_player	ee-gcc2.9-991111 -O2 -G0
+a260c88f9d944245	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	get_player	ee-gcc2.96 -O2 -G0
+a260c88f9d944245	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	get_replay_sound	ee-gcc2.9-991111 -O2 -G0
+a260c88f9d944245	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	get_replay_sound	ee-gcc2.96 -O2 -G0
+a260c88f9d944245	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	get_player	ee-gcc2.9-991111-01 -O2 -G8
+a260c88f9d944245	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	get_replay_sound	ee-gcc2.9-991111-01 -O2 -G8
+a260c88f9d944245	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/vsctrl.c	IsDemoBattle	ee-gcc2.9-991111-01 -O2 -G8
+a2a470fc9f0147be	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ky_act.c	KYAct_LongHair4	ee-gcc2.9-991111 -O2 -G0
+a2a470fc9f0147be	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ky_act.c	KYAct_LongHair4	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fa_act.c	FAAct_SitBackWalk	ee-gcc2.9-991111 -O2 -G0
+a338270cfeb804d9	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fa_act.c	FAAct_SitForwardWalk	ee-gcc2.9-991111 -O2 -G0
+a338270cfeb804d9	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fae_act.c	ReversDraw	ee-gcc2.9-991111 -O2 -G0
+a338270cfeb804d9	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMDSAct_1	ee-gcc2.9-991111 -O2 -G0
+a338270cfeb804d9	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMDSAct_End_1	ee-gcc2.9-991111 -O2 -G0
+a338270cfeb804d9	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYIBAct_BABAWin	ee-gcc2.9-991111 -O2 -G0
+a338270cfeb804d9	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYIGAct_GAKIWIN	ee-gcc2.9-991111 -O2 -G0
+a338270cfeb804d9	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYIGAct_PenginLand	ee-gcc2.9-991111 -O2 -G0
+a338270cfeb804d9	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYIGAct_april	ee-gcc2.9-991111 -O2 -G0
+a338270cfeb804d9	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/poe_act.c	POBMAct_POE2_3	ee-gcc2.9-991111 -O2 -G0
+a338270cfeb804d9	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/poe_act.c	POGBAct_1	ee-gcc2.9-991111 -O2 -G0
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	platforms/common/core/abi_glue.c	ggx_port_EndtoAction_void	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	platforms/common/core/abi_glue.c	ggx_port_EndtoStand_void	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	platforms/common/core/abi_glue.c	ggx_port_FTO_Exe_void	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	platforms/common/core/abi_glue.c	ggx_port_MemoryInit_1	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	platforms/common/core/abi_glue.c	ggx_port_PXF_SendPalette_void	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	platforms/common/core/abi_glue.c	ggx_port_SearchCharacterExecute_void	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	platforms/common/core/abi_glue.c	ggx_port_TimetoAction_void	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	platforms/common/core/abi_glue.c	ggx_port_privatese_request_void	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	platforms/common/core/abi_glue.c	ggx_port_sceSifInitRpc_void	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	platforms/common/core/abi_glue.c	ggx_port_sound_request_void	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	platforms/common/core/abi_glue.c	ggx_port_voice_request_void	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/act.c	af_DELETE_ITTAI	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/act.c	af_INDEPENDENCE	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/act.c	af_RENEWAL_COLLISION	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/fa_act.c	FAAct_SitBackWalk	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/fa_act.c	FAAct_SitForwardWalk	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/fae_act.c	ReversDraw	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_graph.c	G_GraphicInit	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMDSAct_1	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMDSAct_End_1	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYIBAct_BABAWin	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYIGAct_GAKIWIN	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYIGAct_PenginLand	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYIGAct_april	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/poe_act.c	POBMAct_POE2_3	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/poe_act.c	POGBAct_1	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sound.c	sound_rec_clear	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sprite.c	nlDispStripSetPalette	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sprite.c	nlDispStripTex	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sprite.c	nlDispStripTexBG	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sprite.c	nlsDispStripTex	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sprite.c	nlsDispStripTexBG	ee-gcc2.9-991111-01 -O2 -G8
+a338270cfeb804d9	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/story.c	StgSelFree_story	ee-gcc2.9-991111-01 -O2 -G8
+a3ad2c15db9fcc8d	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memacc.c	vm_get_freeblock	ee-gcc2.9-991111 -O2 -G0
+a3ad2c15db9fcc8d	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memacc.c	vm_get_freeblock	ee-gcc2.9-991111-01 -O2 -G8
+a6baaf93dcf62ebd	37	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketDmaTagEnd	ee-gcc2.9-991111 -O2 -G0
+a6baaf93dcf62ebd	37	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketDmaTagEnd	ee-gcc2.9-991111-01 -O2 -G8
+a6f0cf9a54fb5f9d	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ky_act.c	KYAct_RightKick	ee-gcc2.9-991111 -O2 -G0
+a6f0cf9a54fb5f9d	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ky_act.c	KYAct_RightKick	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/che_act.c	CHLFAct_0	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/che_act.c	CHLFAct_Circle	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/che_act.c	CHTUAct_2	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_GL	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_GLLaser	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_GLLaser2	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_IRCreaterWait	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_IRSpark	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZBTAct_MCExplosion2	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMFEAct_2	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jye_act.c	JYEFAct_3	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/kye_act.c	KYSEAct_CS	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mle_act.c	MLKRAct_24	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mle_act.c	MLKRAct_Circle2	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mle_act.c	MLKRAct_Circle5	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mle_act.c	MLKRAct_ERR	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/poe_act.c	POBMAct_POE2_2	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sle_act.c	SLGFAct_1	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sle_act.c	SLVVAct_2	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/vee_act.c	VEBLAct_Def	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/vee_act.c	VEMCAct_2	ee-gcc2.9-991111 -O2 -G0
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/che_act.c	CHLFAct_0	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/che_act.c	CHLFAct_Circle	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/che_act.c	CHTUAct_2	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_GL	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_GLLaser	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_GLLaser2	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_IRCreaterWait	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_IRSpark	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZBTAct_MCExplosion2	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMFEAct_2	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jye_act.c	JYEFAct_3	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/kre_act.c	KREFAct_KAKUSEI	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/kye_act.c	KYSEAct_CS	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mle_act.c	MLKRAct_24	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mle_act.c	MLKRAct_Circle2	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mle_act.c	MLKRAct_Circle5	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mle_act.c	MLKRAct_ERR	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/poe_act.c	POBMAct_POE2_2	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sle_act.c	SLGFAct_1	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sle_act.c	SLVVAct_2	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/vee_act.c	VEBLAct_Def	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/vee_act.c	VEMCAct_2	ee-gcc2.9-991111-01 -O2 -G8
+a783a097dcfe6f63	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/zte_act.c	ZTDR_Mine	ee-gcc2.9-991111-01 -O2 -G8
+a8c1c7c7b271d86a	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/effect.c	EffectCreate_ActNo	ee-gcc2.9-991111 -O2 -G0
+a8c1c7c7b271d86a	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/effect.c	EffectCreate_ActNo	ee-gcc2.96 -O2 -G0
+a8c1c7c7b271d86a	17	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/object.c	ObjectCreate_ActNo	ee-gcc2.9-991111-01 -O2 -G8
+a8c1c7c7b271d86a	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/effect.c	EffectCreate_ActNo	ee-gcc2.9-991111-01 -O2 -G8
+a8c1c7c7b271d86a	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/object.c	ObjectCreate_ActNo	ee-gcc2.9-991111-01 -O2 -G8
+aa4d884890e84a22	25	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/axe_act.c	AXVQAct_ExplodeCreate	ee-gcc2.9-991111 -O2 -G0
+aa4d884890e84a22	25	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/axe_act.c	AXVQAct_ExplodeCreate	ee-gcc2.9-991111-01 -O2 -G8
+aaae7c77a33e6f05	286	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	PXF_Uncompress	ee-gcc2.9-991111 -O2 -G0
+aaae7c77a33e6f05	286	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	PXF_Uncompress	ee-gcc2.9-991111-01 -O2 -G8
+aaf50a327037341c	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	PXF_Free	ee-gcc2.9-991111 -O2 -G0
+aaf50a327037341c	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	PXF_Free	ee-gcc2.9-991111-01 -O2 -G8
+abd8fa753fb16acd	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMFKAct_2	ee-gcc2.9-991111 -O2 -G0
+abd8fa753fb16acd	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMFKAct_2	ee-gcc2.9-991111-01 -O2 -G8
+abed2ad0c984c30c	5	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	clr_preaction	ee-gcc2.9-991111 -O2 -G0
+abed2ad0c984c30c	5	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	clr_preaction	ee-gcc2.96 -O2 -G0
+abed2ad0c984c30c	5	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	clr_preaction	ee-gcc2.9-991111-01 -O2 -G8
+ad519239883ac4b9	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memory.c	MemoryClose	ee-gcc2.9-991111 -O2 -G0
+ad519239883ac4b9	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memory.c	MemoryClose	ee-gcc2.96 -O2 -G0
+ad519239883ac4b9	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/soundnew.c	IOPUnLock	ee-gcc2.9-991111 -O2 -G0
+ad519239883ac4b9	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/soundnew.c	IOPUnLock	ee-gcc2.96 -O2 -G0
+ad519239883ac4b9	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memory.c	MemoryClose	ee-gcc2.9-991111-01 -O2 -G8
+adb1ea782fbb4c0b	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsDustAt	ee-gcc2.9-991111 -O2 -G0
+adb1ea782fbb4c0b	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsDustAt	ee-gcc2.9-991111-01 -O2 -G8
+ae6fe15d11e95165	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/objwork.c	EliminateRoundEnd	ee-gcc2.9-991111 -O2 -G0
+ae6fe15d11e95165	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/objwork.c	EliminateRoundEnd	ee-gcc2.9-991111-01 -O2 -G8
+af4c25d0ea79fa30	22	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_SetContinue	ee-gcc2.9-991111 -O2 -G0
+af4c25d0ea79fa30	22	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	Cr_SetContinue	ee-gcc2.9-991111-01 -O2 -G8
+b0d6273018cd6654	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ve_act.c	VEAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+b0d6273018cd6654	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ve_act.c	VEAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+b14aa8c31b3ff9fb	70	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/text.c	TextOpen	ee-gcc2.9-991111 -O2 -G0
+b14aa8c31b3ff9fb	70	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/text.c	TextOpen	ee-gcc2.9-991111-01 -O2 -G8
+b191909db043e60f	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sin.c	G_Sin	ee-gcc2.9-991111 -O2 -G0
+b191909db043e60f	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sin.c	nlSin	ee-gcc2.9-991111 -O2 -G0
+b191909db043e60f	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sin.c	G_Sin	ee-gcc2.9-991111-01 -O2 -G8
+b191909db043e60f	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sin.c	nlSin	ee-gcc2.9-991111-01 -O2 -G8
+b1b961726dcddb92	18	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/system.c	G_sprintf_arg3	ee-gcc2.9-991111 -O2 -G0
+b1b961726dcddb92	18	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/system.c	G_sprintf_arg3	ee-gcc2.9-991111-01 -O2 -G8
+b1f18ce58be8cc73	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/finish.c	KakuseiFinishParticleCalc	ee-gcc2.9-991111 -O2 -G0
+b1f18ce58be8cc73	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/finish.c	KakuseiFinishParticleCalc	ee-gcc2.9-991111-01 -O2 -G8
+b1f7ea9c0c02d48f	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/text.c	TextColor	ee-gcc2.9-991111 -O2 -G0
+b1f7ea9c0c02d48f	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/text.c	TextColor	ee-gcc2.9-991111-01 -O2 -G8
+b2457913d7d92969	48	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/polydraw.c	polydraw_LBox	ee-gcc2.9-991111 -O2 -G0
+b2457913d7d92969	48	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/polydraw.c	polydraw_LBox	ee-gcc2.9-991111-01 -O2 -G8
+b2bdfc657fed9371	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ch_act.c	CHITIGEKISetNext	ee-gcc2.9-991111 -O2 -G0
+b2bdfc657fed9371	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ch_act.c	CHITIGEKISetNext	ee-gcc2.9-991111-01 -O2 -G8
+b30dacbb72969524	127	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ending.c	GetEdFont_UV	ee-gcc2.9-991111 -O2 -G0
+b30dacbb72969524	127	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ending.c	GetEdFont_UV	ee-gcc2.9-991111-01 -O2 -G8
+b489cf22e3306dfb	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ve_act.c	VE_GuardSpecialAttackCheck	ee-gcc2.9-991111 -O2 -G0
+b489cf22e3306dfb	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ve_act.c	VE_GuardSpecialAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+b4b902e78e4b5957	5	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/objwork.c	EliminateChildEffect	ee-gcc2.9-991111 -O2 -G0
+b4b902e78e4b5957	5	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/objwork.c	EliminateChildEffect	ee-gcc2.9-991111-01 -O2 -G8
+b51499f5d824e07c	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/poe_act.c	POBMAct_1	ee-gcc2.9-991111 -O2 -G0
+b51499f5d824e07c	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/poe_act.c	POBMAct_1	ee-gcc2.9-991111-01 -O2 -G8
+b5d7baa8711911d4	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sin.c	nlSqrt	ee-gcc2.9-991111 -O2 -G0
+b5d7baa8711911d4	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sin.c	nlSqrt	ee-gcc2.9-991111-01 -O2 -G8
+b7266d8274047701	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsGyakuYogax2	ee-gcc2.9-991111 -O2 -G0
+b7266d8274047701	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsGyakuYogax2	ee-gcc2.9-991111-01 -O2 -G8
+b7a8761e6957f01d	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/opening.c	OpeningBgSideR	ee-gcc2.9-991111 -O2 -G0
+b7a8761e6957f01d	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/opening.c	OpeningBgSideR	ee-gcc2.9-991111-01 -O2 -G8
+b7b9ab5763914f6f	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ky_act.c	KYAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+b7b9ab5763914f6f	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ky_act.c	KYAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+b86b59500f6d7bf7	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_IsPlaying	ee-gcc2.9-991111 -O2 -G0
+b86b59500f6d7bf7	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	Cr_IsPlaying	ee-gcc2.9-991111-01 -O2 -G8
+b8cc27bb2bd46997	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JYAct_Respect3	ee-gcc2.9-991111 -O2 -G0
+b8cc27bb2bd46997	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	JYAct_Respect3	ee-gcc2.9-991111-01 -O2 -G8
+b913233cbde615a1	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/soundnew.c	SnDrvAllStop	ee-gcc2.9-991111 -O2 -G0
+b913233cbde615a1	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/soundnew.c	SnDrvAllStop	ee-gcc2.9-991111-01 -O2 -G8
+b917ba24419a8e2f	87	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/opt_main.c	set_char2num	ee-gcc2.9-991111 -O2 -G0
+b917ba24419a8e2f	87	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/opt_main.c	set_char2num	ee-gcc2.9-991111-01 -O2 -G8
+bb17ecf0bfddab20	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	AddScoreMain	ee-gcc2.9-991111 -O2 -G0
+bb17ecf0bfddab20	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	AddScoreMain	ee-gcc2.9-991111-01 -O2 -G8
+bb315af24bb4157c	18	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dcfont.c	dcfont_set_spno	ee-gcc2.9-991111 -O2 -G0
+bb315af24bb4157c	18	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dcfont.c	dcfont_set_spno	ee-gcc2.9-991111-01 -O2 -G8
+bba241467e65218c	22	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketDmaSpr	ee-gcc2.9-991111 -O2 -G0
+bba241467e65218c	22	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketDmaSpr	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bke_act.c	BKSA_ColliCheck	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bke_act.c	BKSA_ColliCheck	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bke_act.c	BKTA_ColliCheck	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bke_act.c	BKTA_ColliCheck	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/chase.c	ChaseEnd	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/chase.c	ChaseEnd	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cpu.c	CpuDebugPrint	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cpu.c	CpuDebugPrint	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	CreditClr	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	CreditClr	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/effect.c	EffectColliCheck	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/effect.c	EffectColliCheck	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/g_strip.c	gStripSetPalTb	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/g_strip.c	gStripSetPalTb	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/g_strip.c	gStripSetPalette	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/g_strip.c	gStripSetPalette	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/graph.c	MakeFrameBuffer	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/graph.c	MakeFrameBuffer	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMHS_ColliCheck	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jme_act.c	JMHS_ColliCheck	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JYAct_HW6	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JYAct_HW6	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mle_act.c	MLKR_ColliCheck	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mle_act.c	MLKR_ColliCheck	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mle_act.c	MLRS_ColliCheck	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mle_act.c	MLRS_ColliCheck	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYEE_ColliCheck	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYEE_ColliCheck	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/nllib.c	chk_select_reset	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/nllib.c	chk_select_reset	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/nllib.c	trapa	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/nllib.c	trapa	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/opt_main.c	kousi_disp	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/opt_main.c	kousi_disp	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/screen.c	ScreenDebug	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/screen.c	ScreenDebug	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/system.c	dfree	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/system.c	dfree	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/throw.c	EnemyThrowResDisp	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/throw.c	EnemyThrowResDisp	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/title.c	KariEndInit	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/title.c	KariEndInit	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ts_act.c	TSAct_HW3	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ts_act.c	TSAct_HW3	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ts_act.c	TSAct_ITIGEKI_L1	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ts_act.c	TSAct_ITIGEKI_L1	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ts_act.c	TSAct_ITIGEKI_L2	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ts_act.c	TSAct_ITIGEKI_L2	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ts_act.c	TSAct_ITIGEKI_L3	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ts_act.c	TSAct_ITIGEKI_L3	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/vee_act.c	VEBB_ColliCheck	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/vee_act.c	VEBB_ColliCheck	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/vee_act.c	VEKT_ColliCheck	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/vee_act.c	VEKT_ColliCheck	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/vs.c	VsScrEnd	ee-gcc2.9-991111 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/vs.c	VsScrEnd	ee-gcc2.96 -O2 -G0
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/bg.c	BG_Move	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/bgsub.c	may_backgirl_init	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/bke_act.c	BKSA_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/bke_act.c	BKTA_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/chase.c	ChaseEnd	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/cpu.c	CpuDebugPrint	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/credit.c	CreditClr	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/effect.c	EffectColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/fight.c	Cmd_DebugNo	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/g_grasys.c	SetPaltbNo	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/g_grasys.c	set_garbage_texture	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/g_strip.c	gStripSetPalTb	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/g_strip.c	gStripSetPalette	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/graph.c	MakeFrameBuffer	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/jme_act.c	JMHS_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/jy_act.c	JYAct_HW6	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/mle_act.c	MLKR_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/mle_act.c	MLRS_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/mye_act.c	MYEE_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/nllib.c	chk_select_reset	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/nllib.c	trapa	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/opt_main.c	kousi_disp	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/opt_snd.c	stst_exit	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/opt_snd.c	stst_font_exit	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/screen.c	ScreenDebug	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/sound.c	InitSongCtrl	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/sound.c	pack_allfree	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/sound.c	set_sevol	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/sound.c	sound_alloff	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/sound.c	sound_setforce	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/sprite.c	nlFreeCommonTextureAll	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/sprite.c	nlFreePaletteAll	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/sprite.c	nlObjPutSetFadeColor	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/system.c	dfree	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/throw.c	EnemyThrowResDisp	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/title.c	KariEndInit	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/ts_act.c	TSAct_HW3	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/ts_act.c	TSAct_ITIGEKI_L1	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/ts_act.c	TSAct_ITIGEKI_L2	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/ts_act.c	TSAct_ITIGEKI_L3	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/vee_act.c	VEBB_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/vee_act.c	VEKT_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/vs.c	VsScrEnd	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	WistfulHopes/ggx	src/ggxeuc/vsctrl.c	DispVsCtrlFlag	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	platforms/common/core/abi_glue.c	ggx_port_debugf1	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bg.c	BG_Move	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bgsub.c	may_backgirl_init	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bke_act.c	BKSA_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bke_act.c	BKTA_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/chase.c	ChaseEnd	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cpu.c	CpuDebugPrint	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	CreditClr	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/effect.c	EffectColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/fight.c	Cmd_DebugNo	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_grasys.c	SetPaltbNo	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_grasys.c	set_garbage_texture	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_strip.c	gStripSetPalTb	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_strip.c	gStripSetPalette	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/graph.c	MakeFrameBuffer	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jme_act.c	JMHS_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	JYAct_HW6	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mle_act.c	MLKR_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mle_act.c	MLRS_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYEE_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/nllib.c	chk_select_reset	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/nllib.c	trapa	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/opt_main.c	kousi_disp	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/opt_snd.c	stst_exit	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/opt_snd.c	stst_font_exit	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/screen.c	ScreenDebug	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sound.c	InitSongCtrl	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sound.c	pack_allfree	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sound.c	set_sevol	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sound.c	sound_alloff	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sound.c	sound_setforce	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sprite.c	nlFreeCommonTextureAll	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sprite.c	nlFreePaletteAll	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sprite.c	nlObjPutSetFadeColor	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/system.c	dfree	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/throw.c	EnemyThrowResDisp	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/title.c	KariEndInit	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ts_act.c	TSAct_HW3	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ts_act.c	TSAct_ITIGEKI_L1	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ts_act.c	TSAct_ITIGEKI_L2	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ts_act.c	TSAct_ITIGEKI_L3	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/vee_act.c	VEBB_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/vee_act.c	VEKT_ColliCheck	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/vs.c	VsScrEnd	ee-gcc2.9-991111-01 -O2 -G8
+bc6e15da5a72ab85	1	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/vsctrl.c	DispVsCtrlFlag	ee-gcc2.9-991111-01 -O2 -G8
+bc884642ce5c3fea	18	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	Diagram_SetResult	ee-gcc2.9-991111 -O2 -G0
+bc884642ce5c3fea	18	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	Diagram_SetResult	ee-gcc2.9-991111-01 -O2 -G8
+bcbe2bc7218ad091	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/axe_act.c	AXCHAct_ItigekiAttackColli	ee-gcc2.9-991111 -O2 -G0
+bcbe2bc7218ad091	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/axe_act.c	AXCHAct_ItigekiAttackColli	ee-gcc2.9-991111-01 -O2 -G8
+bd1412abd2bd488e	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/title.c	vschk	ee-gcc2.9-991111 -O2 -G0
+bd1412abd2bd488e	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/title.c	vschk	ee-gcc2.9-991111-01 -O2 -G8
+bd1cfa20f7618d6b	30	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/text.c	TextPutS	ee-gcc2.9-991111 -O2 -G0
+bd1cfa20f7618d6b	30	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/text.c	TextPutS	ee-gcc2.9-991111-01 -O2 -G8
+bd29d12968a9706e	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/file.c	GetFileSize	ee-gcc2.9-991111 -O2 -G0
+bd29d12968a9706e	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/file.c	GetFileSize	ee-gcc2.9-991111-01 -O2 -G8
+bd8651839abb410b	42	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cpu.c	CPUAttack	ee-gcc2.9-991111 -O2 -G0
+bd8651839abb410b	42	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cpu.c	CPUAttack	ee-gcc2.9-991111-01 -O2 -G8
+be1b39cd481738b2	25	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/throw.c	VEItigekiDamageInterrupt	ee-gcc2.9-991111 -O2 -G0
+be1b39cd481738b2	25	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/throw.c	VEItigekiDamageInterrupt	ee-gcc2.9-991111-01 -O2 -G8
+be9df9f95623d63e	19	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/game.c	LinkAddrTb	ee-gcc2.9-991111 -O2 -G0
+be9df9f95623d63e	19	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/game.c	LinkAddrTb	ee-gcc2.9-991111-01 -O2 -G8
+bec46a43fd80a21e	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/che_act.c	CHTUAct_1	ee-gcc2.9-991111 -O2 -G0
+bec46a43fd80a21e	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/che_act.c	CHTUAct_1	ee-gcc2.9-991111-01 -O2 -G8
+bee38eba36a610df	5	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/meter.c	MeterInit	ee-gcc2.9-991111 -O2 -G0
+bee38eba36a610df	5	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/meter.c	MeterInit	ee-gcc2.9-991111-01 -O2 -G8
+bf380991a17c9d62	65	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	JY_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+bf380991a17c9d62	65	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	JY_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+bf7e298401d735d2	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/soundnew.c	SnDrvBgmStop	ee-gcc2.9-991111 -O2 -G0
+bf7e298401d735d2	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/soundnew.c	SnDrvBgmStop	ee-gcc2.9-991111-01 -O2 -G8
+bfc6ffbb0a29fa32	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memory.c	MemorySetNoDir	ee-gcc2.9-991111 -O2 -G0
+bfc6ffbb0a29fa32	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memory.c	MemorySetNoDir	ee-gcc2.9-991111-01 -O2 -G8
+bfd616b92c6842fc	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	packetLastCheck	ee-gcc2.9-991111 -O2 -G0
+bfd616b92c6842fc	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	packetLastCheck	ee-gcc2.96 -O2 -G0
+bfd616b92c6842fc	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	packetLastCheck	ee-gcc2.9-991111-01 -O2 -G8
+c02dcce2c3531500	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_IsStartWait	ee-gcc2.9-991111 -O2 -G0
+c02dcce2c3531500	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	Cr_IsStartWait	ee-gcc2.9-991111-01 -O2 -G8
+c051baee2944e480	29	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/zt_act.c	ZTHW6ExCommandCheck	ee-gcc2.9-991111 -O2 -G0
+c051baee2944e480	29	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/zt_act.c	ZTHW6ExCommandCheck	ee-gcc2.9-991111-01 -O2 -G8
+c1ca98a13f98fd0b	6	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/poly_eff.c	GetWorkPointer	ee-gcc2.9-991111 -O2 -G0
+c1ca98a13f98fd0b	6	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/poly_eff.c	GetWorkPointer	ee-gcc2.9-991111-01 -O2 -G8
+c2e138f7e8e029d4	96	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/opt_vm.c	disp_freeblock	ee-gcc2.9-991111 -O2 -G0
+c2e138f7e8e029d4	96	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/opt_vm.c	disp_freeblock	ee-gcc2.9-991111-01 -O2 -G8
+c2fe1177a17ca1c3	49	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jy_act.c	HW1_LevelChk	ee-gcc2.9-991111 -O2 -G0
+c2fe1177a17ca1c3	49	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jy_act.c	HW1_LevelChk	ee-gcc2.9-991111-01 -O2 -G8
+c3e114f64c26696b	18	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/gcl.c	GetGCLCoreXY	ee-gcc2.9-991111 -O2 -G0
+c3e114f64c26696b	18	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/gcl.c	GetGCLCoreXY	ee-gcc2.9-991111-01 -O2 -G8
+c3fe0d2dd9eb8d99	21	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/file.c	FileReadMem	ee-gcc2.9-991111 -O2 -G0
+c3fe0d2dd9eb8d99	21	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/file.c	FileReadMem	ee-gcc2.9-991111-01 -O2 -G8
+c4a749a4ebc6fd85	36	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sin.c	Sqrt	ee-gcc2.9-991111 -O2 -G0
+c4a749a4ebc6fd85	36	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sin.c	Sqrt	ee-gcc2.9-991111-01 -O2 -G8
+c553c5955cfb4c37	6	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	Score_AddByKunsyou	ee-gcc2.9-991111 -O2 -G0
+c553c5955cfb4c37	6	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	Score_AddByKunsyou	ee-gcc2.9-991111-01 -O2 -G8
+c57c3be761567a25	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bk_act.c	func_00171EC0	ee-gcc2.9-991111 -O2 -G0
+c57c3be761567a25	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dz_act.c	DZ_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+c57c3be761567a25	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ml_act.c	ML_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+c57c3be761567a25	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ts_act.c	TS_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+c57c3be761567a25	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/zt_act.c	ZT_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+c57c3be761567a25	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bk_act.c	BK_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+c57c3be761567a25	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dz_act.c	DZ_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+c57c3be761567a25	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ml_act.c	ML_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+c57c3be761567a25	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ts_act.c	TS_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+c57c3be761567a25	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/zt_act.c	ZT_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+c5c559e9a07a021f	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsGyakuSyoryu	ee-gcc2.9-991111 -O2 -G0
+c5c559e9a07a021f	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsGyakuSyoryu	ee-gcc2.9-991111-01 -O2 -G8
+c681cee2f3ce86b8	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jye_act.c	JYSMAct_3	ee-gcc2.9-991111 -O2 -G0
+c681cee2f3ce86b8	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jye_act.c	JYSMAct_3	ee-gcc2.9-991111-01 -O2 -G8
+c71015a20c569007	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	read_clut32	ee-gcc2.9-991111 -O2 -G0
+c71015a20c569007	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	read_clut32	ee-gcc2.9-991111-01 -O2 -G8
+c76ac76dfc7c817a	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYIGAct_GAKILAND	ee-gcc2.9-991111 -O2 -G0
+c76ac76dfc7c817a	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYIGAct_GAKILAND	ee-gcc2.9-991111-01 -O2 -G8
+c7cdd6efe4af23db	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsGyakuYoga	ee-gcc2.9-991111 -O2 -G0
+c7cdd6efe4af23db	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsGyakuYoga	ee-gcc2.9-991111-01 -O2 -G8
+c8af887094363ac9	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsTatsumakix2	ee-gcc2.9-991111 -O2 -G0
+c8af887094363ac9	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsTatsumakix2	ee-gcc2.9-991111-01 -O2 -G8
+c991c652ceb3e776	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bke_act.c	BKTAAct_Sky	ee-gcc2.9-991111 -O2 -G0
+c991c652ceb3e776	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/kye_act.c	KYSEAct_10	ee-gcc2.9-991111 -O2 -G0
+c991c652ceb3e776	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bke_act.c	BKTAAct_Sky	ee-gcc2.9-991111-01 -O2 -G8
+c991c652ceb3e776	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/kye_act.c	KYSEAct_10	ee-gcc2.9-991111-01 -O2 -G8
+cbe5a068af11675c	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	disp_koron	ee-gcc2.9-991111 -O2 -G0
+cbe5a068af11675c	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	disp_koron	ee-gcc2.9-991111-01 -O2 -G8
+cd1f09c218ac5ad2	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsHadoux2	ee-gcc2.9-991111 -O2 -G0
+cd1f09c218ac5ad2	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsHadoux2	ee-gcc2.9-991111-01 -O2 -G8
+cdec8c2213ff754d	22	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/plcolchk.c	SetDownDir	ee-gcc2.9-991111 -O2 -G0
+cdec8c2213ff754d	22	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/plcolchk.c	SetDownDir	ee-gcc2.9-991111-01 -O2 -G8
+ce3b65ac62181106	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/title.c	RankBGDrawSub	ee-gcc2.9-991111 -O2 -G0
+ce3b65ac62181106	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/title.c	RankBGDrawSub	ee-gcc2.9-991111-01 -O2 -G8
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/chase.c	IsChaseFade	ee-gcc2.9-991111 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/chase.c	IsChaseFade	ee-gcc2.96 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fade.c	GetFadeCockpitFlag	ee-gcc2.9-991111 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fade.c	GetFadeCockpitFlag	ee-gcc2.96 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fade.c	GetFadeFlag	ee-gcc2.9-991111 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fade.c	GetFadeFlag	ee-gcc2.96 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fade.c	IsFadeEnd	ee-gcc2.9-991111 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fade.c	IsFadeEnd	ee-gcc2.96 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/g_strip.c	gCurrentColorGet	ee-gcc2.9-991111 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/g_strip.c	gCurrentColorGet	ee-gcc2.96 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/screen.c	GetScreenBGY	ee-gcc2.9-991111 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/screen.c	GetScreenBGY	ee-gcc2.96 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/soundnew.c	SnDrvBgmCheck	ee-gcc2.9-991111 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/soundnew.c	SnDrvBgmCheck	ee-gcc2.96 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/soundnew.c	SnDrvGetBgmMode	ee-gcc2.9-991111 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/soundnew.c	SnDrvGetBgmMode	ee-gcc2.96 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/soundnew.c	func_001955C8	ee-gcc2.9-991111 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/soundnew.c	func_001955C8	ee-gcc2.96 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/throw.c	GetThrowDist	ee-gcc2.9-991111 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/throw.c	GetThrowDist	ee-gcc2.96 -O2 -G0
+ceaacd8dbc655056	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/screen.c	GetScreenBGY	ee-gcc2.9-991111-01 -O2 -G8
+cefe4943ba2edc03	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/actsub2.c	SetJumpControl	ee-gcc2.9-991111 -O2 -G0
+cefe4943ba2edc03	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/actsub2.c	SetJumpControl	ee-gcc2.9-991111-01 -O2 -G8
+cefe4943ba2edc03	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/zte_act.c	ZTEDBARDrawReady	ee-gcc2.9-991111-01 -O2 -G8
+cf49a25abc5bf204	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/gcl.c	GetExCollisionWork	ee-gcc2.9-991111 -O2 -G0
+cf49a25abc5bf204	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/gcl.c	GetExCollisionWork	ee-gcc2.9-991111-01 -O2 -G8
+cf58197bd2e8b3ab	58	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/text.c	TextPutC	ee-gcc2.9-991111 -O2 -G0
+cf58197bd2e8b3ab	58	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/text.c	TextPutC	ee-gcc2.9-991111-01 -O2 -G8
+cfcb07a59d452aa1	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/system.c	G_sprintf	ee-gcc2.9-991111 -O2 -G0
+cfcb07a59d452aa1	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/system.c	G_sprintf	ee-gcc2.9-991111-01 -O2 -G8
+cfe5e7d49db8e174	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ampack.c	iotrg_chk	ee-gcc2.9-991111 -O2 -G0
+cfe5e7d49db8e174	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ampack.c	iotrg_chk	ee-gcc2.9-991111-01 -O2 -G8
+cffbbdf323fb074e	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ky_act.c	KY_RespectCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+cffbbdf323fb074e	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ky_act.c	KY_RespectCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+d015c04391d5aaa1	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/my_act.c	MYAct_LongHair5	ee-gcc2.9-991111 -O2 -G0
+d015c04391d5aaa1	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/my_act.c	MYAct_LongHair5	ee-gcc2.9-991111-01 -O2 -G8
+d12f78326c53c416	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYFUAct_2	ee-gcc2.9-991111 -O2 -G0
+d12f78326c53c416	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYFUAct_2	ee-gcc2.9-991111-01 -O2 -G8
+d2fa64b9cb2e332f	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYIKAct_4	ee-gcc2.9-991111 -O2 -G0
+d2fa64b9cb2e332f	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYIKAct_4	ee-gcc2.9-991111-01 -O2 -G8
+d3cfa2ceca422eca	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/che_act.c	CHBBAct_2	ee-gcc2.9-991111 -O2 -G0
+d3cfa2ceca422eca	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/jye_act.c	JYEFAct_1	ee-gcc2.9-991111 -O2 -G0
+d3cfa2ceca422eca	13	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sle_act.c	SLTRAct_2	ee-gcc2.9-991111 -O2 -G0
+d3cfa2ceca422eca	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/che_act.c	CHBBAct_2	ee-gcc2.9-991111-01 -O2 -G8
+d3cfa2ceca422eca	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/jye_act.c	JYEFAct_1	ee-gcc2.9-991111-01 -O2 -G8
+d3cfa2ceca422eca	13	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sle_act.c	SLTRAct_2	ee-gcc2.9-991111-01 -O2 -G8
+d456c7844a8073a7	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_IsNameEntry	ee-gcc2.9-991111 -O2 -G0
+d456c7844a8073a7	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	Cr_IsNameEntry	ee-gcc2.9-991111-01 -O2 -G8
+d47c343785b327ca	25	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/polydraw.c	polydraw_GBox	ee-gcc2.9-991111 -O2 -G0
+d47c343785b327ca	25	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/polydraw.c	polydraw_GBoxOPQ	ee-gcc2.9-991111 -O2 -G0
+d47c343785b327ca	25	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/polydraw.c	polydraw_GBox	ee-gcc2.9-991111-01 -O2 -G8
+d47c343785b327ca	25	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/polydraw.c	polydraw_GBoxOPQ	ee-gcc2.9-991111-01 -O2 -G8
+d5b54e5549fd0abf	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ky_act.c	KY_GuardSpecialAttackCheck	ee-gcc2.9-991111 -O2 -G0
+d5b54e5549fd0abf	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ky_act.c	KY_GuardSpecialAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+d62f759bf93ec7a4	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SitDamage3	ee-gcc2.9-991111 -O2 -G0
+d62f759bf93ec7a4	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SitDamage3	ee-gcc2.9-991111-01 -O2 -G8
+d8826183433c944c	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/kye_act.c	KYSEAct_Hit	ee-gcc2.9-991111 -O2 -G0
+d8826183433c944c	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/kye_act.c	KYSEAct_Hit	ee-gcc2.9-991111-01 -O2 -G8
+d88c867243557bd9	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_VertDownBound	ee-gcc2.9-991111 -O2 -G0
+d88c867243557bd9	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_VertDownBound	ee-gcc2.9-991111-01 -O2 -G8
+d8d7e43e72592b02	2	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_StandLowDamage3	ee-gcc2.9-991111 -O2 -G0
+d8d7e43e72592b02	2	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_StandLowDamage3	ee-gcc2.9-991111-01 -O2 -G8
+d963ffbd78da532d	5	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/colli.c	IsSpJudjeFlag	ee-gcc2.9-991111 -O2 -G0
+d963ffbd78da532d	5	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/colli.c	IsSpJudjeFlag	ee-gcc2.96 -O2 -G0
+d963ffbd78da532d	5	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/colli.c	IsSpJudjeFlag	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_JumpHighSlash	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_JumpKick	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_JumpPunch	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_JumpSlash	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_RightKick	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_RightPunch	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SitHighSlash	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SitKick	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SitPunch	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SitRightKick	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SitSlash	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_StandHighSlash	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_StandKick	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_StandPunch	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_StandSlash	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_StandSlashNear	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_SuperHSlash	ee-gcc2.9-991111 -O2 -G0
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_JumpHighSlash	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_JumpKick	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_JumpPunch	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_JumpSlash	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_RightKick	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_RightPunch	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SitHighSlash	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SitKick	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SitPunch	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SitRightKick	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SitSlash	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_StandHighSlash	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_StandKick	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_StandPunch	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_StandSlash	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_StandSlashNear	ee-gcc2.9-991111-01 -O2 -G8
+da3fbd1bc1de8a90	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_SuperHSlash	ee-gcc2.9-991111-01 -O2 -G8
+dbc9cb35b65d4072	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/bke_act.c	BKEntryB_EF3	ee-gcc2.9-991111 -O2 -G0
+dbc9cb35b65d4072	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/bke_act.c	BKEntryB_EF3	ee-gcc2.9-991111-01 -O2 -G8
+dd921a280002f639	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ch_act.c	CH_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+dd921a280002f639	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/fa_act.c	FA_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+dd921a280002f639	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ch_act.c	CH_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+dd921a280002f639	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/fa_act.c	FA_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+ddbb4769a799247a	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	Cr_SetContinueTime	ee-gcc2.9-991111 -O2 -G0
+ddbb4769a799247a	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	Cr_SetContinueTime	ee-gcc2.9-991111-01 -O2 -G8
+ddbf544635e19dea	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/po_act.c	POAct_LongHair3	ee-gcc2.9-991111 -O2 -G0
+ddbf544635e19dea	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/po_act.c	POAct_LongHair3	ee-gcc2.9-991111-01 -O2 -G8
+de92c14c9265a101	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/tension.c	Tension_Cmp	ee-gcc2.9-991111 -O2 -G0
+de92c14c9265a101	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/tension.c	Tension_Cmp	ee-gcc2.9-991111-01 -O2 -G8
+defa1a42a7726772	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsSyoryu	ee-gcc2.9-991111 -O2 -G0
+defa1a42a7726772	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsSyoryu	ee-gcc2.9-991111-01 -O2 -G8
+e0468c355f251bcb	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsHaouSyoko	ee-gcc2.9-991111 -O2 -G0
+e0468c355f251bcb	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsHaouSyoko	ee-gcc2.9-991111-01 -O2 -G8
+e273ee6d27c4372d	48	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memory.c	MemoryInit	ee-gcc2.9-991111 -O2 -G0
+e273ee6d27c4372d	48	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memory.c	MemoryInit	ee-gcc2.9-991111-01 -O2 -G8
+e2e77a357b32afe9	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sle_act.c	SLVIVVAct_3	ee-gcc2.9-991111 -O2 -G0
+e2e77a357b32afe9	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sle_act.c	SLVVAct_3	ee-gcc2.9-991111 -O2 -G0
+e2e77a357b32afe9	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sle_act.c	SLVIVVAct_3	ee-gcc2.9-991111-01 -O2 -G8
+e2e77a357b32afe9	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sle_act.c	SLVVAct_3	ee-gcc2.9-991111-01 -O2 -G8
+e4160df7261324bc	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ve_act.c	VEAct_ITIGEKI_Shot	ee-gcc2.9-991111 -O2 -G0
+e4160df7261324bc	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ve_act.c	VEAct_ITIGEKI_Shot	ee-gcc2.9-991111-01 -O2 -G8
+e7b30fd77996d5ac	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/opening.c	Opening_Wait1	ee-gcc2.9-991111 -O2 -G0
+e7b30fd77996d5ac	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/opening.c	Opening_Wait1	ee-gcc2.9-991111-01 -O2 -G8
+e7d0aa0ba86e15fc	36	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/finish.c	KakuseiFinishPointClear	ee-gcc2.9-991111 -O2 -G0
+e7d0aa0ba86e15fc	36	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/finish.c	KakuseiFinishPointClear	ee-gcc2.9-991111-01 -O2 -G8
+e84dd7844cc9bbe0	51	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	decode_replaydat	ee-gcc2.9-991111 -O2 -G0
+e84dd7844cc9bbe0	51	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	decode_replaydat	ee-gcc2.9-991111-01 -O2 -G8
+e8549fe061760bb1	21	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/score.c	Score_AddByAttack	ee-gcc2.9-991111 -O2 -G0
+e8549fe061760bb1	21	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/score.c	Score_AddByAttack	ee-gcc2.9-991111-01 -O2 -G8
+e89df0f68069ad76	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_ForwardDownBound	ee-gcc2.9-991111 -O2 -G0
+e89df0f68069ad76	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_ForwardDownBound	ee-gcc2.9-991111-01 -O2 -G8
+e904ff77f14d4ddf	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/gcalc.c	f2int	ee-gcc2.96 -O2 -G0
+e904ff77f14d4ddf	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/gcalc.c	f2int	ee-gcc2.9-991111-01 -O2 -G8
+e99123585278d62f	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ve_act.c	VEAct_ITIGEKI_BackStep	ee-gcc2.9-991111 -O2 -G0
+e99123585278d62f	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ve_act.c	VEAct_ITIGEKI_BackStep	ee-gcc2.9-991111-01 -O2 -G8
+e9d52768a074abfb	52	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/replay.c	get_replay_info	ee-gcc2.9-991111 -O2 -G0
+e9d52768a074abfb	52	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/replay.c	get_replay_info	ee-gcc2.9-991111-01 -O2 -G8
+e9da0b708a2d6196	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/cmn_act.c	CmnAct_VertDownDrop	ee-gcc2.9-991111 -O2 -G0
+e9da0b708a2d6196	4	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/cmn_act.c	CmnAct_VertDownDrop	ee-gcc2.9-991111-01 -O2 -G8
+ea460b36f8a68078	31	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/file.c	FileIRXLoad	ee-gcc2.9-991111 -O2 -G0
+ea460b36f8a68078	31	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/file.c	FileIRXLoad	ee-gcc2.9-991111-01 -O2 -G8
+eaa48f6417bd921d	73	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/finish.c	KakuseiFinishTriangleDraw	ee-gcc2.9-991111 -O2 -G0
+eaa48f6417bd921d	73	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/finish.c	KakuseiFinishTriangleDraw	ee-gcc2.9-991111-01 -O2 -G8
+eaa5eac88374838b	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/gcl.c	InitExCollisionWork	ee-gcc2.9-991111 -O2 -G0
+eaa5eac88374838b	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/gcl.c	InitExCollisionWork	ee-gcc2.9-991111-01 -O2 -G8
+ebcc34f7560db712	18	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZSWAct_2	ee-gcc2.9-991111 -O2 -G0
+ebcc34f7560db712	18	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZSWAct_2	ee-gcc2.9-991111-01 -O2 -G8
+ec3c86f0b9377062	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/g_strip.c	gStripDraw_BGFastSkipY	ee-gcc2.9-991111 -O2 -G0
+ec3c86f0b9377062	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/g_strip.c	gStripDraw_BGFastSkipY	ee-gcc2.9-991111-01 -O2 -G8
+ec99f26ec2816ef0	35	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	HighScore_EntrySub	ee-gcc2.9-991111 -O2 -G0
+ec99f26ec2816ef0	35	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	HighScore_EntrySub	ee-gcc2.9-991111-01 -O2 -G8
+ed6151bbbeff5232	8	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/soundnew.c	SnDrvRpcCheck	ee-gcc2.9-991111 -O2 -G0
+ed6151bbbeff5232	8	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/soundnew.c	SnDrvRpcCheck	ee-gcc2.9-991111-01 -O2 -G8
+efda0f9e6d3fc4ff	27	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ky_act.c	KY_ExciteCommnadCheck	ee-gcc2.9-991111 -O2 -G0
+efda0f9e6d3fc4ff	27	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ky_act.c	KY_ExciteCommnadCheck	ee-gcc2.9-991111-01 -O2 -G8
+f06403d14e11088d	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/credit.c	GetCreditInfo	ee-gcc2.9-991111 -O2 -G0
+f06403d14e11088d	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/credit.c	GetCreditInfo	ee-gcc2.9-991111-01 -O2 -G8
+f18d784652b8aacf	18	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pad.c	PadInitActuator	ee-gcc2.9-991111 -O2 -G0
+f18d784652b8aacf	18	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pad.c	PadInitActuator	ee-gcc2.9-991111-01 -O2 -G8
+f1e176dbd2e74232	11	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/mye_act.c	MYIGAct_GAKIFALL	ee-gcc2.9-991111 -O2 -G0
+f1e176dbd2e74232	11	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/mye_act.c	MYIGAct_GAKIFALL	ee-gcc2.9-991111-01 -O2 -G8
+f225c4846cf76bec	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ch_act.c	CH_GuardSpecialAttackCheck	ee-gcc2.9-991111 -O2 -G0
+f225c4846cf76bec	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ch_act.c	CH_GuardSpecialAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+f23c66827f43b8c9	29	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memory.c	MemoryType	ee-gcc2.9-991111 -O2 -G0
+f23c66827f43b8c9	29	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memory.c	MemoryType	ee-gcc2.9-991111-01 -O2 -G8
+f2be9f15f38e2228	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ampack.c	iodat_chk	ee-gcc2.9-991111 -O2 -G0
+f2be9f15f38e2228	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ampack.c	iodat_chk	ee-gcc2.9-991111-01 -O2 -G8
+f3d4d189eab40b49	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsLeftRight	ee-gcc2.9-991111 -O2 -G0
+f3d4d189eab40b49	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsLeftTAMERight	ee-gcc2.9-991111 -O2 -G0
+f3d4d189eab40b49	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	IsLeftTAMERight60	ee-gcc2.9-991111 -O2 -G0
+f3d4d189eab40b49	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	func_0013E0F8	ee-gcc2.9-991111 -O2 -G0
+f3d4d189eab40b49	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsLeftRight	ee-gcc2.9-991111-01 -O2 -G8
+f3d4d189eab40b49	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsLeftTAMERight	ee-gcc2.9-991111-01 -O2 -G8
+f3d4d189eab40b49	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsLeftTAMERight45	ee-gcc2.9-991111-01 -O2 -G8
+f3d4d189eab40b49	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	IsLeftTAMERight60	ee-gcc2.9-991111-01 -O2 -G8
+f56bbb7c7f764c16	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/select.c	SelectGetSelfFlag	ee-gcc2.9-991111 -O2 -G0
+f56bbb7c7f764c16	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/select.c	SelectGetSelfFlag	ee-gcc2.96 -O2 -G0
+f56bbb7c7f764c16	4	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/select.c	SelectGetSelfFlag	ee-gcc2.9-991111-01 -O2 -G8
+f58cbb483a90b658	54	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/polydraw.c	polydraw_FLine	ee-gcc2.9-991111 -O2 -G0
+f58cbb483a90b658	54	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/polydraw.c	polydraw_FLine	ee-gcc2.9-991111-01 -O2 -G8
+f624b119b365fc0a	4	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/gcalc.c	g_roundmax	ee-gcc2.9-991111 -O2 -G0
+f624b119b365fc0a	4	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/gcalc.c	g_roundmax	ee-gcc2.9-991111-01 -O2 -G8
+f7b04eb6157ce24e	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	KeyLeft	ee-gcc2.9-991111 -O2 -G0
+f7b04eb6157ce24e	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	KeyLeft	ee-gcc2.9-991111-01 -O2 -G8
+f86c212ccf41203f	7	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/zt_act.c	ZT_GuardSpecialAttackCheck	ee-gcc2.9-991111 -O2 -G0
+f86c212ccf41203f	7	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/zt_act.c	ZT_GuardSpecialAttackCheck	ee-gcc2.9-991111-01 -O2 -G8
+f878aa87eddda344	9	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/key.c	KeyDataLRFlip	ee-gcc2.9-991111 -O2 -G0
+f878aa87eddda344	9	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/key.c	KeyDataLRFlip	ee-gcc2.9-991111-01 -O2 -G8
+f9b9a122428d82c5	3	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/opening.c	OpeningBgSideL	ee-gcc2.9-991111 -O2 -G0
+f9b9a122428d82c5	3	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/opening.c	OpeningBgSideL	ee-gcc2.9-991111-01 -O2 -G8
+f9cc98be3ef9d6d3	49	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/select.c	GetCursorMoveIndexByKey	ee-gcc2.9-991111 -O2 -G0
+f9cc98be3ef9d6d3	49	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/select.c	GetCursorMoveIndexByKey	ee-gcc2.9-991111-01 -O2 -G8
+f9ebc76fd91e61fc	17	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/memacc.c	slot_display	ee-gcc2.9-991111 -O2 -G0
+f9ebc76fd91e61fc	17	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/memacc.c	slot_display	ee-gcc2.9-991111-01 -O2 -G8
+fa7861c446eaba99	29	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/axe_act.c	AXCHAct_RasyousenChainAX	ee-gcc2.9-991111 -O2 -G0
+fa7861c446eaba99	29	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/axe_act.c	AXCHAct_RasyousenChainAX	ee-gcc2.9-991111-01 -O2 -G8
+fa7ec39259ad1021	16	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/pxf.c	PXF_SpriteClear	ee-gcc2.9-991111 -O2 -G0
+fa7ec39259ad1021	16	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/pxf.c	PXF_SpriteClear	ee-gcc2.9-991111-01 -O2 -G8
+fb4a54f91dedd9cc	12	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/poly_eff.c	ClearPoint3	ee-gcc2.9-991111 -O2 -G0
+fb4a54f91dedd9cc	12	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/poly_eff.c	ClearPoint3	ee-gcc2.9-991111-01 -O2 -G8
+fd70d26f6d7a07f1	15	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/dze_act.c	DZSWAct_0	ee-gcc2.9-991111 -O2 -G0
+fd70d26f6d7a07f1	15	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/dze_act.c	DZSWAct_0	ee-gcc2.9-991111-01 -O2 -G8
+fd724e2bbb5cf088	10	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/diagram.c	CheckPassword	ee-gcc2.9-991111 -O2 -G0
+fd724e2bbb5cf088	10	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/diagram.c	CheckPassword	ee-gcc2.9-991111-01 -O2 -G8
+fdace9bd10458b96	19	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/ane_act.c	ANUPAct_UnvisualObject	ee-gcc2.9-991111 -O2 -G0
+fdace9bd10458b96	19	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/ane_act.c	ANUPAct_UnvisualObject	ee-gcc2.9-991111-01 -O2 -G8
+fe7a3455c7a1b937	42	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/packet.c	PacketDmaTagRef	ee-gcc2.9-991111 -O2 -G0
+fe7a3455c7a1b937	42	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/packet.c	PacketDmaTagRef	ee-gcc2.9-991111-01 -O2 -G8
+ffdc58f31e8791a3	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sle_act.c	SLGFEFAct_1	ee-gcc2.9-991111 -O2 -G0
+ffdc58f31e8791a3	14	2	Guilty Gear X	devin-thomas/guilty-gear-x	src/ggxeuc/sle_act.c	SLGVEFAct_1	ee-gcc2.9-991111 -O2 -G0
+ffdc58f31e8791a3	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sle_act.c	SLGFEFAct_1	ee-gcc2.9-991111-01 -O2 -G8
+ffdc58f31e8791a3	14	2	Guilty Gear X Plus	devin-thomas/guilty-gear-x-plus	src/ggxeuc/sle_act.c	SLGVEFAct_1	ee-gcc2.9-991111-01 -O2 -G8

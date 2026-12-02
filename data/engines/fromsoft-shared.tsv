@@ -1,0 +1,438 @@
+signature	instructions	games	game	decomp	file	function	compiler_flags
+0f8e283e02a8bdae	29	3	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vu0.c	Matrix_Multiply	ee-gcc2.9-991111 -O2 -G8
+0f8e283e02a8bdae	29	3	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/vu0.c	Matrix_Multiply	ee-gcc2.9-991111 -O2 -G8
+0f8e283e02a8bdae	29	3	Shadow Tower Abyss	verdite-project/sta-decomp	src/game/ee/vu0.c	Matrix_Multiply_5_001DC6F8	ee-gcc2.96 -O2 -G8
+21931eb2ff1f2d2d	11	3	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vu0.c	Vector_ApplyMatrix	ee-gcc2.9-991111 -O2 -G8
+21931eb2ff1f2d2d	11	3	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/vu0.c	Vector_ApplyMatrix	ee-gcc2.9-991111 -O2 -G8
+21931eb2ff1f2d2d	11	3	Shadow Tower Abyss	verdite-project/sta-decomp	src/game/ee/vu0.c	Vector_WeightedSum4_5_001DC770	ee-gcc2.96 -O2 -G8
+3dd01d7d41264b6f	44	3	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vu0.c	Vu0_ProjectToScreenFog3	ee-gcc2.9-991111 -O2 -G8
+3dd01d7d41264b6f	44	3	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/vu0.c	Vu0_ProjectToScreenFog3	ee-gcc2.9-991111 -O2 -G8
+3dd01d7d41264b6f	44	3	Shadow Tower Abyss	verdite-project/sta-decomp	src/game/ee/vu0.c	Vu0_ProjectToScreenFog3_5_001DC510	ee-gcc2.96 -O2 -G8
+61abf7580315f185	42	3	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vu0.c	Vu0_ProjectToScreen3	ee-gcc2.9-991111 -O2 -G8
+61abf7580315f185	42	3	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/vu0.c	Vu0_ProjectToScreen3	ee-gcc2.9-991111 -O2 -G8
+61abf7580315f185	42	3	Shadow Tower Abyss	verdite-project/sta-decomp	src/game/ee/vu0.c	Vu0_ProjectToScreen3_5_001DC468	ee-gcc2.96 -O2 -G8
+6e507be527df85b0	11	3	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vu0.c	Vector_WeightedSum4	ee-gcc2.9-991111 -O2 -G8
+6e507be527df85b0	11	3	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/vu0.c	Vector_WeightedSum4	ee-gcc2.9-991111 -O2 -G8
+6e507be527df85b0	11	3	Shadow Tower Abyss	verdite-project/sta-decomp	src/game/ee/vu0.c	Vector_ApplyMatrix_3_001DC8A0	ee-gcc2.96 -O2 -G8
+94db0da9bce028d4	25	3	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vu0.c	Vu0_ProjectToScreen	ee-gcc2.9-991111 -O2 -G8
+94db0da9bce028d4	25	3	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/vu0.c	Vu0_ProjectToScreen	ee-gcc2.9-991111 -O2 -G8
+94db0da9bce028d4	25	3	Shadow Tower Abyss	verdite-project/sta-decomp	src/game/ee/vu0.c	Vu0_ProjectToScreen_5_001DC398	ee-gcc2.96 -O2 -G8
+bb00605cefd53de7	26	3	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vu0.c	Vu0_ProjectToScreenFog	ee-gcc2.9-991111 -O2 -G8
+bb00605cefd53de7	26	3	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/vu0.c	Vu0_ProjectToScreenFog	ee-gcc2.9-991111 -O2 -G8
+bb00605cefd53de7	26	3	Shadow Tower Abyss	verdite-project/sta-decomp	src/game/ee/vu0.c	Vu0_ProjectToScreenFog_5_001DC400	ee-gcc2.96 -O2 -G8
+c062550c03778009	29	3	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vu0.c	Vu0_LightColor	ee-gcc2.9-991111 -O2 -G8
+c062550c03778009	29	3	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/vu0.c	Vu0_LightColor	ee-gcc2.9-991111 -O2 -G8
+c062550c03778009	29	3	Shadow Tower Abyss	verdite-project/sta-decomp	src/game/ee/vu0.c	Vu0_LightColor_5_001DC5C0	ee-gcc2.96 -O2 -G8
+fb78cda0f9e689b6	47	3	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vu0.c	Vu0_LightColor3	ee-gcc2.9-991111 -O2 -G8
+fb78cda0f9e689b6	47	3	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/vu0.c	Vu0_LightColor3	ee-gcc2.9-991111 -O2 -G8
+fb78cda0f9e689b6	47	3	Shadow Tower Abyss	verdite-project/sta-decomp	src/game/ee/vu0.c	Vu0_LightColor3_2_001DC638	ee-gcc2.96 -O2 -G8
+01f4a68846dd1c06	8	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/effect/effect_ops3.c	effect_beam_on_trigger_a	ee-gcc2.9-991111 -O2 -G8
+01f4a68846dd1c06	8	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/effect/effect_ops3.c	effect_beam_on_trigger_b	ee-gcc2.9-991111 -O2 -G8
+01f4a68846dd1c06	8	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_SetStream	ee-gcc2.9-991111 -O2 -G8
+01f4a68846dd1c06	8	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_SetStream	ee-gcc2.9-991111 -O2 -G8
+01f4a68846dd1c06	8	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	Movie_OnMpegBackground	ee-gcc2.9-991111 -O2 -G8
+02a6c02baffcf3ef	51	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_Flush	ee-gcc2.9-991111 -O2 -G8
+02a6c02baffcf3ef	51	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_Flush	ee-gcc2.9-991111 -O2 -G8
+0d6e4a5b12cca8ec	44	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddColorSprite	ee-gcc2.9-991111 -O2 -G8
+0d6e4a5b12cca8ec	44	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddColorSprite	ee-gcc2.9-991111 -O2 -G8
+0ef3729413d7d1c4	58	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_stream.c	MovieStream_BeginPut	ee-gcc2.9-991111 -O2 -G8
+0ef3729413d7d1c4	58	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieStream_BeginPut	ee-gcc2.9-991111 -O2 -G8
+130aec7fde6742b5	14	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/debug/text_log.c	TextLog_Printf	ee-gcc2.9-991111 -O2 -G8
+130aec7fde6742b5	14	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/debug/text_log.c	TextLog_Printf	ee-gcc2.9-991111 -O2 -G8
+134185739a51e17d	449	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_Update	ee-gcc2.9-991111 -O2 -G8
+134185739a51e17d	449	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_Update	ee-gcc2.9-991111 -O2 -G8
+13a7581468314403	16	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_stream_ctrl.c	MovieStream_IsActive	ee-gcc2.9-991111 -O2 -G8
+13a7581468314403	16	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieStream_IsActive	ee-gcc2.9-991111 -O2 -G8
+13bf6a81c20bd68d	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_GetRequestState	ee-gcc2.9-991111 -O2 -G8
+13bf6a81c20bd68d	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_GetRequestState	ee-gcc2.9-991111 -O2 -G8
+1489dd2991fc2031	32	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_audio.c	MovieAudio_EndPut	ee-gcc2.9-991111 -O2 -G8
+1489dd2991fc2031	32	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieAudio_EndPut	ee-gcc2.9-991111 -O2 -G8
+151d97c58e30b518	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	Movie_OnMpegRestartDma	ee-gcc2.9-991111 -O2 -G8
+151d97c58e30b518	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	Movie_OnMpegStopDma	ee-gcc2.9-991111 -O2 -G8
+151d97c58e30b518	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	Movie_OnMpegRestartDma	ee-gcc2.9-991111 -O2 -G8
+151d97c58e30b518	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	Movie_OnMpegStopDma	ee-gcc2.9-991111 -O2 -G8
+173d710439be68d6	33	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_SetRepeat	ee-gcc2.9-991111 -O2 -G8
+173d710439be68d6	33	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_SetRepeat	ee-gcc2.9-991111 -O2 -G8
+19402c5aa6bd8abb	29	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_audio_dma.c	Movie_SendToIop	ee-gcc2.9-991111 -O2 -G8
+19402c5aa6bd8abb	29	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	Movie_SendToIop	ee-gcc2.9-991111 -O2 -G8
+1a5a5282622cce0d	20	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/vu0_matrix.c	Vu0_ApplyMatrixNoTranslate	ee-gcc2.9-991111 -O2 -G8
+1a5a5282622cce0d	20	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/model/model_matrix.c	Matrix_RotateVector	ee-gcc2.9-991111 -O2 -G8
+1daf5579a4531368	12	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_readbuf.c	MovieReadBuf_BeginPut	ee-gcc2.9-991111 -O2 -G8
+1daf5579a4531368	12	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieReadBuf_BeginPut	ee-gcc2.9-991111 -O2 -G8
+20d05be6bb26f379	3	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vu0.c	Vector_Copy	ee-gcc2.9-991111 -O2 -G8
+20d05be6bb26f379	3	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vu0.c	Vector_CopyQuadword	ee-gcc2.9-991111 -O2 -G8
+20d05be6bb26f379	3	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/vu0.c	Vector_Copy	ee-gcc2.9-991111 -O2 -G8
+20d05be6bb26f379	3	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/vu0.c	Vector_CopyQuadword	ee-gcc2.9-991111 -O2 -G8
+20ee79d7831e5e1e	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_GetButtons	ee-gcc2.9-991111 -O2 -G8
+20ee79d7831e5e1e	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_GetButtons	ee-gcc2.9-991111 -O2 -G8
+211b81eff86f4155	12	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddReg	ee-gcc2.9-991111 -O2 -G8
+211b81eff86f4155	12	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddReg	ee-gcc2.9-991111 -O2 -G8
+2317a031ce763b81	54	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_stream_stamps.c	MovieStream_PutStamp	ee-gcc2.9-991111 -O2 -G8
+2317a031ce763b81	54	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieStream_PutStamp	ee-gcc2.9-991111 -O2 -G8
+23d25a6939b69da9	84	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_w41_a.c	save_w41_a_step_vm	ee-gcc2.9-991111 -O2 -G8
+23d25a6939b69da9	84	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	Script_Advance	ee-gcc2.9-991111 -O2 -G8
+2b03c76b38e5f44f	15	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_SetRumble	ee-gcc2.9-991111 -O2 -G8
+2b03c76b38e5f44f	15	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_SetRumble	ee-gcc2.9-991111 -O2 -G8
+2d24bea16d31f046	5	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_ops8.c	Movie_IdleThread	ee-gcc2.9-991111 -O2 -G8
+2d24bea16d31f046	5	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	Movie_IdleThread	ee-gcc2.9-991111 -O2 -G8
+2e71c47137dc6b87	82	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_SetStereo	ee-gcc2.9-991111 -O2 -G8
+2e71c47137dc6b87	82	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_SetStereo	ee-gcc2.9-991111 -O2 -G8
+308dac7d9362972e	39	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_card_b2.c	save_card_b_eval_cos	ee-gcc2.9-991111 -O2 -G8
+308dac7d9362972e	39	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script_entity.c	ScriptCmd_Cos	ee-gcc2.9-991111 -O2 -G8
+310786d2fe5c85ae	40	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddTex0	ee-gcc2.9-991111 -O2 -G8
+310786d2fe5c85ae	40	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddTex0	ee-gcc2.9-991111 -O2 -G8
+312f20497308d6c8	24	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vec_math.c	Vec_AnglePitch	ee-gcc2.9-991111 -O2 -G8
+312f20497308d6c8	24	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/geometry.c	Vector_Pitch	ee-gcc2.9-991111 -O2 -G8
+3320c3e4de8b3652	22	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_FreeReverb	ee-gcc2.9-991111 -O2 -G8
+3320c3e4de8b3652	22	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_FreeReverb	ee-gcc2.9-991111 -O2 -G8
+35a2157f1c7c86ff	26	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_ResendVoiceSamples	ee-gcc2.9-991111 -O2 -G8
+35a2157f1c7c86ff	26	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_ResendVoiceSamples	ee-gcc2.9-991111 -O2 -G8
+398319fac315b709	3	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_outbuf.c	MovieOut_IsEmpty	ee-gcc2.9-991111 -O2 -G8
+398319fac315b709	3	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieOut_IsEmpty	ee-gcc2.9-991111 -O2 -G8
+3a609d331efc7711	31	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_w41_a2.c	save_w41_a_read_table_var	ee-gcc2.9-991111 -O2 -G8
+3a609d331efc7711	31	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	Script_ReadGameVar	ee-gcc2.9-991111 -O2 -G8
+3f01e94a27bf6664	62	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/texture_upload.c	Texture_SendTexFlush	ee-gcc2.9-991111 -O2 -G8
+3f01e94a27bf6664	62	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/texture_upload.c	Texture_SendTexFlush	ee-gcc2.9-991111 -O2 -G8
+408ebe3ebfac4d9f	24	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vec_math.c	Vec_Distance3D	ee-gcc2.9-991111 -O2 -G8
+408ebe3ebfac4d9f	24	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/geometry.c	Vector_Distance	ee-gcc2.9-991111 -O2 -G8
+40a3d1aed3d1e43a	53	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_FlushCommands	ee-gcc2.9-991111 -O2 -G8
+40a3d1aed3d1e43a	53	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_FlushCommands	ee-gcc2.9-991111 -O2 -G8
+4285e50d46f88686	113	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_stream_stamps.c	MovieStream_TrimStamps	ee-gcc2.9-991111 -O2 -G8
+4285e50d46f88686	113	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieStream_TrimStamps	ee-gcc2.9-991111 -O2 -G8
+434c879876d23239	79	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_StepUpload	ee-gcc2.9-991111 -O2 -G8
+434c879876d23239	79	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_StepUpload	ee-gcc2.9-991111 -O2 -G8
+46abf63ff03b5393	20	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddRgbaq	ee-gcc2.9-991111 -O2 -G8
+46abf63ff03b5393	20	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddRgbaq	ee-gcc2.9-991111 -O2 -G8
+470c17202557df25	16	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_stream.c	MovieStream_GetBlockIndex	ee-gcc2.9-991111 -O2 -G8
+470c17202557df25	16	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieStream_GetBlockIndex	ee-gcc2.9-991111 -O2 -G8
+4761cb33c6386635	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_stream.c	Movie_SetDmaTag	ee-gcc2.9-991111 -O2 -G8
+4761cb33c6386635	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	Movie_SetDmaTag	ee-gcc2.9-991111 -O2 -G8
+4fe06b12f2defb78	16	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vec_math.c	Vu0_SetModelMatrix	ee-gcc2.9-991111 -O2 -G8
+4fe06b12f2defb78	16	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/geometry.c	Vector_ProjectToScreen	ee-gcc2.9-991111 -O2 -G8
+50990da9d2125c3d	22	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_StopSequence	ee-gcc2.9-991111 -O2 -G8
+50990da9d2125c3d	22	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_StopSequence	ee-gcc2.9-991111 -O2 -G8
+50da09252602e757	33	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/core/core_w45_d2.c	core_w45_d_point_cylinder	ee-gcc2.9-991111 -O2 -G8
+50da09252602e757	33	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/collision/collision.c	Collision_PointCylinder	ee-gcc2.9-991111 -O2 -G8
+50df38b94426fb32	75	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_display.c	MovieDisplay_Clear	ee-gcc2.9-991111 -O2 -G8
+50df38b94426fb32	75	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieDisplay_Clear	ee-gcc2.9-991111 -O2 -G8
+51eca5c36e3d1d47	57	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/debug/text_log.c	TextLog_PutChar	ee-gcc2.9-991111 -O2 -G8
+51eca5c36e3d1d47	57	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/debug/text_log.c	TextLog_PutChar	ee-gcc2.9-991111 -O2 -G8
+522987c83c36eca6	28	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_Main	ee-gcc2.9-991111 -O2 -G8
+522987c83c36eca6	28	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_Main	ee-gcc2.9-991111 -O2 -G8
+537d6f577abe3411	28	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_w41_a2.c	save_w41_a_write_table_var	ee-gcc2.9-991111 -O2 -G8
+537d6f577abe3411	28	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	Script_WriteGameVar	ee-gcc2.9-991111 -O2 -G8
+54c3bce6eec0c698	20	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_stream.c	MovieStream_EndPut	ee-gcc2.9-991111 -O2 -G8
+54c3bce6eec0c698	20	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieStream_EndPut	ee-gcc2.9-991111 -O2 -G8
+5584308bb832fdfc	3	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_SetState	ee-gcc2.9-991111 -O2 -G8
+5584308bb832fdfc	3	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_SetState	ee-gcc2.9-991111 -O2 -G8
+56701e25c4a67f12	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/core/timer.c	Timer_CountOverflow	ee-gcc2.9-991111 -O2 -G8
+56701e25c4a67f12	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/core/timer.c	Timer_CountOverflow	ee-gcc2.9-991111 -O2 -G8
+5688394eb5bb98c4	135	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_NoteOn	ee-gcc2.9-991111 -O2 -G8
+5688394eb5bb98c4	135	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_NoteOn	ee-gcc2.9-991111 -O2 -G8
+56d6133ebf5e91af	30	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddPrmode	ee-gcc2.9-991111 -O2 -G8
+56d6133ebf5e91af	30	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddPrmode	ee-gcc2.9-991111 -O2 -G8
+5701831f4fd9ce5d	29	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/tex_ops_a4.c	tex_ops_a_hermite_blend	ee-gcc2.9-991111 -O2 -G8
+5701831f4fd9ce5d	29	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/entity/entity_ai.c	Vector_Hermite	ee-gcc2.9-991111 -O2 -G8
+5701831f4fd9ce5d	29	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/model/model_motion.c	ModelMotion_Hermite	ee-gcc2.9-991111 -O2 -G8
+5701831f4fd9ce5d	29	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/ui/menu_draw.c	PoolNode_BlendKeys	ee-gcc2.9-991111 -O2 -G8
+57d043dd7deb1bdd	25	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_ApplyReverb	ee-gcc2.9-991111 -O2 -G8
+57d043dd7deb1bdd	25	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_ApplyReverb	ee-gcc2.9-991111 -O2 -G8
+58252b98a3e13503	18	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_FindFreeVoice	ee-gcc2.9-991111 -O2 -G8
+58252b98a3e13503	18	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_FindFreeVoice	ee-gcc2.9-991111 -O2 -G8
+59bf0a5c2f497ba3	113	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/debug/text_log.c	TextLog_Flush	ee-gcc2.9-991111 -O2 -G8
+59bf0a5c2f497ba3	113	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/debug/text_log.c	TextLog_Flush	ee-gcc2.9-991111 -O2 -G8
+5a3443e09dec0a23	17	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	Movie_OnMpegTimeStamp	ee-gcc2.9-991111 -O2 -G8
+5a3443e09dec0a23	17	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	Movie_OnMpegTimeStamp	ee-gcc2.9-991111 -O2 -G8
+5b26d22e75664df2	7	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_outbuf.c	MovieOut_DropOldest	ee-gcc2.9-991111 -O2 -G8
+5b26d22e75664df2	7	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieOut_DropOldest	ee-gcc2.9-991111 -O2 -G8
+5c135e232ecdb846	12	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddUv	ee-gcc2.9-991111 -O2 -G8
+5c135e232ecdb846	12	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddUv	ee-gcc2.9-991111 -O2 -G8
+5cfddabd93ec8ad3	7	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_GetInputCount	ee-gcc2.9-991111 -O2 -G8
+5cfddabd93ec8ad3	7	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_GetInputCount	ee-gcc2.9-991111 -O2 -G8
+60793267167acf99	11	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddXyOffset	ee-gcc2.9-991111 -O2 -G8
+60793267167acf99	11	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddXyOffset	ee-gcc2.9-991111 -O2 -G8
+627ff56c4755915d	26	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/script/event_ops.c	script_op_run_async_task	ee-gcc2.9-991111 -O2 -G8
+627ff56c4755915d	26	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	ScriptCmd_RunScript	ee-gcc2.9-991111 -O2 -G8
+636124c5f1b6ddb2	29	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/libdev/libdev_ops7.c	script_vm_skip_op	ee-gcc2.9-991111 -O2 -G8
+636124c5f1b6ddb2	29	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	Script_SkipWord	ee-gcc2.9-991111 -O2 -G8
+647eb4f756df2065	63	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_FreeVoice	ee-gcc2.9-991111 -O2 -G8
+647eb4f756df2065	63	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_FreeVoice	ee-gcc2.9-991111 -O2 -G8
+64ad9611ddda98ee	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/debug/text_log.c	TextLog_SetColor	ee-gcc2.9-991111 -O2 -G8
+64ad9611ddda98ee	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/debug/text_log.c	TextLog_SetColor	ee-gcc2.9-991111 -O2 -G8
+64ec9fcf390c8220	37	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_w32_j.c	save_w32_j_write_target_s32	ee-gcc2.9-991111 -O2 -G8
+64ec9fcf390c8220	37	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	Script_StoreResult	ee-gcc2.9-991111 -O2 -G8
+6819b14408e1a243	46	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_PlayStreamFile	ee-gcc2.9-991111 -O2 -G8
+6819b14408e1a243	46	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_PlayStreamFile	ee-gcc2.9-991111 -O2 -G8
+697b0c758d706d93	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddTrxdir	ee-gcc2.9-991111 -O2 -G8
+697b0c758d706d93	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddTrxdir	ee-gcc2.9-991111 -O2 -G8
+69c93517a48b2bac	26	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_Init	ee-gcc2.9-991111 -O2 -G8
+69c93517a48b2bac	26	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_Init	ee-gcc2.9-991111 -O2 -G8
+6c7f628d9eb02921	25	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_PlaySequence	ee-gcc2.9-991111 -O2 -G8
+6c7f628d9eb02921	25	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_PlaySequence	ee-gcc2.9-991111 -O2 -G8
+6d73ca6a765127eb	13	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_Delete	ee-gcc2.9-991111 -O2 -G8
+6d73ca6a765127eb	13	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_Delete	ee-gcc2.9-991111 -O2 -G8
+6e9d58423459988c	12	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddTrxpos	ee-gcc2.9-991111 -O2 -G8
+6e9d58423459988c	12	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddTrxpos	ee-gcc2.9-991111 -O2 -G8
+6f3b0efee3842e6a	19	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_stream_ctrl.c	MovieStream_GetCount	ee-gcc2.9-991111 -O2 -G8
+6f3b0efee3842e6a	19	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieStream_GetCount	ee-gcc2.9-991111 -O2 -G8
+6f6bf231a45641b6	10	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_menu4.c	script_op_trigger_event_121720	ee-gcc2.9-991111 -O2 -G8
+6f6bf231a45641b6	10	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/script/event_ops2.c	script_op_clear_flags	ee-gcc2.9-991111 -O2 -G8
+6f6bf231a45641b6	10	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/script/event_ops2.c	script_op_trigger_action_a	ee-gcc2.9-991111 -O2 -G8
+6f6bf231a45641b6	10	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/script/event_ops2.c	script_op_trigger_action_b	ee-gcc2.9-991111 -O2 -G8
+6f6bf231a45641b6	10	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/script/event_ops3.c	script_op_stop_effect	ee-gcc2.9-991111 -O2 -G8
+6f6bf231a45641b6	10	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	ScriptCmd_KillPlayer	ee-gcc2.9-991111 -O2 -G8
+6f6bf231a45641b6	10	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script_world.c	ScriptCmd_FlashScreenRed	ee-gcc2.9-991111 -O2 -G8
+6fbdc1173ceeaca7	101	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_SetNoteControl	ee-gcc2.9-991111 -O2 -G8
+6fbdc1173ceeaca7	101	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_SetNoteControl	ee-gcc2.9-991111 -O2 -G8
+70016a42ec678623	18	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vec_math.c	Actor_SelectBestSlot	ee-gcc2.9-991111 -O2 -G8
+70016a42ec678623	18	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/geometry.c	Geometry_IndexOfLargestOfSeven	ee-gcc2.9-991111 -O2 -G8
+70798bb94bbe25eb	32	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/debug/text_log.c	TextLog_AppendV	ee-gcc2.9-991111 -O2 -G8
+70798bb94bbe25eb	32	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/debug/text_log.c	TextLog_AppendV	ee-gcc2.9-991111 -O2 -G8
+7339579ef5fd41b7	13	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_GetInputSpace	ee-gcc2.9-991111 -O2 -G8
+7339579ef5fd41b7	13	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_GetInputSpace	ee-gcc2.9-991111 -O2 -G8
+75d5be31f53f3470	8	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_SetVoicePriority	ee-gcc2.9-991111 -O2 -G8
+75d5be31f53f3470	8	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_SetVoicePriority	ee-gcc2.9-991111 -O2 -G8
+76dbbcf387944cd0	29	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_w41_a2.c	save_w41_a_write_global_var	ee-gcc2.9-991111 -O2 -G8
+76dbbcf387944cd0	29	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	Script_WriteSharedVar	ee-gcc2.9-991111 -O2 -G8
+771aeb6f05173f1b	164	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_CompactMemory	ee-gcc2.9-991111 -O2 -G8
+771aeb6f05173f1b	164	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_CompactMemory	ee-gcc2.9-991111 -O2 -G8
+774691fed9c43986	121	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/core/core_w45_h.c	core_w45_h_test_point_capsule	ee-gcc2.9-991111 -O2 -G8
+774691fed9c43986	121	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/collision/collision.c	Collision_PointCapsule	ee-gcc2.9-991111 -O2 -G8
+78e7471517d65126	21	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddDmaTag	ee-gcc2.9-991111 -O2 -G8
+78e7471517d65126	21	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddDmaTag	ee-gcc2.9-991111 -O2 -G8
+794feb5bd73376d2	32	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_w41_a2.c	save_w41_a_read_global_var	ee-gcc2.9-991111 -O2 -G8
+794feb5bd73376d2	32	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	Script_ReadSharedVar	ee-gcc2.9-991111 -O2 -G8
+79775c789eafcb4f	80	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_SetMono	ee-gcc2.9-991111 -O2 -G8
+79775c789eafcb4f	80	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_SetMono	ee-gcc2.9-991111 -O2 -G8
+79d339afe4436fce	22	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_PauseSequence	ee-gcc2.9-991111 -O2 -G8
+79d339afe4436fce	22	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_PauseSequence	ee-gcc2.9-991111 -O2 -G8
+7a0237221e24aa47	42	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_ProgramChange	ee-gcc2.9-991111 -O2 -G8
+7a0237221e24aa47	42	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_ProgramChange	ee-gcc2.9-991111 -O2 -G8
+7a9c5f98f15ec2e3	8	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_SetVoiceMaxPolyphony	ee-gcc2.9-991111 -O2 -G8
+7a9c5f98f15ec2e3	8	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_SetVoiceMaxPolyphony	ee-gcc2.9-991111 -O2 -G8
+7d728da3ee0dc0ae	24	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_ResumeSequence	ee-gcc2.9-991111 -O2 -G8
+7d728da3ee0dc0ae	24	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_ResumeSequence	ee-gcc2.9-991111 -O2 -G8
+7f99acd1d57fe704	16	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddScissor	ee-gcc2.9-991111 -O2 -G8
+7f99acd1d57fe704	16	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddScissor	ee-gcc2.9-991111 -O2 -G8
+801a9e61085326b3	21	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_SetVoiceVolume	ee-gcc2.9-991111 -O2 -G8
+801a9e61085326b3	21	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_SetVoiceVolume	ee-gcc2.9-991111 -O2 -G8
+80d22a00c4a125a5	37	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/debug/text_log.c	TextLog_SetWindow	ee-gcc2.9-991111 -O2 -G8
+80d22a00c4a125a5	37	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/debug/text_log.c	TextLog_SetWindow	ee-gcc2.9-991111 -O2 -G8
+8174a8bdeb7a0789	21	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddGifTag	ee-gcc2.9-991111 -O2 -G8
+8174a8bdeb7a0789	21	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddGifTag	ee-gcc2.9-991111 -O2 -G8
+81cd32d7aa264fc4	11	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddTrxreg	ee-gcc2.9-991111 -O2 -G8
+81cd32d7aa264fc4	11	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddTrxreg	ee-gcc2.9-991111 -O2 -G8
+827ebad6c701be07	34	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/core/debug_print.c	Debug_PrintVector4	ee-gcc2.9-991111 -O2 -G8
+827ebad6c701be07	34	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/core/display.c	Debug_PrintVector4	ee-gcc2.9-991111 -O2 -G8
+856259530cf5b731	12	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vec_math.c	Vec_AngleXZ	ee-gcc2.9-991111 -O2 -G8
+856259530cf5b731	12	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/geometry.c	Vector_Heading	ee-gcc2.9-991111 -O2 -G8
+8a992f51d7786be6	53	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_MoveVoiceSamples	ee-gcc2.9-991111 -O2 -G8
+8a992f51d7786be6	53	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_MoveVoiceSamples	ee-gcc2.9-991111 -O2 -G8
+8fa5d39740427cf9	2	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_BeginPut	ee-gcc2.9-991111 -O2 -G8
+8fa5d39740427cf9	2	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_EndPut	ee-gcc2.9-991111 -O2 -G8
+8fa5d39740427cf9	2	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_BeginPut	ee-gcc2.9-991111 -O2 -G8
+8fa5d39740427cf9	2	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_EndPut	ee-gcc2.9-991111 -O2 -G8
+8ff9d9b7434b6650	52	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_Read	ee-gcc2.9-991111 -O2 -G8
+8ff9d9b7434b6650	52	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_Read	ee-gcc2.9-991111 -O2 -G8
+902a74af6df9270b	8	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_ops6.c	MovieAlloc_Init	ee-gcc2.9-991111 -O2 -G8
+902a74af6df9270b	8	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	Movie_HeapInit	ee-gcc2.9-991111 -O2 -G8
+91ae2fd53785b8b4	48	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_OpenStreamFile	ee-gcc2.9-991111 -O2 -G8
+91ae2fd53785b8b4	48	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_OpenStreamFile	ee-gcc2.9-991111 -O2 -G8
+92666db611011d5d	12	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/core/memory.c	Memory_ZeroWords	ee-gcc2.9-991111 -O2 -G8
+92666db611011d5d	12	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/core/memory.c	Memory_ClearWords	ee-gcc2.9-991111 -O2 -G8
+95a22319edb1f580	64	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_stream_stop.c	MovieStream_StopDma	ee-gcc2.9-991111 -O2 -G8
+95a22319edb1f580	64	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieStream_StopDma	ee-gcc2.9-991111 -O2 -G8
+983ffa6bd31d6a4c	8	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddTexflush	ee-gcc2.9-991111 -O2 -G8
+983ffa6bd31d6a4c	8	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddTexflush	ee-gcc2.9-991111 -O2 -G8
+9a57a3c79dcfe3e2	100	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_LoadSequence	ee-gcc2.9-991111 -O2 -G8
+9a57a3c79dcfe3e2	100	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_LoadSequence	ee-gcc2.9-991111 -O2 -G8
+9a78bfb377bdb77e	21	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/model_matrix.c	Matrix_Multiply3x3	ee-gcc2.9-991111 -O2 -G8
+9a78bfb377bdb77e	21	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/model/model_matrix.c	Matrix_MultiplyRotation	ee-gcc2.9-991111 -O2 -G8
+9b531284f1191234	13	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_ClearRepeat	ee-gcc2.9-991111 -O2 -G8
+9b531284f1191234	13	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_ClearRepeat	ee-gcc2.9-991111 -O2 -G8
+9c6d4a6771598f6d	59	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_StartUpload	ee-gcc2.9-991111 -O2 -G8
+9c6d4a6771598f6d	59	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_StartUpload	ee-gcc2.9-991111 -O2 -G8
+9d2cdd00595bc05b	19	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_SetActuators	ee-gcc2.9-991111 -O2 -G8
+9d2cdd00595bc05b	19	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_SetActuators	ee-gcc2.9-991111 -O2 -G8
+9dbef601b6b55ed9	17	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddFrame	ee-gcc2.9-991111 -O2 -G8
+9dbef601b6b55ed9	17	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddFrame	ee-gcc2.9-991111 -O2 -G8
+9ea6b12511118cb0	12	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddBitbltbuf	ee-gcc2.9-991111 -O2 -G8
+9ea6b12511118cb0	12	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddBitbltbuf	ee-gcc2.9-991111 -O2 -G8
+9ef904e67a384412	53	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_audio_cb.c	Movie_AudioCallback	ee-gcc2.9-991111 -O2 -G8
+9ef904e67a384412	53	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	Movie_AudioCallback	ee-gcc2.9-991111 -O2 -G8
+9f6d293b3d44baf2	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_GetPressed	ee-gcc2.9-991111 -O2 -G8
+9f6d293b3d44baf2	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_GetPressed	ee-gcc2.9-991111 -O2 -G8
+a29af710d02b17fd	13	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/texture_chunk.c	Texture_UploadChunk	ee-gcc2.9-991111 -O2 -G8
+a29af710d02b17fd	13	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/texture_upload.c	Texture_UploadChunk	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/collision/collision_ops7.c	colossus_on_die_fx	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/collision/collision_w31_f3.c	collision_w31_f_on_damage	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/collision/collision_w37_a.c	collision_w37_a_stop_voice	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/effect/effect_ops.c	effect_burst_trigger	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/enemy/enemy_behav2.c	enemy_behav_burst_die	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/enemy/enemy_behav2.c	enemy_behav_step_sub	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/entity/entity_act_e3.c	entity_act_e_debug_motion_stub	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/entity/entity_act_f3.c	entity_act_f_on_hit_a	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/entity/entity_ops.c	entity_get_target_vec	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_SetDecodeMode	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/item/item_w44_h.c	item_w44_h_draw_panel_default	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/map/map_behav2.c	map_beholder_on_extra	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/map/map_behav6.c	map_sentry_cleanup	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/map/map_behav9.c	map_lurker_on_die	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/model/model_act_a2.c	model_act_a_on_update	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/model/model_behav3.c	model_behav_stalk_update	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/player/player_behav9.c	player_stalker_on_die_fx	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/player/player_ops.c	player_idle_enter	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/script/script_behav.c	script_behav_burst_run	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/script/script_behav5.c	script_behav_guard_update	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_SetDecodeMode	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/texture_upload.c	Texture_BuildPacketWrapper	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/map_object/chest.c	MapObject_SetupChest	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/map_object/chest.c	MapObject_SetupItemHolder	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/map_object/map_object.c	MapObject_DrawModel	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/map_object/map_trigger.c	MapObject_SetUpContainer	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/map_object/map_trigger.c	MapObject_UpdateBreakingContainer	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/map_object/pedestal.c	MapObject_RebuildMarkerMatrices	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/map_object/socket.c	MapObject_RebuildPedestalMatrices	ee-gcc2.9-991111 -O2 -G8
+a338270cfeb804d9	1	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/ui/map_viewer.c	MapViewer_Init	ee-gcc2.9-991111 -O2 -G8
+a3be0369aead4f36	12	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vu0.c	Vector_Normalize	ee-gcc2.9-991111 -O2 -G8
+a3be0369aead4f36	12	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/vu0.c	Vector_Normalize	ee-gcc2.9-991111 -O2 -G8
+a54fd1ec03116b7c	7	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/core/timer.c	Timer_GetTicks	ee-gcc2.9-991111 -O2 -G8
+a54fd1ec03116b7c	7	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/core/timer.c	Timer_GetTicks	ee-gcc2.9-991111 -O2 -G8
+a59382f806988370	17	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_readbuf.c	MovieReadBuf_EndPut	ee-gcc2.9-991111 -O2 -G8
+a59382f806988370	17	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieReadBuf_EndPut	ee-gcc2.9-991111 -O2 -G8
+a69217228948ad02	20	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_OpenPort	ee-gcc2.9-991111 -O2 -G8
+a69217228948ad02	20	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_OpenPort	ee-gcc2.9-991111 -O2 -G8
+a7314707dec25e65	21	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vec_math.c	Vec_DistanceXZ	ee-gcc2.9-991111 -O2 -G8
+a7314707dec25e65	21	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/geometry.c	Vector_DistanceXZ	ee-gcc2.9-991111 -O2 -G8
+a76d417cfb518afe	16	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_IsSequencePlaying	ee-gcc2.9-991111 -O2 -G8
+a76d417cfb518afe	16	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_IsSequencePlaying	ee-gcc2.9-991111 -O2 -G8
+a81c38fe85844170	38	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_card_b2.c	save_card_b_eval_sin	ee-gcc2.9-991111 -O2 -G8
+a81c38fe85844170	38	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script_entity.c	ScriptCmd_Sin	ee-gcc2.9-991111 -O2 -G8
+a83d915966ac233c	13	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_DisableOutput	ee-gcc2.9-991111 -O2 -G8
+a83d915966ac233c	13	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_DisableOutput	ee-gcc2.9-991111 -O2 -G8
+aa183fd40e2e441b	17	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_RequestAnalog	ee-gcc2.9-991111 -O2 -G8
+aa183fd40e2e441b	17	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_RequestAnalog	ee-gcc2.9-991111 -O2 -G8
+aa6bea717c152664	8	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/ui/ui_menu4.c	ui_menu_effect_is_above_ground	ee-gcc2.9-991111 -O2 -G8
+aa6bea717c152664	8	2	Shadow Tower Abyss	verdite-project/sta-decomp	src/game/player/player.c	Player_IsBusy_0_001C99A0	ee-gcc2.96 -O2 -G8
+ab11e0782696fbfd	23	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddClamp	ee-gcc2.9-991111 -O2 -G8
+ab11e0782696fbfd	23	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddClamp	ee-gcc2.9-991111 -O2 -G8
+abcd7697b10404f2	10	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_RequestDigital	ee-gcc2.9-991111 -O2 -G8
+abcd7697b10404f2	10	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_RequestDigital	ee-gcc2.9-991111 -O2 -G8
+aca73e1eaa951cc1	39	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_w32_j.c	save_w32_j_write_target_f32	ee-gcc2.9-991111 -O2 -G8
+aca73e1eaa951cc1	39	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	Script_StoreFloatResult	ee-gcc2.9-991111 -O2 -G8
+ad36261cd25260f7	46	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_ReleaseAll	ee-gcc2.9-991111 -O2 -G8
+ad36261cd25260f7	46	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_ReleaseAll	ee-gcc2.9-991111 -O2 -G8
+aef00fb721d4476f	66	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_BindIopSequence	ee-gcc2.9-991111 -O2 -G8
+aef00fb721d4476f	66	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_BindIopSequence	ee-gcc2.9-991111 -O2 -G8
+af9e31fd3340359e	40	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_GetFileSize	ee-gcc2.9-991111 -O2 -G8
+af9e31fd3340359e	40	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_GetFileSize	ee-gcc2.9-991111 -O2 -G8
+b227b9bba3a95356	4	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/core/timer.c	Timer_Restart	ee-gcc2.9-991111 -O2 -G8
+b227b9bba3a95356	4	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/core/timer.c	Timer_Restart	ee-gcc2.9-991111 -O2 -G8
+b25f2ec4566d8a28	16	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/math/vec_math.c	Math_StepTowardZero	ee-gcc2.9-991111 -O2 -G8
+b25f2ec4566d8a28	16	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/math/geometry.c	Angle_StepToward	ee-gcc2.9-991111 -O2 -G8
+bb1def5fa71d8fa0	29	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/core/display.c	Display_SwapMainBuffer	ee-gcc2.9-991111 -O2 -G8
+bb1def5fa71d8fa0	29	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/core/display.c	Display_SwapMainBuffer	ee-gcc2.9-991111 -O2 -G8
+bc0327b7870b62f5	20	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_stream_ctrl.c	MovieStream_Flush	ee-gcc2.9-991111 -O2 -G8
+bc0327b7870b62f5	20	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieStream_Flush	ee-gcc2.9-991111 -O2 -G8
+bc9b32f17505f80d	29	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_w41_a2.c	save_w41_a_write_cur_local_var	ee-gcc2.9-991111 -O2 -G8
+bc9b32f17505f80d	29	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	Script_WriteCurrentLocalVar	ee-gcc2.9-991111 -O2 -G8
+bcc6f2be70202314	70	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_Init	ee-gcc2.9-991111 -O2 -G8
+bcc6f2be70202314	70	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_Init	ee-gcc2.9-991111 -O2 -G8
+bea34707616089db	2	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_GetState	ee-gcc2.9-991111 -O2 -G8
+bea34707616089db	2	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_GetState	ee-gcc2.9-991111 -O2 -G8
+c0297c8df6f8bbfb	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_GetState	ee-gcc2.9-991111 -O2 -G8
+c0297c8df6f8bbfb	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_GetState	ee-gcc2.9-991111 -O2 -G8
+c2600b023ffa33b3	127	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/debug/text_log.c	TextLog_LoadFont	ee-gcc2.9-991111 -O2 -G8
+c2600b023ffa33b3	127	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/debug/text_log.c	TextLog_LoadFont	ee-gcc2.9-991111 -O2 -G8
+c3404c68a67476d4	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_readbuf_get.c	MovieReadBuf_EndGet	ee-gcc2.9-991111 -O2 -G8
+c3404c68a67476d4	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieReadBuf_EndGet	ee-gcc2.9-991111 -O2 -G8
+c5d3313c95cba236	65	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_SetVoiceMono	ee-gcc2.9-991111 -O2 -G8
+c5d3313c95cba236	65	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_SetVoiceMono	ee-gcc2.9-991111 -O2 -G8
+c7148c54fcddf1d4	21	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_LoadIopFile	ee-gcc2.9-991111 -O2 -G8
+c7148c54fcddf1d4	21	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_LoadIopFile	ee-gcc2.9-991111 -O2 -G8
+c88cd70a91fe8385	105	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_BindIopVoice	ee-gcc2.9-991111 -O2 -G8
+c88cd70a91fe8385	105	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_BindIopVoice	ee-gcc2.9-991111 -O2 -G8
+cac48351a149a094	16	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_RequestPressure	ee-gcc2.9-991111 -O2 -G8
+cac48351a149a094	16	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_RequestPressure	ee-gcc2.9-991111 -O2 -G8
+cb86dfefcda8fc2c	13	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	Movie_OnMpegNoData	ee-gcc2.9-991111 -O2 -G8
+cb86dfefcda8fc2c	13	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	Movie_OnMpegNoData	ee-gcc2.9-991111 -O2 -G8
+cc14095ee9c77c59	12	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/core/memory.c	Memory_CopyWords	ee-gcc2.9-991111 -O2 -G8
+cc14095ee9c77c59	12	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/core/memory.c	Memory_CopyWords	ee-gcc2.9-991111 -O2 -G8
+ce05dc44a6b007ca	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddPrmodecont	ee-gcc2.9-991111 -O2 -G8
+ce05dc44a6b007ca	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddPrmodecont	ee-gcc2.9-991111 -O2 -G8
+d05122c308e02931	33	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddPrim	ee-gcc2.9-991111 -O2 -G8
+d05122c308e02931	33	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddPrim	ee-gcc2.9-991111 -O2 -G8
+d0606f021979a04b	40	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_audio.c	MovieAudio_BeginPut	ee-gcc2.9-991111 -O2 -G8
+d0606f021979a04b	40	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieAudio_BeginPut	ee-gcc2.9-991111 -O2 -G8
+d0c35c0648af2a7b	23	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_FreeSequence	ee-gcc2.9-991111 -O2 -G8
+d0c35c0648af2a7b	23	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_FreeSequence	ee-gcc2.9-991111 -O2 -G8
+d186ab70bd9f5d0d	39	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/texture_upload.c	Texture_UploadTable	ee-gcc2.9-991111 -O2 -G8
+d186ab70bd9f5d0d	39	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/texture_upload.c	Texture_UploadTable	ee-gcc2.9-991111 -O2 -G8
+d23bb03fb1697b8d	10	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_IsTransferDone	ee-gcc2.9-991111 -O2 -G8
+d23bb03fb1697b8d	10	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_IsTransferDone	ee-gcc2.9-991111 -O2 -G8
+d26348196fa52c27	80	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/debug/text_log.c	TextLog_SendGsRegs	ee-gcc2.9-991111 -O2 -G8
+d26348196fa52c27	80	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/debug/text_log.c	TextLog_SendGsRegs	ee-gcc2.9-991111 -O2 -G8
+d4b8ae78a8a04039	17	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_SetStreamSector	ee-gcc2.9-991111 -O2 -G8
+d4b8ae78a8a04039	17	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_SetStreamSector	ee-gcc2.9-991111 -O2 -G8
+d534ae2045e62abd	17	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_outbuf.c	MovieOut_GetWriteSlot	ee-gcc2.9-991111 -O2 -G8
+d534ae2045e62abd	17	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieOut_GetWriteSlot	ee-gcc2.9-991111 -O2 -G8
+d83daa8a82049463	31	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/core/timer_setup.c	Timer_Setup	ee-gcc2.9-991111 -O2 -G8
+d83daa8a82049463	31	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/core/timer_setup.c	Timer_Setup	ee-gcc2.9-991111 -O2 -G8
+d84f40af56648bae	28	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_w41_a2.c	save_w41_a_write_local_var	ee-gcc2.9-991111 -O2 -G8
+d84f40af56648bae	28	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	Script_WriteLocalVar	ee-gcc2.9-991111 -O2 -G8
+d9a903c61378e526	12	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_menu4.c	script_op_trigger_event_12a8c8	ee-gcc2.9-991111 -O2 -G8
+d9a903c61378e526	12	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/script/event_ops2.c	script_op_set_pair	ee-gcc2.9-991111 -O2 -G8
+d9a903c61378e526	12	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	ScriptCmd_MoveRecollectionPage	ee-gcc2.9-991111 -O2 -G8
+d9a903c61378e526	12	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script_world.c	ScriptCmd_StartItemPickup	ee-gcc2.9-991111 -O2 -G8
+dab2138e44dc80a9	49	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_DecodeAll	ee-gcc2.9-991111 -O2 -G8
+dab2138e44dc80a9	49	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_DecodeAll	ee-gcc2.9-991111 -O2 -G8
+db107a925ce356c3	18	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_w32_i2.c	save_w32_i_eval_rand_mod	ee-gcc2.9-991111 -O2 -G8
+db107a925ce356c3	18	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script_entity.c	ScriptCmd_Random	ee-gcc2.9-991111 -O2 -G8
+e0386d1aea3d88d1	10	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_SetVoiceAddress	ee-gcc2.9-991111 -O2 -G8
+e0386d1aea3d88d1	10	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_SetVoiceAddress	ee-gcc2.9-991111 -O2 -G8
+e1216858bddb41e0	15	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_PutStamp	ee-gcc2.9-991111 -O2 -G8
+e1216858bddb41e0	15	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_PutStamp	ee-gcc2.9-991111 -O2 -G8
+e19dfaaa22e6ebd9	26	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddTex1	ee-gcc2.9-991111 -O2 -G8
+e19dfaaa22e6ebd9	26	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddTex1	ee-gcc2.9-991111 -O2 -G8
+e1f231c3849bdafd	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_GetRepeated	ee-gcc2.9-991111 -O2 -G8
+e1f231c3849bdafd	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_GetRepeated	ee-gcc2.9-991111 -O2 -G8
+e25f8f0b7e783ac5	8	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/libdev/libdev_ops6.c	script_vm_is_active	ee-gcc2.9-991111 -O2 -G8
+e25f8f0b7e783ac5	8	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	Script_IsThreadBusy	ee-gcc2.9-991111 -O2 -G8
+e2fa451f4d8d7253	14	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_SetSequenceVolume	ee-gcc2.9-991111 -O2 -G8
+e2fa451f4d8d7253	14	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_SetSequenceVolume	ee-gcc2.9-991111 -O2 -G8
+e48dc91cc3ff39e3	9	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_GetMode	ee-gcc2.9-991111 -O2 -G8
+e48dc91cc3ff39e3	9	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_GetMode	ee-gcc2.9-991111 -O2 -G8
+e4f70a3f9278fb9e	47	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddTexturedSprite	ee-gcc2.9-991111 -O2 -G8
+e4f70a3f9278fb9e	47	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddTexturedSprite	ee-gcc2.9-991111 -O2 -G8
+e6d5fb380281c5e0	5	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_outbuf.c	MovieOut_IsFull	ee-gcc2.9-991111 -O2 -G8
+e6d5fb380281c5e0	5	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieOut_IsFull	ee-gcc2.9-991111 -O2 -G8
+e9c5c90c6400dba1	137	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_Init	ee-gcc2.9-991111 -O2 -G8
+e9c5c90c6400dba1	137	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_Init	ee-gcc2.9-991111 -O2 -G8
+ea11296442cccf05	65	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_SetVoiceStereo	ee-gcc2.9-991111 -O2 -G8
+ea11296442cccf05	65	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_SetVoiceStereo	ee-gcc2.9-991111 -O2 -G8
+ebeb0c460027e25d	34	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/entity/entity_w45_e.c	entity_w45_e_dir_to_angles	ee-gcc2.9-991111 -O2 -G8
+ebeb0c460027e25d	34	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/effect/fx_shared.c	EffectAngle_FromVector	ee-gcc2.9-991111 -O2 -G8
+ed16a593396c2833	38	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/draw_env.c	DrawEnv_PutScreen	ee-gcc2.9-991111 -O2 -G8
+ed16a593396c2833	38	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/draw_env.c	DrawEnv_PutScreen	ee-gcc2.9-991111 -O2 -G8
+f1aecee255e73c0c	14	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddXyz2	ee-gcc2.9-991111 -O2 -G8
+f1aecee255e73c0c	14	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddXyz2	ee-gcc2.9-991111 -O2 -G8
+f1be5db0bcad7da5	18	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_video.c	MovieVideo_IsFlushed	ee-gcc2.9-991111 -O2 -G8
+f1be5db0bcad7da5	18	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	MovieVideo_IsFlushed	ee-gcc2.9-991111 -O2 -G8
+f2e00a9c953fd572	89	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_LoadSequenceFile	ee-gcc2.9-991111 -O2 -G8
+f2e00a9c953fd572	89	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_LoadSequenceFile	ee-gcc2.9-991111 -O2 -G8
+f3abc4550aa5c0aa	16	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_EnableOutput	ee-gcc2.9-991111 -O2 -G8
+f3abc4550aa5c0aa	16	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_EnableOutput	ee-gcc2.9-991111 -O2 -G8
+f6198b58bc2e148c	59	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/sound/sound.c	SoundDriver_NoteOff	ee-gcc2.9-991111 -O2 -G8
+f6198b58bc2e148c	59	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/sound/sound.c	SoundDriver_NoteOff	ee-gcc2.9-991111 -O2 -G8
+f6f6cbea67ee236f	8	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_GetReport	ee-gcc2.9-991111 -O2 -G8
+f6f6cbea67ee236f	8	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_GetReport	ee-gcc2.9-991111 -O2 -G8
+f708371a66b45543	30	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/gfx/movie_gs_packet.c	GsPacket_AddTest	ee-gcc2.9-991111 -O2 -G8
+f708371a66b45543	30	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/gfx/movie.c	GsPacket_AddTest	ee-gcc2.9-991111 -O2 -G8
+f791d7b5db19831a	142	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/core/game_loop_b.c	game_loop_b_sphere_cylinder	ee-gcc2.9-991111 -O2 -G8
+f791d7b5db19831a	142	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/collision/collision.c	Collision_SphereCylinder	ee-gcc2.9-991111 -O2 -G8
+f873882ed335477b	20	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_w32_i.c	save_w32_i_eval_atan2	ee-gcc2.9-991111 -O2 -G8
+f873882ed335477b	20	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script_entity.c	ScriptCmd_Atan2	ee-gcc2.9-991111 -O2 -G8
+fbace06e23896b4b	43	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/input/pad.c	Pad_StepRepeat	ee-gcc2.9-991111 -O2 -G8
+fbace06e23896b4b	43	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/input/pad.c	Pad_StepRepeat	ee-gcc2.9-991111 -O2 -G8
+fff1aee8238ec6c6	31	2	Eternal Ring	verdite-project/eternal-ring-decomp	src/game/save/save_w41_a2.c	save_w41_a_read_local_var	ee-gcc2.9-991111 -O2 -G8
+fff1aee8238ec6c6	31	2	King's Field IV	Voicedrew11/kfiv-decomp	src/game/script/script.c	Script_ReadLocalVar	ee-gcc2.9-991111 -O2 -G8

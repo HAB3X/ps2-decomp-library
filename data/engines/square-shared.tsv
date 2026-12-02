@@ -1,0 +1,1035 @@
+signature	instructions	games	game	decomp	file	function	compiler_flags
+1b7aaac9adfa07c1	11	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_278C40.c	func_00278C40	ee-gcc2.9-991111-01 -O2 -G0
+1b7aaac9adfa07c1	11	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_27BC40.c	func_0027BC40	ee-gcc2.9-991111-01 -O2 -G0
+1b7aaac9adfa07c1	11	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_27BC40.c	func_0027C028	ee-gcc2.9-991111-01 -O2 -G0
+1b7aaac9adfa07c1	11	3	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.nostrict.c	func_0018b030	ee-gcc2.9-991111a -O2 -G0
+1b7aaac9adfa07c1	11	3	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.nostrict.c	func_0018b030	ee-gcc2.96 -O2 -G0
+1b7aaac9adfa07c1	11	3	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.nostrict.c	func_0018b470	ee-gcc2.9-991111a -O2 -G0
+1b7aaac9adfa07c1	11	3	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.nostrict.c	func_0018b470	ee-gcc2.96 -O2 -G0
+1b7aaac9adfa07c1	11	3	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppDrawMdlLoop.c	pppDrawMdlLoopInit	ee-gcc2.96 -O2 -G0
+1b7aaac9adfa07c1	11	3	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppDrawMdlLoopZ.c	pppDrawMdlLoopZInit	ee-gcc2.96 -O2 -G0
+2c4841760c0dad3f	43	3	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethdraw.nostrict.c	func_001a7668	ee-gcc2.96 -O2 -G0
+2c4841760c0dad3f	43	3	Kingdom Hearts II Final Mix	sh1ftmaker/kh2	src/anon/unit_002200c0.c	second.4	ee-gcc2.96 -O2 -G0
+2c4841760c0dad3f	43	3	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/KeTh.c	set2p.142	ee-gcc2.96 -O2 -G0
+4612dfde5a0014e6	26	3	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethdraw.nostrict.c	func_001a7600	ee-gcc2.96 -O2 -G0
+4612dfde5a0014e6	26	3	Kingdom Hearts II Final Mix	sh1ftmaker/kh2	src/anon/unit_002200c0.c	first.3	ee-gcc2.96 -O2 -G0
+4612dfde5a0014e6	26	3	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/KeTh.c	set1p.138	ee-gcc2.96 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09150/ovl_09150_2920.c	func_01B02920	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09206/ovl_09206_3c90.c	func_01B03C90	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09489/ovl_09489_3ea0.c	func_01B03EA0	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09642/ovl_09642_13c8.c	func_01B014A0	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_128A58.c	func_00129B18	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_12C788.c	func_0012CE18	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/battle/battle_1543E0.c	func_00154F10	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/battle/battle_1EA000.c	func_001ED908	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/battle/battle_1EED60.c	func_001EF490	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/battle/ms_1E08F0.c	func_001E1ED0	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/battle/ms_1E4CD0.c	func_001E74F0	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/chr/ch_150D70.c	func_00151730	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/chr/chr_14F3E0.c	func_0014F570	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/chr/chr_14F3E0.c	func_0014F6C0	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/chr/chr_150200.c	func_00150498	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/chr/chr_150550.c	func_001506B8	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/chr/chr_1531C8.c	func_00153CA8	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/main/sg_14F708.c	func_0014FC80	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/main/sg_14F708.c	func_0014FCA0	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/main/sg_14F708.c	func_0014FD38	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_210340.c	func_00210D50	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_210340.c	func_002114D8	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_210340.c	func_00211C70	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_212EA8.c	func_00212ED8	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_212EA8.c	func_00212F08	ee-gcc2.9-991111-01 -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dktitle/auto/text_00f20000.c	func_00f20000	ee-gcc2.9-991111a -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dktitle/auto/text_00f20000.c	func_00f20000	ee-gcc2.96 -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ShayVD/kh1-decomp	ovl/xs_dh_break/auto/text_00f20000.c	func_00f20000	ee-gcc2.9-991111a -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ShayVD/kh1-decomp	ovl/xs_dh_break/auto/text_00f20000.c	func_00f20000	ee-gcc2.96 -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ShayVD/kh1-decomp	src/game/mainloop.c	func_0011eda8	ee-gcc2.9-991111a -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ShayVD/kh1-decomp	src/game/mainloop.c	func_0011eda8	ee-gcc2.96 -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ShayVD/kh1-decomp	src/obj/class0a.c	func_00140f88	ee-gcc2.96 -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ShayVD/kh1-decomp	src/obj/class0d.c	func_0013fc08	ee-gcc2.96 -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ShayVD/kh1-decomp	src/obj/class0f.c	func_0015d540	ee-gcc2.96 -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ShayVD/kh1-decomp	src/obj/class1a.c	func_00150cb8	ee-gcc2.96 -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ShayVD/kh1-decomp	src/obj/objtask.c	func_00138718	ee-gcc2.96 -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ethteck/kh1	src/xbeginning.c	func_001000C8	ee-gcc2.96 -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ethteck/kh1	src/xgoblin.c	func_0011EBC8	ee-gcc2.9-991111 -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts	ethteck/kh1	src/xgoblin.c	func_0011EBC8	ee-gcc2.96 -O2 -G0
+ddd8e32f9e36739a	8	3	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/dlmalloc.c	create_mspace	ee-gcc2.96 -O2 -G0
+0133de80e20522d0	89	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/keborn.nostrict.c	func_001a5520	ee-gcc2.96 -O2 -G0
+0133de80e20522d0	89	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/KeBornRnd.c	KeBornRnd2	ee-gcc2.96 -O2 -G0
+01837a9163264fc9	21	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.nostrict.c	func_001931a8	ee-gcc2.96 -O2 -G0
+01837a9163264fc9	21	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsClmTOtFunc	ee-gcc2.96 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09064/ovl_09064_01b0ac80.c	func_01B0AC80	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09232/ovl_09232_1590.c	func_01B01590	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09395/ovl_09395_01b01aa0.c	func_01B01590	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09487/ovl_09487_4208.c	func_01B04120	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09730/ovl_09730_4120.c	func_01B04120	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09734/ovl_09734_1528.c	func_01B01528	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_128A58.c	func_00129AF8	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_12D498.c	func_0012DD40	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_12F740.c	func_001321B0	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_12F740.c	func_00132378	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_12F740.c	func_00132410	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_12F740.c	func_00132430	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_12F740.c	func_00133C48	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_12F740.c	func_00134BF0	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_12F740.c	func_001352C8	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_135510.c	func_00135720	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_135510.c	func_00135740	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_135510.c	func_00135760	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_135510.c	func_00135780	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_135510.c	func_001357A0	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_135510.c	func_001357C0	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_1365D0.c	func_00136AE8	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_137250.c	func_00137898	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_137250.c	func_001378B8	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_137A00.c	func_00137A20	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_210340.c	func_00212370	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_210340.c	func_00212530	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_210340.c	func_00212678	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_212EA8.c	func_002142F0	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_157798.c	func_00158A18	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/yi/yi_18D0F8.c	func_0018D420	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/yi/yi_18D0F8.c	func_0018D440	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/yi/yi_18DBB0.c	func_0018DC60	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/yi/yi_18DBB0.c	func_0018DD60	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/yi/yi_18DBB0.c	func_0018DD80	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/yi/yi_18DBB0.c	func_0018DDA0	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/yi/yi_18DF18.c	func_0018DF18	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/yi/yi_18E9C8.c	func_0018EC80	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/yi/yi_18E9C8.c	func_0018EEF0	ee-gcc2.9-991111-01 -O2 -G0
+01f4a68846dd1c06	8	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/auto/text_00f20000.c	func_00f27ec8	ee-gcc2.9-991111a -O2 -G0
+01f4a68846dd1c06	8	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/auto/text_00f20000.c	func_00f27ec8	ee-gcc2.96 -O2 -G0
+03057d892468d25a	17	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjkekoto.c	pppRyjDrawKekotoFrame	ee-gcc2.96 -O2 -G0
+03057d892468d25a	17	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjDrawKekoto.c	pppRyjDrawKekoto	ee-gcc2.96 -O2 -G0
+0425e543f8588b19	28	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_cd.c	func_0015B798	ee-gcc2.9-991111-01 -O2 -G0
+0425e543f8588b19	28	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f22048.c	func_00f22048	ee-gcc2.9-991111a -O2 -G0
+05400df35f576de0	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/keshptail.c	pppKeShpTailLcCon	ee-gcc2.96 -O2 -G0
+05400df35f576de0	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeShpTailLc.c	pppKeShpTailLcCon	ee-gcc2.96 -O2 -G0
+06dcf24d74a944fb	17	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjdtt.c	pppRyjDrawMatrixWorldDttFrCon	ee-gcc2.96 -O2 -G0
+06dcf24d74a944fb	17	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjDrawMatrixWorldDttFr.c	pppRyjDrawMatrixWorldDttFrCon	ee-gcc2.96 -O2 -G0
+0adfaa57c55c6d26	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_2803C0.c	func_00282608	ee-gcc2.9-991111-01 -O2 -G0
+0adfaa57c55c6d26	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmath.c	func_001a8f08	ee-gcc2.9-991111a -O2 -G0
+0c8e7e7cd2675cde	35	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmtx.c	func_001a5370	ee-gcc2.96 -O2 -G0
+0c8e7e7cd2675cde	35	2	Kingdom Hearts	ethteck/kh1	src/ppp/stdProg/pppGetRotMatrixYXZ.c	pppGetRotMatrixYXZ	ee-gcc2.96 -O2 -G0
+0c8e7e7cd2675cde	35	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/stdProg/pppGetRotMatrixYXZ.c	pppGetRotMatrixYXZ	ee-gcc2.96 -O2 -G0
+0e44f8f2eaf6dacf	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppDrawMatrixLoopFrame	ee-gcc2.96 -O2 -G0
+0e44f8f2eaf6dacf	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmatrix.c	pppDrawMatrixFrame	ee-gcc2.96 -O2 -G0
+0e44f8f2eaf6dacf	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppDrawMatrix.c	pppDrawMatrixCalc	ee-gcc2.96 -O2 -G0
+0e44f8f2eaf6dacf	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppDrawMatrixLoop.c	pppDrawMatrixLoopCalc	ee-gcc2.96 -O2 -G0
+0e44f8f2eaf6dacf	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppDrawMatrix.c	pppDrawMatrix	ee-gcc2.96 -O2 -G0
+0e44f8f2eaf6dacf	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppDrawMatrixLoop.c	pppDrawMatrixLoop	ee-gcc2.96 -O2 -G0
+10613d62089696a0	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes128x8Con	ee-gcc2.96 -O2 -G0
+10613d62089696a0	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes128x8.c	pppKeThRes128x8Con	ee-gcc2.96 -O2 -G0
+10613d62089696a0	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes128x8Con	ee-gcc2.96 -O2 -G0
+12bef3e0cec5eb5e	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes8x4Con	ee-gcc2.96 -O2 -G0
+12bef3e0cec5eb5e	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes8x4.c	pppKeThRes8x4Con	ee-gcc2.96 -O2 -G0
+12bef3e0cec5eb5e	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes8x4Con	ee-gcc2.96 -O2 -G0
+14f7c30063df5d28	14	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_2803C0.c	func_00282628	ee-gcc2.9-991111-01 -O2 -G0
+14f7c30063df5d28	14	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmath.c	func_001a8f30	ee-gcc2.9-991111a -O2 -G0
+157b57bccc2f8ebf	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes24x4Con	ee-gcc2.96 -O2 -G0
+157b57bccc2f8ebf	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes24x4.c	pppKeThRes24x4Con	ee-gcc2.96 -O2 -G0
+157b57bccc2f8ebf	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes24x4Con	ee-gcc2.96 -O2 -G0
+15c4c185a949e4f8	14	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/rcef_19FC00.c	func_001A20D8	ee-gcc2.9-991111-01 -O2 -G0
+15c4c185a949e4f8	14	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/rcef_19FC00.c	func_001A2110	ee-gcc2.9-991111-01 -O2 -G0
+15c4c185a949e4f8	14	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/journal_s0.c	func_002204b0	ee-gcc2.9-991111a -O2 -G0
+15c4c185a949e4f8	14	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/journal_s1.c	func_002233d8	ee-gcc2.9-991111a -O2 -G0
+15c4c185a949e4f8	14	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/journal_s3.c	func_00221058	ee-gcc2.9-991111a -O2 -G0
+15c4c185a949e4f8	14	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/journal_s4.c	func_002238e0	ee-gcc2.9-991111a -O2 -G0
+15c4c185a949e4f8	14	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/journal_s5.c	func_00222a70	ee-gcc2.9-991111a -O2 -G0
+1a9cd0fe62292888	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b01630.c	func_01B01668	ee-gcc2.9-991111-01 -O2 -G0
+1a9cd0fe62292888	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b022e0.c	func_01B022E0	ee-gcc2.9-991111-01 -O2 -G0
+1a9cd0fe62292888	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b025f0.c	func_01B028D8	ee-gcc2.9-991111-01 -O2 -G0
+1a9cd0fe62292888	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_13CA30.c	func_0013CA50	ee-gcc2.9-991111-01 -O2 -G0
+1a9cd0fe62292888	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_13CA80.c	func_0013CAA0	ee-gcc2.9-991111-01 -O2 -G0
+1a9cd0fe62292888	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/text.c	func_001efbe0	ee-gcc2.9-991111a -O2 -G0
+1a9cd0fe62292888	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/text.c	func_001efc38	ee-gcc2.9-991111a -O2 -G0
+1a9cd0fe62292888	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/text.c	func_001f0118	ee-gcc2.9-991111a -O2 -G0
+1a9cd0fe62292888	12	2	Kingdom Hearts	ethteck/kh1	src/xbiscuit.c	func_001F0EC0	ee-gcc2.9-991111 -O2 -G0
+1a9cd0fe62292888	12	2	Kingdom Hearts	ethteck/kh1	src/xbiscuit.c	func_001F0F10	ee-gcc2.9-991111 -O2 -G0
+1a9cd0fe62292888	12	2	Kingdom Hearts	ethteck/kh1	src/xbiscuit.c	func_001F12C0	ee-gcc2.9-991111 -O2 -G0
+1b4b711d87b6afd1	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes16x64Con	ee-gcc2.96 -O2 -G0
+1b4b711d87b6afd1	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes16x64.c	pppKeThRes16x64Con	ee-gcc2.96 -O2 -G0
+1b4b711d87b6afd1	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes16x64Con	ee-gcc2.96 -O2 -G0
+1cc9cfd5122c64fd	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes8x128Con	ee-gcc2.96 -O2 -G0
+1cc9cfd5122c64fd	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes8x128.c	pppKeThRes8x128Con	ee-gcc2.96 -O2 -G0
+1cc9cfd5122c64fd	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes8x128Con	ee-gcc2.96 -O2 -G0
+1df819c1c4c336e0	31	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmtx.c	func_001a51d0	ee-gcc2.96 -O2 -G0
+1df819c1c4c336e0	31	2	Kingdom Hearts	ethteck/kh1	src/ppp/stdProg/pppGetRotMatrixZ.c	pppGetRotMatrixZ	ee-gcc2.96 -O2 -G0
+1df819c1c4c336e0	31	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/stdProg/pppGetRotMatrixZ.c	pppGetRotMatrixZ	ee-gcc2.96 -O2 -G0
+214842613019451e	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes64x4Con	ee-gcc2.96 -O2 -G0
+214842613019451e	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes64x4.c	pppKeThRes64x4Con	ee-gcc2.96 -O2 -G0
+214842613019451e	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes64x4Con	ee-gcc2.96 -O2 -G0
+236c0fb730772deb	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppAngleCon	ee-gcc2.96 -O2 -G0
+236c0fb730772deb	8	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppAngle.c	pppAngleCon	ee-gcc2.96 -O2 -G0
+236c0fb730772deb	8	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppAngle.c	pppAngleCon	ee-gcc2.96 -O2 -G0
+239b8b7519e51905	48	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemat.c	pppKeDMatPhtFrame	ee-gcc2.96 -O2 -G0
+239b8b7519e51905	48	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeDMatPht.c	pppKeDMatPhtCalc	ee-gcc2.96 -O2 -G0
+239b8b7519e51905	48	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeDMatPht.c	pppKeDMatPhtDraw	ee-gcc2.96 -O2 -G0
+24527a705220f4de	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/op/op_2B33F8.c	func_002B3B08	ee-gcc2.9-991111-01 -O2 -G0
+24527a705220f4de	15	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gfx/opdma.c	func_001aaa38	ee-gcc2.9-991111a -O2 -G0
+24527a705220f4de	15	2	Kingdom Hearts	ethteck/kh1	src/ppp/draw/global.c	op_spr_check	ee-gcc2.9-991111 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09089/ovl_09089_helpers.c	func_01B01D78	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09142/ovl_09142_next500_math.c	func_01B02ED0	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09232/ovl_09232_next500_math.c	func_01B02650	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09250/ovl_09250_more_math0.c	func_01B01B20	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09299/ovl_09299_helpers.c	func_01B013B0	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09395/ovl_09395_next500_math.c	func_01B038F8	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09473/ovl_09473_math.c	func_01B00FA0	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09487/ovl_09487_next500_math.c	func_01B04E78	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09541/ovl_09541_helpers.c	func_01B00D90	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09542/ovl_09542.c	func_01B01010	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09549/ovl_09549_helpers.c	func_01B060C8	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B01800	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09575/ovl_09575_more_math.c	func_01B017A0	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09580/ovl_09580_next_b_helpers.c	func_01B01248	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B020C8	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09605/ovl_09605_helpers.c	func_01B00D50	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09660/ovl_09660.c	func_01B00CC0	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09661/ovl_09661_helpers.c	func_01B00E98	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09685/ovl_09685_next500_b_mathdebug.c	func_01B025E8	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09702/ovl_09702_math.c	func_01B00DE8	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09705/ovl_09705_helpers.c	func_01B03420	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09706/ovl_09706_math.c	func_01B00F90	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09708/ovl_09708_helpers.c	func_01B02108	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09709/ovl_09709_helpers.c	func_01B01E48	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03648	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09713/ovl_09713_next500_b_mathdebug.c	func_01B024B0	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09730/ovl_09730_next500_b_math.c	func_01B04D70	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B02558	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09755/ovl_09755_helpers.c	func_01B00EA8	ee-gcc2.9-991111-01 -O2 -G0
+245e2c4a351d7390	20	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hud/hudmath.c	func_00249900	ee-gcc2.9-991111a -O2 -G0
+2537b919bd4f9661	11	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_15BBF8.c	func_0015C068	ee-gcc2.9-991111-01 -O2 -G0
+2537b919bd4f9661	11	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f22df8.nofill.c	func_00f22df8	ee-gcc2.9-991111a -O2 -G0
+25c2075e09c16c72	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemove.c	pppKeHitChkPxBCon	ee-gcc2.9-991111a -O2 -G0
+25c2075e09c16c72	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemove.c	pppKeHitChkPxBCon	ee-gcc2.96 -O2 -G0
+25c2075e09c16c72	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeHmg.c	pppKeHitChkPxBCon	ee-gcc2.96 -O2 -G0
+267ac0a4e3e360ee	11	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_270220.c	func_002703C0	ee-gcc2.9-991111-01 -O2 -G0
+267ac0a4e3e360ee	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00189e28	ee-gcc2.9-991111a -O2 -G0
+267ac0a4e3e360ee	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00189e28	ee-gcc2.96 -O2 -G0
+28a936ea3b60009f	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes40x4Con	ee-gcc2.96 -O2 -G0
+28a936ea3b60009f	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes40x4.c	pppKeThRes40x4Con	ee-gcc2.96 -O2 -G0
+28a936ea3b60009f	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes40x4Con	ee-gcc2.96 -O2 -G0
+29886cee6a978960	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_26B218.c	func_0026BD70	ee-gcc2.9-991111-01 -O2 -G0
+29886cee6a978960	10	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppVtMime.c	pppVtMimeCon	ee-gcc2.9-991111 -O2 -G0
+2a46ce556f26ad9c	27	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/sqs/decode.c	func_00254910	ee-gcc2.9-991111-01 -O2 -G0
+2a46ce556f26ad9c	27	2	Kingdom Hearts	ShayVD/kh1-decomp	src/util/decode.c	func_0024b0c8	ee-gcc2.9-991111a -O2 -G0
+2b0947fcd3f01074	11	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_26F218.c	func_0026F218	ee-gcc2.9-991111-01 -O2 -G0
+2b0947fcd3f01074	11	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_26FBF8.c	func_0026FEE8	ee-gcc2.9-991111-01 -O2 -G0
+2b0947fcd3f01074	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_001887e8	ee-gcc2.9-991111a -O2 -G0
+2b0947fcd3f01074	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_001887e8	ee-gcc2.96 -O2 -G0
+2b0947fcd3f01074	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00189818	ee-gcc2.9-991111a -O2 -G0
+2b0947fcd3f01074	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00189818	ee-gcc2.96 -O2 -G0
+2bc81b612fd396a9	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_15BBF8.c	func_0015BF00	ee-gcc2.9-991111-01 -O2 -G0
+2bc81b612fd396a9	20	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f22c58.c	func_00f22c58	ee-gcc2.9-991111a -O2 -G0
+2c054d13737221e0	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_143BD0.c	func_00144AC8	ee-gcc2.9-991111-01 -O2 -G0
+2c054d13737221e0	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gummi/gumisave.c	func_001ba1e8	ee-gcc2.9-991111a -O2 -G0
+2c054d13737221e0	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gummi/gumisave.c	func_001ba1e8	ee-gcc2.96 -O2 -G0
+2c054d13737221e0	8	2	Kingdom Hearts	ethteck/kh1	src/gumi.c	func_001BC370	ee-gcc2.9-991111 -O2 -G0
+2c054d13737221e0	8	2	Kingdom Hearts	ethteck/kh1	src/gumi.c	func_001BC370	ee-gcc2.96 -O2 -G0
+2d8b4e5243abbe50	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kebornrnd.c	pppKeBornRnd5Con	ee-gcc2.96 -O2 -G0
+2d8b4e5243abbe50	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kebornrnd.c	pppKeBornRnd6Con	ee-gcc2.96 -O2 -G0
+2d8b4e5243abbe50	7	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeBornRnd5.c	pppKeBornRnd5Con	ee-gcc2.96 -O2 -G0
+2d8b4e5243abbe50	7	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeBornRnd6.c	pppKeBornRnd6Con	ee-gcc2.96 -O2 -G0
+2e7946618077b9a9	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppColorCon	ee-gcc2.96 -O2 -G0
+2e7946618077b9a9	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppColor.c	pppColorCon	ee-gcc2.96 -O2 -G0
+2e7946618077b9a9	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppColor.c	pppColorCon	ee-gcc2.96 -O2 -G0
+31b6082b5fc37cff	19	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	func_00192f78	ee-gcc2.96 -O2 -G0
+31b6082b5fc37cff	19	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsArndTOtFunc	ee-gcc2.96 -O2 -G0
+33ceccb4e187f711	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b022c0.c	func_01B022C0	ee-gcc2.9-991111-01 -O2 -G0
+33ceccb4e187f711	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02340	ee-gcc2.9-991111-01 -O2 -G0
+33ceccb4e187f711	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02360	ee-gcc2.9-991111-01 -O2 -G0
+33ceccb4e187f711	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02380	ee-gcc2.9-991111-01 -O2 -G0
+33ceccb4e187f711	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B023A0	ee-gcc2.9-991111-01 -O2 -G0
+33ceccb4e187f711	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B023C0	ee-gcc2.9-991111-01 -O2 -G0
+33ceccb4e187f711	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B023E0	ee-gcc2.9-991111-01 -O2 -G0
+33ceccb4e187f711	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09490/ovl_09490_5528.c	func_01B05528	ee-gcc2.9-991111-01 -O2 -G0
+33ceccb4e187f711	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_138588.c	func_00139A08	ee-gcc2.9-991111-01 -O2 -G0
+33ceccb4e187f711	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/rcef_1A21E0.c	func_001A3870	ee-gcc2.9-991111-01 -O2 -G0
+33ceccb4e187f711	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/rcef_1A21E0.c	func_001A39F0	ee-gcc2.9-991111-01 -O2 -G0
+33ceccb4e187f711	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/config.c	func_00219458	ee-gcc2.96 -O2 -G0
+33ceccb4e187f711	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/obj/objslot.c	func_001557b0	ee-gcc2.96 -O2 -G0
+33ceccb4e187f711	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/text.c	func_001efd98	ee-gcc2.96 -O2 -G0
+33ceccb4e187f711	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/text.c	func_001efea8	ee-gcc2.96 -O2 -G0
+33ceccb4e187f711	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/text.c	func_001efec8	ee-gcc2.96 -O2 -G0
+33ceccb4e187f711	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/text.c	func_001effa0	ee-gcc2.96 -O2 -G0
+33ceccb4e187f711	8	2	Kingdom Hearts	ethteck/kh1	src/xbiscuit.c	func_001F1070	ee-gcc2.96 -O2 -G0
+33ceccb4e187f711	8	2	Kingdom Hearts	ethteck/kh1	src/xbiscuit.c	func_001F1180	ee-gcc2.96 -O2 -G0
+33ceccb4e187f711	8	2	Kingdom Hearts	ethteck/kh1	src/xbiscuit.c	func_001F11A0	ee-gcc2.96 -O2 -G0
+34d0c698fdc8787d	86	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gfx/opdma.c	func_001aaf88	ee-gcc2.96 -O2 -G0
+34d0c698fdc8787d	86	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/draw/md.c	op1_md_draw	ee-gcc2.96 -O2 -G0
+369d154a2099f282	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/battle/battle_1E4C30.c	func_001E4C80	ee-gcc2.9-991111-01 -O2 -G0
+369d154a2099f282	8	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/gb/auto/text_00f30000.c	func_00f32728	ee-gcc2.9-991111a -O2 -G0
+369d154a2099f282	8	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/gb/auto/text_00f30000.c	func_00f32750	ee-gcc2.9-991111a -O2 -G0
+369d154a2099f282	8	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f50000.c	func_00f59848	ee-gcc2.9-991111a -O2 -G0
+369d154a2099f282	8	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f50000_1.c	func_00f59820	ee-gcc2.9-991111a -O2 -G0
+38ceae62eb4f749d	16	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmplace.c	pppRyjMegaPlaceDraw	ee-gcc2.96 -O2 -G0
+38ceae62eb4f749d	16	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjMegaPlace.c	pppRyjDrawMegaPlace	ee-gcc2.96 -O2 -G0
+3ad211924dede3f6	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppPointCon	ee-gcc2.96 -O2 -G0
+3ad211924dede3f6	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppScaleCon	ee-gcc2.96 -O2 -G0
+3ad211924dede3f6	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppvertex.c	pppVtMimeReset	ee-gcc2.96 -O2 -G0
+3ad211924dede3f6	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppPoint.c	pppPointCon	ee-gcc2.96 -O2 -G0
+3ad211924dede3f6	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppScale.c	pppScaleCon	ee-gcc2.96 -O2 -G0
+3ad211924dede3f6	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppVtMime.c	pppVtMimeCon2	ee-gcc2.96 -O2 -G0
+3ad211924dede3f6	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppPoint.c	pppPointCon	ee-gcc2.96 -O2 -G0
+3ad211924dede3f6	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppScale.c	pppScaleCon	ee-gcc2.96 -O2 -G0
+3ad211924dede3f6	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppVtMime.c	pppVtMimeCon2	ee-gcc2.96 -O2 -G0
+41389198c1de24e4	24	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/eiProg/ppp_26A9A8.c	func_0026ABD8	ee-gcc2.9-991111-01 -O2 -G0
+41389198c1de24e4	24	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppDrawHook.c	pppDrawHookDraw	ee-gcc2.9-991111 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09089/ovl_09089_helpers.c	func_01B01D38	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09142/ovl_09142_next500_math.c	func_01B02E90	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09232/ovl_09232_next500_math.c	func_01B02610	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09250/ovl_09250_more_math0.c	func_01B01AE0	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09299/ovl_09299_helpers.c	func_01B01370	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09395/ovl_09395_next500_math.c	func_01B038B8	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09473/ovl_09473_math.c	func_01B00F60	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09487/ovl_09487_next500_math.c	func_01B04E38	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09541/ovl_09541_helpers.c	func_01B00D50	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09542/ovl_09542.c	func_01B00FD0	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09549/ovl_09549_helpers.c	func_01B06088	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B017C0	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09575/ovl_09575_more_math.c	func_01B01760	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09580/ovl_09580_next_b_helpers.c	func_01B01208	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B02088	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09605/ovl_09605_helpers.c	func_01B00D10	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09660/ovl_09660.c	func_01B00C80	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09661/ovl_09661_helpers.c	func_01B00E58	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09685/ovl_09685_next500_b_mathdebug.c	func_01B025A8	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09702/ovl_09702_math.c	func_01B00DA8	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09705/ovl_09705_helpers.c	func_01B033E0	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09706/ovl_09706_math.c	func_01B00F50	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09708/ovl_09708_helpers.c	func_01B020C8	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09709/ovl_09709_helpers.c	func_01B01E08	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03608	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09713/ovl_09713_next500_b_mathdebug.c	func_01B02470	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09730/ovl_09730_next500_b_math.c	func_01B04D30	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B02518	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09755/ovl_09755_helpers.c	func_01B00E68	ee-gcc2.9-991111-01 -O2 -G0
+41f8d5312ccd097f	15	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hud/hudmath.c	func_00249518	ee-gcc2.9-991111a -O2 -G0
+444ac51b847c7a18	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes32Con	ee-gcc2.96 -O2 -G0
+444ac51b847c7a18	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes32.c	pppKeThRes32Con	ee-gcc2.96 -O2 -G0
+444ac51b847c7a18	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes32Con	ee-gcc2.96 -O2 -G0
+44d4fcf8d5667fed	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/eiProg/ppp_28B480.c	func_0028B578	ee-gcc2.9-991111-01 -O2 -G0
+44d4fcf8d5667fed	15	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeLnsLp.c	pppKeLnsLpCon	ee-gcc2.9-991111 -O2 -G0
+450eccf28135c016	24	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_str.c	func_0015F1F8	ee-gcc2.9-991111-01 -O2 -G0
+450eccf28135c016	24	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f26a20.nofill.c	func_00f26a20	ee-gcc2.9-991111a -O2 -G0
+475a73e81726b2bd	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThTpCon	ee-gcc2.9-991111a -O2 -G0
+475a73e81726b2bd	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThTpCon	ee-gcc2.96 -O2 -G0
+475a73e81726b2bd	7	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThTpCon	ee-gcc2.96 -O2 -G0
+4761cb33c6386635	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_15BBF8.c	func_0015C560	ee-gcc2.9-991111-01 -O2 -G0
+4761cb33c6386635	9	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/auto/text_00f20000.c	func_00f23140	ee-gcc2.9-991111a -O2 -G0
+4761cb33c6386635	9	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/auto/text_00f20000.c	func_00f23140	ee-gcc2.96 -O2 -G0
+4a802f31bc07382a	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/bg/rcbgGuide.c	rcbgGuideUpdateEx	ee-gcc2.9-991111-01 -O2 -G0
+4a802f31bc07382a	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/snd/snd_2D6808.c	SndClearFootStatus	ee-gcc2.9-991111-01 -O2 -G0
+4a802f31bc07382a	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/journal_s5.c	func_00222b80	ee-gcc2.9-991111a -O2 -G0
+4a802f31bc07382a	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/journal_s5.c	func_00222b80	ee-gcc2.96 -O2 -G0
+4af3ab2c3829dc56	25	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppDrawHookDraw	ee-gcc2.96 -O2 -G0
+4af3ab2c3829dc56	25	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppDrawHook.c	pppDrawHookDraw	ee-gcc2.96 -O2 -G0
+4af3ab2c3829dc56	25	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppDrawHook.c	pppDrawHook	ee-gcc2.96 -O2 -G0
+4be1dd39c409f8fd	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemove.c	pppKeGrvTgtCon	ee-gcc2.9-991111a -O2 -G0
+4be1dd39c409f8fd	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemove.c	pppKeGrvTgtCon	ee-gcc2.96 -O2 -G0
+4be1dd39c409f8fd	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeHmg.c	pppKeGrvTgtCon	ee-gcc2.96 -O2 -G0
+4d769551e7c50c42	15	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsClmCon	ee-gcc2.96 -O2 -G0
+4d769551e7c50c42	15	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsClmTCon	ee-gcc2.96 -O2 -G0
+4d769551e7c50c42	15	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeLnsClm.c	pppKeLnsClmCon	ee-gcc2.96 -O2 -G0
+4d769551e7c50c42	15	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsClmCon	ee-gcc2.96 -O2 -G0
+4d769551e7c50c42	15	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsClmTCon	ee-gcc2.96 -O2 -G0
+4f3164b0f2df6fcf	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/chr/ch_1132B8.c	func_00113480	ee-gcc2.9-991111-01 -O2 -G0
+4f3164b0f2df6fcf	9	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f20230.c	func_00f20230	ee-gcc2.9-991111a -O2 -G0
+4f751f1e5ef3b68c	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes64x16Con	ee-gcc2.96 -O2 -G0
+4f751f1e5ef3b68c	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes64x16.c	pppKeThRes64x16Con	ee-gcc2.96 -O2 -G0
+4f751f1e5ef3b68c	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes64x16Con	ee-gcc2.96 -O2 -G0
+50a0d473d67684c6	13	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThSftCon	ee-gcc2.96 -O2 -G0
+50a0d473d67684c6	13	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeThSft.c	pppKeThSftCon	ee-gcc2.96 -O2 -G0
+519211c009bc2496	28	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_str.c	func_0015F2C8	ee-gcc2.9-991111-01 -O2 -G0
+519211c009bc2496	28	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f26af0.nofill.c	func_00f26af0	ee-gcc2.9-991111a -O2 -G0
+5203f450e1eea93d	11	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_str.c	func_0015FCB8	ee-gcc2.9-991111-01 -O2 -G0
+5203f450e1eea93d	11	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f23a78.nofill.c	func_00f23a78	ee-gcc2.9-991111a -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09089/ovl_09089_helpers.c	func_01B01DC8	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09142/ovl_09142_next500_math.c	func_01B02F20	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09232/ovl_09232_next500_math.c	func_01B026A0	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09250/ovl_09250_more_math0.c	func_01B01B70	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09299/ovl_09299_helpers.c	func_01B01400	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09395/ovl_09395_next500_math.c	func_01B03948	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09473/ovl_09473_math.c	func_01B00FF0	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09487/ovl_09487_next500_math.c	func_01B04EC8	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09541/ovl_09541_helpers.c	func_01B00DE0	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09542/ovl_09542.c	func_01B01060	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09549/ovl_09549_helpers.c	func_01B06118	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B01850	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09575/ovl_09575_more_math.c	func_01B017F0	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09580/ovl_09580_next_b_helpers.c	func_01B01298	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B02118	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09605/ovl_09605_helpers.c	func_01B00DA0	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09660/ovl_09660.c	func_01B00D10	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09661/ovl_09661_helpers.c	func_01B00EE8	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09685/ovl_09685_next500_b_mathdebug.c	func_01B02638	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09702/ovl_09702_math.c	func_01B00E38	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09705/ovl_09705_helpers.c	func_01B03470	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09706/ovl_09706_math.c	func_01B00FE0	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09708/ovl_09708_helpers.c	func_01B02158	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09709/ovl_09709_helpers.c	func_01B01E98	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03698	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09713/ovl_09713_next500_b_mathdebug.c	func_01B02500	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09730/ovl_09730_next500_b_math.c	func_01B04DC0	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B025A8	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09755/ovl_09755_helpers.c	func_01B00EF8	ee-gcc2.9-991111-01 -O2 -G0
+52b0a70521ba2d63	62	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hud/hudmath.c	func_00249420	ee-gcc2.9-991111a -O2 -G0
+54cdaee6ccc2aeea	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemat.c	pppKeTkFadeCon	ee-gcc2.96 -O2 -G0
+54cdaee6ccc2aeea	8	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTkFade.c	pppKeTkFadeCon	ee-gcc2.96 -O2 -G0
+565716141c717161	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes32x4Con	ee-gcc2.96 -O2 -G0
+565716141c717161	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes32x4.c	pppKeThRes32x4Con	ee-gcc2.96 -O2 -G0
+565716141c717161	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes32x4Con	ee-gcc2.96 -O2 -G0
+575575690846613b	18	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppvertex.c	pppVtMimeDes	ee-gcc2.96 -O2 -G0
+575575690846613b	18	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppVtMime.c	pppVtMimeDes	ee-gcc2.96 -O2 -G0
+575575690846613b	18	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppVtMime.c	pppVtMimeDes	ee-gcc2.96 -O2 -G0
+5958878c20792a3a	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kebornrnd.c	pppKeBornPtCmplCon	ee-gcc2.9-991111a -O2 -G0
+5958878c20792a3a	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kebornrnd.c	pppKeBornPtCmplCon	ee-gcc2.96 -O2 -G0
+5958878c20792a3a	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeBornPtCmpl.c	pppKeBornPtCmplCon	ee-gcc2.96 -O2 -G0
+59c6939d4ac27f88	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/drawmdl.c	pppDrawMdlTs2Con	ee-gcc2.96 -O2 -G0
+59c6939d4ac27f88	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/drawmdl.c	pppDrawMdlTs3Con	ee-gcc2.96 -O2 -G0
+59c6939d4ac27f88	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppdraw.c	pppDrawMdlTsCon	ee-gcc2.96 -O2 -G0
+59c6939d4ac27f88	12	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppDrawMdlTs.c	pppDrawMdlTsCon	ee-gcc2.96 -O2 -G0
+59c6939d4ac27f88	12	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppDrawMdlTs.c	pppDrawMdlTsCon	ee-gcc2.96 -O2 -G0
+59c6939d4ac27f88	12	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppDrawMdlTs2.c	pppDrawMdlTs2Con	ee-gcc2.96 -O2 -G0
+59c6939d4ac27f88	12	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppDrawMdlTs3.c	pppDrawMdlTs3Con	ee-gcc2.96 -O2 -G0
+5cb2d3b14aa2511b	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemove.c	pppKeHitBornCon	ee-gcc2.9-991111a -O2 -G0
+5cb2d3b14aa2511b	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemove.c	pppKeHitBornCon	ee-gcc2.96 -O2 -G0
+5cb2d3b14aa2511b	5	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeHitBorn.c	pppKeHitBornCon	ee-gcc2.96 -O2 -G0
+5cb2d3b14aa2511b	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeHmg.c	pppKeHitBornCon	ee-gcc2.96 -O2 -G0
+5eba69944ba199a6	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/tk/tk_242040.c	TkMenuRefreshPartyList	ee-gcc2.9-991111-01 -O2 -G0
+5eba69944ba199a6	8	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/auto/text_00f20000.c	func_00f21b98	ee-gcc2.9-991111a -O2 -G0
+5eba69944ba199a6	8	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/auto/text_00f20000.c	func_00f21b98	ee-gcc2.96 -O2 -G0
+5f172af821e53efc	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_278C40.c	func_00279380	ee-gcc2.9-991111-01 -O2 -G0
+5f172af821e53efc	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_278C40.c	func_00279528	ee-gcc2.9-991111-01 -O2 -G0
+5f172af821e53efc	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppAccele.c	pppAcceleCon	ee-gcc2.9-991111 -O2 -G0
+5f172af821e53efc	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppMove.c	pppMoveCon	ee-gcc2.9-991111 -O2 -G0
+600509030c3710ae	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/eiProg/ppp_291120.c	func_00291B18	ee-gcc2.9-991111-01 -O2 -G0
+600509030c3710ae	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_26B218.c	func_0026BD48	ee-gcc2.9-991111-01 -O2 -G0
+600509030c3710ae	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppPoint.c	pppPointCon	ee-gcc2.9-991111 -O2 -G0
+600509030c3710ae	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppScale.c	pppScaleCon	ee-gcc2.9-991111 -O2 -G0
+600509030c3710ae	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppVtMime.c	pppVtMimeCon2	ee-gcc2.9-991111 -O2 -G0
+61b8f779986fa062	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes40Con	ee-gcc2.96 -O2 -G0
+61b8f779986fa062	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes40.c	pppKeThRes40Con	ee-gcc2.96 -O2 -G0
+61b8f779986fa062	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes40Con	ee-gcc2.96 -O2 -G0
+623493d296c1c80f	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/tk/tk_2D1D68.c	func_002D1D68	ee-gcc2.9-991111-01 -O2 -G0
+623493d296c1c80f	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/hdd.c	func_0024d5d0	ee-gcc2.9-991111a -O2 -G0
+63cff25778d2b257	23	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_2803C0.c	func_00282060	ee-gcc2.9-991111-01 -O2 -G0
+63cff25778d2b257	23	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/keth.c	func_001a8920	ee-gcc2.9-991111a -O2 -G0
+63dc7a0245a0aff7	14	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjkekoto.c	pppRyjDrawKekotoCon	ee-gcc2.96 -O2 -G0
+63dc7a0245a0aff7	14	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjDrawKekoto.c	pppRyjDrawKekotoCon	ee-gcc2.96 -O2 -G0
+644103ede6344941	35	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjdtt.c	pppRyjDrawMatrixWorldDttFrame	ee-gcc2.96 -O2 -G0
+644103ede6344941	35	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjDrawMatrixWorldDtt.c	pppRyjDrawDrawMatrixWorldDtt	ee-gcc2.96 -O2 -G0
+64850c7fe2bc2bc6	39	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemat.c	pppKeParMatRFrame	ee-gcc2.96 -O2 -G0
+64850c7fe2bc2bc6	39	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeParMatR.c	pppKeParMatR	ee-gcc2.96 -O2 -G0
+708e5ce0f8e4d21c	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppvertex.c	pppVtMimeCon	ee-gcc2.96 -O2 -G0
+708e5ce0f8e4d21c	10	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppVtMime.c	pppVtMimeCon	ee-gcc2.96 -O2 -G0
+708e5ce0f8e4d21c	10	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppVtMime.c	pppVtMimeCon	ee-gcc2.96 -O2 -G0
+72019604b3442aad	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09096/ovl_09096_1390.c	ovl_09096_1390	ee-gcc2.9-991111-01 -O2 -G0
+72019604b3442aad	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/chr/chr_14F3E0.c	func_0014F6E8	ee-gcc2.9-991111-01 -O2 -G0
+72019604b3442aad	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001ee9e0	ee-gcc2.9-991111a -O2 -G0
+72019604b3442aad	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001ee9e0	ee-gcc2.96 -O2 -G0
+72019604b3442aad	8	2	Kingdom Hearts	ethteck/kh1	src/xtango.c	func_001EFCC0	ee-gcc2.9-991111 -O2 -G0
+72019604b3442aad	8	2	Kingdom Hearts	ethteck/kh1	src/xtango.c	func_001EFCC0	ee-gcc2.96 -O2 -G0
+721f1a610d36745f	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_270220.c	func_00270558	ee-gcc2.9-991111-01 -O2 -G0
+721f1a610d36745f	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_270220.c	func_002706F8	ee-gcc2.9-991111-01 -O2 -G0
+721f1a610d36745f	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_0018a028	ee-gcc2.9-991111a -O2 -G0
+721f1a610d36745f	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_0018a028	ee-gcc2.96 -O2 -G0
+721f1a610d36745f	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_0018a230	ee-gcc2.9-991111a -O2 -G0
+721f1a610d36745f	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_0018a230	ee-gcc2.96 -O2 -G0
+731ee5b27ebf1705	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsLpSftCon	ee-gcc2.96 -O2 -G0
+731ee5b27ebf1705	7	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLnsLpSft.c	pppKeLnsLpSftCon	ee-gcc2.96 -O2 -G0
+7477db7e24479bba	26	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_2803C0.c	func_002820C0	ee-gcc2.9-991111-01 -O2 -G0
+7477db7e24479bba	26	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/keth.c	func_001a8988	ee-gcc2.9-991111a -O2 -G0
+78f6029923242f6e	17	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/sqs/decode.c	sa_decode	ee-gcc2.9-991111-01 -O2 -G0
+78f6029923242f6e	17	2	Kingdom Hearts	ShayVD/kh1-decomp	src/util/decode.c	func_0024b138	ee-gcc2.9-991111a -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b01698.c	func_01B01698	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b01c38.c	func_01B01C38	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b01c60.c	func_01B01C60	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B02298	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02400	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02458	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09053/ovl_09053_f3_01b02ee0.c	func_01B02EE0	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09088/ovl_09088_next_scene3.c	func_01B00F20	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09088/ovl_09088_next_scene3.c	func_01B00F48	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09088/ovl_09088_next_scene4.c	func_01B011D0	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_138588.c	AtelChangeCurrentCtrl	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_13A940.c	AtelGetBindPCFromID	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_143BD0.c	AtelGetBattleIdAdrs	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/tk/tk_249928.c	func_0024ACF8	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/rcef_1A21E0.c	func_001A30B8	ee-gcc2.9-991111-01 -O2 -G0
+7957a2269426b9db	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/config.c	func_00219458	ee-gcc2.9-991111a -O2 -G0
+7957a2269426b9db	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/text.c	func_001efd98	ee-gcc2.9-991111a -O2 -G0
+7957a2269426b9db	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/text.c	func_001efea8	ee-gcc2.9-991111a -O2 -G0
+7957a2269426b9db	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/text.c	func_001efec8	ee-gcc2.9-991111a -O2 -G0
+7957a2269426b9db	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/text.c	func_001effa0	ee-gcc2.9-991111a -O2 -G0
+7957a2269426b9db	9	2	Kingdom Hearts	ethteck/kh1	src/xbiscuit.c	func_001F1070	ee-gcc2.9-991111 -O2 -G0
+7957a2269426b9db	9	2	Kingdom Hearts	ethteck/kh1	src/xbiscuit.c	func_001F1180	ee-gcc2.9-991111 -O2 -G0
+7957a2269426b9db	9	2	Kingdom Hearts	ethteck/kh1	src/xbiscuit.c	func_001F11A0	ee-gcc2.9-991111 -O2 -G0
+7c5dcf0f90685e2a	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gfx/opdma.c	func_001aaed0	ee-gcc2.96 -O2 -G0
+7c5dcf0f90685e2a	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gfx/opdma.c	func_001aaf00	ee-gcc2.96 -O2 -G0
+7c5dcf0f90685e2a	12	2	Kingdom Hearts	ethteck/kh1	src/ppp/draw/md.c	set_invisible	ee-gcc2.96 -O2 -G0
+7c5dcf0f90685e2a	12	2	Kingdom Hearts	ethteck/kh1	src/ppp/draw/md.c	set_ztest_off	ee-gcc2.96 -O2 -G0
+7c5dcf0f90685e2a	12	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/draw/md.c	set_invisible	ee-gcc2.96 -O2 -G0
+7c5dcf0f90685e2a	12	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/draw/md.c	set_ztest_off	ee-gcc2.96 -O2 -G0
+7d022bc5395bd0fb	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_2803C0.c	func_00282B10	ee-gcc2.9-991111-01 -O2 -G0
+7d022bc5395bd0fb	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmath.c	func_001a93e0	ee-gcc2.9-991111a -O2 -G0
+7d2467d5d015a7c1	11	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_26F218.c	func_0026F650	ee-gcc2.9-991111-01 -O2 -G0
+7d2467d5d015a7c1	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00188d40	ee-gcc2.9-991111a -O2 -G0
+7d2467d5d015a7c1	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00188d40	ee-gcc2.96 -O2 -G0
+7d3e9f3cba32f00f	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmtxworld.c	pppRyjDrawMatrixWorldCon	ee-gcc2.96 -O2 -G0
+7d3e9f3cba32f00f	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjDrawMatrixWorld.c	pppRyjDrawMatrixWorldCon	ee-gcc2.96 -O2 -G0
+7feb42948b97aa67	18	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/op/op_2B33F8.c	func_002B3DB0	ee-gcc2.9-991111-01 -O2 -G0
+7feb42948b97aa67	18	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hand/vu0.c	func_001aae48	ee-gcc2.9-991111a -O2 -G0
+7feb42948b97aa67	18	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hand/vu0.c	func_001aae48	ee-gcc2.96 -O2 -G0
+81835c22542aa1b1	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemdl.c	pppKeMdlTfd2Con	ee-gcc2.96 -O2 -G0
+81835c22542aa1b1	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemdl.c	pppKeMdlTfdCon	ee-gcc2.96 -O2 -G0
+81835c22542aa1b1	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemdltfd3.c	pppKeMdlTfd3Con	ee-gcc2.96 -O2 -G0
+81835c22542aa1b1	8	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeMdlTfd.c	pppKeMdlTfdCon	ee-gcc2.96 -O2 -G0
+81835c22542aa1b1	8	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeMdlTfd2.c	pppKeMdlTfd2Con	ee-gcc2.96 -O2 -G0
+81835c22542aa1b1	8	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeMdlTfd3.c	pppKeMdlTfd3Con	ee-gcc2.96 -O2 -G0
+81aca7dcd6b0757c	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/sa/sa_task.c	func_00171648	ee-gcc2.9-991111-01 -O2 -G0
+81aca7dcd6b0757c	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/util/sa_task.nostrict.c	func_0024b1f0	ee-gcc2.9-991111a -O2 -G0
+82abc2b088fe90ee	35	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmtx.c	func_001a5490	ee-gcc2.96 -O2 -G0
+82abc2b088fe90ee	35	2	Kingdom Hearts	ethteck/kh1	src/ppp/stdProg/pppGetRotMatrixZYX.c	pppGetRotMatrixZYX	ee-gcc2.96 -O2 -G0
+82abc2b088fe90ee	35	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/stdProg/pppGetRotMatrixZYX.c	pppGetRotMatrixZYX	ee-gcc2.96 -O2 -G0
+84255e43508a3175	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppppoint.c	pppPointApCon	ee-gcc2.9-991111a -O2 -G0
+84255e43508a3175	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppppoint.c	pppPointApCon	ee-gcc2.96 -O2 -G0
+84255e43508a3175	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppppoint.c	pppPointRApCon	ee-gcc2.9-991111a -O2 -G0
+84255e43508a3175	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppppoint.c	pppPointRApCon	ee-gcc2.96 -O2 -G0
+84255e43508a3175	5	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppPointAp.c	pppPointApCon	ee-gcc2.96 -O2 -G0
+84255e43508a3175	5	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppPointRAp.c	pppPointRApCon	ee-gcc2.96 -O2 -G0
+84255e43508a3175	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppPointAp.c	pppPointApCon	ee-gcc2.96 -O2 -G0
+848dcecb5033e18f	35	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppsys.c	func_00183be0	ee-gcc2.96 -O2 -G0
+848dcecb5033e18f	35	2	Kingdom Hearts	ethteck/kh1	src/ppp/stdProg/pppGetRotMatrixXYZ.c	pppGetRotMatrixXYZ	ee-gcc2.96 -O2 -G0
+848dcecb5033e18f	35	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/stdProg/pppGetRotMatrixXYZ.c	pppGetRotMatrixXYZ	ee-gcc2.96 -O2 -G0
+84f36b8e8b3e057c	83	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_str.c	func_0015F3B8	ee-gcc2.9-991111-01 -O2 -G0
+84f36b8e8b3e057c	83	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f26be0.c	func_00f26be0	ee-gcc2.9-991111a -O2 -G0
+86704ef84841701a	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/battle/ms_1DFC50.c	MsMusicVolume	ee-gcc2.9-991111-01 -O2 -G0
+86704ef84841701a	15	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hud/dmgnum.c	func_002458a0	ee-gcc2.9-991111a -O2 -G0
+86704ef84841701a	15	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hud/lblnum.c	func_00247468	ee-gcc2.9-991111a -O2 -G0
+87266f720737ada2	30	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemat.c	pppKeDMatFrame	ee-gcc2.96 -O2 -G0
+87266f720737ada2	30	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeDMat.c	pppKeDMatCalc	ee-gcc2.96 -O2 -G0
+87266f720737ada2	30	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeDMat.c	pppKeDMatDraw	ee-gcc2.96 -O2 -G0
+87e0f53740aed957	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/keth.c	func_001a67b8	ee-gcc2.96 -O2 -G0
+87e0f53740aed957	12	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/KeTh.c	KeThRP_Quit	ee-gcc2.96 -O2 -G0
+894c9242c8929698	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/eiProg/ppp_291120.c	func_002923C0	ee-gcc2.9-991111-01 -O2 -G0
+894c9242c8929698	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_26CCE0.c	func_0026D640	ee-gcc2.9-991111-01 -O2 -G0
+894c9242c8929698	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_28D740.c	func_0028DEB8	ee-gcc2.9-991111-01 -O2 -G0
+894c9242c8929698	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_28D740.c	func_0028EB80	ee-gcc2.9-991111-01 -O2 -G0
+894c9242c8929698	12	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppDrawMdlTs.c	pppDrawMdlTsCon	ee-gcc2.9-991111 -O2 -G0
+8a87abd1778fe57e	19	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09142/ovl_09142_01b04480.c	func_01B04480	ee-gcc2.9-991111-01 -O2 -G0
+8a87abd1778fe57e	19	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09734/ovl_09734_01b03808.c	func_01B03808	ee-gcc2.9-991111-01 -O2 -G0
+8a87abd1778fe57e	19	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/xs_genie/auto/text_00f20000.c	func_00f21530	ee-gcc2.9-991111a -O2 -G0
+8a87abd1778fe57e	19	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hud/banner.c	func_00248628	ee-gcc2.9-991111a -O2 -G0
+8a87abd1778fe57e	19	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hud/notice.c	func_00243168	ee-gcc2.9-991111a -O2 -G0
+8b7e53446625cf6c	30	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmplace.c	pppRyjMegaPlaceDes	ee-gcc2.96 -O2 -G0
+8b7e53446625cf6c	30	2	Kingdom Hearts	ethteck/kh1	src/ppp/ryjProg/pppRyjMegaPlace.c	pppRyjMegaPlaceDes	ee-gcc2.96 -O2 -G0
+8b7e53446625cf6c	30	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjMegaPlace.c	pppRyjMegaPlaceDes	ee-gcc2.96 -O2 -G0
+8b978447f024fe7a	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_26F218.c	func_0026F7B8	ee-gcc2.9-991111-01 -O2 -G0
+8b978447f024fe7a	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_26F218.c	func_0026F920	ee-gcc2.9-991111-01 -O2 -G0
+8b978447f024fe7a	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00188f08	ee-gcc2.9-991111a -O2 -G0
+8b978447f024fe7a	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00188f08	ee-gcc2.96 -O2 -G0
+8b978447f024fe7a	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_001890d0	ee-gcc2.9-991111a -O2 -G0
+8b978447f024fe7a	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_001890d0	ee-gcc2.96 -O2 -G0
+8c62398180d71bb6	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemdl.c	pppKeMdlDttCon	ee-gcc2.96 -O2 -G0
+8c62398180d71bb6	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemdl.c	pppKeMdlDttReset	ee-gcc2.96 -O2 -G0
+8c62398180d71bb6	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/keshpdtt.c	pppKeShpDttCon	ee-gcc2.96 -O2 -G0
+8c62398180d71bb6	7	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeShpDtt.c	pppKeShpDttCon	ee-gcc2.96 -O2 -G0
+8cb2bc5298c7a8a3	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes24Con	ee-gcc2.96 -O2 -G0
+8cb2bc5298c7a8a3	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes24.c	pppKeThRes24Con	ee-gcc2.96 -O2 -G0
+8cb2bc5298c7a8a3	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes24Con	ee-gcc2.96 -O2 -G0
+8e502664750d71f6	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes32x32Con	ee-gcc2.96 -O2 -G0
+8e502664750d71f6	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes32x32.c	pppKeThRes32x32Con	ee-gcc2.96 -O2 -G0
+8e502664750d71f6	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes32x32Con	ee-gcc2.96 -O2 -G0
+8e91e60d7092ae82	11	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/rcef_1A21E0.c	func_001A31A0	ee-gcc2.9-991111-01 -O2 -G0
+8e91e60d7092ae82	11	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/xl_limit/auto/text_00f20000.c	func_00f22d10	ee-gcc2.9-991111a -O2 -G0
+9048531ea249063d	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmplace.c	pppRyjMegaPlaceModelCon	ee-gcc2.9-991111a -O2 -G0
+9048531ea249063d	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmplace.c	pppRyjMegaPlaceModelCon	ee-gcc2.96 -O2 -G0
+9048531ea249063d	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjMegaPlaceModel.c	pppRyjMegaPlaceModelCon	ee-gcc2.96 -O2 -G0
+911aed132009241a	28	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmtxworld.c	pppRyjDrawMatrixWorldFrame	ee-gcc2.96 -O2 -G0
+911aed132009241a	28	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjDrawMatrixWorld.c	pppRyjDrawDrawMatrixWorld	ee-gcc2.96 -O2 -G0
+91677537398823cd	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/tk/tk_224930.c	func_002253F8	ee-gcc2.9-991111-01 -O2 -G0
+91677537398823cd	9	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/gb/auto/text_00f20000.c	func_00f22338	ee-gcc2.9-991111a -O2 -G0
+91677537398823cd	9	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/gb/auto/text_00f20000.c	func_00f22338	ee-gcc2.96 -O2 -G0
+91677537398823cd	9	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/gb/auto/text_00f20000.c	func_00f2bfd8	ee-gcc2.9-991111a -O2 -G0
+91677537398823cd	9	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/gb/auto/text_00f20000.c	func_00f2bfd8	ee-gcc2.96 -O2 -G0
+91677537398823cd	9	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f40000.c	func_00f49430	ee-gcc2.9-991111a -O2 -G0
+91677537398823cd	9	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f40000.c	func_00f49430	ee-gcc2.96 -O2 -G0
+91677537398823cd	9	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f50000.c	func_00f530d0	ee-gcc2.9-991111a -O2 -G0
+91677537398823cd	9	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f50000.c	func_00f530d0	ee-gcc2.96 -O2 -G0
+92efab7e2086e125	11	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09047/ovl_09047_ray.c	func_01B0C080	ee-gcc2.9-991111-01 -O2 -G0
+92efab7e2086e125	11	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_2803C0.c	func_00282AE0	ee-gcc2.9-991111-01 -O2 -G0
+92efab7e2086e125	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmath.c	func_001a93b0	ee-gcc2.9-991111a -O2 -G0
+92efab7e2086e125	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/draw/draw.c	func_001AB408	ee-gcc2.9-991111 -O2 -G0
+95749d685615ae6a	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_2803C0.c	func_002803C0	ee-gcc2.9-991111-01 -O2 -G0
+95749d685615ae6a	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/keth.c	func_001a67b8	ee-gcc2.9-991111a -O2 -G0
+967ab8ff00a88840	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/eiProg/ppp_28B480.c	func_0028B900	ee-gcc2.9-991111-01 -O2 -G0
+967ab8ff00a88840	15	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeLnsClm.c	pppKeLnsClmCon	ee-gcc2.9-991111 -O2 -G0
+9684ca852ef80595	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/tk/tk_2D25C8.c	TkGetControlerReptHist	ee-gcc2.9-991111-01 -O2 -G0
+9684ca852ef80595	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/tk/tklib.c	func_00124C08	ee-gcc2.9-991111-01 -O2 -G0
+9684ca852ef80595	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001ee728	ee-gcc2.9-991111a -O2 -G0
+9684ca852ef80595	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001ee728	ee-gcc2.96 -O2 -G0
+9684ca852ef80595	8	2	Kingdom Hearts	ethteck/kh1	src/xtango.c	func_001EFA68	ee-gcc2.9-991111 -O2 -G0
+9684ca852ef80595	8	2	Kingdom Hearts	ethteck/kh1	src/xtango.c	func_001EFA68	ee-gcc2.96 -O2 -G0
+97d30811e0f452d5	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes8Con	ee-gcc2.96 -O2 -G0
+97d30811e0f452d5	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes8.c	pppKeThRes8Con	ee-gcc2.96 -O2 -G0
+97d30811e0f452d5	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes8Con	ee-gcc2.96 -O2 -G0
+986ae486f431da78	14	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/menu_170398.c	func_00170928	ee-gcc2.9-991111-01 -O2 -G0
+986ae486f431da78	14	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gummi/gumisave.c	func_001ba420	ee-gcc2.9-991111a -O2 -G0
+986ae486f431da78	14	2	Kingdom Hearts	ethteck/kh1	src/gumi.c	func_001BC5C0	ee-gcc2.9-991111 -O2 -G0
+99032e2d8a5cdff1	77	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/keth.nostrict.c	func_001a8c40	ee-gcc2.96 -O2 -G0
+99032e2d8a5cdff1	77	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/KeTh.c	KeThCp_Draw	ee-gcc2.96 -O2 -G0
+9bbcf915a6a8ae7e	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_278C40.c	func_00279458	ee-gcc2.9-991111-01 -O2 -G0
+9bbcf915a6a8ae7e	8	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppAngAccele.c	pppAngAcceleCon	ee-gcc2.9-991111 -O2 -G0
+9bbcf915a6a8ae7e	8	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppAngMove.c	pppAngMoveCon	ee-gcc2.9-991111 -O2 -G0
+9bbcf915a6a8ae7e	8	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppAngMoveLoop.c	pppAngMoveLoopCon	ee-gcc2.9-991111 -O2 -G0
+9c9139a0f6423813	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_138588.c	func_00138B58	ee-gcc2.9-991111-01 -O2 -G0
+9c9139a0f6423813	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_138588.c	func_00138B80	ee-gcc2.9-991111-01 -O2 -G0
+9c9139a0f6423813	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/summon.c	func_0013ab08	ee-gcc2.96 -O2 -G0
+9db79ffb1b332141	59	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmatrix.c	pppDrawMatrixNoRotFrame	ee-gcc2.96 -O2 -G0
+9db79ffb1b332141	59	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppDrawMatrixNoRot.c	pppDrawMatrixNoRot	ee-gcc2.96 -O2 -G0
+9ebf23a3283b0b20	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes48Con	ee-gcc2.96 -O2 -G0
+9ebf23a3283b0b20	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes48.c	pppKeThRes48Con	ee-gcc2.96 -O2 -G0
+9ebf23a3283b0b20	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes48Con	ee-gcc2.96 -O2 -G0
+a0799758ab0b7606	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThResCon	ee-gcc2.96 -O2 -G0
+a0799758ab0b7606	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes.c	pppKeThResCon	ee-gcc2.96 -O2 -G0
+a0799758ab0b7606	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThResCon	ee-gcc2.96 -O2 -G0
+a3b7ddaf6c69e9c8	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppDrawMdlLoopReset	ee-gcc2.9-991111a -O2 -G0
+a3b7ddaf6c69e9c8	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppDrawMdlLoopReset	ee-gcc2.96 -O2 -G0
+a3b7ddaf6c69e9c8	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppDrawMdlLoopZReset	ee-gcc2.9-991111a -O2 -G0
+a3b7ddaf6c69e9c8	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppDrawMdlLoopZReset	ee-gcc2.96 -O2 -G0
+a3b7ddaf6c69e9c8	10	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppDrawMdlLoop.c	pppDrawMdlLoopCon2	ee-gcc2.96 -O2 -G0
+a3b7ddaf6c69e9c8	10	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppDrawMdlLoopZ.c	pppDrawMdlLoopZCon2	ee-gcc2.96 -O2 -G0
+a3b7ddaf6c69e9c8	10	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppDrawMdlLoop.c	pppDrawMdlLoopConstruct2	ee-gcc2.96 -O2 -G0
+a3b7ddaf6c69e9c8	10	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppDrawMdlLoopZ.c	pppDrawMdlLoopZConstruct2	ee-gcc2.96 -O2 -G0
+a48d3790131c365a	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmatrix.c	pppParMatrixFrame	ee-gcc2.96 -O2 -G0
+a48d3790131c365a	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppParMatrix.c	pppParMatrix	ee-gcc2.96 -O2 -G0
+a4b103a278f30daa	31	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmtx.c	func_001a50d0	ee-gcc2.96 -O2 -G0
+a4b103a278f30daa	31	2	Kingdom Hearts	ethteck/kh1	src/ppp/stdProg/pppGetRotMatrixX.c	pppGetRotMatrixX	ee-gcc2.96 -O2 -G0
+a4b103a278f30daa	31	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/stdProg/pppGetRotMatrixX.c	pppGetRotMatrixX	ee-gcc2.96 -O2 -G0
+a4da86743a8afc72	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_2803C0.c	func_00282758	ee-gcc2.9-991111-01 -O2 -G0
+a4da86743a8afc72	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmath.c	func_001a9058	ee-gcc2.9-991111a -O2 -G0
+a4da86743a8afc72	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmath.c	func_001a9058	ee-gcc2.96 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/chr/ch_113FF8.c	Ch_ClothReset	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/tk/tk_2315E8.c	func_00232488	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_209460.c	TOCloseMessageWindow	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/bg/rcbgFP.c	func_0019ACF8	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/bg/rcbgFP.c	func_0019B3F8	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/bg/rcbgFP.c	func_0019B8C8	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/bg/rcbgGuide.c	func_00195B40	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/bg/rcbgModel.c	rcbgModelDelete	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/bg/rcbgPSim.c	func_00197D38	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/bg/rcbgTrx.c	func_00199F18	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/bg/rcbgTrxTex.c	func_0019A4E8	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/dt/rcdtChunk.c	rcdtChunkDelete	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/dt/rcdtRsd2.c	func_0019D688	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/dt/rcdtRsd2.c	func_0019E128	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/dt/rcdtTm2.c	func_0019F1D0	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/fx/rcfxNail.c	func_001A4E18	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/fx/rcfxParticle.c	func_001A43F8	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/fx/rcfxSpring.c	func_001A4A78	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/snd/snd_2D7C20.c	func_002D8008	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/yi/yirender_174FF8.c	yiRender_reset	ee-gcc2.9-991111-01 -O2 -G0
+a783a097dcfe6f63	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/winmenu.c	func_001fe158	ee-gcc2.9-991111a -O2 -G0
+a783a097dcfe6f63	10	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011E048	ee-gcc2.9-991111 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsArndCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsArndTCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsCrnCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsCrnTCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsFlsCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsFlsTCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeLnsArnd.c	pppKeLnsArndCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeLnsCrn.c	pppKeLnsCrnCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeLnsFls.c	pppKeLnsFlsCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsArndCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsArndTCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsCrnCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsCrnTCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsFlsCon	ee-gcc2.96 -O2 -G0
+a7cebd92999e6dad	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsFlsTCon	ee-gcc2.96 -O2 -G0
+a90af64a88f0223d	42	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmatrix.nostrict.c	pppDrawMatrixWoodFrame	ee-gcc2.96 -O2 -G0
+a90af64a88f0223d	42	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppDrawMatrixWood.c	pppDrawMatrixWood	ee-gcc2.96 -O2 -G0
+a91de3c4c12f2f84	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_2803C0.c	KeVu0VecLenXY	ee-gcc2.9-991111-01 -O2 -G0
+a91de3c4c12f2f84	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hand/vu0.c	func_001a9388	ee-gcc2.9-991111a -O2 -G0
+aa6bea717c152664	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_12C788.c	func_0012CE38	ee-gcc2.9-991111-01 -O2 -G0
+aa6bea717c152664	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_12F740.c	func_001321F8	ee-gcc2.9-991111-01 -O2 -G0
+aa6bea717c152664	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_12F740.c	func_00132238	ee-gcc2.9-991111-01 -O2 -G0
+aa6bea717c152664	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_1365D0.c	func_00136B08	ee-gcc2.9-991111-01 -O2 -G0
+aa6bea717c152664	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/atel/atel_1365D0.c	func_00136B50	ee-gcc2.9-991111-01 -O2 -G0
+aa6bea717c152664	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/battle/battle_1EA000.c	func_001ED948	ee-gcc2.9-991111-01 -O2 -G0
+aa6bea717c152664	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/battle/ms_1ACFD8.c	MsBattleChrStart	ee-gcc2.9-991111-01 -O2 -G0
+aa6bea717c152664	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/bg/rcbgGuide.c	func_00197C70	ee-gcc2.9-991111-01 -O2 -G0
+aa6bea717c152664	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/rc/rcef_1A21E0.c	rcefIsBattle	ee-gcc2.9-991111-01 -O2 -G0
+aa6bea717c152664	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/objreq.c	func_00147240	ee-gcc2.96 -O2 -G0
+aae77e7daee7c2bc	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmplace.c	pppRyjMegaPlaceLampCon	ee-gcc2.9-991111a -O2 -G0
+aae77e7daee7c2bc	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmplace.c	pppRyjMegaPlaceLampCon	ee-gcc2.96 -O2 -G0
+aae77e7daee7c2bc	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjMegaPlaceLamp.c	pppRyjMegaPlaceLampCon	ee-gcc2.96 -O2 -G0
+ae7488f0ff93e94b	14	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/snd/snd_2D5B90.c	SndEventClearPcToActorFoot	ee-gcc2.9-991111-01 -O2 -G0
+ae7488f0ff93e94b	14	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/gb/hand/func_00f20208.c	func_00f20208	ee-gcc2.9-991111a -O2 -G0
+ae7488f0ff93e94b	14	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/hand/func_00f47300.c	func_00f47300	ee-gcc2.9-991111a -O2 -G0
+aea6d8c83b306ba5	13	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_2803C0.c	KeVu0VecLen	ee-gcc2.9-991111-01 -O2 -G0
+aea6d8c83b306ba5	13	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmath.c	func_001a9350	ee-gcc2.9-991111a -O2 -G0
+b265dde3ddfb87d3	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_26F218.c	func_0026F380	ee-gcc2.9-991111-01 -O2 -G0
+b265dde3ddfb87d3	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_26F218.c	func_0026F4E8	ee-gcc2.9-991111-01 -O2 -G0
+b265dde3ddfb87d3	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_26FBF8.c	func_00270080	ee-gcc2.9-991111-01 -O2 -G0
+b265dde3ddfb87d3	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/particle_270220.c	func_00270220	ee-gcc2.9-991111-01 -O2 -G0
+b265dde3ddfb87d3	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_001889b0	ee-gcc2.9-991111a -O2 -G0
+b265dde3ddfb87d3	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_001889b0	ee-gcc2.96 -O2 -G0
+b265dde3ddfb87d3	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00188b78	ee-gcc2.9-991111a -O2 -G0
+b265dde3ddfb87d3	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00188b78	ee-gcc2.96 -O2 -G0
+b265dde3ddfb87d3	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00189a18	ee-gcc2.9-991111a -O2 -G0
+b265dde3ddfb87d3	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00189a18	ee-gcc2.96 -O2 -G0
+b265dde3ddfb87d3	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00189c20	ee-gcc2.9-991111a -O2 -G0
+b265dde3ddfb87d3	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppprand.c	func_00189c20	ee-gcc2.96 -O2 -G0
+b37923b6213bc9a7	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemove.c	pppKeDrctCon	ee-gcc2.9-991111a -O2 -G0
+b37923b6213bc9a7	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemove.c	pppKeDrctCon	ee-gcc2.96 -O2 -G0
+b37923b6213bc9a7	7	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeDrct.c	pppKeDrctCon	ee-gcc2.96 -O2 -G0
+b37923b6213bc9a7	7	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeDrct.c	pppKeDrctCon	ee-gcc2.96 -O2 -G0
+b6e6eeca262bcf98	15	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/op/op_2B33F8.c	func_002B3AC8	ee-gcc2.9-991111-01 -O2 -G0
+b6e6eeca262bcf98	15	2	Kingdom Hearts	ethteck/kh1	src/ppp/draw/global.c	op_spr_rev_check	ee-gcc2.9-991111 -O2 -G0
+b8d4a8c3635b1899	15	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemove.c	pppKeDrctFrame	ee-gcc2.96 -O2 -G0
+b8d4a8c3635b1899	15	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeDrct.c	pppKeDrctCalc	ee-gcc2.96 -O2 -G0
+b8d4a8c3635b1899	15	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeDrct.c	pppKeDrct	ee-gcc2.96 -O2 -G0
+ba921192af8d2685	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/tk/tk_2D25C8.c	TkGetControlerTrigRHist	ee-gcc2.9-991111-01 -O2 -G0
+ba921192af8d2685	8	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/tk/tklib.c	func_00124C88	ee-gcc2.9-991111-01 -O2 -G0
+ba921192af8d2685	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001ee708	ee-gcc2.9-991111a -O2 -G0
+ba921192af8d2685	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001ee708	ee-gcc2.96 -O2 -G0
+ba921192af8d2685	8	2	Kingdom Hearts	ethteck/kh1	src/xtango.c	func_001EFA48	ee-gcc2.9-991111 -O2 -G0
+ba921192af8d2685	8	2	Kingdom Hearts	ethteck/kh1	src/xtango.c	func_001EFA48	ee-gcc2.96 -O2 -G0
+bb4fbc58fd5160f8	35	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmtx.c	func_001a5250	ee-gcc2.96 -O2 -G0
+bb4fbc58fd5160f8	35	2	Kingdom Hearts	ethteck/kh1	src/ppp/stdProg/pppGetRotMatrixXZY.c	pppGetRotMatrixXZY	ee-gcc2.96 -O2 -G0
+bb4fbc58fd5160f8	35	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/stdProg/pppGetRotMatrixXZY.c	pppGetRotMatrixXZY	ee-gcc2.96 -O2 -G0
+bc9e5bdf8e70b97e	83	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjkekoto.nostrict.c	func_001a1158	ee-gcc2.96 -O2 -G0
+bc9e5bdf8e70b97e	83	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjDrawKekoto.c	get_st	ee-gcc2.96 -O2 -G0
+bd31bf3949c3f852	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/yi/yi_171EF0.c	yiDObjToOMD	ee-gcc2.9-991111-01 -O2 -G0
+bd31bf3949c3f852	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/util/proc.c	func_0011ef10	ee-gcc2.9-991111a -O2 -G0
+bd965d553be8ac02	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes16x4Con	ee-gcc2.96 -O2 -G0
+bd965d553be8ac02	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes16x4.c	pppKeThRes16x4Con	ee-gcc2.96 -O2 -G0
+bd965d553be8ac02	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes16x4Con	ee-gcc2.96 -O2 -G0
+bdc792402269f8dc	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes128Con	ee-gcc2.96 -O2 -G0
+bdc792402269f8dc	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes128.c	pppKeThRes128Con	ee-gcc2.96 -O2 -G0
+bdc792402269f8dc	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes128Con	ee-gcc2.96 -O2 -G0
+c05eea4b3a12a77f	45	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemat.c	pppKeMatSNFrame	ee-gcc2.96 -O2 -G0
+c05eea4b3a12a77f	45	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeMatSN.c	pppKeMatSN	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/auto/text_00f20000.c	func_00f220b8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dktitle/auto/text_00f20000.c	func_00f25c28	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/gb/auto/text_00f20000.c	func_00f20000	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/gb/auto/text_00f20000_2.c	func_00f25f60	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/gb/auto/text_00f30000.c	func_00f33da0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f20000.c	func_00f20000	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f20000.c	func_00f21e78	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f20000.c	func_00f23860	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f40000.c	func_00f45508	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f40000.c	func_00f45df0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f40000.c	func_00f45e08	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f40000.c	func_00f45e20	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f40000.c	func_00f45e38	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f40000.c	func_00f470f8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f40000.c	func_00f4d058	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f40000_1.c	func_00f451f8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f40000_1.c	func_00f45210	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f50000.c	func_00f5ae98	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/xs_tink/auto/text_00f20000.c	func_00f200b0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ai/partyctl.c	func_00168500	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ai/partyctl.c	func_00168518	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001ee428	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001ee440	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001ee458	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001ee470	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001ee680	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001eeaf0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001eeb08	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/gamedata.c	func_001ef528	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gummi/gumisave.c	func_001b9bf8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gummi/gumisave.c	func_001ba3d8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gummi/gumisave.c	func_001ba7b8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gummi/ship.c	func_001be5b0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hud/gauge.c	func_0023dfc0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hud/hud.c	func_00236f00	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hud/hudmath.c	func_00249870	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/hud/timload.c	func_00249c48	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/config.c	func_0021adb0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/journal.c	func_0021d9c8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/journal_s2.c	func_0021fb10	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/loadframe.c	func_0022b630	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/partyrow.c	func_0020c150	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/settings.c	func_00219298	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/settings.c	func_002192d0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/settings.c	func_00219308	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/settings.c	func_00219358	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/settings.c	func_00219390	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/settings.c	func_002193c8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/menu/settings.c	func_00219400	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/model/mdldraw.c	func_00162058	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/model/mdldraw.c	func_001621e0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/obj/class1a.c	func_00150660	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/obj/class1b.c	func_001524b0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_001759a8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_001762b0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_001762c8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_001762e0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_001762f8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_00176310	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_00176328	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_00176340	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_00176358	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_00176370	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_00176388	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_001765f8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_00176640	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_00176838	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppAngMoveLoopReset	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppMoveLoopReset	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppSclMoveLoopReset	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppobj.c	func_0017f958	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/shop/shop.c	func_001e3b28	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/shop/shop.c	func_001e4250	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/shop/shopframe.c	func_00231980	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/shop/shopframe.c	func_00231998	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/sound/sndctl.c	func_0011c7a8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/sound/sndctl.c	func_0011c7c0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/sound/sndctl.c	func_0011c7d8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/sound/sndctl.c	func_0011c7f0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/sound/sndctl.c	func_0011c808	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/sound/sndctl.c	func_0011c820	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/sound/sndctl.c	func_0011c838	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/sound/sndctl.c	func_0011c850	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/sound/sndctl.c	func_0011c868	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/sound/sndctl.c	func_0011c880	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/text/textwin.c	func_001f8108	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/util/heap.c	func_001220d0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/util/sa_task.c	func_0024b760	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/util/sa_task.c	func_0024b990	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/gumi.c	func_001BBD58	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/gumi.c	func_001BC578	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/gumi.c	func_001BC948	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppAngMoveLoop.c	pppAngMoveLoopCon2	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/ppp/pppMngr.c	pppDbgAlloc	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xlamp.c	func_001224B8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xpackage.c	func_00248300	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xpackage.c	func_00248530	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xpotato.c	func_00218B58	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xpotato.c	func_00218B90	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xpotato.c	func_00218BC8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xpotato.c	func_00218C18	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xpotato.c	func_00218C50	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xpotato.c	func_00218C88	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xtango.c	func_001EF9C8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xtango.c	func_001EFDD0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xtango.c	func_001EFDE8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xtango.c	func_001F0808	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011C5D8	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011C5F0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011C608	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011C620	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011C638	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011C650	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011C668	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011C680	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011C698	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011C6B0	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011E418	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppAngMoveLoop.c	pppAngMoveLoopCon2	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppMoveLoop.c	pppMoveLoopCon2	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppSclMoveLoop.c	pppSclMoveLoopCon2	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsArnd	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsClm	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsCrn	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsFls	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/dlmalloc.c	mspace_malloc_stats	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/dlmalloc.c	mspace_mallopt	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/dlmalloc.c	mspace_memalign	ee-gcc2.96 -O2 -G0
+c0a5a6b6b96e3534	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/dlmalloc.c	mspace_trim	ee-gcc2.96 -O2 -G0
+c3842a0ec5f251aa	49	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemat.c	pppKeDMatFrFrame	ee-gcc2.96 -O2 -G0
+c3842a0ec5f251aa	49	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeDMatFr.c	pppKeDMatFrCalc	ee-gcc2.96 -O2 -G0
+c3842a0ec5f251aa	49	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeDMatFr.c	pppKeDMatFrDraw	ee-gcc2.96 -O2 -G0
+c3f230e7a5386ecd	64	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemat.c	pppKeDMatPhtFrFrame	ee-gcc2.96 -O2 -G0
+c3f230e7a5386ecd	64	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeDMatPhtFr.c	pppKeDMatPhtFrCalc	ee-gcc2.96 -O2 -G0
+c3f230e7a5386ecd	64	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeDMatPhtFr.c	pppKeDMatPhtFrDraw	ee-gcc2.96 -O2 -G0
+c419cfe4e63de9ff	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_str.c	func_0015F140	ee-gcc2.9-991111-01 -O2 -G0
+c419cfe4e63de9ff	20	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/auto/text_00f20000.c	func_00f26968	ee-gcc2.9-991111a -O2 -G0
+c419cfe4e63de9ff	20	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/auto/text_00f20000.c	func_00f26968	ee-gcc2.96 -O2 -G0
+c74fc23d948a1032	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppAngleLoopCon	ee-gcc2.9-991111a -O2 -G0
+c74fc23d948a1032	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppAngleLoopCon	ee-gcc2.96 -O2 -G0
+c74fc23d948a1032	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppPointLoopCon	ee-gcc2.9-991111a -O2 -G0
+c74fc23d948a1032	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppPointLoopCon	ee-gcc2.96 -O2 -G0
+c74fc23d948a1032	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppScaleLoopCon	ee-gcc2.9-991111a -O2 -G0
+c74fc23d948a1032	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppScaleLoopCon	ee-gcc2.96 -O2 -G0
+c74fc23d948a1032	5	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppAngleLoop.c	pppAngleLoopCon	ee-gcc2.96 -O2 -G0
+c74fc23d948a1032	5	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppPointLoop.c	pppPointLoopCon	ee-gcc2.96 -O2 -G0
+c74fc23d948a1032	5	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppScaleLoop.c	pppScaleLoopCon	ee-gcc2.96 -O2 -G0
+c74fc23d948a1032	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppPointLoop.c	pppPointLoopCon	ee-gcc2.96 -O2 -G0
+c74fc23d948a1032	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppScaleLoop.c	pppScaleLoopCon	ee-gcc2.96 -O2 -G0
+c7ff54fddce856ec	62	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmtxworld.c	pppRyjDrawMatrixWorldWoodFrame	ee-gcc2.96 -O2 -G0
+c7ff54fddce856ec	62	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjDrawMatrixWorldWood.c	pppRyjDrawDrawMatrixWorldWood	ee-gcc2.96 -O2 -G0
+c8694a87a8ea8046	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes128x4Con	ee-gcc2.96 -O2 -G0
+c8694a87a8ea8046	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes128x4.c	pppKeThRes128x4Con	ee-gcc2.96 -O2 -G0
+c8694a87a8ea8046	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes128x4Con	ee-gcc2.96 -O2 -G0
+c91c29b16ef9b45b	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjdtt.c	pppRyjDrawMatrixWorldDttCon	ee-gcc2.96 -O2 -G0
+c91c29b16ef9b45b	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjDrawMatrixWorldDtt.c	pppRyjDrawMatrixWorldDttCon	ee-gcc2.96 -O2 -G0
+c9b4436d8aff083c	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmplace.c	pppRyjMegaPlaceShapeCon	ee-gcc2.96 -O2 -G0
+c9b4436d8aff083c	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjMegaPlaceShape.c	pppRyjMegaPlaceShapeCon	ee-gcc2.96 -O2 -G0
+cb82648c04a371b0	39	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmatrix.c	pppDrawMatrixFrontFrame	ee-gcc2.96 -O2 -G0
+cb82648c04a371b0	39	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppDrawMatrixFront.c	pppDrawMatrixFrontCalc	ee-gcc2.96 -O2 -G0
+cb82648c04a371b0	39	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppDrawMatrixFront.c	pppDrawMatrixFront	ee-gcc2.96 -O2 -G0
+cd2daf281d6672cb	31	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmtx.c	func_001a5150	ee-gcc2.96 -O2 -G0
+cd2daf281d6672cb	31	2	Kingdom Hearts	ethteck/kh1	src/ppp/stdProg/pppGetRotMatrixY.c	pppGetRotMatrixY	ee-gcc2.96 -O2 -G0
+cd2daf281d6672cb	31	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/stdProg/pppGetRotMatrixY.c	pppGetRotMatrixY	ee-gcc2.96 -O2 -G0
+ce77a10e8d67ce0f	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppAngAcceleCon	ee-gcc2.96 -O2 -G0
+ce77a10e8d67ce0f	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppAngMoveCon	ee-gcc2.96 -O2 -G0
+ce77a10e8d67ce0f	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppAngMoveLoopCon	ee-gcc2.96 -O2 -G0
+ce77a10e8d67ce0f	8	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppAngAccele.c	pppAngAcceleCon	ee-gcc2.96 -O2 -G0
+ce77a10e8d67ce0f	8	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppAngMove.c	pppAngMoveCon	ee-gcc2.96 -O2 -G0
+ce77a10e8d67ce0f	8	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppAngMoveLoop.c	pppAngMoveLoopCon	ee-gcc2.96 -O2 -G0
+ce77a10e8d67ce0f	8	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppAngAccele.c	pppAngAcceleCon	ee-gcc2.96 -O2 -G0
+ce77a10e8d67ce0f	8	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppAngMove.c	pppAngMoveCon	ee-gcc2.96 -O2 -G0
+ce77a10e8d67ce0f	8	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppAngMoveLoop.c	pppAngMoveLoopCon	ee-gcc2.96 -O2 -G0
+cfed01a92c661a3a	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes48x4Con	ee-gcc2.96 -O2 -G0
+cfed01a92c661a3a	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes48x4.c	pppKeThRes48x4Con	ee-gcc2.96 -O2 -G0
+cfed01a92c661a3a	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes48x4Con	ee-gcc2.96 -O2 -G0
+d0155d23c691d646	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThHitBornCon	ee-gcc2.9-991111a -O2 -G0
+d0155d23c691d646	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThHitBornCon	ee-gcc2.96 -O2 -G0
+d0155d23c691d646	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeThHitBorn.c	pppKeThHitBornCon	ee-gcc2.96 -O2 -G0
+d07b2227139ab91f	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/keshptailx.c	pppDrawShapeXCon	ee-gcc2.96 -O2 -G0
+d07b2227139ab91f	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppdraw.c	pppDrawShapeCon	ee-gcc2.96 -O2 -G0
+d07b2227139ab91f	8	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppDrawShape.c	pppDrawShapeCon	ee-gcc2.96 -O2 -G0
+d07b2227139ab91f	8	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppDrawShapeX.c	pppDrawShapeXCon	ee-gcc2.96 -O2 -G0
+d07b2227139ab91f	8	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppDrawShape.c	pppDrawShapeConstruct	ee-gcc2.96 -O2 -G0
+d07b2227139ab91f	8	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppDrawShapeX.c	pppDrawShapeXConstruct	ee-gcc2.96 -O2 -G0
+d20b64203cd3b13a	28	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_str.c	func_0015F258	ee-gcc2.9-991111-01 -O2 -G0
+d20b64203cd3b13a	28	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f26a80.nofill.c	func_00f26a80	ee-gcc2.9-991111a -O2 -G0
+d2286021b8ecb0bd	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09490/ovl_09490_3d78.c	func_01B03DD8	ee-gcc2.9-991111-01 -O2 -G0
+d2286021b8ecb0bd	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/screen/wave.c	func_001e92b8	ee-gcc2.9-991111a -O2 -G0
+d25315ec2f10837b	35	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmtx.c	func_001a5400	ee-gcc2.96 -O2 -G0
+d25315ec2f10837b	35	2	Kingdom Hearts	ethteck/kh1	src/ppp/stdProg/pppGetRotMatrixZXY.c	pppGetRotMatrixZXY	ee-gcc2.96 -O2 -G0
+d25315ec2f10837b	35	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/stdProg/pppGetRotMatrixZXY.c	pppGetRotMatrixZXY	ee-gcc2.96 -O2 -G0
+d43bbaeda8608575	26	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/keth.c	func_001a8988	ee-gcc2.96 -O2 -G0
+d43bbaeda8608575	26	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/KeTh.c	KeThCp_Reset	ee-gcc2.96 -O2 -G0
+d94d6f0703d7f320	20	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_15BBF8.c	func_0015BF50	ee-gcc2.9-991111-01 -O2 -G0
+d94d6f0703d7f320	20	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f22ca8.c	func_00f22ca8	ee-gcc2.9-991111a -O2 -G0
+dd9f9f3b9d6ff0bb	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_1FA0E8.c	func_001FD6F0	ee-gcc2.9-991111-01 -O2 -G0
+dd9f9f3b9d6ff0bb	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_1FA0E8.c	func_001FD718	ee-gcc2.9-991111-01 -O2 -G0
+dd9f9f3b9d6ff0bb	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/to/to_1FA0E8.c	func_001FD740	ee-gcc2.9-991111-01 -O2 -G0
+dd9f9f3b9d6ff0bb	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_001760b0	ee-gcc2.9-991111a -O2 -G0
+dd9f9f3b9d6ff0bb	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_001760d0	ee-gcc2.9-991111a -O2 -G0
+dd9f9f3b9d6ff0bb	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppapi.c	func_001760f0	ee-gcc2.9-991111a -O2 -G0
+dd9f9f3b9d6ff0bb	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/util/proc.c	func_0011ef38	ee-gcc2.9-991111a -O2 -G0
+dd9f9f3b9d6ff0bb	9	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011C9B0	ee-gcc2.9-991111 -O2 -G0
+ddd249bca3980827	203	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemdltfd.c	func_001a9460	ee-gcc2.96 -O2 -G0
+ddd249bca3980827	203	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/KeMdl.c	KeMdl_MkTkClut	ee-gcc2.96 -O2 -G0
+ddf1c350d07cc5cf	24	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_str.c	func_0015F198	ee-gcc2.9-991111-01 -O2 -G0
+ddf1c350d07cc5cf	24	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f269c0.nofill.c	func_00f269c0	ee-gcc2.9-991111a -O2 -G0
+de4e14f7a806666a	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsLpReset	ee-gcc2.9-991111a -O2 -G0
+de4e14f7a806666a	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsLpReset	ee-gcc2.96 -O2 -G0
+de4e14f7a806666a	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsLpTReset	ee-gcc2.9-991111a -O2 -G0
+de4e14f7a806666a	7	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsLpTReset	ee-gcc2.96 -O2 -G0
+de4e14f7a806666a	7	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeLnsLp.c	pppKeLnsLpCon2	ee-gcc2.96 -O2 -G0
+de4e14f7a806666a	7	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsLpCon2	ee-gcc2.96 -O2 -G0
+de4e14f7a806666a	7	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsLpTCon2	ee-gcc2.96 -O2 -G0
+de539caa88dab61f	18	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppPointLoopReset	ee-gcc2.96 -O2 -G0
+de539caa88dab61f	18	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppScaleLoopReset	ee-gcc2.96 -O2 -G0
+de539caa88dab61f	18	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppPointLoop.c	pppPointLoopCon2	ee-gcc2.96 -O2 -G0
+de539caa88dab61f	18	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppScaleLoop.c	pppScaleLoopCon2	ee-gcc2.96 -O2 -G0
+de539caa88dab61f	18	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppPointLoop.c	pppPointLoopCon2	ee-gcc2.96 -O2 -G0
+de539caa88dab61f	18	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppScaleLoop.c	pppScaleLoopCon2	ee-gcc2.96 -O2 -G0
+e4a024799660f16d	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppColAcceleCon	ee-gcc2.96 -O2 -G0
+e4a024799660f16d	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppColMoveCon	ee-gcc2.96 -O2 -G0
+e4a024799660f16d	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppColAccele.c	pppColAcceleCon	ee-gcc2.96 -O2 -G0
+e4a024799660f16d	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppColMove.c	pppColMoveCon	ee-gcc2.96 -O2 -G0
+e4a024799660f16d	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppColAccele.c	pppColAcceleCon	ee-gcc2.96 -O2 -G0
+e4a024799660f16d	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppColMove.c	pppColMoveCon	ee-gcc2.96 -O2 -G0
+e4ccd3ea7e8f1dbf	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes255x4Con	ee-gcc2.96 -O2 -G0
+e4ccd3ea7e8f1dbf	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes255x4.c	pppKeThRes255x4Con	ee-gcc2.96 -O2 -G0
+e4ccd3ea7e8f1dbf	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes255x4Con	ee-gcc2.96 -O2 -G0
+e5f295702d2604f8	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes255Con	ee-gcc2.96 -O2 -G0
+e5f295702d2604f8	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes255.c	pppKeThRes255Con	ee-gcc2.96 -O2 -G0
+e5f295702d2604f8	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes255Con	ee-gcc2.96 -O2 -G0
+e7071523f021aba0	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/menu_250D00.c	func_00250EC8	ee-gcc2.9-991111-01 -O2 -G0
+e7071523f021aba0	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/audio_15A560.c	func_0015A628	ee-gcc2.9-991111-01 -O2 -G0
+e7071523f021aba0	9	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/wm/auto/text_00f40000.c	func_00f45240	ee-gcc2.9-991111a -O2 -G0
+e86e7ed6491913c0	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThTp2Con	ee-gcc2.9-991111a -O2 -G0
+e86e7ed6491913c0	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThTp2Con	ee-gcc2.96 -O2 -G0
+e86e7ed6491913c0	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThTp2Con	ee-gcc2.96 -O2 -G0
+e8d926bec8a8ba17	35	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmtx.c	func_001a52e0	ee-gcc2.96 -O2 -G0
+e8d926bec8a8ba17	35	2	Kingdom Hearts	ethteck/kh1	src/ppp/stdProg/pppGetRotMatrixYZX.c	pppGetRotMatrixYZX	ee-gcc2.96 -O2 -G0
+e8d926bec8a8ba17	35	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/stdProg/pppGetRotMatrixYZX.c	pppGetRotMatrixYZX	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppAcceleCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppMoveCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppSclAcceleCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppcomp.c	pppSclMoveCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppMoveLoopCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ppploop.c	pppSclMoveLoopCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppAccele.c	pppAcceleCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts	ethteck/kh1	src/ppp/eiProg/pppMove.c	pppMoveCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppAccele.c	pppAcceleCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppMove.c	pppMoveCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppMoveLoop.c	pppMoveLoopCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppSclAccele.c	pppSclAcceleCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppSclMove.c	pppSclMoveCon	ee-gcc2.96 -O2 -G0
+e9228d7c11b2fa8f	9	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppSclMoveLoop.c	pppSclMoveLoopCon	ee-gcc2.96 -O2 -G0
+e9c9fca73bd114a1	15	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelnscls.c	pppKeLnsLpCon	ee-gcc2.96 -O2 -G0
+e9c9fca73bd114a1	15	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeLnsLp.c	pppKeLnsLpCon	ee-gcc2.96 -O2 -G0
+e9c9fca73bd114a1	15	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeLns.c	pppKeLnsLpCon	ee-gcc2.96 -O2 -G0
+e9fab035b557c800	12	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/op/op_2B33F8.c	func_002B37C0	ee-gcc2.9-991111-01 -O2 -G0
+e9fab035b557c800	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gfx/opdma.c	func_001aa918	ee-gcc2.9-991111a -O2 -G0
+e9fab035b557c800	12	2	Kingdom Hearts	ShayVD/kh1-decomp	src/gfx/opdma.c	func_001aa918	ee-gcc2.96 -O2 -G0
+e9fab035b557c800	12	2	Kingdom Hearts	ethteck/kh1	src/ppp/draw/global.c	ops_init_spr	ee-gcc2.9-991111 -O2 -G0
+e9fab035b557c800	12	2	Kingdom Hearts	ethteck/kh1	src/ppp/draw/global.c	ops_init_spr	ee-gcc2.96 -O2 -G0
+ea5e838c5ecd751c	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/menu/tk/tk_23CBD0.c	func_00241248	ee-gcc2.9-991111-01 -O2 -G0
+ea5e838c5ecd751c	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/snd/snd_2D7C20.c	SndMusicStandby	ee-gcc2.9-991111-01 -O2 -G0
+ea5e838c5ecd751c	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/snd/snd_2D81E8.c	SndDataSendSync	ee-gcc2.9-991111-01 -O2 -G0
+ea5e838c5ecd751c	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/sound/sndctl.c	func_0011e340	ee-gcc2.9-991111a -O2 -G0
+ea5e838c5ecd751c	9	2	Kingdom Hearts	ethteck/kh1	src/xturtle.c	func_0011E168	ee-gcc2.9-991111 -O2 -G0
+eaa13fbe7454e70c	17	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmtxworld.c	pppRyjDrawMatrixWorldFrontCon	ee-gcc2.96 -O2 -G0
+eaa13fbe7454e70c	17	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmtxworld.c	pppRyjDrawMatrixWorldNoRotCon	ee-gcc2.96 -O2 -G0
+eaa13fbe7454e70c	17	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjDrawMatrixWorldFront.c	pppRyjDrawMatrixWorldFrontCon	ee-gcc2.96 -O2 -G0
+eaa13fbe7454e70c	17	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjDrawMatrixWorldNoRot.c	pppRyjDrawMatrixWorldNoRotCon	ee-gcc2.96 -O2 -G0
+eaa63ba2c0c6c09a	22	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmplace.c	pppRyjMegaPlaceLampFrame	ee-gcc2.96 -O2 -G0
+eaa63ba2c0c6c09a	22	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmplace.c	pppRyjMegaPlaceModelFrame	ee-gcc2.96 -O2 -G0
+eaa63ba2c0c6c09a	22	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/ryjmplace.c	pppRyjMegaPlaceShapeFrame	ee-gcc2.96 -O2 -G0
+eaa63ba2c0c6c09a	22	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjMegaPlaceLamp.c	pppRyjMegaPlaceLamp	ee-gcc2.96 -O2 -G0
+eaa63ba2c0c6c09a	22	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjMegaPlaceModel.c	pppRyjMegaPlaceModel	ee-gcc2.96 -O2 -G0
+eaa63ba2c0c6c09a	22	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/ryjProg/pppRyjMegaPlaceShape.c	pppRyjMegaPlaceShape	ee-gcc2.96 -O2 -G0
+edbe5ebe31ff8b5d	18	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_2803C0.c	func_00282B40	ee-gcc2.9-991111-01 -O2 -G0
+edbe5ebe31ff8b5d	18	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmath.c	func_001a9418	ee-gcc2.9-991111a -O2 -G0
+edeade034689617f	8	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemat.c	pppKeMatSNCon	ee-gcc2.96 -O2 -G0
+edeade034689617f	8	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeMatSN.c	pppKeMatSNCon	ee-gcc2.96 -O2 -G0
+ef1d5ef3ee75938d	18	2	Kingdom Hearts	ShayVD/kh1-decomp	nonmatchings/ppp_frames.c	pppKeGrvTgtFrame	ee-gcc2.96 -O2 -G0
+ef1d5ef3ee75938d	18	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeHmg.c	pppKeGrvTgt	ee-gcc2.96 -O2 -G0
+ef29c6b91384177f	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kebornrnd.c	pppKeBornRnd2Con	ee-gcc2.9-991111a -O2 -G0
+ef29c6b91384177f	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kebornrnd.c	pppKeBornRnd2Con	ee-gcc2.96 -O2 -G0
+ef29c6b91384177f	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kebornrnd.c	pppKeBornRnd3Con	ee-gcc2.9-991111a -O2 -G0
+ef29c6b91384177f	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kebornrnd.c	pppKeBornRnd3Con	ee-gcc2.96 -O2 -G0
+ef29c6b91384177f	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kebornrnd.c	pppKeBornRnd4Con	ee-gcc2.9-991111a -O2 -G0
+ef29c6b91384177f	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kebornrnd.c	pppKeBornRnd4Con	ee-gcc2.96 -O2 -G0
+ef29c6b91384177f	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kebornrnd.c	pppKeBornRndCon	ee-gcc2.9-991111a -O2 -G0
+ef29c6b91384177f	5	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kebornrnd.c	pppKeBornRndCon	ee-gcc2.96 -O2 -G0
+ef29c6b91384177f	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeBornRnd.c	pppKeBornRndCon	ee-gcc2.96 -O2 -G0
+ef29c6b91384177f	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeBornRnd2.c	pppKeBornRnd2Con	ee-gcc2.96 -O2 -G0
+ef29c6b91384177f	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeBornRnd3.c	pppKeBornRnd3Con	ee-gcc2.96 -O2 -G0
+ef29c6b91384177f	5	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeBornRnd4.c	pppKeBornRnd4Con	ee-gcc2.96 -O2 -G0
+f12b7ed4499ce099	27	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmatrix.c	pppMatrixLocFrame	ee-gcc2.96 -O2 -G0
+f12b7ed4499ce099	27	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/eiProg/pppMatrixLoc.c	pppMatrixLoc	ee-gcc2.96 -O2 -G0
+f2d2b8704f47c06d	10	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_cd.c	func_0015B808	ee-gcc2.9-991111-01 -O2 -G0
+f2d2b8704f47c06d	10	2	Kingdom Hearts	ShayVD/kh1-decomp	src/game/movies.c	func_0024ba00	ee-gcc2.9-991111a -O2 -G0
+f2d2b8704f47c06d	10	2	Kingdom Hearts	ethteck/kh1	src/xjockey.c	func_002485A0	ee-gcc2.9-991111 -O2 -G0
+f36ae5b139138c66	15	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemdl.c	pppKeMdlTfdUv2Con	ee-gcc2.96 -O2 -G0
+f36ae5b139138c66	15	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemdl.c	pppKeMdlTfdUvCon	ee-gcc2.96 -O2 -G0
+f36ae5b139138c66	15	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kemdltfd3.c	pppKeMdlTfdUv3Con	ee-gcc2.96 -O2 -G0
+f36ae5b139138c66	15	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeMdlTfdUv.c	pppKeMdlTfdUvCon	ee-gcc2.96 -O2 -G0
+f36ae5b139138c66	15	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeMdlTfdUv2.c	pppKeMdlTfdUv2Con	ee-gcc2.96 -O2 -G0
+f36ae5b139138c66	15	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeMdlTfdUv3.c	pppKeMdlTfdUv3Con	ee-gcc2.96 -O2 -G0
+f49707d6180f454a	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes64Con	ee-gcc2.96 -O2 -G0
+f49707d6180f454a	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes64.c	pppKeThRes64Con	ee-gcc2.96 -O2 -G0
+f49707d6180f454a	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes64Con	ee-gcc2.96 -O2 -G0
+f54a540debceb490	38	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_27F2E8.c	func_0027F300	ee-gcc2.9-991111-01 -O2 -G0
+f54a540debceb490	38	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kelns.c	func_001a56a0	ee-gcc2.9-991111a -O2 -G0
+f5babdb1bc2833c0	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	overlays/group11/09125/ovl_09125_o0_af38.c	func_01B0AF38	ee-gcc2.9-991111-01 -O2 -G0
+f5babdb1bc2833c0	9	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/particle/ke_2803C0.c	func_00282A58	ee-gcc2.9-991111-01 -O2 -G0
+f5babdb1bc2833c0	9	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/pppmath.c	func_001a9328	ee-gcc2.9-991111a -O2 -G0
+f83ba49972b4bd46	11	2	Kingdom Hearts	ShayVD/kh1-decomp	src/ppp/kethcls.c	pppKeThRes16Con	ee-gcc2.96 -O2 -G0
+f83ba49972b4bd46	11	2	Kingdom Hearts	ethteck/kh1	src/ppp/keProg/pppKeThRes16.c	pppKeThRes16Con	ee-gcc2.96 -O2 -G0
+f83ba49972b4bd46	11	2	Kingdom Hearts Re:Chain of Memories	dranLab/khrecom	src/System/Graphic/Effect/libppp/keProg/pppKeTh.c	pppKeThRes16Con	ee-gcc2.96 -O2 -G0
+f9a5ec5bfb9b241b	32	2	Final Fantasy X	khasinski/final-fantasy-x-decomp	src/game/movie/movie_str.c	func_0015F338	ee-gcc2.9-991111-01 -O2 -G0
+f9a5ec5bfb9b241b	32	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f26b60.c	func_00f26b60	ee-gcc2.9-991111a -O2 -G0
+f9a5ec5bfb9b241b	32	2	Kingdom Hearts	ShayVD/kh1-decomp	ovl/dkmovie/hand/func_00f26b60.c	func_00f26b60	ee-gcc2.96 -O2 -G0
