@@ -171,7 +171,8 @@ s32 fflush(void *stream)
 }
 
 // cc: ee-gcc2.96 -O2 -G0
-char *Libc_Fgets(char *buf, int n, FILE_001235F8 *fp)
+// formerly: Libc_Fgets
+char *fgets(char *buf, int n, FILE_001235F8 *fp)
 {
     unsigned int len;
     char *s;
@@ -273,7 +274,8 @@ found:
 }
 
 // cc: ee-gcc2.96 -O2 -G0
-int Newlib_Sflags(struct reent_00123A28* ptr, const char* mode, int* optr)
+// formerly: Newlib_Sflags
+int __sflags(struct reent_00123A28* ptr, const char* mode, int* optr)
 {
   register int ret, m, o;
 
@@ -475,7 +477,8 @@ int _malloc_trim_r(Reent *reent_ptr, unsigned int pad)
 }
 
 // cc: ee-gcc2.96 -O2 -G0
-int Libc_Fseek(register FILE *fp, long offset, int whence)
+// formerly: Libc_Fseek
+int fseek(register FILE *fp, long offset, int whence)
 {
     struct _reent *ptr;
     fpos_t (*seekfn)(void *, fpos_t, int);
@@ -623,7 +626,8 @@ int _fstat_r(Reent *ptr, int fd, struct stat *pstat)
 }
 
 // cc: ee-gcc2.96 -O2 -G0
-long Libc_Ftell(register FILE_X * fp)
+// formerly: Libc_Ftell
+long ftell(register FILE_X * fp)
 {
   long pos;
 

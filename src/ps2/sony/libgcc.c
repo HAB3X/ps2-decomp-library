@@ -2,7 +2,8 @@
    See functions.csv for the games each one matches in. */
 
 // cc: ee-gcc2.96 -O2 -G0
-void* Libc_Bsearch(const void* key, const void* base, unsigned int nmemb, unsigned int size, int (*compar)(const void*, const void*))
+// formerly: Libc_Bsearch
+void* bsearch(const void* key, const void* base, unsigned int nmemb, unsigned int size, int (*compar)(const void*, const void*))
 {
     void* current;
     unsigned int lower = 0;

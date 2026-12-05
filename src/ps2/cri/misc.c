@@ -1596,7 +1596,8 @@ void PrintfErrorReport(void *a0, ...) {
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-int _motionCompensation(_sceMpegDecoder *dec, int MBA, int MBAinc, int macroblock_type, int motion_type,
+// formerly: _motionCompensation
+int _motionComp0(_sceMpegDecoder *dec, int MBA, int MBAinc, int macroblock_type, int motion_type,
                         int PMV[2][2][2], int mv_field_sel[2][2], int dmvector[2])
 {
     int intra = macroblock_type & MB_INTRA;
@@ -1906,7 +1907,8 @@ void _ipuSetMPEG1(int on)
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-int _waitBdec(_sceMpegDecoder *dec)
+// formerly: _waitBdec
+int _waitBdecOut(_sceMpegDecoder *dec)
 {
     int ok = 1;
     sceMpegCbData cbdata;
@@ -1914,7 +1916,7 @@ int _waitBdec(_sceMpegDecoder *dec)
     long long top;
     unsigned int bp;
 
-    _sceMpegWaitIpuIdle(dec);
+    _waitIpuIdle(dec);
     while (D3_QWC != 0 && !(IPU_CTRL & IPU_CTRL_ECD)) {
         if (D4_QWC == 0 && !(D4_CHCR & D_CHCR_STR)) {
             cbdata.type = sceMpegCbNodata;
@@ -1977,7 +1979,8 @@ void _dualPrimeVector(_sceMpegDecoder *dec, int DMV[][2], int *dmvector, int mvx
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-int _getMacroblockAddressIncrement(_sceMpegDecoder *dec)
+// formerly: _getMacroblockAddressIncrement
+int _mbAddressIncrement(_sceMpegDecoder *dec)
 {
     int increment = 0;
     unsigned int code;
@@ -1995,9 +1998,9 @@ int _getMacroblockAddressIncrement(_sceMpegDecoder *dec)
             increment += 33;
             break;
         case 0:
-            bits = _ipuShowBits(dec, 11);
+            bits = _peepBit(dec, 11);
             if (dec->mpeg2 && bits == MPEG1_STUFFING_CODE) {
-                _ipuFlushBits(dec, 11);
+                _flushBuf(dec, 11);
                 more = 1;
                 break;
             }
@@ -2014,7 +2017,8 @@ int _getMacroblockAddressIncrement(_sceMpegDecoder *dec)
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-int _pictureData(_sceMpegDecoder *dec)
+// formerly: _pictureData
+int _pictureData0(_sceMpegDecoder *dec)
 {
     int MBAmax;
     int ret;
@@ -2028,8 +2032,8 @@ int _pictureData(_sceMpegDecoder *dec)
     do {
         ret = _slice0(dec, MBAmax);
     } while (ret == 1 || ret == 3);
-    _sceMpegWaitIpuIdle(dec);
-    if (!_waitBdec(dec)) {
+    _waitIpuIdle(dec);
+    if (!_waitBdecOut(dec)) {
         if (dec->abort) {
             return 4;
         }
@@ -2055,14 +2059,14 @@ int _sliceA0(_sceMpegDecoder *dec, int MBAmax, int *MBA, int *MBAinc, int PMV[2]
 
     dec->error = 0;
     _nextStartCode(dec);
-    code = _ipuShowBits(dec, 32);
+    code = _peepBit(dec, 32);
     if (code - 0x101 >= 0xaf) {
         _sceMpegError1(dec, "slice_start_code(0x%08x) out of range", code);
         return 2;
     }
-    _ipuFlushBits(dec, 32);
-    slice_vertical_position_extension = _sliceHeader(dec);
-    increment = _getMacroblockAddressIncrement(dec);
+    _flushBuf(dec, 32);
+    slice_vertical_position_extension = _sliceB(dec);
+    increment = _mbAddressIncrement(dec);
     *MBAinc = increment;
     if (dec->error) {
         _sceMpegError(dec, "_sliceA0(): error happens");
@@ -2103,15 +2107,15 @@ int _slice0(_sceMpegDecoder *dec, int MBAmax)
             return 0;
 
         dec->spr[dec->mb_buffer].empty = 0;
-        if (!_waitBdec(dec))
+        if (!_waitBdecOut(dec))
             return dec->abort == 0 ? 2 : 4;
 
         if (MBAinc == 0) {
-            if (!_ipuShowBits(dec, 23) || dec->error) {
+            if (!_peepBit(dec, 23) || dec->error) {
                 dec->error = 0;
                 return 3;
             } else {
-                MBAinc = _getMacroblockAddressIncrement(dec);
+                MBAinc = _mbAddressIncrement(dec);
                 if (dec->error)
                     goto resync;
             }
@@ -2134,7 +2138,7 @@ resync:
                 goto fail;
         }
 
-        if (!_motionCompensation(dec, MBA, MBAinc, macroblock_type, motion_type, PMV, motion_vertical_field_select,
+        if (!_motionComp0(dec, MBA, MBAinc, macroblock_type, motion_type, PMV, motion_vertical_field_select,
                                  dmvector)) {
 fail:
             dec->error = 0;
@@ -2195,7 +2199,7 @@ int _decMB0(_sceMpegDecoder *dec, int *pmacroblock_type, int *pmotion_type, int 
         if (dec->picture_structure == MPEG_FRAME_PICTURE && dec->frame_pred_frame_dct)
             *pmotion_type = MC_FRAME;
         else
-            *pmotion_type = _ipuGetBits(dec, 2);
+            *pmotion_type = _nextBit(dec, 2);
     } else if ((macroblock_type & MB_INTRA) && dec->concealment_motion_vectors) {
         *pmotion_type = (dec->picture_structure == MPEG_FRAME_PICTURE) ? MC_FRAME : MC_FIELD;
     }
@@ -2211,12 +2215,12 @@ int _decMB0(_sceMpegDecoder *dec, int *pmacroblock_type, int *pmotion_type, int 
     mvscale = (mv_format == 0 && dec->picture_structure == MPEG_FRAME_PICTURE);
     dct_type = (dec->picture_structure == MPEG_FRAME_PICTURE) && (!dec->frame_pred_frame_dct)
                        && (*pmacroblock_type & (MB_INTRA | MB_PATTERN))
-                   ? _ipuGetBits(dec, 1)
+                   ? _nextBit(dec, 1)
                    : 0;
     *pdct_type = dct_type;
 
     if (*pmacroblock_type & MB_QUANT)
-        dec->quantiser_scale_code = _ipuGetBits(dec, 5);
+        dec->quantiser_scale_code = _nextBit(dec, 5);
 
     if ((*pmacroblock_type & MB_MOTION_FORWARD) || ((*pmacroblock_type & MB_INTRA) && dec->concealment_motion_vectors)) {
         if (dec->mpeg2)
@@ -2241,11 +2245,11 @@ int _decMB0(_sceMpegDecoder *dec, int *pmacroblock_type, int *pmotion_type, int 
         return 0;
 
     if ((*pmacroblock_type & MB_INTRA) && dec->concealment_motion_vectors)
-        _ipuFlushBits(dec, 1); /* marker bit */
+        _flushBuf(dec, 1); /* marker bit */
 
     if (*pmacroblock_type & (MB_INTRA | MB_PATTERN)) {
-        _sprClear(dec->spr[dec->mb_buffer].dst, 0x300);
-        _sceMpegWaitIpuIdle(dec);
+        receiveDataFromIPU(dec->spr[dec->mb_buffer].dst, 0x300);
+        _waitIpuIdle(dec);
         _ipuCommand(dec, IPU_BDEC | ((*pmacroblock_type & MB_INTRA) << 27) | (dec->dc_reset << 26)
                              | (*pdct_type << 25) | (dec->quantiser_scale_code << 16));
     } else {
@@ -2282,14 +2286,14 @@ void _motionVector(_sceMpegDecoder *dec, int *PMV, int *dmvector, int h_r_size, 
     int motion_code, motion_residual;
 
     motion_code = _ipuVdec(dec, VDEC_MOTION_CODE);
-    motion_residual = (h_r_size != 0 && motion_code != 0) ? _ipuGetBits(dec, h_r_size) : 0;
+    motion_residual = (h_r_size != 0 && motion_code != 0) ? _nextBit(dec, h_r_size) : 0;
     _decodeMotionVector(&PMV[0], h_r_size, motion_code, motion_residual, full_pel_vector);
 
     if (dmv)
         dmvector[0] = _getDmvector(dec);
 
     motion_code = _ipuVdec(dec, VDEC_MOTION_CODE);
-    motion_residual = (v_r_size != 0 && motion_code != 0) ? _ipuGetBits(dec, v_r_size) : 0;
+    motion_residual = (v_r_size != 0 && motion_code != 0) ? _nextBit(dec, v_r_size) : 0;
 
     if (mvscale)
         PMV[1] >>= 1;
@@ -2311,7 +2315,8 @@ void _ipuCommand(_sceMpegDecoder *dec, unsigned int cmd)
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-void _sceMpegWaitIpuIdle(_sceMpegDecoder *dec)
+// formerly: _sceMpegWaitIpuIdle
+void _waitIpuIdle(_sceMpegDecoder *dec)
 {
     int polls = 0;
 
@@ -2328,7 +2333,8 @@ void _sceMpegWaitIpuIdle(_sceMpegDecoder *dec)
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-static long long _ipuWaitResult(_sceMpegDecoder *dec)
+// formerly: _ipuWaitResult
+static long long _waitIpuIdle64(_sceMpegDecoder *dec)
 {
     long long result;
     int polls = 0;
@@ -2382,20 +2388,22 @@ int _ipuVdec(_sceMpegDecoder *dec, int table)
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-unsigned int _ipuShowBits(_sceMpegDecoder *dec, int n)
+// formerly: _ipuShowBits
+unsigned int _peepBit(_sceMpegDecoder *dec, int n)
 {
     if (dec->ipu_cmd_pending || dec->bit_count < n) {
         IPU_WAIT(dec);
         IPU_CMD = IPU_FDEC;
         dec->ipu_cmd_pending = _invalidatesBits[IPU_FDEC >> 28];
-        dec->bits = _ipuWaitResult(dec);
+        dec->bits = _waitIpuIdle64(dec);
         dec->bit_count = 32;
     }
     return dec->bits >> (32 - n);
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-void _ipuFlushBits(_sceMpegDecoder *dec, int n)
+// formerly: _ipuFlushBits
+void _flushBuf(_sceMpegDecoder *dec, int n)
 {
     unsigned int cmd;
 
@@ -2403,12 +2411,13 @@ void _ipuFlushBits(_sceMpegDecoder *dec, int n)
     cmd = n | IPU_FDEC;
     IPU_CMD = cmd;
     dec->ipu_cmd_pending = _invalidatesBits[cmd >> 28];
-    dec->bits = _ipuWaitResult(dec);
+    dec->bits = _waitIpuIdle64(dec);
     dec->bit_count = 32;
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-unsigned int _ipuGetBits(_sceMpegDecoder *dec, int n)
+// formerly: _ipuGetBits
+unsigned int _nextBit(_sceMpegDecoder *dec, int n)
 {
     unsigned int cmd;
     unsigned int val;
@@ -2417,14 +2426,14 @@ unsigned int _ipuGetBits(_sceMpegDecoder *dec, int n)
     if (dec->ipu_cmd_pending || dec->bit_count < n) {
         IPU_CMD = IPU_FDEC;
         dec->ipu_cmd_pending = _invalidatesBits[IPU_FDEC >> 28];
-        dec->bits = _ipuWaitResult(dec);
+        dec->bits = _waitIpuIdle64(dec);
     }
     val = dec->bits >> (32 - n);
     dec->bit_count = 32;
     cmd = n | IPU_FDEC;
     IPU_CMD = cmd;
     dec->ipu_cmd_pending = _invalidatesBits[cmd >> 28];
-    dec->bits = _ipuWaitResult(dec);
+    dec->bits = _waitIpuIdle64(dec);
     return val;
 }
 
@@ -2433,30 +2442,32 @@ void _nextStartCode(_sceMpegDecoder *dec)
 {
     int n;
 
-    _sceMpegWaitIpuIdle(dec);
+    _waitIpuIdle(dec);
     n = -(IPU_BP & 7) & 7;
     if (n != 0) {
-        _ipuFlushBits(dec, n);
+        _flushBuf(dec, n);
     }
-    while (_ipuShowBits(dec, 24) != 1 && !dec->abort) {
-        _ipuFlushBits(dec, 8);
+    while (_peepBit(dec, 24) != 1 && !dec->abort) {
+        _flushBuf(dec, 8);
     }
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-int _sliceHeader(_sceMpegDecoder *dec)
+// formerly: _sliceHeader
+int _sliceB(_sceMpegDecoder *dec)
 {
-    dec->quantiser_scale_code = _ipuGetBits(dec, 5);
-    if (_ipuGetBits(dec, 1) != 0) {
-        _ipuGetBits(dec, 1);  /* intra_slice */
-        _ipuFlushBits(dec, 7); /* reserved_bits */
-        _extraBitInformation(dec);
+    dec->quantiser_scale_code = _nextBit(dec, 5);
+    if (_nextBit(dec, 1) != 0) {
+        _nextBit(dec, 1);  /* intra_slice */
+        _flushBuf(dec, 7); /* reserved_bits */
+        _extrainfo(dec);
     }
     return 0;
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-int _sceMpegNextHeader(_sceMpegDecoder *dec)
+// formerly: _sceMpegNextHeader
+int _nextHeader(_sceMpegDecoder *dec)
 {
     unsigned int code;
     sceMpegCbData cb;
@@ -2466,7 +2477,7 @@ int _sceMpegNextHeader(_sceMpegDecoder *dec)
             return -1;
         }
         _nextStartCode(dec);
-        code = _ipuGetBits(dec, 32);
+        code = _nextBit(dec, 32);
         switch (code) {
         case SEQUENCE_HEADER_CODE:
             _sequenceHeader(dec);
@@ -2494,20 +2505,20 @@ void _pictureHeader(_sceMpegDecoder *dec)
 {
     int temporal_reference;
 
-    temporal_reference = _ipuGetBits(dec, 10);
-    dec->picture_coding_type = _ipuGetBits(dec, 3);
-    _ipuGetBits(dec, 16); /* vbv_delay */
+    temporal_reference = _nextBit(dec, 10);
+    dec->picture_coding_type = _nextBit(dec, 3);
+    _nextBit(dec, 16); /* vbv_delay */
     if ((unsigned int)(dec->picture_coding_type - 2) < 2) {
-        dec->full_pel_forward_vector = _ipuGetBits(dec, 1);
-        dec->forward_f_code = _ipuGetBits(dec, 3);
+        dec->full_pel_forward_vector = _nextBit(dec, 1);
+        dec->forward_f_code = _nextBit(dec, 3);
     }
     if (dec->picture_coding_type == B_TYPE) {
-        dec->full_pel_backward_vector = _ipuGetBits(dec, 1);
-        dec->backward_f_code = _ipuGetBits(dec, 3);
+        dec->full_pel_backward_vector = _nextBit(dec, 1);
+        dec->backward_f_code = _nextBit(dec, 3);
     }
-    _extraBitInformation(dec);
+    _extrainfo(dec);
     _extensionAndUserData(dec);
-    _temporalOrder(dec, temporal_reference);
+    _updateTempTackData(dec, temporal_reference);
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
@@ -2530,15 +2541,15 @@ void _extensionAndUserData(_sceMpegDecoder *dec)
     unsigned int id;
 
     _nextStartCode(dec);
-    while ((code = _ipuShowBits(dec, 32)) == EXTENSION_START_CODE || code == USER_DATA_START_CODE) {
+    while ((code = _peepBit(dec, 32)) == EXTENSION_START_CODE || code == USER_DATA_START_CODE) {
         if (code == EXTENSION_START_CODE) {
-            _ipuFlushBits(dec, 32);
-            id = _ipuGetBits(dec, 4);
+            _flushBuf(dec, 32);
+            id = _nextBit(dec, 4);
             id = id > 10 ? 0 : id;
             extension[id](dec);
             _nextStartCode(dec);
         } else {
-            _ipuFlushBits(dec, 32);
+            _flushBuf(dec, 32);
             _nextStartCode(dec);
         }
     }
@@ -2547,43 +2558,45 @@ void _extensionAndUserData(_sceMpegDecoder *dec)
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
 void _pictureCodingExtension(_sceMpegDecoder *dec)
 {
-    dec->f_code[0][0] = _ipuGetBits(dec, 4);
-    dec->f_code[0][1] = _ipuGetBits(dec, 4);
-    dec->f_code[1][0] = _ipuGetBits(dec, 4);
-    dec->f_code[1][1] = _ipuGetBits(dec, 4);
-    IPU_CTRL = (IPU_CTRL & ~(3 << IPU_CTRL_IDP_SHIFT)) | (_ipuGetBits(dec, 2) << IPU_CTRL_IDP_SHIFT);
-    dec->picture_structure = _ipuGetBits(dec, 2);
+    dec->f_code[0][0] = _nextBit(dec, 4);
+    dec->f_code[0][1] = _nextBit(dec, 4);
+    dec->f_code[1][0] = _nextBit(dec, 4);
+    dec->f_code[1][1] = _nextBit(dec, 4);
+    IPU_CTRL = (IPU_CTRL & ~(3 << IPU_CTRL_IDP_SHIFT)) | (_nextBit(dec, 2) << IPU_CTRL_IDP_SHIFT);
+    dec->picture_structure = _nextBit(dec, 2);
     if (dec->first_picture_structure == 0) {
         dec->first_picture_structure = dec->picture_structure;
     }
-    dec->top_field_first = _ipuGetBits(dec, 1);
-    dec->frame_pred_frame_dct = _ipuGetBits(dec, 1);
-    dec->concealment_motion_vectors = _ipuGetBits(dec, 1);
-    IPU_CTRL = (IPU_CTRL & ~(1 << IPU_CTRL_QST_SHIFT)) | (_ipuGetBits(dec, 1) << IPU_CTRL_QST_SHIFT);
-    IPU_CTRL = (IPU_CTRL & ~(1 << IPU_CTRL_IVF_SHIFT)) | (_ipuGetBits(dec, 1) << IPU_CTRL_IVF_SHIFT);
-    IPU_CTRL = (IPU_CTRL & ~(1 << IPU_CTRL_AS_SHIFT)) | (_ipuGetBits(dec, 1) << IPU_CTRL_AS_SHIFT);
-    dec->repeat_first_field = _ipuGetBits(dec, 1);
-    _ipuGetBits(dec, 1); /* chroma_420_type */
-    dec->progressive_frame = _ipuGetBits(dec, 1);
-    if (_ipuGetBits(dec, 1)) { /* composite_display_flag */
-        _ipuGetBits(dec, 1);
-        _ipuGetBits(dec, 3);
-        _ipuGetBits(dec, 1);
-        _ipuGetBits(dec, 7);
-        _ipuGetBits(dec, 8);
+    dec->top_field_first = _nextBit(dec, 1);
+    dec->frame_pred_frame_dct = _nextBit(dec, 1);
+    dec->concealment_motion_vectors = _nextBit(dec, 1);
+    IPU_CTRL = (IPU_CTRL & ~(1 << IPU_CTRL_QST_SHIFT)) | (_nextBit(dec, 1) << IPU_CTRL_QST_SHIFT);
+    IPU_CTRL = (IPU_CTRL & ~(1 << IPU_CTRL_IVF_SHIFT)) | (_nextBit(dec, 1) << IPU_CTRL_IVF_SHIFT);
+    IPU_CTRL = (IPU_CTRL & ~(1 << IPU_CTRL_AS_SHIFT)) | (_nextBit(dec, 1) << IPU_CTRL_AS_SHIFT);
+    dec->repeat_first_field = _nextBit(dec, 1);
+    _nextBit(dec, 1); /* chroma_420_type */
+    dec->progressive_frame = _nextBit(dec, 1);
+    if (_nextBit(dec, 1)) { /* composite_display_flag */
+        _nextBit(dec, 1);
+        _nextBit(dec, 3);
+        _nextBit(dec, 1);
+        _nextBit(dec, 7);
+        _nextBit(dec, 8);
     }
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-void _extraBitInformation(_sceMpegDecoder *dec)
+// formerly: _extraBitInformation
+void _extrainfo(_sceMpegDecoder *dec)
 {
-    while (_ipuGetBits(dec, 1) != 0) {
-        _ipuFlushBits(dec, 8);
+    while (_nextBit(dec, 1) != 0) {
+        _flushBuf(dec, 8);
     }
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-void _temporalOrder(_sceMpegDecoder *dec, int temporal_reference)
+// formerly: _temporalOrder
+void _updateTempTackData(_sceMpegDecoder *dec, int temporal_reference)
 {
     int fresh = 0;
     int m = 0;
@@ -2614,34 +2627,34 @@ void _groupOfPicturesHeader(_sceMpegDecoder *dec)
     dec->set_broken_link = 0;
     dec->gop_started = 1;
     dec->temporal_base = dec->temporal_max + 1;
-    _ipuGetBits(dec, 1); /* time_code: drop_flag, hours, minutes, marker, seconds, pictures */
-    _ipuGetBits(dec, 5);
-    _ipuGetBits(dec, 6);
-    _ipuGetBits(dec, 1);
-    _ipuGetBits(dec, 6);
-    _ipuGetBits(dec, 6);
-    dec->closed_gop = _ipuGetBits(dec, 1);
-    dec->broken_link = _ipuGetBits(dec, 1);
+    _nextBit(dec, 1); /* time_code: drop_flag, hours, minutes, marker, seconds, pictures */
+    _nextBit(dec, 5);
+    _nextBit(dec, 6);
+    _nextBit(dec, 1);
+    _nextBit(dec, 6);
+    _nextBit(dec, 6);
+    dec->closed_gop = _nextBit(dec, 1);
+    dec->broken_link = _nextBit(dec, 1);
     _extensionAndUserData(dec);
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
 void _quantMatrixExtension(_sceMpegDecoder *dec)
 {
-    if ((dec->load_intra_quantiser_matrix = _ipuGetBits(dec, 1)) != 0) {
-        _sceMpegWaitIpuIdle(dec);
+    if ((dec->load_intra_quantiser_matrix = _nextBit(dec, 1)) != 0) {
+        _waitIpuIdle(dec);
         _ipuCommand(dec, IPU_SETIQ_INTRA);
-        _sceMpegWaitIpuIdle(dec);
+        _waitIpuIdle(dec);
     }
-    if ((dec->load_non_intra_quantiser_matrix = _ipuGetBits(dec, 1)) != 0) {
-        _sceMpegWaitIpuIdle(dec);
+    if ((dec->load_non_intra_quantiser_matrix = _nextBit(dec, 1)) != 0) {
+        _waitIpuIdle(dec);
         _ipuCommand(dec, IPU_SETIQ_NON_INTRA);
-        _sceMpegWaitIpuIdle(dec);
+        _waitIpuIdle(dec);
     }
-    if (_ipuGetBits(dec, 1) != 0) {
+    if (_nextBit(dec, 1) != 0) {
         _sceMpegError(dec, "load_chroma_intra_quantizer_matrix == 1");
     }
-    if (_ipuGetBits(dec, 1) != 0) {
+    if (_nextBit(dec, 1) != 0) {
         _sceMpegError(dec, "load_chroma_non_intra_quantizer_matrix == 1");
     }
 }
@@ -2672,26 +2685,26 @@ void _pictureDisplayExtension(_sceMpegDecoder *dec)
     }
 
     for (i = 0; i < number_of_frame_center_offsets; i++) {
-        dec->frame_center_horizontal_offset[i] = _ipuGetBits(dec, 16);
-        _ipuGetBits(dec, 1); /* marker_bit */
-        dec->frame_center_vertical_offset[i] = _ipuGetBits(dec, 16);
-        _ipuGetBits(dec, 1);
+        dec->frame_center_horizontal_offset[i] = _nextBit(dec, 16);
+        _nextBit(dec, 1); /* marker_bit */
+        dec->frame_center_vertical_offset[i] = _nextBit(dec, 16);
+        _nextBit(dec, 1);
     }
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
 void _copyrightExtension(_sceMpegDecoder *dec)
 {
-    _ipuGetBits(dec, 1); /* copyright_flag */
-    _ipuGetBits(dec, 8); /* copyright_identifier */
-    _ipuGetBits(dec, 1); /* original_or_copy */
-    _ipuGetBits(dec, 7); /* reserved */
-    _ipuGetBits(dec, 1);
-    _ipuGetBits(dec, 20); /* copyright_number_1 */
-    _ipuGetBits(dec, 1);
-    _ipuGetBits(dec, 22); /* copyright_number_2 */
-    _ipuGetBits(dec, 1);
-    _ipuGetBits(dec, 22); /* copyright_number_3 */
+    _nextBit(dec, 1); /* copyright_flag */
+    _nextBit(dec, 8); /* copyright_identifier */
+    _nextBit(dec, 1); /* original_or_copy */
+    _nextBit(dec, 7); /* reserved */
+    _nextBit(dec, 1);
+    _nextBit(dec, 20); /* copyright_number_1 */
+    _nextBit(dec, 1);
+    _nextBit(dec, 22); /* copyright_number_2 */
+    _nextBit(dec, 1);
+    _nextBit(dec, 22); /* copyright_number_3 */
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
@@ -2719,7 +2732,7 @@ int _decPicture(_sceMpegDecoder *dec)
         _sceMpegError(dec, "unknown picture sutructure");
         break;
     }
-    decoded = _pictureData(dec);
+    decoded = _pictureData0(dec);
     if (decoded) {
         picture->decoded = 1;
     }
@@ -2971,7 +2984,7 @@ void _outputFrame(_sceMpegDecoder *dec, _sceMpegPicture *picture, int frameNo) {
     dec->center_offsets[5] = picture->center_offsets[5];
     if (_checkImageBuffer(dec, picture) && picture->decoded == 1) {
         if (dec->rgb32) {
-            _cscStoreImage(dec, picture);
+            _csc_storeRefImage(dec, picture);
         } else {
             _cpr8(dec, picture);
         }
@@ -3010,7 +3023,7 @@ void _outputFieldPair(_sceMpegDecoder *dec, _sceMpegPicture *top, _sceMpegPictur
     if (_checkImageBuffer(dec, top) && top->decoded == 1 && bottom->decoded == 1) {
         top->mb_height *= 2;
         if (dec->rgb32) {
-            _cscStoreImage(dec, top);
+            _csc_storeRefImage(dec, top);
         } else {
             _cpr8(dec, top);
         }
@@ -3020,7 +3033,8 @@ void _outputFieldPair(_sceMpegDecoder *dec, _sceMpegPicture *top, _sceMpegPictur
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-void _sprClear(unsigned int addr, int size) {
+// formerly: _sprClear
+void receiveDataFromIPU(unsigned int addr, int size) {
     int intr = DIntr();
     *(volatile unsigned int *)0x1000B010 = (addr & 0x0FFFFFFF) | 0x80000000;
     *(volatile int *)0x1000B020 = size >> 4;
@@ -3117,7 +3131,8 @@ void _doCSC2(_sceMpegDecoder *dec, unsigned int addr, int count)
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-void _cscStoreImage(_sceMpegDecoder *dec, _sceMpegPicture *picture) {
+// formerly: _cscStoreImage
+void _csc_storeRefImage(_sceMpegDecoder *dec, _sceMpegPicture *picture) {
     sceMpegCbData cbdata;
     DmaChunk chunk;
     int count = picture->mb_width * picture->mb_height;
@@ -3239,7 +3254,7 @@ int sceMpegCreate(sceMpeg *mp, unsigned char *work_area, int work_area_size)
     dec->callbacks[sceMpegCbTimeStamp].func = 0;
     dec->callbacks[sceMpegCbStr].func = 0;
 
-    dec->spare_buffer = _sceMpegAlalcAlloc(dec, &dec->alalc, 2048, 8);
+    dec->spare_buffer = _alalcAlloc(dec, &dec->alalc, 2048, 8);
     dec->spare = 0;
     dec->frame_buffers[0] = 0;
     dec->frame_buffers[1] = 0;
@@ -3400,7 +3415,8 @@ int _sceMpegDispatchMpegCbNodata(sceMpeg *mp)
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-char *_sceMpegAlalcAlloc(_sceMpegDecoder *dec, _sceMpegAlalc *alalc, int size, unsigned int align)
+// formerly: _sceMpegAlalcAlloc
+char *_alalcAlloc(_sceMpegDecoder *dec, _sceMpegAlalc *alalc, int size, unsigned int align)
 {
     char *p = (char *)(((unsigned int)alalc->cur + align - 1) / align * align);
     char *end = p + size;
@@ -3433,7 +3449,7 @@ int _getpic(sceMpeg *mp)
     do {
         if (result != -1) {
             do {
-                type = _sceMpegNextHeader(dec);
+                type = _nextHeader(dec);
                 if (type < 0) {
                     return -1;
                 }
@@ -3545,7 +3561,7 @@ int _decodeOrSkipField(sceMpeg *mp, int count, int limit)
         return 0;
     }
     dec->second_field = 1;
-    if (!_sceMpegNextHeader(dec)) {
+    if (!_nextHeader(dec)) {
         _sceMpegFlush(mp);
         dec->is_end = 1;
         return 0;
@@ -3702,26 +3718,26 @@ void _sequenceHeader(_sceMpegDecoder *dec) {
     unsigned int bits;
 
     dec->first_picture_structure = 0;
-    bits = _ipuGetBits(dec, 32);
+    bits = _nextBit(dec, 32);
     dec->h_size = bits >> 20;
     dec->v_size = (bits >> 8) & 0xfff;
     if (dec->v_size > 2800) _sceMpegError(dec, "vertical size > 2800");
-    bits = _ipuGetBits(dec, 30);
+    bits = _nextBit(dec, 30);
     dec->bit_rate = bits >> 12;
     dec->vbv_buffer_size = (bits >> 1) & 0x3ff;
-    if ((dec->load_intra_quantiser_matrix = _ipuGetBits(dec, 1)) != 0) {
-        _sceMpegWaitIpuIdle(dec);
+    if ((dec->load_intra_quantiser_matrix = _nextBit(dec, 1)) != 0) {
+        _waitIpuIdle(dec);
         _ipuCommand(dec, IPU_SETIQ_INTRA);
-        _sceMpegWaitIpuIdle(dec);
+        _waitIpuIdle(dec);
     } else {
-        _loadQuantMatrix(dec, IPU_SETIQ_INTRA, _defaultIntraMatrix);
+        _setDefaultQM(dec, IPU_SETIQ_INTRA, _defaultIntraMatrix);
     }
-    if ((dec->load_non_intra_quantiser_matrix = _ipuGetBits(dec, 1)) != 0) {
-        _sceMpegWaitIpuIdle(dec);
+    if ((dec->load_non_intra_quantiser_matrix = _nextBit(dec, 1)) != 0) {
+        _waitIpuIdle(dec);
         _ipuCommand(dec, IPU_SETIQ_NON_INTRA);
-        _sceMpegWaitIpuIdle(dec);
+        _waitIpuIdle(dec);
     } else {
-        _loadQuantMatrix(dec, IPU_SETIQ_NON_INTRA, _defaultNonIntraMatrix);
+        _setDefaultQM(dec, IPU_SETIQ_NON_INTRA, _defaultNonIntraMatrix);
     }
     _extensionAndUserData(dec);
     _initSeq(dec->mp);
@@ -3744,15 +3760,16 @@ void _setFieldPointers(_sceMpegPicture *p0, _sceMpegPicture *p1, _sceMpegPicture
 }
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
-void _loadQuantMatrix(_sceMpegDecoder *dec, unsigned int command, unsigned char *matrix) {
+// formerly: _loadQuantMatrix
+void _setDefaultQM(_sceMpegDecoder *dec, unsigned int command, unsigned char *matrix) {
     sceMpegCbData cbdata;
     int intr;
 
     cbdata.type = sceMpegCbStopDMA;
     _sceMpegDispatchMpegCallback(dec->mp, &cbdata);
-    _sceMpegWaitIpuIdle(dec);
+    _waitIpuIdle(dec);
     *(volatile unsigned int *)0x10002000 = 0;
-    _sceMpegWaitIpuIdle(dec);
+    _waitIpuIdle(dec);
     intr = DIntr();
     *(volatile unsigned int *)0x1000B410 = (unsigned int)matrix & 0x0FFFFFFF;
     *(volatile unsigned int *)0x1000B420 = 4;
@@ -3761,7 +3778,7 @@ void _loadQuantMatrix(_sceMpegDecoder *dec, unsigned int command, unsigned char 
         EIntr();
     }
     _ipuCommand(dec, command);
-    _sceMpegWaitIpuIdle(dec);
+    _waitIpuIdle(dec);
     cbdata.type = sceMpegCbRestartDMA;
     _sceMpegDispatchMpegCallback(dec->mp, &cbdata);
 }
@@ -3773,7 +3790,7 @@ void _sequenceExtension(_sceMpegDecoder *dec) {
 
     dec->mpeg2 = 1;
     _ipuSetMpeg1(0);
-    bits = _ipuGetBits(dec, 28);
+    bits = _nextBit(dec, 28);
     bitRateExt = (bits >> 1) & 0xfff;
     dec->chroma_format = (bits >> 17) & 3;
     vSizeExt = (bits >> 13) & 3;
@@ -3781,7 +3798,7 @@ void _sequenceExtension(_sceMpegDecoder *dec) {
     if (dec->chroma_format != 1) _sceMpegError(dec, "_chroma_format needs to be 1: 420");
     dec->progressive_sequence = (bits >> 19) & 1;
     profileLevel = bits >> 20;
-    vbvExt = _ipuGetBits(dec, 16) >> 8;
+    vbvExt = _nextBit(dec, 16) >> 8;
     if (profileLevel != 0x48 && profileLevel != 0x58 && profileLevel != 0x44) {
         _sceMpegError(dec, "Unsupported profile/level");
     }
@@ -3793,15 +3810,15 @@ void _sequenceExtension(_sceMpegDecoder *dec) {
 
 // cc: ee-gcc2.9-991111-01+as210 -O2 -G0
 void _sequenceDisplayExtension(_sceMpegDecoder *dec) {
-    _ipuGetBits(dec, 3); /* video_format */
-    if (_ipuGetBits(dec, 1)) {
-        _ipuGetBits(dec, 8); /* colour_primaries */
-        _ipuGetBits(dec, 8); /* transfer_characteristics */
-        dec->matrix_coefficients = _ipuGetBits(dec, 8);
+    _nextBit(dec, 3); /* video_format */
+    if (_nextBit(dec, 1)) {
+        _nextBit(dec, 8); /* colour_primaries */
+        _nextBit(dec, 8); /* transfer_characteristics */
+        dec->matrix_coefficients = _nextBit(dec, 8);
     }
-    dec->display_h_size = _ipuGetBits(dec, 14);
-    _ipuGetBits(dec, 1); /* marker_bit */
-    dec->display_v_size = _ipuGetBits(dec, 14);
+    dec->display_h_size = _nextBit(dec, 14);
+    _nextBit(dec, 1); /* marker_bit */
+    dec->display_v_size = _nextBit(dec, 14);
 }
 
 // cc: ee-gcc2.96 -O2 -G0

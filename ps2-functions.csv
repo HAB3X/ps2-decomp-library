@@ -418,7 +418,7 @@ cri,misc,_clearEach,ee-gcc2.9-991111-01+as210 -O2 -G0,50,Digimon World 4; Syphon
 cri,misc,_copyAddRefImage,ee-gcc2.9-991111-01 -O2 -G0,23,Digimon World 4; ICO; Resident Evil Outbreak
 cri,misc,_copyrightExtension,ee-gcc2.9-991111-01+as210 -O2 -G0,36,Digimon World 4; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_cpr8,ee-gcc2.9-991111-01+as210 -O2 -G0,164,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_cscStoreImage,ee-gcc2.9-991111-01+as210 -O2 -G0,162,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_csc_storeRefImage,ee-gcc2.9-991111-01+as210 -O2 -G0,162,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_decMB0,ee-gcc2.9-991111-01+as210 -O2 -G0,298,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_decPicture,ee-gcc2.9-991111-01+as210 -O2 -G0,51,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_decodeOrSkip,ee-gcc2.9-991111-01+as210 -O2 -G0,17,Bokura no Kazoku; Digimon World 4; Resident Evil Outbreak
@@ -430,42 +430,42 @@ cri,misc,_doMC,ee-gcc2.9-991111-01+as210 -O2 -G0,135,Digimon World 4; Syphon Fil
 cri,misc,_dualPrimeVector,ee-gcc2.9-991111-01+as210 -O2 -G0,97,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_endPicture,ee-gcc2.9-991111-01+as210 -O2 -G0,10,Devil May Cry 3; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_extensionAndUserData,ee-gcc2.9-991111-01+as210 -O2 -G0,74,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_extraBitInformation,ee-gcc2.9-991111-01+as210 -O2 -G0,18,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_extrainfo,ee-gcc2.9-991111-01+as210 -O2 -G0,18,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_flushLastPicture,ee-gcc2.9-991111-01+as210 -O2 -G0,31,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_getAllRefs,ee-gcc2.9-991111-01+as210 -O2 -G0,449,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_getMacroblockAddressIncrement,ee-gcc2.9-991111-01+as210 -O2 -G0,68,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_mbAddressIncrement,ee-gcc2.9-991111-01+as210 -O2 -G0,68,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_getRef0,ee-gcc2.9-991111-01+as210 -O2 -G0,263,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_getpic,ee-gcc2.9-991111-01+as210 -O2 -G0,109,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_groupOfPicturesHeader,ee-gcc2.9-991111-01+as210 -O2 -G0,40,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_initSpr,ee-gcc2.9-991111-01+as210 -O2 -G0,24,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_ipuCommand,ee-gcc2.9-991111-01+as210 -O2 -G0,11,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_ipuFlushBits,ee-gcc2.9-991111-01+as210 -O2 -G0,67,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_ipuGetBits,ee-gcc2.9-991111-01+as210 -O2 -G0,91,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_flushBuf,ee-gcc2.9-991111-01+as210 -O2 -G0,67,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_nextBit,ee-gcc2.9-991111-01+as210 -O2 -G0,91,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_ipuSetMPEG1,ee-gcc2.9-991111-01 -O2 -G0,10,Bokura no Kazoku; Devil May Cry 3; Digimon World 4; ICO; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_ipuShowBits,ee-gcc2.9-991111-01+as210 -O2 -G0,71,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_peepBit,ee-gcc2.9-991111-01+as210 -O2 -G0,71,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_ipuVdec,ee-gcc2.9-991111-01+as210 -O2 -G0,155,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_ipuWaitResult,ee-gcc2.9-991111-01+as210 -O2 -G0,97,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_loadQuantMatrix,ee-gcc2.9-991111-01+as210 -O2 -G0,56,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_motionCompensation,ee-gcc2.9-991111-01+as210 -O2 -G0,148,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_waitIpuIdle64,ee-gcc2.9-991111-01+as210 -O2 -G0,97,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_setDefaultQM,ee-gcc2.9-991111-01+as210 -O2 -G0,56,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_motionComp0,ee-gcc2.9-991111-01+as210 -O2 -G0,148,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_motionVector,ee-gcc2.9-991111-01+as210 -O2 -G0,83,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_nextStartCode,ee-gcc2.9-991111-01+as210 -O2 -G0,32,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_outputFieldPair,ee-gcc2.9-991111-01+as210 -O2 -G0,110,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_outputFrame,ee-gcc2.9-991111-01+as210 -O2 -G0,68,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_pictureCodingExtension,ee-gcc2.9-991111-01+as210 -O2 -G0,124,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_pictureData,ee-gcc2.9-991111-01+as210 -O2 -G0,70,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_pictureData0,ee-gcc2.9-991111-01+as210 -O2 -G0,70,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_pictureDisplayExtension,ee-gcc2.9-991111-01+as210 -O2 -G0,61,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_pictureHeader,ee-gcc2.9-991111-01+as210 -O2 -G0,49,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_pictureTimeStamp,ee-gcc2.9-991111-01+as210 -O2 -G0,93,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_quantMatrixExtension,ee-gcc2.9-991111-01+as210 -O2 -G0,49,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_sceMpegAlalcAlloc,ee-gcc2.9-991111-01+as210 -O2 -G0,27,Bokura no Kazoku; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
+cri,misc,_alalcAlloc,ee-gcc2.9-991111-01+as210 -O2 -G0,27,Bokura no Kazoku; Digimon World 4; Pro Evolution Soccer 6; Resident Evil Outbreak
 cri,misc,_sceMpegDispatchMpegCallback,ee-gcc2.9-991111-01+as210 -O2 -G0,29,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_sceMpegDispatchMpegCbNodata,ee-gcc2.9-991111-01+as210 -O2 -G0,10,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_sceMpegError,ee-gcc2.9-991111-01+as210 -O2 -G0,21,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_sceMpegError1,ee-gcc2.9-991111-01+as210 -O2 -G0,13,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_sceMpegFlush,ee-gcc2.9-991111-01+as210 -O2 -G0,26,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_sceMpegNextHeader,ee-gcc2.9-991111-01+as210 -O2 -G0,71,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_nextHeader,ee-gcc2.9-991111-01+as210 -O2 -G0,71,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_sceMpegOutputFrame,ee-gcc2.9-991111-01+as210 -O2 -G0,36,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_sceMpegWaitIpuIdle,ee-gcc2.9-991111-01+as210 -O2 -G0,90,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_waitIpuIdle,ee-gcc2.9-991111-01+as210 -O2 -G0,90,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_sendDataToIPU,ee-gcc2.9-991111-01+as210 -O2 -G0,64,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_sequenceDisplayExtension,ee-gcc2.9-991111-01+as210 -O2 -G0,35,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_sequenceExtension,ee-gcc2.9-991111-01+as210 -O2 -G0,76,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
@@ -474,11 +474,11 @@ cri,misc,_setFieldPointers,ee-gcc2.9-991111-01+as210 -O2 -G0,56,Digimon World 4;
 cri,misc,_skipMB0,ee-gcc2.9-991111-01+as210 -O2 -G0,47,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_slice0,ee-gcc2.9-991111-01+as210 -O2 -G0,127,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_sliceA0,ee-gcc2.9-991111-01+as210 -O2 -G0,75,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_sliceHeader,ee-gcc2.9-991111-01+as210 -O2 -G0,25,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_sprClear,ee-gcc2.9-991111-01+as210 -O2 -G0,33,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_temporalOrder,ee-gcc2.9-991111-01+as210 -O2 -G0,29,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_sliceB,ee-gcc2.9-991111-01+as210 -O2 -G0,25,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,receiveDataFromIPU,ee-gcc2.9-991111-01+as210 -O2 -G0,33,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_updateTempTackData,ee-gcc2.9-991111-01+as210 -O2 -G0,29,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,_updateRefImage,ee-gcc2.9-991111-01+as210 -O2 -G0,173,Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-cri,misc,_waitBdec,ee-gcc2.9-991111-01+as210 -O2 -G0,165,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+cri,misc,_waitBdecOut,ee-gcc2.9-991111-01+as210 -O2 -G0,165,Bokura no Kazoku; Digimon World 4; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 cri,misc,addDevName,ee-gcc2.96 -O2 -G0,38,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
 cri,misc,addDevice,ee-gcc2.96 -O2 -G0,53,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
 cri,misc,allocCvFsHn,ee-gcc2.96 -O2 -G0,25,Digimon World 4; God Hand; Pro Evolution Soccer 6; Street Fighter III: 3rd Strike; Resident Evil Outbreak
@@ -912,13 +912,13 @@ cri,uty,UTY_MemcpyDword,ee-gcc2.96 -O2 -G0,67,Digimon World 4; God Hand; Residen
 cri,uty,UTY_MemsetDword,ee-gcc2.96 -O2 -G0,50,Devil May Cry 3; Digimon World 4; God Hand; Resident Evil Outbreak
 cri,uty,UTY_MulDiv,ee-gcc2.96 -O2 -G0,27,Digimon World 4; God Hand; Resident Evil Outbreak
 sony,libc,Libc_Fclose,ee-gcc2.96 -O2 -G0,64,Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-sony,libc,Libc_Fgets,ee-gcc2.96 -O2 -G0,78,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-sony,libc,Libc_Fseek,ee-gcc2.96 -O2 -G0,299,Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-sony,libc,Libc_Ftell,ee-gcc2.96 -O2 -G0,65,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,fgets,ee-gcc2.96 -O2 -G0,78,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,fseek,ee-gcc2.96 -O2 -G0,299,Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,ftell,ee-gcc2.96 -O2 -G0,65,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 sony,libc,Newlib_FindenvR,ee-gcc2.96 -O2 -G0,82,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 sony,libc,Newlib_MemalignR,ee-gcc2.96 -O2 -G0,114,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 sony,libc,Newlib_Ratio,ee-gcc2.96 -O2 -G0,51,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-sony,libc,Newlib_Sflags,ee-gcc2.96 -O2 -G0,46,Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libc,__sflags,ee-gcc2.96 -O2 -G0,46,Marvel vs. Capcom 2; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 sony,libc,Newlib_Ulp,ee-gcc2.96 -O2 -G0,52,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 sony,libc,_Balloc,ee-gcc2.96 -O2 -G0,41,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 sony,libc,_Bfree,ee-gcc2.9-991111-01 -O2 -G0,11,Digimon World 4; ICO; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
@@ -1003,7 +1003,7 @@ sony,libdma,sceDmaRecv,ee-gcc2.9-991111-01+as210 -O2 -G0,18,Digimon World 4; Pro
 sony,libdma,sceDmaRecvI,ee-gcc2.9-991111-01+as210 -O2 -G0,32,Digimon World 4; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 sony,libdma,sceDmaSendI,ee-gcc2.9-991111-01+as210 -O2 -G0,29,Digimon World 4; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 sony,libdma,sceDmaWatch,ee-gcc2.9-991111-01+as210 -O2 -G0,13,Devil May Cry 3; Digimon World 4; Marvel vs. Capcom 2; Pro Evolution Soccer 6; Devil Summoner: Raidou; Syphon Filter: The Omega Strain; Resident Evil Outbreak
-sony,libgcc,Libc_Bsearch,ee-gcc2.96 -O2 -G0,51,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
+sony,libgcc,bsearch,ee-gcc2.96 -O2 -G0,51,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 sony,libgcc,Libgcc_Floatdidf,ee-gcc2.96 -O2 -G0,42,Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 sony,libgcc,__divdi3,ee-gcc2.96 -O2 -G0,421,Digimon World 4; Pro Evolution Soccer 6; Syphon Filter: The Omega Strain; Resident Evil Outbreak
 sony,libgcc,__fpcmp_parts_d,ee-gcc2.96 -O2 -G0,72,Digimon World 4; God Hand; Pro Evolution Soccer 6; Ratchet & Clank; Ratchet & Clank: Up Your Arsenal; Devil Summoner: Raidou; Sly 2: Band of Thieves; Syphon Filter: The Omega Strain; Resident Evil Outbreak
