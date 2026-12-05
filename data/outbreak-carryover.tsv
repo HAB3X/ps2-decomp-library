@@ -171,7 +171,7 @@ f1	main	0x0010F5C0	vsprintf	21	upstream	newlib newlib-1.10.0	vsprintf	vsprintf	e
 f1	main	0x0010F618	Newlib_VsprintfR	21	upstream	newlib newlib-1.8.2	vsprintf	vsprintf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f1	main	0x0010F670	_write_r	24	decomp	DabDavis/socom2-decomp	src/lib/libc/readr.c	_read_r	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0010F6D0	__swsetup	67	upstream	newlib newlib-1.10.0	wsetup	__swsetup	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
-f1	main	0x0010F7E0	UInt64_Multiply	29	upstream	libgcc gcc-2.95.2	L_muldi3	__muldi3	ee-gcc2.96 -O2 -G0 -DIN_LIBGCC2 -DIN_GCC -DL_muldi3	C
+f1	main	0x0010F7E0	UInt64_Multiply	29	upstream	libgcc gcc-2.95.2	L_muldi3	__muldi3	ee-gcc2.96 -O2 -G0 -DIN_LIBGCC2 -DIN_GCC -DL_muldi3	asm
 f1	main	0x0010F858	Libgcc_Divdi3	421	decomp	ShayVD/kh1-decomp	src/sdk/libgcc/_divdi3.c	__divdi3	ee-gcc2.96 -O2 -G0	asm
 f1	main	0x0010FEF0	__moddi3	420	decomp	ShayVD/kh1-decomp	src/sdk/libgcc/_moddi3.c	__moddi3	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00110580	Libgcc_Udivdi3	351	decomp	ShayVD/kh1-decomp	src/sdk/libgcc/_udivdi3.c	__udivdi3	ee-gcc2.96 -O2 -G0	asm
@@ -191,7 +191,7 @@ f1	main	0x00111A88	dpsub	25	upstream	fp-bit gcc-2.95.2	df	dpsub	ee-gcc2.96 -O2 -
 f1	main	0x00111AF0	dpmul	161	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgcc/_mul_df.c	dpmul	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00111D78	dpdiv	80	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgcc/_div_df.c	dpdiv	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00111EB8	__fpcmp_parts_d	71	upstream	fp-bit gcc-2.95.2	df	__fpcmp_parts_d	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
-f1	main	0x00111FD8	dpcmp	19	upstream	fp-bit gcc-2.95.2	df	dpcmp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
+f1	main	0x00111FD8	dpcmp	19	upstream	fp-bit gcc-2.95.2	df	dpcmp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f1	main	0x00112028	litodp	46	upstream	fp-bit gcc-2.95.2	df	litodp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f1	main	0x001120E0	dptoli	39	upstream	fp-bit gcc-2.95.2	df	dptoli	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f1	main	0x00112180	__make_dp	11	upstream	fp-bit gcc-2.95.2	df	__make_dp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
@@ -423,11 +423,15 @@ f1	main	0x00122110	cosf	53	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_cos.c	c
 f1	main	0x001221E8	fabsf	10	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_fabs.c	fabsf	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00122210	floorf	53	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_floor.c	floorf	ee-gcc2.96 -O2 -G0	C
 f1	main	0x001222E8	sinf	58	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_sin.c	sinf	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00122460	ADXAMP_Init	19	decomp	decomp.me/LMzcx	ADXAMP_Init	ADXAMP_Init	ee-gcc2.96 -O2 -g2 -G0	C
+f1	main	0x001224B0	ADXAMP_Finish	19	decomp	decomp.me/bognJ	ADXAMP_Finish	ADXAMP_Finish	ee-gcc2.96 -O2 -G0 -g2	C
+f1	main	0x00122630	ADXAMP_Destroy	20	decomp	decomp.me/EPyMY	ADXAMP_Destroy	ADXAMP_Destroy	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00122688	ADXAMP_Start	103	decomp	decomp.me/lo9Za	ADXAMP_Start	ADXAMP_Start	ee-gcc2.96 -O2 -g2 -G0	C
 f1	main	0x00122AC0	ADXAMP_ExecHndl	10	decomp	decomp.me/2getf	ADXSTMF_ExecHndl	ADXSTMF_ExecHndl	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00122B80	ADXB_SetAc3InSj	12	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_SetAc3InSj	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00122BD0	ADXB_Ac3TermSupply	12	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_SetAc3InSj	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x00122C00	ADXB_ExecOneAc3	11	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_ExecOneAc3	ee-gcc2.96 -O2 -G0 -g2	asm
-f1	main	0x00122C30	ADXB_DecodeHeaderAc3	43	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_DecodeHeaderAc3	ee-gcc2.96 -O2 -G0 -g2	asm
+f1	main	0x00122C00	ADXB_ExecOneAc3	11	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_ExecOneAc3	ee-gcc2.96 -O2 -G0 -g2	C
+f1	main	0x00122C30	ADXB_DecodeHeaderAc3	43	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_DecodeHeaderAc3	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00122D30	ADXB_SetAhxInSj	12	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_SetAhxInSj	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00122D60	ADXB_SetAhxDecSmpl	25	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_SetAhxDecSmpl	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00122DF0	ADXB_AhxTermSupply	12	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_SetAhxInSj	ee-gcc2.96 -O2 -G0 -g2	C
@@ -438,16 +442,17 @@ f1	main	0x00123A98	ADXB_CheckAu	22	decomp	decomp.me/9zL7r	ADXB_CheckAu	ADXB_Chec
 f1	main	0x00123AF0	ADX_DecodeInfoAu	68	decomp	decomp.me/eDEV6	ADX_DecodeInfoAu	ADX_DecodeInfoAu	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00124220	func_00124220	13	decomp	Raikaru/Persona4-Decompilation	src/sce/rofs_state_8a80.c	func_004f8aa0	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00124A18	ADXB_DecodeHeader	89	decomp	decomp.me/sOQcz	ADXB_DecodeHeader	ADXB_DecodeHeader	ee-gcc2.96 -O2 -G0 -g2	C
+f1	main	0x00124BC8	ADXB_GetOutBps	23	decomp	decomp.me/slthQ	ADXB_GetOutBps	ADXB_GetOutBps	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00124DE0	adxb_get_key	64	decomp	decomp.me/nLLwm	adxb_get_key	adxb_get_key	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00124EE8	ADXB_EntryData	33	decomp	decomp.me/JPCGY	ADXB_EntryData	ADXB_EntryData	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x00124F88	ADXB_Stop	11	decomp	decomp.me/TeW2R	ADXB_Stop	ADXB_Stop	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00124F88	ADXB_Stop	11	decomp	decomp.me/TeW2R	ADXB_Stop	ADXB_Stop	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00124FB8	ADXB_Reset	16	decomp	decomp.me/QCJMb	ADXB_Reset	ADXB_Reset	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00125058	ADXB_EvokeExpandSte	22	decomp	decomp.me/oAkGa	ADXB_EvokeExpandSte	ADXB_EvokeExpandSte	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00125198	memcpy2	10	decomp	decomp.me/Fbx2K	memcpy2	memcpy2	ee-gcc2.96 -O2 -G0	C
 f1	main	0x001251C8	ADXB_CopyExtraBufSte	27	decomp	decomp.me/FtoQG	ADXB_CopyExtraBufSte	ADXB_CopyExtraBufSte	ee-gcc2.96 -O2 -G0	C
 f1	main	0x001254A8	ADXB_ExecHndl	44	decomp	decomp.me/Lr0mt	ADXB_ExecHndl	ADXB_ExecHndl	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x001255B8	ADX_DecodeInfoSpsd	72	decomp	decomp.me/kZjx1	adx_bsps.c	ADX_DecodeInfoSpsd	ee-gcc2.96 -O2 -g2 -Wall	C
-f1	main	0x001256D8	ADXB_DecodeHeaderSpsd	61	decomp	decomp.me/kZjx1	adx_bsps.c	ADXB_DecodeHeaderSpsd	ee-gcc2.96 -O2 -g2 -Wall	asm
+f1	main	0x001256D8	ADXB_DecodeHeaderSpsd	61	decomp	decomp.me/kZjx1	adx_bsps.c	ADXB_DecodeHeaderSpsd	ee-gcc2.96 -O2 -g2 -Wall	C
 f1	main	0x001257D0	ADXB_ExecOneSpsd	93	decomp	decomp.me/kZjx1	adx_bsps.c	ADXB_ExecOneSpsd	ee-gcc2.96 -O2 -g2 -Wall	C
 f1	main	0x00125948	ADXB_CheckSpsd	10	decomp	decomp.me/Gg2Fc	ADXB_CheckSpsd	ADXB_CheckSpsd	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00125CA0	ADXB_ExecOneWav16	93	decomp	decomp.me/kZjx1	adx_bsps.c	ADXB_ExecOneSpsd	ee-gcc2.96 -O2 -g2 -Wall	C
@@ -463,11 +468,13 @@ f1	main	0x00126808	ADX_DecodeInfoExLoop	152	decomp	decomp.me/owxfq	adx_dcd.c	ADX
 f1	main	0x00126A68	ADX_DecodeInfoAinf	125	decomp	decomp.me/EXplZ	ADX_DecodeInfoAinf	ADX_DecodeInfoAinf	ee-gcc2.96 -O2 -G0 -g2 -Wunused	C
 f1	main	0x00126C60	ADX_DecodeFooter	22	decomp	decomp.me/owxfq	adx_dcd.c	ADX_DecodeFooter	ee-gcc2.96 -O2 -g2	C
 f1	main	0x00126CC0	ADX_CalcHdrInfoLen	21	decomp	decomp.me/owxfq	adx_dcd.c	ADX_CalcHdrInfoLen	ee-gcc2.96 -O2 -g2	C
-f1	main	0x001273D0	ADX_DecodeSteFloat	18	decomp	decomp.me/F2byP	ADX_DecodeSteFloat	ADX_DecodeSteFloat	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x001273D0	ADX_DecodeSteFloat	18	decomp	decomp.me/F2byP	ADX_DecodeSteFloat	ADX_DecodeSteFloat	ee-gcc2.96 -O2 -G0	C
 f1	main	0x001279C0	ADX_DecodeSte4AsSte	210	decomp	decomp.me/aJc6D	ADX_DecodeSte4AsSte	ADX_DecodeSte4AsSte	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00127D08	ADX_DecodeSte4	28	decomp	decomp.me/Z98Zy	ADX_DecodeSte4	ADX_DecodeSte4	ee-gcc2.96 -G0 -g2 -O2	C
 f1	main	0x00127D78	ADXERR_Init	14	decomp	decomp.me/0mTCu	ADXERR_Init	ADXERR_Init	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00127DB0	ADXERR_Finish	14	decomp	decomp.me/0mTCu	ADXERR_Init	ADXERR_Init	ee-gcc2.96 -O2 -G0	C
+f1	main	0x00127E10	ADXERR_CallErrFunc1	21	decomp	decomp.me/JDs12	ADXERR_CallErrFunc1	ADXERR_CallErrFunc1	ee-gcc2.96 -O2 -G0 -g2	C
+f1	main	0x00127E68	ADXERR_CallErrFunc2	28	decomp	decomp.me/boQoB	ADXERR_CallErrFunc2	ADXERR_CallErrFunc2	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00127ED8	ADXERR_ItoA	65	decomp	decomp.me/gdTFa	ADXERR_ItoA	ADXERR_ItoA	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00127FE0	ADXERR_ItoA2	34	decomp	decomp.me/p3au0	ADXERR_ItoA2	ADXERR_ItoA2	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00128088	ADXF_Init	49	decomp	decomp.me/te58q	ADXF_Init	ADXF_Init	ee-gcc2.96 -O2 -G0 -g2	C
@@ -481,7 +488,10 @@ f1	main	0x00128428	ADXF_LoadPartitionFromAfsNw	10	decomp	decomp.me/YaY9v	ADXF_Lo
 f1	main	0x00128450	ADXF_LoadPartitionNw	10	decomp	decomp.me/YaY9v	ADXF_LoadPartitionNw	ADXF_LoadPartitionNw	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00128478	ADXF_LoadPtFromAfsNw	10	decomp	decomp.me/YaY9v	ADXF_LoadPartitionNw	ADXF_LoadPartitionNw	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x001284A0	ADXF_LoadPtNwEx	17	decomp	decomp.me/TAADT	ADXF_LoadPtNwEx	ADXF_LoadPtNwEx	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x001285A0	adxf_LoadPtBothNw	127	decomp	decomp.me/ngNls	adxf_LoadPtBothNw	adxf_LoadPtBothNw	ee-gcc2.96 -O2 -G0 -g2	asm
+f1	main	0x001284E8	ADXF_LoadPtFromAfsNwEx	13	decomp	decomp.me/FPYH8	func_00358F00	func_00358FE8	ee-gcc2.96 -O2 -G0 -g3	C
+f1	main	0x00128520	ADXF_LoadPtFmgLongNwEx	18	decomp	decomp.me/FPYH8	func_00358F00	func_00359020	ee-gcc2.96 -O2 -G0 -g3	C
+f1	main	0x00128568	ADXF_LoadPtFromAfsFmgLongNwEx	14	decomp	decomp.me/FPYH8	func_00358F00	func_00359068	ee-gcc2.96 -O2 -G0 -g3	C
+f1	main	0x001285A0	adxf_LoadPtBothNw	127	decomp	decomp.me/ngNls	adxf_LoadPtBothNw	adxf_LoadPtBothNw	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x001287A0	adxf_CloseLdptnwHn	19	decomp	decomp.me/gDw3a	adxf_CloseLdptnwHn	adxf_CloseLdptnwHn	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x001287F0	ADXF_StopPtLd	26	decomp	decomp.me/q4fkY	ADXF_StopPtLd	ADXF_StopPtLd	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00128870	ADXF_GetPtStatEx	248	decomp	decomp.me/6aCmv	ADXF_GetPtStatEx	ADXF_GetPtStatEx	ee-gcc2.96 -O2 -G0 -g2	asm
@@ -510,6 +520,12 @@ f1	main	0x00129D60	ADXT_ExecFsSvr	39	decomp	decomp.me/Wj91B	ADXT_ExecFsSvr	ADXT_
 f1	main	0x00129E70	ADXT_VsyncProc	10	decomp	decomp.me/67cuR	ADXT_VsyncProc	ADXT_VsyncProc	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00129EB8	adxt_exec_main_nothrd	12	decomp	decomp.me/POjhG	adxt_exec_main_nothrd	adxt_exec_main_nothrd	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0012A0C8	ADXT_Finish	52	decomp	decomp.me/IfaAI	ADXT_Finish	ADXT_Finish	ee-gcc2.96 -O2 -G0 -g2	C
+f1	main	0x0012A398	ADXT_EntryFname	24	decomp	decomp.me/EiBiv	ADXT_EntryFname	ADXT_EntryFname	ee-gcc2.96 -g2 -O2	C
+f1	main	0x0012A3F8	ADXT_EntryAfs	50	decomp	decomp.me/EtGe8	ADXT_EntryAfs	ADXT_EntryAfs	ee-gcc2.96 -O2 -g2	C
+f1	main	0x0012A570	ADXT_SetSeamlessLp	12	decomp	decomp.me/pyJIY	ADXT_SetSeamlessLp	ADXT_SetSeamlessLp	ee-gcc2.96 -O2 -g2	C
+f1	main	0x0012A5A0	ADXT_StartFnameLp	33	decomp	decomp.me/fcrOI	ADXT_StartFnameLp	ADXT_StartFnameLp	ee-gcc2.96 -O2 -g2	C
+f1	main	0x0012A630	ADXT_GetNumFiles	14	decomp	decomp.me/H42xY	ADXT_GetNumFiles	ADXT_GetNumFiles	ee-gcc2.96 -g2 -O2	C
+f1	main	0x0012A668	ADXT_ResetEntry	16	decomp	decomp.me/uXXQL	ADXT_ResetEntry	ADXT_ResetEntry	ee-gcc2.96 -O2 -g2	C
 f1	main	0x0012A6A8	_adxm_lock	33	decomp	decomp.me/cCRaN	_adxm_lock	_adxm_lock	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0012A7A0	adxm_goto_svr_border	54	decomp	decomp.me/giBBk	adxm_goto_svr_border	adxm_goto_svr_border	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0012A878	adxm_goto_mwidle_border	10	decomp	decomp.me/F6G4w	adxm_goto_mwidle_border	adxm_goto_mwidle_border	ee-gcc2.96 -O2 -G0 -g2	C
@@ -575,11 +591,11 @@ f1	main	0x00134330	adxt_stat_decend	129	decomp	decomp.me/0YLGp	adxt_stat_decend	
 f1	main	0x00134540	adxt_RcvrReplay	59	decomp	decomp.me/Fz1yU	adxt_RcvrReplay	adxt_RcvrReplay	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00134630	ADXT_ExecErrChk	147	decomp	decomp.me/I1Tcf	ADXT_ExecErrChk	ADXT_ExecErrChk	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00134880	ADXT_ExecRdErrChk	32	decomp	decomp.me/OYW4m	ADXT_ExecRdErrChk	ADXT_ExecRdErrChk	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x00134900	ADXT_ExecRdCompChk	38	decomp	decomp.me/yHHqA	ADXT_ExecRdCompChk	ADXT_ExecRdCompChk	ee-gcc2.96 -O2 -G0 -g2	asm
+f1	main	0x00134900	ADXT_ExecRdCompChk	38	decomp	decomp.me/yHHqA	ADXT_ExecRdCompChk	ADXT_ExecRdCompChk	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00134998	ADXT_ExecHndl	49	decomp	decomp.me/kHGjI	ADXT_ExecHndl	ADXT_ExecHndl	ee-gcc2.96 -O2 -G0 -g2	asm
 f1	main	0x00134B20	ADXPD_Create	51	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_Create	ee-gcc2.96 -O2 -g2	C
 f1	main	0x00134C98	ADXPD_Destroy	13	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_Destroy	ee-gcc2.96 -O2 -g2	C
-f1	main	0x00134CE0	func_00134CE0	12	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_EntryMono	ee-gcc2.96 -O2 -g2	asm
+f1	main	0x00134CE0	func_00134CE0	12	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_EntryMono	ee-gcc2.96 -O2 -g2	C
 f1	main	0x00134D10	ADXPD_EntrySte	12	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_EntrySte	ee-gcc2.96 -O2 -g2	C
 f1	main	0x00134DB8	ADXPD_ExecHndl	61	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_ExecHndl	ee-gcc2.96 -O2 -g2	C
 f1	main	0x00134EB0	ADXPD_ExecServer	24	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_ExecServer	ee-gcc2.96 -O2 -g2	C
@@ -616,8 +632,8 @@ f1	main	0x00137080	SRD_Create	33	decomp	decomp.me/x7hgZ	SRD_Create	SRD_Create	ee
 f1	main	0x001371A8	SRD_ReqRdDvd	59	decomp	decomp.me/ZgCVO	SRD_ReqRdDvd	SRD_ReqRdDvd	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00137350	srd_wait	10	decomp	decomp.me/Tixqf	srd_wait	srd_wait__Fv	ee-gcc2.96 -O2 -G0 -g2 -x c++	C
 f1	main	0x001373A8	srd_wait_hst	51	decomp	decomp.me/Dz8UX	srd_wait_hst	srd_wait_hst	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x00137610	srd_check_dvd_error	63	decomp	decomp.me/y8to5	srd_check_dvd_error	srd_check_dvd_error	ee-gcc2.96 -O2 -G0 -g2	asm
-f1	main	0x001378E0	srd_exec_hst	115	decomp	decomp.me/gP4sD	srd_exec_hst	srd_exec_hst	ee-gcc2.96 -O2 -G0 -g2	asm
+f1	main	0x00137610	srd_check_dvd_error	63	decomp	decomp.me/y8to5	srd_check_dvd_error	srd_check_dvd_error	ee-gcc2.96 -O2 -G0 -g2	C
+f1	main	0x001378E0	srd_exec_hst	115	decomp	decomp.me/gP4sD	srd_exec_hst	srd_exec_hst	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00137AC0	SRD_ExecServer	59	decomp	decomp.me/F5VOT	SRD_ExecServer	SRD_ExecServer	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00138030	srd_sw_lock	13	decomp	decomp.me/pNHJa	srd_sw_unlock	srd_sw_unlock	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00138068	srd_sw_unlock	13	decomp	decomp.me/pNHJa	srd_sw_unlock	srd_sw_unlock	ee-gcc2.96 -O2 -G0 -g2	C
@@ -628,30 +644,30 @@ f1	main	0x001382C0	SRD_SceClose	21	decomp	decomp.me/d0ra8	SRD_SceClose	SRD_SceCl
 f1	main	0x00138318	SRD_SceRead	29	decomp	decomp.me/ulHGY	SRD_SceRead	SRD_SceRead	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00138390	DTR_ExecHndl	223	decomp	decomp.me/a1wxl	DTR_ExecHndl	DTR_ExecHndl	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00138718	DTR_ExecServer	24	decomp	decomp.me/Y7eWh	DTR_ExecServer	DTR_ExecServer	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x001387F8	DTR_Create	59	decomp	decomp.me/Vw9SM	DTR_Create	DTR_Create	ee-gcc2.96 -O2 -G0 -g2	asm
+f1	main	0x001387F8	DTR_Create	59	decomp	decomp.me/Vw9SM	DTR_Create	DTR_Create	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x001388E8	DTR_Destroy	10	decomp	decomp.me/OrEra	DTR_Destroy	DTR_Destroy	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00138920	DTR_Stop	44	decomp	decomp.me/w0By1	DTR_Stop	DTR_Stop	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x00138AA0	dtx_svr_proc	34	decomp	decomp.me/wZhJw	dtx_svr_proc	dtx_svr_proc	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00138AA0	dtx_svr_proc	34	decomp	decomp.me/wZhJw	dtx_svr_proc	dtx_svr_proc	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00138B28	dtx_create_rmt	27	decomp	decomp.me/Nwmo8	dtx_create_rmt	dtx_create_rmt	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00138B98	dtx_destroy_rmt	19	decomp	decomp.me/K6qq2	dtx_destroy_rmt	dtx_destroy_rmt	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00138C00	dtx_def_sndcbf	28	decomp	decomp.me/wSu2s	dtx_def_sndcbf	dtx_def_sndcbf	ee-gcc2.96 -O2 -G0	C
-f1	main	0x00138C70	DTX_Open	10	decomp	decomp.me/pnKT1	DTX_Open	DTX_Open	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x00138C70	DTX_Open	10	decomp	decomp.me/pnKT1	DTX_Open	DTX_Open	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00138CB8	DTX_Create	102	decomp	decomp.me/uWDaK	DTX_Create	DTX_Create	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00138E50	DTX_Destroy	25	decomp	decomp.me/oVBZb	DTX_Destroy	DTX_Destroy	ee-gcc2.96 -O2 -G0 -g3	C
-f1	main	0x00138ED8	DTX_ExecHndl	88	decomp	decomp.me/R5imM	DTX_ExecHndl	DTX_ExecHndl	ee-gcc2.96 -O2 -G0 -g2	asm
+f1	main	0x00138ED8	DTX_ExecHndl	88	decomp	decomp.me/R5imM	DTX_ExecHndl	DTX_ExecHndl	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00139038	DTX_Init	60	decomp	decomp.me/x0QzF	DTX_Init	DTX_Init	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00139128	DTX_Finish	30	decomp	decomp.me/0Rdxp	DTX_Finish	DTX_Finish	ee-gcc2.96 -O2 -G0	C
 f1	main	0x001391A0	DTX_CallUrpc	66	decomp	decomp.me/o5iqE	DTX_CallUrpc	DTX_CallUrpc	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x001392A8	DTX_ExecServer	24	decomp	decomp.me/jsYFv	DTX_ExecServer	DTX_ExecServer	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00139338	dvci_call_errfn	12	decomp	decomp.me/zbeIC	dvci_call_errfn	dvci_call_errfn	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00139368	dvCiCdSearchFile	22	decomp	decomp.me/egVI4	dvCiCdSearchFile	dvCiCdSearchFile	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x00139410	dvCiExecHndl	49	decomp	decomp.me/w9xhE	dvCiExecHndl	dvCiExecHndl	ee-gcc2.96 -O2 -G0 -g2	asm
+f1	main	0x00139410	dvCiExecHndl	49	decomp	decomp.me/w9xhE	dvCiExecHndl	dvCiExecHndl	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x001394D8	dvCiExecServer	30	decomp	decomp.me/Uip4u	dvCiExecServer	dvCiExecServer	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00139568	dvci_to_large_to_yen	30	decomp	decomp.me/bbgGW	dvci_to_large_to_yen	dvci_to_large_to_yen	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x001395E0	dvCiIsExistFile	34	decomp	decomp.me/nYaz9	dvCiIsExistFile	dvCiIsExistFile	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00139668	dvCiGetFileSize	52	decomp	decomp.me/FRk66	dvCiGetFileSize	dvCiGetFileSize	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00139738	dvci_alloc	13	decomp	decomp.me/VUTYT	dvci_alloc	dvci_alloc	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x00139790	dvCiOpen	97	decomp	decomp.me/5kHhM	dvCiOpen	dvCiOpen	ee-gcc2.96 -O2 -G0 -g2	asm
+f1	main	0x00139790	dvCiOpen	97	decomp	decomp.me/5kHhM	dvCiOpen	dvCiOpen	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00139918	dvCiClose	22	decomp	decomp.me/7Gbas	dvCiClose	dvCiClose	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00139970	dvCiSeek	37	decomp	decomp.me/vlOcl	dvCiSeek	dvCiSeek	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x00139A08	dvCiTell	14	decomp	decomp.me/5BGpS	dvCiTell	dvCiTell	ee-gcc2.96 -O2 -G0 -g2	C
@@ -668,14 +684,14 @@ f1	main	0x0013A0C0	dvci_stricmp	37	decomp	decomp.me/qYgNt	dvci_stricmp	dvci_stri
 f1	main	0x0013A2F0	load_flist	98	decomp	decomp.me/uo2pi	load_flist	load_flist	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013A478	search_fstate	117	decomp	decomp.me/tY2NJ	search_fstate	search_fstate	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013A650	get_fp_from_fname	50	decomp	decomp.me/zq8nD	get_fp_from_fname	get_fp_from_fname	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x0013A740	dvci_get_fstate	43	decomp	decomp.me/Z4ZvM	dvci_get_fstate	dvci_get_fstate	ee-gcc2.96 -O2 -G0 -g2	asm
-f1	main	0x0013A7F0	dvCiLoadFcache	107	decomp	decomp.me/OapUZ	dvCiLoadFcache	dvCiLoadFcache	ee-gcc2.96 -O2 -G0 -g2	asm
+f1	main	0x0013A740	dvci_get_fstate	43	decomp	decomp.me/Z4ZvM	dvci_get_fstate	dvci_get_fstate	ee-gcc2.96 -O2 -G0 -g2	C
+f1	main	0x0013A7F0	dvCiLoadFcache	107	decomp	decomp.me/OapUZ	dvCiLoadFcache	dvCiLoadFcache	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013AB50	dvCiSetRootDir	50	decomp	decomp.me/vnOIV	dvCiSetRootDir	dvCiSetRootDir	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013AD08	htci_call_errfn	12	decomp	decomp.me/zbeIC	dvci_call_errfn	dvci_call_errfn	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013B8E8	htCiGetStat	14	decomp	decomp.me/4AwyM	htCiGetStat	htCiGetStat	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0013BA30	htCiOptFn1	49	decomp	decomp.me/W1ey5	dvCiOptFn1	dvCiOptFn1	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013BAF8	htci_is_inc_colon	28	decomp	decomp.me/5Ro1G	htci_is_inc_colon	htci_is_inc_colon	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x0013BB68	htci_is_bgn_host	22	decomp	decomp.me/NDaCW	htci_is_bgn_host	htci_is_bgn_host	ee-gcc2.96 -O2 -G0 -g2	asm
+f1	main	0x0013BB68	htci_is_bgn_host	22	decomp	decomp.me/NDaCW	htci_is_bgn_host	htci_is_bgn_host	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013BCF0	htci_charicmp	21	decomp	decomp.me/jAmuj	dvci_charicmp	dvci_charicmp	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013BD48	htci_stricmp	37	decomp	decomp.me/qYgNt	dvci_stricmp	dvci_stricmp	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013BF80	htci_load_flist	88	decomp	decomp.me/acSjr	htci_load_flist	htci_load_flist	ee-gcc2.96 -O2 -G0 -g2	C
@@ -709,15 +725,15 @@ f1	main	0x0013D888	ps2rna_init_psj	190	decomp	decomp.me/1Fboy	ps2rna_init_psj	ps
 f1	main	0x0013DB80	ps2rna_finish_psj	56	decomp	decomp.me/Jx2wV	ps2rna_finish_psj	ps2rna_finish_psj	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0013DC60	ps2rna_get_psj	28	decomp	decomp.me/99A2A	ps2rna_get_psj	ps2rna_get_psj	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013DCE0	ps2rna_rcvcbf	22	decomp	decomp.me/2hD26	ps2rna_rcvcbf	ps2rna_rcvcbf	ee-gcc2.96 -O2 -G0	C
-f1	main	0x0013DFF8	PS2RNA_Init	171	decomp	decomp.me/RKO0v	PS2RNA_Init	PS2RNA_Init	ee-gcc2.96 -O2 -G0 -g2	asm
+f1	main	0x0013DFF8	PS2RNA_Init	171	decomp	decomp.me/RKO0v	PS2RNA_Init	PS2RNA_Init	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013E300	PS2RNA_FinishIopSnd	10	decomp	decomp.me/ChXbm	PS2RNA_FinishIopSnd	PS2RNA_FinishIopSnd	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013E400	PS2RNA_Finish	43	decomp	decomp.me/tWYXM	PS2RNA_Finish	PS2RNA_Finish	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013E800	PS2RNA_Destroy	50	decomp	decomp.me/Wyzun	PS2RNA_Destroy	PS2RNA_Destroy	ee-gcc2.96 -O2 -G0	C
-f1	main	0x0013E8E8	PS2RNA_Stop	12	decomp	decomp.me/9gKuN	PS2RNA_Stop	PS2RNA_Stop	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x0013E8E8	PS2RNA_Stop	12	decomp	decomp.me/9gKuN	PS2RNA_Stop	PS2RNA_Stop	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0013E9F0	PS2RNA_GetNumData	16	decomp	decomp.me/wu5uQ	PS2RNA_GetNumData	PS2RNA_GetNumData	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013EA30	PS2RNA_GetNumRoom	14	decomp	decomp.me/xFgBa	PS2RNA_GetNumRoom	PS2RNA_GetNumRoom	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x0013ED98	func_0013ED98	10	decomp	decomp.me/ZNG8x	PS2RNA_SetOutPan	PS2RNA_SetOutPan	ee-gcc2.96 -O2 -G0	asm
-f1	main	0x0013EDC0	PS2RNA_SetBitPerSmpl	13	decomp	decomp.me/sK107	PS2RNA_SetBitPerSmpl	PS2RNA_SetBitPerSmpl	ee-gcc2.96 -O2 -G0 -g2	asm
+f1	main	0x0013ED98	func_0013ED98	10	decomp	decomp.me/ZNG8x	PS2RNA_SetOutPan	PS2RNA_SetOutPan	ee-gcc2.96 -O2 -G0	C
+f1	main	0x0013EDC0	PS2RNA_SetBitPerSmpl	13	decomp	decomp.me/sK107	PS2RNA_SetBitPerSmpl	PS2RNA_SetBitPerSmpl	ee-gcc2.96 -O2 -G0 -g2	C
 f1	main	0x0013F000	SJMEM_Init	19	decomp	decomp.me/uTStE	SJMEM_Init	SJMEM_Init	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0013F050	SJMEM_Finish	19	decomp	decomp.me/BiQHm	SJMEM_Finish	SJMEM_Finish	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0013F0A0	SJMEM_Create	50	decomp	decomp.me/HggAr	SJMEM_Create	SJMEM_Create	ee-gcc2.96 -O2 -G0	C
@@ -900,8 +916,8 @@ f1	main	0x00157F88	mpslib_SetErrSub	13	decomp	decomp.me/uwijn	mpverr_SetCodeSub	
 f1	main	0x00158CC8	mpv_CallErrFn	13	decomp	decomp.me/uwijn	mpverr_SetCodeSub	mpverr_SetCodeSub	ee-gcc2.96 -O2 -g2	C
 f1	main	0x0015AD50	MPV_MoveChunk	22	decomp	decomp.me/CJ2xZ	sfbuf_MoveChunk	sfbuf_MoveChunk	ee-gcc2.96 -O2 -g2	C
 f1	main	0x0015AF48	mpv_InitClampTable	19	decomp	decomp.me/JoN6n	func_00182250	func_00182250	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x0015B7C0	UTY_MulDiv	27	decomp	decomp.me/Cuit8	UTY_MulDiv	UTY_MulDiv	ee-gcc2.96 -O2 -g3	asm
-f1	main	0x0015B830	UTY_MulDivRound	44	decomp	decomp.me/IeX9K	UTY_MulDivRound	UTY_MulDivRound	ee-gcc2.96 -O2 -G0 -g3	asm
+f1	main	0x0015B7C0	UTY_MulDiv	27	decomp	decomp.me/Cuit8	UTY_MulDiv	UTY_MulDiv	ee-gcc2.96 -O2 -g3	C
+f1	main	0x0015B830	UTY_MulDivRound	44	decomp	decomp.me/IeX9K	UTY_MulDivRound	UTY_MulDivRound	ee-gcc2.96 -O2 -G0 -g3	C
 f1	main	0x0015D560	mwPlyGetFrmSync	20	decomp	decomp.me/QxXsS	mwPlyGetAdxtHn	mwPlyGetAdxtHn	ee-gcc2.96 -O2 -G0 -g3	asm
 f1	main	0x0015E130	mwPlyIsNextFrmReady	23	decomp	decomp.me/WNSmi	mwPlyFxGetOutZoffset	mwPlyFxGetOutZoffset	ee-gcc2.96 -O2	C
 f1	main	0x0015E2B0	mwsffrm_AnalyTotalFrm	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_addr.c	func_001C1348	ee-gcc2.96 -O2 -G0	C
@@ -935,6 +951,7 @@ f1	main	0x00164190	MWSTM_SeekSct	40	decomp	decomp.me/F6gPf	MWSTM_SeekSct	MWSTM_S
 f1	main	0x001642C0	MWSTM_GetFsizeByte	10	decomp	decomp.me/UnTTC	MWSTM_GetFsizeByte	MWSTM_GetFsizeByte	ee-gcc2.96 -O2	C
 f1	main	0x00164418	MWSTM_ReqStop	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.96 -O2 -G0	C
 f1	main	0x00164440	MWSTM_Stop	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.96 -O2 -G0	C
+f1	main	0x001646D8	SFADXT_Finish	10	decomp	decomp.me/ihREB	gsCdvDiscReady	gsCdvDiscReady	ee-gcc2.96 -O2 -g2	C
 f1	main	0x001665C0	sfbuf_MakeBufPtr	14	decomp	decomp.me/Uo97w	sfbuf_MakeBufPtr	sfbuf_MakeBufPtr	ee-gcc2.96 -O2 -g2	C
 f1	main	0x00167020	sfbuf_PeekChunk	61	decomp	decomp.me/mo6zW	sfbuf_PeekChunk	sfbuf_PeekChunk	ee-gcc2.96 -O2 -g2	C
 f1	main	0x00167118	sfbuf_MoveChunk	22	decomp	decomp.me/CJ2xZ	sfbuf_MoveChunk	sfbuf_MoveChunk	ee-gcc2.96 -O2 -g2	C
@@ -966,8 +983,8 @@ f1	main	0x00172438	sfply_ExecOneSub	10	decomp	Megami-Decomps/dds-decomp	src/dds1
 f1	main	0x00175078	SFD_SetCond	45	decomp	decomp.me/QCpxe	SFD_SetCond	SFD_SetCond	ee-gcc2.96 -O2 -g2 -G0	C
 f1	main	0x001752C8	SFD_GetCond	39	decomp	decomp.me/F4BvO	SFD_GetCond	SFD_GetCond	ee-gcc2.96 -O2 -g2 -G0	C
 f1	main	0x00175630	SFD_GetTrHn	31	decomp	decomp.me/rzrYn	SFD_GetTrHn	SFD_GetTrHn	ee-gcc2.96 -O2 -G0 -g2	C
-f1	main	0x00175990	SFTIM_InitTtu	17	decomp	decomp.me/C28TO	SFTIM_InitTtu	SFTIM_InitTtu	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00175E00	func_00175E00	19	decomp	decomp.me/dTob1	SFTIM_GetAudioStartSample	SFTIM_GetAudioStartSample	ee-gcc2.96 -O2 -g2 -G0	asm
+f1	main	0x00175990	SFTIM_InitTtu	17	decomp	decomp.me/C28TO	SFTIM_InitTtu	SFTIM_InitTtu	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00175E00	func_00175E00	19	decomp	decomp.me/dTob1	SFTIM_GetAudioStartSample	SFTIM_GetAudioStartSample	ee-gcc2.96 -O2 -g2 -G0	C
 f1	main	0x001771B0	SFTMR_AddTsum	15	decomp	decomp.me/aSe2o	UTY_AddTsum	UTY_AddTsum	ee-gcc2.96 -O2	C
 f1	main	0x001771F0	SFTRN_Init	38	decomp	decomp.me/vXVKf	SFTRN_Init	SFTRN_Init	ee-gcc2.96 -O2 -g2	C
 f1	main	0x001772A0	sftrn_CallTrEntry	32	decomp	decomp.me/6s9fm	sftrn_CallTrEntry	sftrn_CallTrEntry	ee-gcc2.96 -O2 -g2	C
@@ -982,49 +999,49 @@ f1	main	0x00179138	SFH_IsExistStmId	27	decomp	decomp.me/whRYv	SFH_IsExistStmId	S
 f1	main	0x001791A8	SFH_IsEffFtrInf	52	decomp	decomp.me/gSrUd	SFH_IsEffFtrInf	SFH_IsEffFtrInf	ee-gcc2.96 -O2 -g2	C
 f1	main	0x00179278	searchStmId	18	decomp	decomp.me/xj2re	searchStmId	searchStmId	ee-gcc2.96 -O2 -g2	C
 f1	main	0x001792C0	SFH_AnlySfdFname	28	decomp	decomp.me/wbXpD	SFH_AnlySfdFname	SFH_AnlySfdFname	ee-gcc2.96 -O2 -g2	C
-f1	main	0x00179330	SFH_AnlySfdTimStmp	27	decomp	decomp.me/yomrq	SFH_AnlySfdTimStmp	SFH_AnlySfdTimStmp	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x001793A0	SFH_AnlyHdrToolInf	36	decomp	decomp.me/2M24x	SFH_AnlyHdrToolInf	SFH_AnlyHdrToolInf	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179430	SFH_AnlyHdrToolVer	20	decomp	decomp.me/iu8hx	SFH_AnlyHdrToolVer	SFH_AnlyHdrToolVer	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179480	SFH_AnalyHdrComment	52	decomp	decomp.me/gSKzg	SFH_AnalyHdrComment	SFH_AnalyHdrComment	ee-gcc2.96 -O2	asm
-f1	main	0x00179550	SFH_AnlyHdrSiz	18	decomp	decomp.me/krcqq	SFH_AnlyHdrSiz	SFH_AnlyHdrSiz	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179598	SFH_AnlyPackType	18	decomp	decomp.me/1snCt	SFH_AnlyPackType	SFH_AnlyPackType	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x001795E0	SFH_AnlyPketSizLen	18	decomp	decomp.me/1dODG	SFH_AnlyPketSizLen	SFH_AnlyPketSizLen	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179628	SFH_AnlyPackSiz	18	decomp	decomp.me/VfYSS	SFH_AnlyPackSiz	SFH_AnlyPackSiz	ee-gcc2.96 -O2 -g2	asm
+f1	main	0x00179330	SFH_AnlySfdTimStmp	27	decomp	decomp.me/yomrq	SFH_AnlySfdTimStmp	SFH_AnlySfdTimStmp	ee-gcc2.96 -O2 -g2	C
+f1	main	0x001793A0	SFH_AnlyHdrToolInf	36	decomp	decomp.me/2M24x	SFH_AnlyHdrToolInf	SFH_AnlyHdrToolInf	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179430	SFH_AnlyHdrToolVer	20	decomp	decomp.me/iu8hx	SFH_AnlyHdrToolVer	SFH_AnlyHdrToolVer	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179480	SFH_AnalyHdrComment	52	decomp	decomp.me/gSKzg	SFH_AnalyHdrComment	SFH_AnalyHdrComment	ee-gcc2.96 -O2	C
+f1	main	0x00179550	SFH_AnlyHdrSiz	18	decomp	decomp.me/krcqq	SFH_AnlyHdrSiz	SFH_AnlyHdrSiz	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179598	SFH_AnlyPackType	18	decomp	decomp.me/1snCt	SFH_AnlyPackType	SFH_AnlyPackType	ee-gcc2.96 -O2 -g2	C
+f1	main	0x001795E0	SFH_AnlyPketSizLen	18	decomp	decomp.me/1dODG	SFH_AnlyPketSizLen	SFH_AnlyPketSizLen	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179628	SFH_AnlyPackSiz	18	decomp	decomp.me/VfYSS	SFH_AnlyPackSiz	SFH_AnlyPackSiz	ee-gcc2.96 -O2 -g2	C
 f1	main	0x00179670	getToolVer	24	decomp	decomp.me/ASqXM	getToolVer	getToolVer	ee-gcc2.96 -O2 -g2	C
-f1	main	0x00179758	SFH_AnlyNumElemTot	18	decomp	decomp.me/SJliq	SFH_AnlyNumElemTot	SFH_AnlyNumElemTot	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x001797A0	SFH_AnlyNumElemAud	18	decomp	decomp.me/VlkpF	SFH_AnlyNumElemAud	SFH_AnlyNumElemAud	ee-gcc2.96 -O2	asm
-f1	main	0x001797E8	SFH_AnlyNumElemVid	18	decomp	decomp.me/k2Nus	SFH_AnlyNumElemVid	SFH_AnlyNumElemVid	ee-gcc2.96 -O2	asm
-f1	main	0x00179830	SFH_AnlyNumElemPrv	18	decomp	decomp.me/TUmVg	SFH_AnlyNumElemPrv	SFH_AnlyNumElemPrv	ee-gcc2.96 -O2	asm
-f1	main	0x00179878	SFH_AnlyByteRate	25	decomp	decomp.me/EPPaC	SFH_AnlyByteRate	SFH_AnlyByteRate	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x001798E0	SFH_AnlyMaxPlyLenAud	18	decomp	decomp.me/sOUZH	SFH_AnlyMaxPlyLenAud	SFH_AnlyMaxPlyLenAud	ee-gcc2.96 -O2	asm
-f1	main	0x00179928	SFH_AnlyMaxPlyLenVid	18	decomp	decomp.me/BRuLH	SFH_AnlyMaxPlyLenVid	SFH_AnlyMaxPlyLenVid	ee-gcc2.96 -O2	asm
-f1	main	0x00179970	SFH_AnlyMaxFrmNum	18	decomp	decomp.me/LfmQx	SFH_AnlyMaxFrmNum	SFH_AnlyMaxFrmNum	ee-gcc2.96 -O2	asm
-f1	main	0x001799B8	SFH_AnlyElemFname	28	decomp	decomp.me/69UDq	SFH_AnlyElemFname	SFH_AnlyElemFname	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179A28	SFH_AnlyElemTimStmp	28	decomp	decomp.me/qDzlI	SFH_AnlyElemTimStmp	SFH_AnlyElemTimStmp	ee-gcc2.96 -O2	asm
+f1	main	0x00179758	SFH_AnlyNumElemTot	18	decomp	decomp.me/SJliq	SFH_AnlyNumElemTot	SFH_AnlyNumElemTot	ee-gcc2.96 -O2 -g2	C
+f1	main	0x001797A0	SFH_AnlyNumElemAud	18	decomp	decomp.me/VlkpF	SFH_AnlyNumElemAud	SFH_AnlyNumElemAud	ee-gcc2.96 -O2	C
+f1	main	0x001797E8	SFH_AnlyNumElemVid	18	decomp	decomp.me/k2Nus	SFH_AnlyNumElemVid	SFH_AnlyNumElemVid	ee-gcc2.96 -O2	C
+f1	main	0x00179830	SFH_AnlyNumElemPrv	18	decomp	decomp.me/TUmVg	SFH_AnlyNumElemPrv	SFH_AnlyNumElemPrv	ee-gcc2.96 -O2	C
+f1	main	0x00179878	SFH_AnlyByteRate	25	decomp	decomp.me/EPPaC	SFH_AnlyByteRate	SFH_AnlyByteRate	ee-gcc2.96 -O2 -g2	C
+f1	main	0x001798E0	SFH_AnlyMaxPlyLenAud	18	decomp	decomp.me/sOUZH	SFH_AnlyMaxPlyLenAud	SFH_AnlyMaxPlyLenAud	ee-gcc2.96 -O2	C
+f1	main	0x00179928	SFH_AnlyMaxPlyLenVid	18	decomp	decomp.me/BRuLH	SFH_AnlyMaxPlyLenVid	SFH_AnlyMaxPlyLenVid	ee-gcc2.96 -O2	C
+f1	main	0x00179970	SFH_AnlyMaxFrmNum	18	decomp	decomp.me/LfmQx	SFH_AnlyMaxFrmNum	SFH_AnlyMaxFrmNum	ee-gcc2.96 -O2	C
+f1	main	0x001799B8	SFH_AnlyElemFname	28	decomp	decomp.me/69UDq	SFH_AnlyElemFname	SFH_AnlyElemFname	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179A28	SFH_AnlyElemTimStmp	28	decomp	decomp.me/qDzlI	SFH_AnlyElemTimStmp	SFH_AnlyElemTimStmp	ee-gcc2.96 -O2	C
 f1	main	0x00179A98	getElemInfPtr	21	decomp	decomp.me/oJ8Su	getElemInfPtr	getElemInfPtr	ee-gcc2.96 -O2 -g2	C
-f1	main	0x00179AF0	SFH_AnlyElemCodecAud	26	decomp	decomp.me/ltCoc	SFH_AnlyElemCodecAud	SFH_AnlyElemCodecAud	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179B58	SFH_AnlyElemLayer	32	decomp	decomp.me/uDhpv	SFH_AnlyElemLayer	SFH_AnlyElemLayer	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179BD8	SFH_AnlyElemChNum	26	decomp	decomp.me/K2NYI	SFH_AnlyElemChNum	SFH_AnlyElemChNum	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179C40	SFH_AnlyElemSmpHz	26	decomp	decomp.me/hb4b6	SFH_AnlyElemSmpHz	SFH_AnlyElemSmpHz	ee-gcc2.96 -O2	asm
-f1	main	0x00179CA8	SFH_AnlyElemCodecVid	26	decomp	decomp.me/uzjn7	SFH_AnlyElemCodecVid	SFH_AnlyElemCodecVid	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179D10	SFH_AnlyElemBitRate	28	decomp	decomp.me/sGXlo	SFH_AnlyElemBitRate	SFH_AnlyElemBitRate	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179D80	SFH_AnlyElemPicSz	42	decomp	decomp.me/yt8IM	SFH_AnlyElemPicSz	SFH_AnlyElemPicSz	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179E28	SFH_AnlyElemPicRate	27	decomp	decomp.me/NXrCB	SFH_AnlyElemPicRate	SFH_AnlyElemPicRate	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179E98	SFH_AnlyFtrColType	26	decomp	decomp.me/LhNMb	SFH_AnlyFtrColType	SFH_AnlyFtrColType	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179F00	SFH_AnlyFtrPicType	26	decomp	decomp.me/f9yFH	SFH_AnlyFtrPicType	SFH_AnlyFtrPicType	ee-gcc2.96 -O2	asm
-f1	main	0x00179F68	SFH_AnlyFtrFixFlg	27	decomp	decomp.me/d4sgW	SFH_AnlyFtrFixFlg	SFH_AnlyFtrFixFlg	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x00179FD8	SFH_AnlyFtrShcFixFlg	28	decomp	decomp.me/s83vs	SFH_AnlyFtrShcFixFlg	SFH_AnlyFtrShcFixFlg	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x0017A048	SFH_AnlyFtrExpand	26	decomp	decomp.me/eOFju	SFH_AnlyFtrExpand	SFH_AnlyFtrExpand	ee-gcc2.96 -O2	asm
-f1	main	0x0017A0B0	SFH_AnlyFtrGopN	30	decomp	decomp.me/MQxUD	SFH_AnlyFtrGopN	SFH_AnlyFtrGopN	ee-gcc2.96 -O2	asm
-f1	main	0x0017A128	SFH_AnlyFtrGopM	30	decomp	decomp.me/wWd1r	SFH_AnlyFtrGopM	SFH_AnlyFtrGopM	ee-gcc2.96 -O2	asm
-f1	main	0x0017A1A0	SFH_AnlyFtrFxType	33	decomp	decomp.me/Cso1k	SFH_AnlyFtrFxType	SFH_AnlyFtrFxType	ee-gcc2.96 -O2 -g2	asm
-f1	main	0x0017A228	getPicRate	28	decomp	decomp.me/3LhVc	getPicRate	getPicRate	ee-gcc2.96 -O2 -g2	asm
+f1	main	0x00179AF0	SFH_AnlyElemCodecAud	26	decomp	decomp.me/ltCoc	SFH_AnlyElemCodecAud	SFH_AnlyElemCodecAud	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179B58	SFH_AnlyElemLayer	32	decomp	decomp.me/uDhpv	SFH_AnlyElemLayer	SFH_AnlyElemLayer	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179BD8	SFH_AnlyElemChNum	26	decomp	decomp.me/K2NYI	SFH_AnlyElemChNum	SFH_AnlyElemChNum	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179C40	SFH_AnlyElemSmpHz	26	decomp	decomp.me/hb4b6	SFH_AnlyElemSmpHz	SFH_AnlyElemSmpHz	ee-gcc2.96 -O2	C
+f1	main	0x00179CA8	SFH_AnlyElemCodecVid	26	decomp	decomp.me/uzjn7	SFH_AnlyElemCodecVid	SFH_AnlyElemCodecVid	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179D10	SFH_AnlyElemBitRate	28	decomp	decomp.me/sGXlo	SFH_AnlyElemBitRate	SFH_AnlyElemBitRate	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179D80	SFH_AnlyElemPicSz	42	decomp	decomp.me/yt8IM	SFH_AnlyElemPicSz	SFH_AnlyElemPicSz	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179E28	SFH_AnlyElemPicRate	27	decomp	decomp.me/NXrCB	SFH_AnlyElemPicRate	SFH_AnlyElemPicRate	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179E98	SFH_AnlyFtrColType	26	decomp	decomp.me/LhNMb	SFH_AnlyFtrColType	SFH_AnlyFtrColType	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179F00	SFH_AnlyFtrPicType	26	decomp	decomp.me/f9yFH	SFH_AnlyFtrPicType	SFH_AnlyFtrPicType	ee-gcc2.96 -O2	C
+f1	main	0x00179F68	SFH_AnlyFtrFixFlg	27	decomp	decomp.me/d4sgW	SFH_AnlyFtrFixFlg	SFH_AnlyFtrFixFlg	ee-gcc2.96 -O2 -g2	C
+f1	main	0x00179FD8	SFH_AnlyFtrShcFixFlg	28	decomp	decomp.me/s83vs	SFH_AnlyFtrShcFixFlg	SFH_AnlyFtrShcFixFlg	ee-gcc2.96 -O2 -g2	C
+f1	main	0x0017A048	SFH_AnlyFtrExpand	26	decomp	decomp.me/eOFju	SFH_AnlyFtrExpand	SFH_AnlyFtrExpand	ee-gcc2.96 -O2	C
+f1	main	0x0017A0B0	SFH_AnlyFtrGopN	30	decomp	decomp.me/MQxUD	SFH_AnlyFtrGopN	SFH_AnlyFtrGopN	ee-gcc2.96 -O2	C
+f1	main	0x0017A128	SFH_AnlyFtrGopM	30	decomp	decomp.me/wWd1r	SFH_AnlyFtrGopM	SFH_AnlyFtrGopM	ee-gcc2.96 -O2	C
+f1	main	0x0017A1A0	SFH_AnlyFtrFxType	33	decomp	decomp.me/Cso1k	SFH_AnlyFtrFxType	SFH_AnlyFtrFxType	ee-gcc2.96 -O2 -g2	C
+f1	main	0x0017A228	getPicRate	28	decomp	decomp.me/3LhVc	getPicRate	getPicRate	ee-gcc2.96 -O2 -g2	C
 f1	main	0x0017A298	isEnableAudFtr	16	decomp	decomp.me/e0bhl	isEnableAudFtr	isEnableAudFtr	ee-gcc2.96 -O2 -g2	C
 f1	main	0x0017A2D8	isEnableVidFtr	16	decomp	decomp.me/mOVGZ	isEnableVidFtr	isEnableVidFtr	ee-gcc2.96 -O2	C
-f1	main	0x0017A378	sfxalp_InitLibWork	15	decomp	decomp.me/xA8Ur	sfxalp_InitLibWork	sfxalp_InitLibWork	ee-gcc2.96 -O2	asm
+f1	main	0x0017A378	sfxalp_InitLibWork	15	decomp	decomp.me/xA8Ur	sfxalp_InitLibWork	sfxalp_InitLibWork	ee-gcc2.96 -O2	C
 f1	main	0x0017A3C0	SFXA_Create	22	decomp	decomp.me/z1rI3	SFXZ_Create	SFXZ_Create	ee-gcc2.96 -O2 -g2	C
 f1	main	0x0017A4B8	SFXA_MakeAlpLumiTbl	15	decomp	decomp.me/FL671	SFXA_MakeAlpLumiTbl	SFXA_MakeAlpLumiTbl	ee-gcc2.96 -O2 -g2	C
-f1	main	0x0017D440	sfxzmv_InitLibWork	16	decomp	decomp.me/t9gxb	sfxzmv_InitLibWork	sfxzmv_InitLibWork	ee-gcc2.96 -O2 -g2	asm
+f1	main	0x0017D440	sfxzmv_InitLibWork	16	decomp	decomp.me/t9gxb	sfxzmv_InitLibWork	sfxzmv_InitLibWork	ee-gcc2.96 -O2 -g2	C
 f1	main	0x0017D488	SFXZ_Create	22	decomp	decomp.me/z1rI3	SFXZ_Create	SFXZ_Create	ee-gcc2.96 -O2 -g2	C
 f1	main	0x0017D568	SFXZ_SetTagInf	10	decomp	decomp.me/XXIrW	SFXZ_SetTagInf	SFXZ_SetTagInf	ee-gcc2.96 -O2 -g2	C
 f1	main	0x0017D590	sfxzmv_SetTagGrp	58	decomp	decomp.me/OXZVo	sfxzmv_SetTagGrp	sfxzmv_SetTagGrp	ee-gcc2.96 -O2 -g2	C
@@ -1036,8 +1053,8 @@ f1	main	0x0017E0F8	SUD_Init	19	decomp	decomp.me/6vhCt	SUD_Init	SUD_Init	ee-gcc2.
 f1	main	0x0017E2E8	SUD_AnalyTypeDivField	16	decomp	decomp.me/NR0ku	SUD_AnalyTypeDivField	SUD_AnalyTypeDivField	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0017E328	SUD_AnalyTypeCcs	16	decomp	decomp.me/YjAyx	SUD_AnalyTypeCcs	SUD_AnalyTypeCcs	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0017E5B0	UTY_GetTmr	68	decomp	decomp.me/3taxY	UTY_GetTmr	UTY_GetTmr	ee-gcc2.96 -O2 -G0 -g3	asm
-f1	main	0x0017E6E8	UTY_TmrToUsec	16	decomp	decomp.me/XLklB	UTY_TmrToUsec	UTY_TmrToUsec	ee-gcc2.96 -O2 -G0	asm
-f1	main	0x0017E728	UTY_TmrToMsec	13	decomp	decomp.me/Ijdtu	UTY_TmrToMsec	UTY_TmrToMsec	ee-gcc2.96 -O2 -G0	asm
+f1	main	0x0017E6E8	UTY_TmrToUsec	16	decomp	decomp.me/XLklB	UTY_TmrToUsec	UTY_TmrToUsec	ee-gcc2.96 -O2 -G0	C
+f1	main	0x0017E728	UTY_TmrToMsec	13	decomp	decomp.me/Ijdtu	UTY_TmrToMsec	UTY_TmrToMsec	ee-gcc2.96 -O2 -G0	C
 f1	main	0x0017E7A8	UTY_AddTsum	15	decomp	decomp.me/aSe2o	UTY_AddTsum	UTY_AddTsum	ee-gcc2.96 -O2	C
 f1	main	0x0017F168	_sceVu0ecossin	28	decomp	ethteck/kh1	src/lib/libvu0.c	_sceVu0ecossin	ee-gcc2.9-991111 -O2 -G0	C
 f1	main	0x0017F4C0	sceVu0RotMatrix	20	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0RotMatrix	ee-gcc2.9-991111 -O2 -G0	C
@@ -1209,6 +1226,7 @@ f1	nethttp	0x006CA830	xrealloc	14	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet
 f1	nethttp	0x006E33E0	DSA_set_default_method_verify_cb	10	decomp	decomp.me/GITdW	MWSFLIB_SetSeekFlg	MWSFLIB_SetSeekFlg	ee-gcc2.9-991111-01+as210 -O2 -G0	C
 f1	nethttp	0x006E3408	DSA_set_default_method_p_dup_cb	10	decomp	decomp.me/PEBEU	MWSFD_SetUsePicUsr	MWSFD_SetUsePicUsr	ee-gcc2.9-991111-01+as210 -O2 -G0	C
 f1	nethttp	0x00709530	sk_pop_free	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.9-991111-01 -O2 -G0	asm
+f1	nethttp	0x00712920	HttpTaskCleanup	10	decomp	decomp.me/ihREB	gsCdvDiscReady	gsCdvDiscReady	ee-gcc2.9-991111-01+as210 -O2 -G0	C
 f2	main	0x00100250	sceCdCallback	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	sceCdCallback	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x001002B8	_sceCd_cd_callback	40	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	_sceCd_cd_callback	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x001005B0	cmd_sem_init	46	decomp	DabDavis/socom2-decomp	src/lib/sdk/libcdvd.c	cmd_sem_init	ee-gcc2.9-991111-01+as210 -O2 -G0	C
@@ -1381,7 +1399,7 @@ f2	main	0x0010F528	vsprintf	21	upstream	newlib newlib-1.10.0	vsprintf	vsprintf	e
 f2	main	0x0010F580	Newlib_VsprintfR	21	upstream	newlib newlib-1.8.2	vsprintf	vsprintf_r	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
 f2	main	0x0010F5D8	_write_r	24	decomp	DabDavis/socom2-decomp	src/lib/libc/readr.c	_read_r	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0010F638	__swsetup	67	upstream	newlib newlib-1.10.0	wsetup	__swsetup	ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED	C
-f2	main	0x0010F748	UInt64_Multiply	29	upstream	libgcc gcc-2.95.2	L_muldi3	__muldi3	ee-gcc2.96 -O2 -G0 -DIN_LIBGCC2 -DIN_GCC -DL_muldi3	C
+f2	main	0x0010F748	UInt64_Multiply	29	upstream	libgcc gcc-2.95.2	L_muldi3	__muldi3	ee-gcc2.96 -O2 -G0 -DIN_LIBGCC2 -DIN_GCC -DL_muldi3	asm
 f2	main	0x0010F7C0	Libgcc_Divdi3	421	decomp	ShayVD/kh1-decomp	src/sdk/libgcc/_divdi3.c	__divdi3	ee-gcc2.96 -O2 -G0	asm
 f2	main	0x0010FE58	__moddi3	420	decomp	ShayVD/kh1-decomp	src/sdk/libgcc/_moddi3.c	__moddi3	ee-gcc2.96 -O2 -G0	C
 f2	main	0x001104E8	Libgcc_Udivdi3	351	decomp	ShayVD/kh1-decomp	src/sdk/libgcc/_udivdi3.c	__udivdi3	ee-gcc2.96 -O2 -G0	asm
@@ -1401,13 +1419,13 @@ f2	main	0x001119F0	dpsub	25	upstream	fp-bit gcc-2.95.2	df	dpsub	ee-gcc2.96 -O2 -
 f2	main	0x00111A58	dpmul	161	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgcc/_mul_df.c	dpmul	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00111CE0	dpdiv	80	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgcc/_div_df.c	dpdiv	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00111E20	__fpcmp_parts_d	71	upstream	fp-bit gcc-2.95.2	df	__fpcmp_parts_d	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
-f2	main	0x00111F40	dpcmp	19	upstream	fp-bit gcc-2.95.2	df	dpcmp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	asm
+f2	main	0x00111F40	dpcmp	19	upstream	fp-bit gcc-2.95.2	df	dpcmp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f2	main	0x00111F90	litodp	46	upstream	fp-bit gcc-2.95.2	df	litodp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f2	main	0x00112048	dptoli	39	upstream	fp-bit gcc-2.95.2	df	dptoli	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f2	main	0x001120E8	__make_dp	11	upstream	fp-bit gcc-2.95.2	df	__make_dp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f2	main	0x00112118	dptofp	21	upstream	fp-bit gcc-2.95.2	df	dptofp	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
 f2	main	0x00112170	dptoul	40	upstream	fp-bit gcc-2.95.2	df	dptoul	ee-gcc2.96 -O2 -G0 -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST	C
-f2	main	0x00112210	sceGsResetGraph	100	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_resetgraph.c	sceGsResetGraph	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00112210	sceGsResetGraph	100	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_resetgraph.c	sceGsResetGraph	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x001123B0	sceGsResetPath	26	decomp	DabDavis/socom2-decomp	src/lib/sdk/gs_resetpath.c	sceGsResetPath	ee-gcc2.9-991111-01+as210 -O2 -G0	C
 f2	main	0x00112418	func_001124B0	40	decomp	Megami-Decomps/raidou-decomp	src/shared/sdk/libgraph/graph003.c	checkModelVersion	ee-gcc2.9-991111-01 -O2 -G0	C
 f2	main	0x001124C8	sceGsSetDefDispEnv	221	decomp	Komasia/sly2-decomp	src/lib/sceGsSetDefDispEnv.c	sceGsSetDefDispEnv	ee-gcc2.9-991111-01+as210 -O2 -G0	C
@@ -1632,13 +1650,17 @@ f2	main	0x00121E00	atanf	163	decomp	zm2283145/syphon-filter-omega-strain-decomp	
 f2	main	0x00122090	cosf	53	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_cos.c	cosf	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00122168	fabsf	10	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_fabs.c	fabsf	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00122190	floorf	53	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_floor.c	floorf	ee-gcc2.96 -O2 -G0	C
-f2	main	0x00122268	sinf	58	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_sin.c	sinf	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00122268	sinf	58	decomp	DabDavis/socom2-decomp	src/lib/libm/sf_sin.c	sinf	ee-gcc2.96 -O2 -G0	C
+f2	main	0x001223E0	func_001223E0	19	decomp	decomp.me/LMzcx	ADXAMP_Init	ADXAMP_Init	ee-gcc2.96 -O2 -g2 -G0	asm
+f2	main	0x00122430	func_00122430	19	decomp	decomp.me/bognJ	ADXAMP_Finish	ADXAMP_Finish	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x001225B0	ADXAMP_Destroy	20	decomp	decomp.me/EPyMY	ADXAMP_Destroy	ADXAMP_Destroy	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00122608	ADXAMP_Start	103	decomp	decomp.me/lo9Za	ADXAMP_Start	ADXAMP_Start	ee-gcc2.96 -O2 -g2 -G0	C
 f2	main	0x00122A40	ADXAMP_ExecHndl	10	decomp	decomp.me/2getf	ADXSTMF_ExecHndl	ADXSTMF_ExecHndl	ee-gcc2.96 -O2 -G0	C
-f2	main	0x00122B00	func_00122B00	12	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_SetAc3InSj	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00122B00	func_00122B00	12	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_SetAc3InSj	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00122B50	ADXB_Ac3TermSupply	12	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_SetAc3InSj	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00122B80	ADXB_ExecOneAc3	11	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_ExecOneAc3	ee-gcc2.96 -O2 -G0 -g2	asm
-f2	main	0x00122BB0	ADXB_DecodeHeaderAc3	43	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_DecodeHeaderAc3	ee-gcc2.96 -O2 -G0 -g2	asm
-f2	main	0x00122CB0	func_00122CB0	12	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_SetAhxInSj	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00122B80	ADXB_ExecOneAc3	11	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_ExecOneAc3	ee-gcc2.96 -O2 -G0 -g2	C
+f2	main	0x00122BB0	ADXB_DecodeHeaderAc3	43	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_DecodeHeaderAc3	ee-gcc2.96 -O2 -G0 -g2	C
+f2	main	0x00122CB0	func_00122CB0	12	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_SetAhxInSj	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00122CE0	ADXB_SetAhxDecSmpl	25	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_SetAhxDecSmpl	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00122D70	ADXB_AhxTermSupply	12	decomp	decomp.me/vJ0yf	adx_bahx.c	ADXB_SetAhxInSj	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00122DA0	AIFF_GetInfo	227	decomp	decomp.me/T2H4L	AIFF_GetInfo	AIFF_GetInfo	ee-gcc2.96 -O2 -G0	C
@@ -1648,16 +1670,17 @@ f2	main	0x00123A18	ADXB_CheckAu	22	decomp	decomp.me/9zL7r	ADXB_CheckAu	ADXB_Chec
 f2	main	0x00123A70	ADX_DecodeInfoAu	68	decomp	decomp.me/eDEV6	ADX_DecodeInfoAu	ADX_DecodeInfoAu	ee-gcc2.96 -O2 -G0	C
 f2	main	0x001241A0	func_001241A0	13	decomp	Raikaru/Persona4-Decompilation	src/sce/rofs_state_8a80.c	func_004f8aa0	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00124998	ADXB_DecodeHeader	89	decomp	decomp.me/sOQcz	ADXB_DecodeHeader	ADXB_DecodeHeader	ee-gcc2.96 -O2 -G0 -g2	C
+f2	main	0x00124B48	ADXB_GetOutBps	23	decomp	decomp.me/slthQ	ADXB_GetOutBps	ADXB_GetOutBps	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00124D60	adxb_get_key	64	decomp	decomp.me/nLLwm	adxb_get_key	adxb_get_key	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00124E68	ADXB_EntryData	33	decomp	decomp.me/JPCGY	ADXB_EntryData	ADXB_EntryData	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00124F08	ADXB_Stop	11	decomp	decomp.me/TeW2R	ADXB_Stop	ADXB_Stop	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00124F08	ADXB_Stop	11	decomp	decomp.me/TeW2R	ADXB_Stop	ADXB_Stop	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00124F38	ADXB_Reset	16	decomp	decomp.me/QCJMb	ADXB_Reset	ADXB_Reset	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00124FD8	ADXB_EvokeExpandSte	22	decomp	decomp.me/oAkGa	ADXB_EvokeExpandSte	ADXB_EvokeExpandSte	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00125118	memcpy2	10	decomp	decomp.me/Fbx2K	memcpy2	memcpy2	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00125148	ADXB_CopyExtraBufSte	27	decomp	decomp.me/FtoQG	ADXB_CopyExtraBufSte	ADXB_CopyExtraBufSte	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00125428	ADXB_ExecHndl	44	decomp	decomp.me/Lr0mt	ADXB_ExecHndl	ADXB_ExecHndl	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00125538	ADX_DecodeInfoSpsd	72	decomp	decomp.me/kZjx1	adx_bsps.c	ADX_DecodeInfoSpsd	ee-gcc2.96 -O2 -g2 -Wall	C
-f2	main	0x00125658	ADXB_DecodeHeaderSpsd	61	decomp	decomp.me/kZjx1	adx_bsps.c	ADXB_DecodeHeaderSpsd	ee-gcc2.96 -O2 -g2 -Wall	asm
+f2	main	0x00125658	ADXB_DecodeHeaderSpsd	61	decomp	decomp.me/kZjx1	adx_bsps.c	ADXB_DecodeHeaderSpsd	ee-gcc2.96 -O2 -g2 -Wall	C
 f2	main	0x00125750	ADXB_ExecOneSpsd	93	decomp	decomp.me/kZjx1	adx_bsps.c	ADXB_ExecOneSpsd	ee-gcc2.96 -O2 -g2 -Wall	C
 f2	main	0x001258C8	ADXB_CheckSpsd	10	decomp	decomp.me/Gg2Fc	ADXB_CheckSpsd	ADXB_CheckSpsd	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00125C20	ADXB_ExecOneWav16	93	decomp	decomp.me/kZjx1	adx_bsps.c	ADXB_ExecOneSpsd	ee-gcc2.96 -O2 -g2 -Wall	C
@@ -1673,11 +1696,13 @@ f2	main	0x00126788	ADX_DecodeInfoExLoop	152	decomp	decomp.me/owxfq	adx_dcd.c	ADX
 f2	main	0x001269E8	ADX_DecodeInfoAinf	125	decomp	decomp.me/EXplZ	ADX_DecodeInfoAinf	ADX_DecodeInfoAinf	ee-gcc2.96 -O2 -G0 -g2 -Wunused	C
 f2	main	0x00126BE0	ADX_DecodeFooter	22	decomp	decomp.me/owxfq	adx_dcd.c	ADX_DecodeFooter	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00126C40	ADX_CalcHdrInfoLen	21	decomp	decomp.me/owxfq	adx_dcd.c	ADX_CalcHdrInfoLen	ee-gcc2.96 -O2 -g2	C
-f2	main	0x00127350	ADX_DecodeSteFloat	18	decomp	decomp.me/F2byP	ADX_DecodeSteFloat	ADX_DecodeSteFloat	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00127350	ADX_DecodeSteFloat	18	decomp	decomp.me/F2byP	ADX_DecodeSteFloat	ADX_DecodeSteFloat	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00127940	ADX_DecodeSte4AsSte	210	decomp	decomp.me/aJc6D	ADX_DecodeSte4AsSte	ADX_DecodeSte4AsSte	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00127C88	ADX_DecodeSte4	28	decomp	decomp.me/Z98Zy	ADX_DecodeSte4	ADX_DecodeSte4	ee-gcc2.96 -G0 -g2 -O2	C
 f2	main	0x00127CF8	ADXERR_Init	14	decomp	decomp.me/0mTCu	ADXERR_Init	ADXERR_Init	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00127D30	ADXERR_Finish	14	decomp	decomp.me/0mTCu	ADXERR_Init	ADXERR_Init	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00127D90	ADXERR_CallErrFunc1	21	decomp	decomp.me/JDs12	ADXERR_CallErrFunc1	ADXERR_CallErrFunc1	ee-gcc2.96 -O2 -G0 -g2	C
+f2	main	0x00127DE8	ADXERR_CallErrFunc2	28	decomp	decomp.me/boQoB	ADXERR_CallErrFunc2	ADXERR_CallErrFunc2	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00127E58	ADXERR_ItoA	65	decomp	decomp.me/gdTFa	ADXERR_ItoA	ADXERR_ItoA	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00127F60	ADXERR_ItoA2	34	decomp	decomp.me/p3au0	ADXERR_ItoA2	ADXERR_ItoA2	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00128008	ADXF_Init	49	decomp	decomp.me/te58q	ADXF_Init	ADXF_Init	ee-gcc2.96 -O2 -G0 -g2	C
@@ -1691,7 +1716,10 @@ f2	main	0x001283A8	func_001283A8	10	decomp	decomp.me/YaY9v	ADXF_LoadPartitionNw	
 f2	main	0x001283D0	func_001283D0	10	decomp	decomp.me/YaY9v	ADXF_LoadPartitionNw	ADXF_LoadPartitionNw	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x001283F8	ADXF_LoadPtFromAfsNw	10	decomp	decomp.me/YaY9v	ADXF_LoadPartitionNw	ADXF_LoadPartitionNw	ee-gcc2.96 -O2 -G0 -g2	asm
 f2	main	0x00128420	ADXF_LoadPtNwEx	17	decomp	decomp.me/TAADT	ADXF_LoadPtNwEx	ADXF_LoadPtNwEx	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00128520	adxf_LoadPtBothNw	127	decomp	decomp.me/ngNls	adxf_LoadPtBothNw	adxf_LoadPtBothNw	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00128468	ADXF_LoadPtFromAfsNwEx	13	decomp	decomp.me/FPYH8	func_00358F00	func_00358FE8	ee-gcc2.96 -O2 -G0 -g3	C
+f2	main	0x001284A0	ADXF_LoadPtFmgLongNwEx	18	decomp	decomp.me/FPYH8	func_00358F00	func_00359020	ee-gcc2.96 -O2 -G0 -g3	C
+f2	main	0x001284E8	ADXF_LoadPtFromAfsFmgLongNwEx	14	decomp	decomp.me/FPYH8	func_00358F00	func_00359068	ee-gcc2.96 -O2 -G0 -g3	C
+f2	main	0x00128520	adxf_LoadPtBothNw	127	decomp	decomp.me/ngNls	adxf_LoadPtBothNw	adxf_LoadPtBothNw	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00128720	adxf_CloseLdptnwHn	19	decomp	decomp.me/gDw3a	adxf_CloseLdptnwHn	adxf_CloseLdptnwHn	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00128770	ADXF_StopPtLd	26	decomp	decomp.me/q4fkY	ADXF_StopPtLd	ADXF_StopPtLd	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x001287F0	ADXF_GetPtStatEx	248	decomp	decomp.me/6aCmv	ADXF_GetPtStatEx	ADXF_GetPtStatEx	ee-gcc2.96 -O2 -G0 -g2	C
@@ -1720,6 +1748,12 @@ f2	main	0x00129CE0	ADXT_ExecFsSvr	39	decomp	decomp.me/Wj91B	ADXT_ExecFsSvr	ADXT_
 f2	main	0x00129DF0	ADXT_VsyncProc	10	decomp	decomp.me/67cuR	ADXT_VsyncProc	ADXT_VsyncProc	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00129E38	adxt_exec_main_nothrd	12	decomp	decomp.me/POjhG	adxt_exec_main_nothrd	adxt_exec_main_nothrd	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0012A048	ADXT_Finish	52	decomp	decomp.me/IfaAI	ADXT_Finish	ADXT_Finish	ee-gcc2.96 -O2 -G0 -g2	C
+f2	main	0x0012A318	ADXT_EntryFname	24	decomp	decomp.me/EiBiv	ADXT_EntryFname	ADXT_EntryFname	ee-gcc2.96 -g2 -O2	C
+f2	main	0x0012A378	ADXT_EntryAfs	50	decomp	decomp.me/EtGe8	ADXT_EntryAfs	ADXT_EntryAfs	ee-gcc2.96 -O2 -g2	C
+f2	main	0x0012A4F0	ADXT_SetSeamlessLp	12	decomp	decomp.me/pyJIY	ADXT_SetSeamlessLp	ADXT_SetSeamlessLp	ee-gcc2.96 -O2 -g2	C
+f2	main	0x0012A520	ADXT_StartFnameLp	33	decomp	decomp.me/fcrOI	ADXT_StartFnameLp	ADXT_StartFnameLp	ee-gcc2.96 -O2 -g2	C
+f2	main	0x0012A5B0	ADXT_GetNumFiles	14	decomp	decomp.me/H42xY	ADXT_GetNumFiles	ADXT_GetNumFiles	ee-gcc2.96 -g2 -O2	C
+f2	main	0x0012A5E8	ADXT_ResetEntry	16	decomp	decomp.me/uXXQL	ADXT_ResetEntry	ADXT_ResetEntry	ee-gcc2.96 -O2 -g2	C
 f2	main	0x0012A628	_adxm_lock	33	decomp	decomp.me/cCRaN	_adxm_lock	_adxm_lock	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0012A720	adxm_goto_svr_border	54	decomp	decomp.me/giBBk	adxm_goto_svr_border	adxm_goto_svr_border	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0012A7F8	adxm_goto_mwidle_border	10	decomp	decomp.me/F6G4w	adxm_goto_mwidle_border	adxm_goto_mwidle_border	ee-gcc2.96 -O2 -G0 -g2	C
@@ -1751,9 +1785,9 @@ f2	main	0x0012D610	ADXSJD_GetDefPan	25	decomp	decomp.me/OGUzm	ADXSJD_GetDefPan	A
 f2	main	0x0012D748	func_0012D748	13	decomp	Raikaru/Persona4-Decompilation	src/sce/rofs_state_8a80.c	func_004f8aa0	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0012E090	pflt_put_sig	56	decomp	decomp.me/efdZf	pflt_put_sig	pflt_put_sig	ee-gcc2.96 -O2 -g3	C
 f2	main	0x00130098	ADXSTM_Create	17	decomp	decomp.me/FCPEn	ADXSTM_Create	ADXSTM_Create	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00130A88	func_00130A88	11	decomp	decomp.me/BdjpC	ADXSTM_GetFsizeByte	ADXSTM_GetFsizeByte	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x00130B18	func_00130B18	11	decomp	decomp.me/1JC65	ADXSTM_GetCvdfsStat	ADXSTM_GetCvdfsStat	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x00130BB0	func_00130BB0	11	decomp	decomp.me/BdjpC	ADXSTM_GetFsizeByte	ADXSTM_GetFsizeByte	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00130A88	func_00130A88	11	decomp	decomp.me/BdjpC	ADXSTM_GetFsizeByte	ADXSTM_GetFsizeByte	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00130B18	func_00130B18	11	decomp	decomp.me/1JC65	ADXSTM_GetCvdfsStat	ADXSTM_GetCvdfsStat	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00130BB0	func_00130BB0	11	decomp	decomp.me/BdjpC	ADXSTM_GetFsizeByte	ADXSTM_GetFsizeByte	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00130E50	ADXPS2_LoadFileListDvd	23	decomp	decomp.me/6BW4F	adx_sudv.c	ADXPS2_LoadFcacheDvd	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00130F18	ADXPS2_SetRdModeDvd	25	decomp	decomp.me/6BW4F	adx_sudv.c	ADXPS2_SetRdModeDvd	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00130FF8	ADXPS2_SetupHstFs	60	decomp	decomp.me/Ko5tU	ADXPS2_SetupHostFs	ADXPS2_SetupHostFs	ee-gcc2.96 -O2 -G0 -g2	C
@@ -1785,11 +1819,11 @@ f2	main	0x001342B0	adxt_stat_decend	129	decomp	decomp.me/0YLGp	adxt_stat_decend	
 f2	main	0x001344C0	adxt_RcvrReplay	59	decomp	decomp.me/Fz1yU	adxt_RcvrReplay	adxt_RcvrReplay	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x001345B0	ADXT_ExecErrChk	147	decomp	decomp.me/I1Tcf	ADXT_ExecErrChk	ADXT_ExecErrChk	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00134800	ADXT_ExecRdErrChk	32	decomp	decomp.me/OYW4m	ADXT_ExecRdErrChk	ADXT_ExecRdErrChk	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00134880	ADXT_ExecRdCompChk	38	decomp	decomp.me/yHHqA	ADXT_ExecRdCompChk	ADXT_ExecRdCompChk	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00134880	ADXT_ExecRdCompChk	38	decomp	decomp.me/yHHqA	ADXT_ExecRdCompChk	ADXT_ExecRdCompChk	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00134918	ADXT_ExecHndl	49	decomp	decomp.me/kHGjI	ADXT_ExecHndl	ADXT_ExecHndl	ee-gcc2.96 -O2 -G0 -g2	asm
 f2	main	0x00134AA0	ADXPD_Create	51	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_Create	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00134C18	ADXPD_Destroy	13	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_Destroy	ee-gcc2.96 -O2 -g2	C
-f2	main	0x00134C60	func_00134CE0	12	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_EntryMono	ee-gcc2.96 -O2 -g2	asm
+f2	main	0x00134C60	func_00134CE0	12	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_EntryMono	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00134C90	ADXPD_EntrySte	12	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_EntrySte	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00134D38	ADXPD_ExecHndl	61	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_ExecHndl	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00134E30	ADXPD_ExecServer	24	decomp	decomp.me/w9tY9	adx_xpnd.c	ADXPD_ExecServer	ee-gcc2.96 -O2 -g2	C
@@ -1809,25 +1843,25 @@ f2	main	0x00135940	cvFsClose	29	decomp	decomp.me/BAlkB	cvFsClose	cvFsClose	ee-gc
 f2	main	0x001359B8	cvFsTell	26	decomp	decomp.me/5K0ma	cvFsTell	cvFsTell	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00135A20	cvFsSeek	26	decomp	decomp.me/DAaOK	cvFsSeek	cvFsSeek	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00135A88	cvFsReqRd	26	decomp	decomp.me/TYIrG	cvFsReqRd	cvFsReqRd	ee-gcc2.96 -O2 -G0	C
-f2	main	0x00135AF0	func_00135AF0	25	decomp	decomp.me/iaKiB	cvFsReqWr	cvFsReqWr	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00135AF0	func_00135AF0	25	decomp	decomp.me/iaKiB	cvFsReqWr	cvFsReqWr	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00135BB0	cvFsExecServer	23	decomp	decomp.me/GtWnL	cvFsExecServer	cvFsExecServer	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00135C10	cvFsGetStat	25	decomp	decomp.me/pnkZv	cvFsGetStat	cvFsGetStat	ee-gcc2.96 -O2 -G0	C
-f2	main	0x00135FA8	func_00135FA8	25	decomp	decomp.me/DkuoU	cvFsGetSctLen	cvFsGetSctLen	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x00136068	func_00136068	25	decomp	decomp.me/CNbD4	cvFsGetNumTr	cvFsGetNumTr	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00135FA8	func_00135FA8	25	decomp	decomp.me/DkuoU	cvFsGetSctLen	cvFsGetSctLen	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00136068	func_00136068	25	decomp	decomp.me/CNbD4	cvFsGetNumTr	cvFsGetNumTr	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00136420	cvFsGetMaxByteRate	22	decomp	decomp.me/EETB9	cvFsGetMaxByteRate	cvFsGetMaxByteRate	ee-gcc2.9-991111-01 -O2 -g2	C
 f2	main	0x001366B8	cvFsGetDevName	33	decomp	decomp.me/q06HC	cvFsGetDevName	cvFsGetDevName	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00136740	cvFsEntryErrFunc	10	decomp	decomp.me/tT9Sm	LSC_EntryErrFunc	LSC_EntryErrFunc	ee-gcc2.96 -O2 -G0	C
-f2	main	0x00136768	func_00136768	25	decomp	decomp.me/lzOnV	cvFsOptFn1	cvFsOptFn1	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x001367D0	func_001367D0	25	decomp	decomp.me/TiPov	cvFsOptFn2	cvFsOptFn2	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00136768	func_00136768	25	decomp	decomp.me/lzOnV	cvFsOptFn1	cvFsOptFn1	ee-gcc2.96 -O2 -G0	C
+f2	main	0x001367D0	func_001367D0	25	decomp	decomp.me/TiPov	cvFsOptFn2	cvFsOptFn2	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00136C58	isNeedDevName	20	decomp	decomp.me/LV0r8	isNeedDevName	isNeedDevName	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00136CA8	addDevName	38	decomp	decomp.me/AdkGT	addDevName	addDevName	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00136FD0	srd_reset_obj	12	decomp	decomp.me/M0Ewi	srd_reset_obj	srd_reset_obj	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00137000	SRD_Create	33	decomp	decomp.me/x7hgZ	SRD_Create	SRD_Create	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00137128	SRD_ReqRdDvd	59	decomp	decomp.me/ZgCVO	SRD_ReqRdDvd	SRD_ReqRdDvd	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x001372D0	srd_wait	10	decomp	decomp.me/Tixqf	srd_wait	srd_wait__Fv	ee-gcc2.96 -O2 -G0 -g2 -x c++	C
-f2	main	0x00137328	srd_wait_hst	51	decomp	decomp.me/Dz8UX	srd_wait_hst	srd_wait_hst	ee-gcc2.96 -O2 -G0 -g2	asm
-f2	main	0x00137590	srd_check_dvd_error	63	decomp	decomp.me/y8to5	srd_check_dvd_error	srd_check_dvd_error	ee-gcc2.96 -O2 -G0 -g2	asm
-f2	main	0x00137860	srd_exec_hst	115	decomp	decomp.me/gP4sD	srd_exec_hst	srd_exec_hst	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00137328	srd_wait_hst	51	decomp	decomp.me/Dz8UX	srd_wait_hst	srd_wait_hst	ee-gcc2.96 -O2 -G0 -g2	C
+f2	main	0x00137590	srd_check_dvd_error	63	decomp	decomp.me/y8to5	srd_check_dvd_error	srd_check_dvd_error	ee-gcc2.96 -O2 -G0 -g2	C
+f2	main	0x00137860	srd_exec_hst	115	decomp	decomp.me/gP4sD	srd_exec_hst	srd_exec_hst	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00137A40	SRD_ExecServer	59	decomp	decomp.me/F5VOT	SRD_ExecServer	SRD_ExecServer	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00137FB0	srd_sw_lock	13	decomp	decomp.me/pNHJa	srd_sw_unlock	srd_sw_unlock	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00137FE8	srd_sw_unlock	13	decomp	decomp.me/pNHJa	srd_sw_unlock	srd_sw_unlock	ee-gcc2.96 -O2 -G0 -g2	C
@@ -1838,56 +1872,56 @@ f2	main	0x00138240	SRD_SceClose	21	decomp	decomp.me/d0ra8	SRD_SceClose	SRD_SceCl
 f2	main	0x00138298	SRD_SceRead	29	decomp	decomp.me/ulHGY	SRD_SceRead	SRD_SceRead	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00138310	DTR_ExecHndl	223	decomp	decomp.me/a1wxl	DTR_ExecHndl	DTR_ExecHndl	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00138698	DTR_ExecServer	24	decomp	decomp.me/Y7eWh	DTR_ExecServer	DTR_ExecServer	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00138778	DTR_Create	59	decomp	decomp.me/Vw9SM	DTR_Create	DTR_Create	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00138778	DTR_Create	59	decomp	decomp.me/Vw9SM	DTR_Create	DTR_Create	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00138868	DTR_Destroy	10	decomp	decomp.me/OrEra	DTR_Destroy	DTR_Destroy	ee-gcc2.96 -O2 -G0	C
 f2	main	0x001388A0	DTR_Stop	44	decomp	decomp.me/w0By1	DTR_Stop	DTR_Stop	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00138A20	dtx_svr_proc	34	decomp	decomp.me/wZhJw	dtx_svr_proc	dtx_svr_proc	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00138A20	dtx_svr_proc	34	decomp	decomp.me/wZhJw	dtx_svr_proc	dtx_svr_proc	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00138AA8	dtx_create_rmt	27	decomp	decomp.me/Nwmo8	dtx_create_rmt	dtx_create_rmt	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00138B18	dtx_destroy_rmt	19	decomp	decomp.me/K6qq2	dtx_destroy_rmt	dtx_destroy_rmt	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00138B80	dtx_def_sndcbf	28	decomp	decomp.me/wSu2s	dtx_def_sndcbf	dtx_def_sndcbf	ee-gcc2.96 -O2 -G0	C
-f2	main	0x00138BF0	DTX_Open	10	decomp	decomp.me/pnKT1	DTX_Open	DTX_Open	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00138BF0	DTX_Open	10	decomp	decomp.me/pnKT1	DTX_Open	DTX_Open	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00138C38	DTX_Create	102	decomp	decomp.me/uWDaK	DTX_Create	DTX_Create	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00138DD0	DTX_Destroy	25	decomp	decomp.me/oVBZb	DTX_Destroy	DTX_Destroy	ee-gcc2.96 -O2 -G0 -g3	C
-f2	main	0x00138E58	DTX_ExecHndl	88	decomp	decomp.me/R5imM	DTX_ExecHndl	DTX_ExecHndl	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00138E58	DTX_ExecHndl	88	decomp	decomp.me/R5imM	DTX_ExecHndl	DTX_ExecHndl	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00138FB8	DTX_Init	60	decomp	decomp.me/x0QzF	DTX_Init	DTX_Init	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x001390A8	DTX_Finish	30	decomp	decomp.me/0Rdxp	DTX_Finish	DTX_Finish	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00139120	DTX_CallUrpc	66	decomp	decomp.me/o5iqE	DTX_CallUrpc	DTX_CallUrpc	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00139228	DTX_ExecServer	24	decomp	decomp.me/jsYFv	DTX_ExecServer	DTX_ExecServer	ee-gcc2.96 -O2 -G0	C
 f2	main	0x001392B8	dvci_call_errfn	12	decomp	decomp.me/zbeIC	dvci_call_errfn	dvci_call_errfn	ee-gcc2.96 -O2 -G0 -g2	asm
 f2	main	0x001392E8	dvCiCdSearchFile	22	decomp	decomp.me/egVI4	dvCiCdSearchFile	dvCiCdSearchFile	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00139390	func_00139390	49	decomp	decomp.me/w9xhE	dvCiExecHndl	dvCiExecHndl	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00139390	func_00139390	49	decomp	decomp.me/w9xhE	dvCiExecHndl	dvCiExecHndl	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00139458	dvCiExecServer	30	decomp	decomp.me/Uip4u	dvCiExecServer	dvCiExecServer	ee-gcc2.96 -O2 -G0 -g2	asm
 f2	main	0x001394E8	dvci_to_large_to_yen	30	decomp	decomp.me/bbgGW	dvci_to_large_to_yen	dvci_to_large_to_yen	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00139560	dvCiIsExistFile	34	decomp	decomp.me/nYaz9	dvCiIsExistFile	dvCiIsExistFile	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x001395E8	dvCiGetFileSize	52	decomp	decomp.me/FRk66	dvCiGetFileSize	dvCiGetFileSize	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x001396B8	dvci_alloc	13	decomp	decomp.me/VUTYT	dvci_alloc	dvci_alloc	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00139710	dvCiOpen	97	decomp	decomp.me/5kHhM	dvCiOpen	dvCiOpen	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00139710	dvCiOpen	97	decomp	decomp.me/5kHhM	dvCiOpen	dvCiOpen	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00139898	dvCiClose	22	decomp	decomp.me/7Gbas	dvCiClose	dvCiClose	ee-gcc2.96 -O2 -G0	C
-f2	main	0x001398F0	func_001398F0	37	decomp	decomp.me/vlOcl	dvCiSeek	dvCiSeek	ee-gcc2.96 -O2 -G0 -g2	asm
-f2	main	0x00139988	func_00139988	14	decomp	decomp.me/5BGpS	dvCiTell	dvCiTell	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x001398F0	func_001398F0	37	decomp	decomp.me/vlOcl	dvCiSeek	dvCiSeek	ee-gcc2.96 -O2 -G0 -g2	C
+f2	main	0x00139988	func_00139988	14	decomp	decomp.me/5BGpS	dvCiTell	dvCiTell	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x001399C0	dvCiReqRd	105	decomp	decomp.me/IJFtQ	dvCiReqRd	dvCiReqRd	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00139B68	dvCiStopTr	64	decomp	decomp.me/5u1En	dvCiStopTr	dvCiStopTr	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00139C68	dvCiGetStat	14	decomp	decomp.me/4AwyM	htCiGetStat	htCiGetStat	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x00139CA8	func_00139CA8	19	decomp	decomp.me/YenaW	dvCiGetNumTr	dvCiGetNumTr	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00139CA8	func_00139CA8	19	decomp	decomp.me/YenaW	dvCiGetNumTr	dvCiGetNumTr	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00139D48	dvci_getfilesize32	42	decomp	decomp.me/uqW3U	dvci_getfilesize32	dvci_getfilesize32	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00139E40	func_00139E40	49	decomp	decomp.me/W1ey5	dvCiOptFn1	dvCiOptFn1	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00139E40	func_00139E40	49	decomp	decomp.me/W1ey5	dvCiOptFn1	dvCiOptFn1	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00139F08	dvci_conv_fname	41	decomp	decomp.me/KGAxH	dvci_conv_fname	dvci_conv_fname	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00139FB0	dvci_conv_cmp	13	decomp	decomp.me/8ihhN	conv_cmp_003DC578	conv_cmp_003DC578	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00139FE8	func_00139FE8	21	decomp	decomp.me/jAmuj	dvci_charicmp	dvci_charicmp	ee-gcc2.96 -O2 -G0 -g2	asm
-f2	main	0x0013A040	func_0013A040	37	decomp	decomp.me/qYgNt	dvci_stricmp	dvci_stricmp	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00139FE8	func_00139FE8	21	decomp	decomp.me/jAmuj	dvci_charicmp	dvci_charicmp	ee-gcc2.96 -O2 -G0 -g2	C
+f2	main	0x0013A040	func_0013A040	37	decomp	decomp.me/qYgNt	dvci_stricmp	dvci_stricmp	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013A270	load_flist	98	decomp	decomp.me/uo2pi	load_flist	load_flist	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013A3F8	search_fstate	117	decomp	decomp.me/tY2NJ	search_fstate	search_fstate	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013A5D0	get_fp_from_fname	50	decomp	decomp.me/zq8nD	get_fp_from_fname	get_fp_from_fname	ee-gcc2.96 -O2 -G0 -g2	asm
-f2	main	0x0013A6C0	dvci_get_fstate	43	decomp	decomp.me/Z4ZvM	dvci_get_fstate	dvci_get_fstate	ee-gcc2.96 -O2 -G0 -g2	asm
-f2	main	0x0013A770	dvCiLoadFcache	107	decomp	decomp.me/OapUZ	dvCiLoadFcache	dvCiLoadFcache	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x0013A6C0	dvci_get_fstate	43	decomp	decomp.me/Z4ZvM	dvci_get_fstate	dvci_get_fstate	ee-gcc2.96 -O2 -G0 -g2	C
+f2	main	0x0013A770	dvCiLoadFcache	107	decomp	decomp.me/OapUZ	dvCiLoadFcache	dvCiLoadFcache	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013AAD0	dvCiSetRootDir	50	decomp	decomp.me/vnOIV	dvCiSetRootDir	dvCiSetRootDir	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013AC88	htci_call_errfn	12	decomp	decomp.me/zbeIC	dvci_call_errfn	dvci_call_errfn	ee-gcc2.96 -O2 -G0 -g2	asm
 f2	main	0x0013B868	htCiGetStat	14	decomp	decomp.me/4AwyM	htCiGetStat	htCiGetStat	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x0013B9B0	func_0013B9B0	49	decomp	decomp.me/W1ey5	dvCiOptFn1	dvCiOptFn1	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x0013B9B0	func_0013B9B0	49	decomp	decomp.me/W1ey5	dvCiOptFn1	dvCiOptFn1	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013BA78	htci_is_inc_colon	28	decomp	decomp.me/5Ro1G	htci_is_inc_colon	htci_is_inc_colon	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x0013BAE8	htci_is_bgn_host	22	decomp	decomp.me/NDaCW	htci_is_bgn_host	htci_is_bgn_host	ee-gcc2.96 -O2 -G0 -g2	asm
-f2	main	0x0013BC70	func_0013BC70	21	decomp	decomp.me/jAmuj	dvci_charicmp	dvci_charicmp	ee-gcc2.96 -O2 -G0 -g2	asm
-f2	main	0x0013BCC8	func_0013BCC8	37	decomp	decomp.me/qYgNt	dvci_stricmp	dvci_stricmp	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x0013BAE8	htci_is_bgn_host	22	decomp	decomp.me/NDaCW	htci_is_bgn_host	htci_is_bgn_host	ee-gcc2.96 -O2 -G0 -g2	C
+f2	main	0x0013BC70	func_0013BC70	21	decomp	decomp.me/jAmuj	dvci_charicmp	dvci_charicmp	ee-gcc2.96 -O2 -G0 -g2	C
+f2	main	0x0013BCC8	func_0013BCC8	37	decomp	decomp.me/qYgNt	dvci_stricmp	dvci_stricmp	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013BF00	htci_load_flist	88	decomp	decomp.me/acSjr	htci_load_flist	htci_load_flist	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013C3B8	get_fstate	50	decomp	decomp.me/zq8nD	get_fp_from_fname	get_fp_from_fname	ee-gcc2.96 -O2 -G0 -g2	asm
 f2	main	0x0013C6A8	htCiSetOpenMode	12	decomp	decomp.me/ShE5V	htCiSetOpenMode	htCiSetOpenMode	ee-gcc2.96 -O2 -G0	C
@@ -1899,15 +1933,15 @@ f2	main	0x0013CB90	LSC_ResetEntry	16	decomp	decomp.me/4o6yI	LSC_ResetEntry	LSC_R
 f2	main	0x0013CBD0	LSC_Start	26	decomp	decomp.me/0bEMJ	LSC_Start	LSC_Start	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013CC38	LSC_Stop	33	decomp	decomp.me/dO78P	LSC_Stop	LSC_Stop	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013CCC0	LSC_Pause	15	decomp	decomp.me/wEehz	LSC_Pause	LSC_Pause	ee-gcc2.96 -O2 -G0	C
-f2	main	0x0013CD00	func_0013CD00	24	decomp	decomp.me/PEp1M	LSC_ExecServer	LSC_ExecServer	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x0013CD00	func_0013CD00	24	decomp	decomp.me/PEp1M	LSC_ExecServer	LSC_ExecServer	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013CD60	LSC_GetStat	12	decomp	decomp.me/x5w5n	LSC_GetStat	LSC_GetStat	ee-gcc2.9-991111-01 -O2 -g2 -G4	C
 f2	main	0x0013CD90	LSC_GetNumStm	12	decomp	decomp.me/bFl5L	LSC_GetNumStm	LSC_GetNumStm	ee-gcc2.9-991111-01 -O2 -g2 -G4	C
 f2	main	0x0013CDC0	LSC_GetStmId	36	decomp	decomp.me/9INvy	LSC_GetStmId	LSC_GetStmId	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x0013CE50	func_0013CE50	37	decomp	decomp.me/tfuGw	LSC_GetStmFname	LSC_GetStmFname	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x0013CE50	func_0013CE50	37	decomp	decomp.me/tfuGw	LSC_GetStmFname	LSC_GetStmFname	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013CEE8	LSC_GetStmStat	37	decomp	decomp.me/2Rvvb	LSC_GetStmStat	LSC_GetStmStat	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x0013CF80	func_0013CF80	37	decomp	decomp.me/DUqSq	LSC_GetStmRdSct	LSC_GetStmRdSct	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x0013CF80	func_0013CF80	37	decomp	decomp.me/DUqSq	LSC_GetStmRdSct	LSC_GetStmRdSct	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013D018	LSC_SetFlowLimit	25	decomp	decomp.me/u5ICJ	LSC_SetFlowLimit	LSC_SetFlowLimit	ee-gcc2.96 -O2 -G0	C
-f2	main	0x0013D080	func_0013D080	12	decomp	decomp.me/bJRyR	LSC_GetFlowLimit	LSC_GetFlowLimit	ee-gcc2.9-991111-01 -O2 -g2 -G4	asm
+f2	main	0x0013D080	func_0013D080	12	decomp	decomp.me/bJRyR	LSC_GetFlowLimit	LSC_GetFlowLimit	ee-gcc2.9-991111-01 -O2 -g2 -G4	C
 f2	main	0x0013D0B0	LSC_EntryChgStatFunc	16	decomp	decomp.me/ZMJMj	LSC_EntryChgStatFunc	LSC_EntryChgStatFunc	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0013D0F0	LSC_CallStatFunc	13	decomp	decomp.me/jcnjX	LSC_CallStatFunc	LSC_CallStatFunc	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0013D128	LSC_SetLpFlg	12	decomp	decomp.me/E1Hqt	LSC_SetLpFlg	LSC_SetLpFlg	ee-gcc2.96 -O2 -G0	C
@@ -1919,15 +1953,15 @@ f2	main	0x0013D808	ps2rna_init_psj	190	decomp	decomp.me/1Fboy	ps2rna_init_psj	ps
 f2	main	0x0013DB00	ps2rna_finish_psj	56	decomp	decomp.me/Jx2wV	ps2rna_finish_psj	ps2rna_finish_psj	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0013DBE0	ps2rna_get_psj	28	decomp	decomp.me/99A2A	ps2rna_get_psj	ps2rna_get_psj	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013DC60	ps2rna_rcvcbf	22	decomp	decomp.me/2hD26	ps2rna_rcvcbf	ps2rna_rcvcbf	ee-gcc2.96 -O2 -G0	C
-f2	main	0x0013DF78	PS2RNA_Init	171	decomp	decomp.me/RKO0v	PS2RNA_Init	PS2RNA_Init	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x0013DF78	PS2RNA_Init	171	decomp	decomp.me/RKO0v	PS2RNA_Init	PS2RNA_Init	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013E280	PS2RNA_FinishIopSnd	10	decomp	decomp.me/ChXbm	PS2RNA_FinishIopSnd	PS2RNA_FinishIopSnd	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013E380	PS2RNA_Finish	43	decomp	decomp.me/tWYXM	PS2RNA_Finish	PS2RNA_Finish	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013E780	PS2RNA_Destroy	50	decomp	decomp.me/Wyzun	PS2RNA_Destroy	PS2RNA_Destroy	ee-gcc2.96 -O2 -G0	C
-f2	main	0x0013E868	PS2RNA_Stop	12	decomp	decomp.me/9gKuN	PS2RNA_Stop	PS2RNA_Stop	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x0013E868	PS2RNA_Stop	12	decomp	decomp.me/9gKuN	PS2RNA_Stop	PS2RNA_Stop	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0013E970	PS2RNA_GetNumData	16	decomp	decomp.me/wu5uQ	PS2RNA_GetNumData	PS2RNA_GetNumData	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013E9B0	PS2RNA_GetNumRoom	14	decomp	decomp.me/xFgBa	PS2RNA_GetNumRoom	PS2RNA_GetNumRoom	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x0013ED18	func_0013ED98	10	decomp	decomp.me/ZNG8x	PS2RNA_SetOutPan	PS2RNA_SetOutPan	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x0013ED40	PS2RNA_SetBitPerSmpl	13	decomp	decomp.me/sK107	PS2RNA_SetBitPerSmpl	PS2RNA_SetBitPerSmpl	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x0013ED18	func_0013ED98	10	decomp	decomp.me/ZNG8x	PS2RNA_SetOutPan	PS2RNA_SetOutPan	ee-gcc2.96 -O2 -G0	C
+f2	main	0x0013ED40	PS2RNA_SetBitPerSmpl	13	decomp	decomp.me/sK107	PS2RNA_SetBitPerSmpl	PS2RNA_SetBitPerSmpl	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x0013EF80	SJMEM_Init	19	decomp	decomp.me/uTStE	SJMEM_Init	SJMEM_Init	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0013EFD0	SJMEM_Finish	19	decomp	decomp.me/BiQHm	SJMEM_Finish	SJMEM_Finish	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0013F020	SJMEM_Create	50	decomp	decomp.me/HggAr	SJMEM_Create	SJMEM_Create	ee-gcc2.96 -O2 -G0	C
@@ -1960,22 +1994,22 @@ f2	main	0x00140428	SJUNI_GetNumChunk	14	decomp	decomp.me/Tl9o6	SJUNI_GetNumChunk
 f2	main	0x00140468	SJUNI_GetNumChainPool	12	decomp	decomp.me/Ao3aa	SJUNI_GetNumChainPool	SJUNI_GetNumChainPool	ee-gcc2.96 -O2 -G0	C
 f2	main	0x001404A0	SJ_SplitChunk	23	decomp	decomp.me/2PK31	SJ_SplitChunk	SJ_SplitChunk	ee-gcc2.9-991111-01 -O2 -g2	C
 f2	main	0x00140500	sj_val_to_hexstr	37	decomp	decomp.me/ETf5T	sj_val_to_hexstr	sj_val_to_hexstr	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x001407B0	func_001407B0	21	decomp	decomp.me/ahEF8	SJRBF_CreateRmt	SJRBF_CreateRmt	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x00140808	func_00140808	20	decomp	decomp.me/5zn1C	SJMEM_CreateRmt	SJMEM_CreateRmt	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x001407B0	func_001407B0	21	decomp	decomp.me/ahEF8	SJRBF_CreateRmt	SJRBF_CreateRmt	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00140808	func_00140808	20	decomp	decomp.me/5zn1C	SJMEM_CreateRmt	SJMEM_CreateRmt	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00140858	SJUNI_CreateRmt	21	decomp	decomp.me/uNLPI	SJUNI_CreateRmt	SJUNI_CreateRmt	ee-gcc2.96 -O2 -G0	C
 f2	main	0x001408B0	SJRMT_Destroy	12	decomp	decomp.me/60wm7	SJRMT_Destroy	SJRMT_Destroy	ee-gcc2.96 -O2 -G0	C
 f2	main	0x001408E0	SJRMT_GetUuid	28	decomp	decomp.me/1EoWI	SJRMT_GetUuid	SJRMT_GetUuid	ee-gcc2.96 -O2 -G0	C
-f2	main	0x00140950	func_00140950	12	decomp	decomp.me/vScwn	SJRMT_Reset	SJRMT_Reset	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x00140950	func_00140950	12	decomp	decomp.me/vScwn	SJRMT_Reset	SJRMT_Reset	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00140980	SJRMT_GetChunk	27	decomp	decomp.me/WjtkB	SJRMT_GetChunk	SJRMT_GetChunk	ee-gcc2.96 -O2 -G0	C
-f2	main	0x001409F0	func_001409F0	19	decomp	decomp.me/hqU8X	SJRMT_UngetChunk	SJRMT_UngetChunk	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x00140A40	func_00140A40	19	decomp	decomp.me/Qf4M3	SJRMT_PutChunk	SJRMT_PutChunk	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x001409F0	func_001409F0	19	decomp	decomp.me/hqU8X	SJRMT_UngetChunk	SJRMT_UngetChunk	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00140A40	func_00140A40	19	decomp	decomp.me/Qf4M3	SJRMT_PutChunk	SJRMT_PutChunk	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00140A90	SJRMT_GetNumData	20	decomp	decomp.me/MhUjx	SJRMT_GetNumData	SJRMT_GetNumData	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00140AE0	SJRMT_IsGetChunk	26	decomp	decomp.me/hflJn	SJRMT_IsGetChunk	SJRMT_IsGetChunk	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00140B48	SJRMT_Init	20	decomp	decomp.me/jycZ9	SJRMT_Init	SJRMT_Init	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00140B98	SJRMT_Finish	15	decomp	decomp.me/xtovF	adx_crs.c	ADXCRS_Unlock	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00140BD8	sjx_rcvcbf	39	decomp	decomp.me/38Ddf	sjx_rcvcbf	sjx_rcvcbf	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00140C78	sjx_sndcbf	68	decomp	decomp.me/iOA45	sjx_sndcbf	sjx_sndcbf	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00140E18	func_00140E18	68	decomp	decomp.me/iOA45	sjx_sndcbf	sjx_sndcbf	ee-gcc2.96 -O2 -G0 -g2	asm
+f2	main	0x00140E18	func_00140E18	68	decomp	decomp.me/iOA45	sjx_sndcbf	sjx_sndcbf	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00140F40	SJX_Init	102	decomp	decomp.me/w19oN	SJX_Init	SJX_Init	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x001410D8	SJX_Finish	30	decomp	decomp.me/352uh	SJX_Finish	SJX_Finish	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00141150	SJX_Create	62	decomp	decomp.me/QrRg8	SJX_Create	SJX_Create	ee-gcc2.96 -O2 -G0 -g2	C
@@ -2018,9 +2052,9 @@ f2	main	0x00143C48	_ipuSetMpeg1	10	decomp	Voicedrew11/kfiv-decomp	src/sce/libmpe
 f2	main	0x00143C70	_waitBdec	165	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_waitBdec	ee-gcc2.9-991111-01+as210 -O2 -G0	C
 f2	main	0x00143F28	_dualPrimeVector	97	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_dualPrimeVector	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x001440B0	_getMacroblockAddressIncrement	68	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_getMacroblockAddressIncrement	ee-gcc2.9-991111 -O2 -G0	C
-f2	main	0x001441C0	_pictureData	70	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_pictureData	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x001441C0	_pictureData	70	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_pictureData	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x001442D8	_sliceA0	75	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_sliceA0	ee-gcc2.9-991111 -O2 -G0	C
-f2	main	0x00144408	_slice0	127	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_slice0	ee-gcc2.9-991111 -O2 -G0	asm
+f2	main	0x00144408	_slice0	127	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_slice0	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x00144608	_skipMB0	47	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_skipMB0	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x001446C8	_decMB0	298	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/mpc.c	_decMB0	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x00144B70	_decodeMotionVector	34	decomp	Voicedrew11/kfiv-decomp	src/sce/libmpeg/mpc.c	_decode_motion_vector	ee-gcc2.9-991111 -O2 -G0	C
@@ -2076,8 +2110,8 @@ f2	main	0x001482C8	_sceMpegFlush	26	decomp	zm2283145/syphon-filter-omega-strain-
 f2	main	0x00148340	_flushLastPicture	31	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BBA0.c	_lastFrame	ee-gcc2.9-991111-01+as210 -O2 -G0	C
 f2	main	0x001483C0	_initSpr	24	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BC20.c	_clearOnce	ee-gcc2.9-991111-01+as210 -O2 -G0	C
 f2	main	0x00148420	_clearEach	50	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BC80.c	_clearEach	ee-gcc2.9-991111-01+as210 -O2 -G0	C
-f2	main	0x001484F8	_sceMpegError1	13	decomp	kira-502/dotr-decomp	src/sdk/libcdvd_1.c	_Error1	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
-f2	main	0x00148530	_sceMpegError	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BD90.c	func_0010BD90	ee-gcc2.9-991111-01+as210 -O2 -G0	asm
+f2	main	0x001484F8	_sceMpegError1	13	decomp	kira-502/dotr-decomp	src/sdk/libcdvd_1.c	_Error1	ee-gcc2.9-991111-01+as210 -O2 -G0	C
+f2	main	0x00148530	_sceMpegError	21	decomp	zm2283145/syphon-filter-omega-strain-decomp	src/lib/libmpeg/func_0010BD90.c	func_0010BD90	ee-gcc2.9-991111-01+as210 -O2 -G0	C
 f2	main	0x00148588	_sendDataToIPU	64	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sendipu.c	_sendDataToIPU	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x001486A8	_sequenceHeader	73	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_sequenceHeader	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x001487D0	_initSeq	170	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_initSeq	ee-gcc2.9-991111 -O2 -G0	C
@@ -2086,14 +2120,14 @@ f2	main	0x00148B58	_loadQuantMatrix	56	decomp	crashbashash/DW4_Decomp	src/sony/l
 f2	main	0x00148C38	_sequenceExtension	76	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_sequenceExtension	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x00148D68	_sequenceDisplayExtension	35	decomp	crashbashash/DW4_Decomp	src/sony/libmpeg/sequence.c	_sequenceDisplayExtension	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x0014FF30	func_0014FFB0	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
-f2	main	0x0014FF58	func_0014FF58	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	asm
-f2	main	0x0014FFB0	f2_func_0014FFB0	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	asm
+f2	main	0x0014FF58	func_0014FF58	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
+f2	main	0x0014FFB0	f2_func_0014FFB0	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
 f2	main	0x0014FFD8	func_00150058	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
-f2	main	0x00150000	f2_func_00150000	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	asm
-f2	main	0x00150028	func_00150028	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	asm
-f2	main	0x00150050	func_00150050	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	asm
-f2	main	0x00150078	func_00150078	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	asm
-f2	main	0x001500A0	func_001500A0	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	asm
+f2	main	0x00150000	f2_func_00150000	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
+f2	main	0x00150028	func_00150028	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
+f2	main	0x00150050	func_00150050	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
+f2	main	0x00150078	func_00150078	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
+f2	main	0x001500A0	func_001500A0	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
 f2	main	0x001500C8	M2V_SetUsrSj	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
 f2	main	0x001500F0	M2V_SetPicUsrBuf	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
 f2	main	0x00150118	M2V_GetPicUsr	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
@@ -2102,7 +2136,7 @@ f2	main	0x00150168	M2V_GetPicAtr	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2
 f2	main	0x00150190	M2V_GetBitRate	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
 f2	main	0x001501B8	M2V_GetVbvBufSiz	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
 f2	main	0x001501E0	M2V_GetLinkFlg	10	decomp	decomp.me/UxkfP	iStart	iStart	ee-gcc2.96 -O2 -g2 -G0	C
-f2	main	0x00150380	func_00150380	13	decomp	decomp.me/uwijn	mpverr_SetCodeSub	mpverr_SetCodeSub	ee-gcc2.96 -O2 -g2	asm
+f2	main	0x00150380	func_00150380	13	decomp	decomp.me/uwijn	mpverr_SetCodeSub	mpverr_SetCodeSub	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00155BE0	UTY_MemcpyByte	115	decomp	decomp.me/dlGIX	UTY_MemcpyByte	UTY_MemcpyByte	ee-gcc2.96 -O2 -G0 -g2	C
 f2	main	0x00155EC0	UTY_MemsetByte	51	decomp	decomp.me/Aboac	UTY_MemsetByte	UTY_MemsetByte	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00155F90	UTY_MemsetDword	49	decomp	decomp.me/n4fhh	UTY_MemsetDword	UTY_MemsetDword	ee-gcc2.96 -O2 -G0 -g3	C
@@ -2110,46 +2144,47 @@ f2	main	0x00157F08	mpslib_SetErrSub	13	decomp	decomp.me/uwijn	mpverr_SetCodeSub	
 f2	main	0x00158C48	func_00158C48	13	decomp	decomp.me/uwijn	mpverr_SetCodeSub	mpverr_SetCodeSub	ee-gcc2.96 -O2 -g2	asm
 f2	main	0x0015ACD0	MPV_MoveChunk	22	decomp	decomp.me/CJ2xZ	sfbuf_MoveChunk	sfbuf_MoveChunk	ee-gcc2.96 -O2 -g2	C
 f2	main	0x0015AEC8	mpv_InitClampTable	19	decomp	decomp.me/JoN6n	func_00182250	func_00182250	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x0015B740	UTY_MulDiv	27	decomp	decomp.me/Cuit8	UTY_MulDiv	UTY_MulDiv	ee-gcc2.96 -O2 -g3	asm
-f2	main	0x0015B7B0	UTY_MulDivRound	44	decomp	decomp.me/IeX9K	UTY_MulDivRound	UTY_MulDivRound	ee-gcc2.96 -O2 -G0 -g3	asm
-f2	main	0x0015D4E0	func_0015D4E0	20	decomp	decomp.me/QxXsS	mwPlyGetAdxtHn	mwPlyGetAdxtHn	ee-gcc2.96 -O2 -G0 -g3	asm
+f2	main	0x0015B740	UTY_MulDiv	27	decomp	decomp.me/Cuit8	UTY_MulDiv	UTY_MulDiv	ee-gcc2.96 -O2 -g3	C
+f2	main	0x0015B7B0	UTY_MulDivRound	44	decomp	decomp.me/IeX9K	UTY_MulDivRound	UTY_MulDivRound	ee-gcc2.96 -O2 -G0 -g3	C
+f2	main	0x0015D4E0	func_0015D4E0	20	decomp	decomp.me/QxXsS	mwPlyGetAdxtHn	mwPlyGetAdxtHn	ee-gcc2.96 -O2 -G0 -g3	C
 f2	main	0x0015E0B0	mwPlyIsNextFrmReady	23	decomp	decomp.me/WNSmi	mwPlyFxGetOutZoffset	mwPlyFxGetOutZoffset	ee-gcc2.96 -O2	C
 f2	main	0x0015E230	mwsffrm_AnalyTotalFrm	12	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet_addr.c	func_001C1348	ee-gcc2.96 -O2 -G0	C
-f2	main	0x0015E5C8	func_0015E5C8	10	decomp	decomp.me/PEBEU	MWSFD_SetUsePicUsr	MWSFD_SetUsePicUsr	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x0015E610	func_0015E610	10	decomp	decomp.me/2uStw	MWSFD_SetPauseBdr	MWSFD_SetPauseBdr	ee-gcc2.96 -O2	asm
+f2	main	0x0015E5C8	func_0015E5C8	10	decomp	decomp.me/PEBEU	MWSFD_SetUsePicUsr	MWSFD_SetUsePicUsr	ee-gcc2.96 -O2 -g2	C
+f2	main	0x0015E610	func_0015E610	10	decomp	decomp.me/2uStw	MWSFD_SetPauseBdr	MWSFD_SetPauseBdr	ee-gcc2.96 -O2	C
 f2	main	0x0015E658	mwsflib_SetDefCond	14	decomp	decomp.me/3evHz	mwsflib_SetDefCond	mwsflib_SetDefCond	ee-gcc2.96 -O2 -g2 -G0	C
 f2	main	0x0015E690	mwPlyResetSfdFx	12	decomp	decomp.me/ljSFM	mwPlyResetSfdFx	mwPlyResetSfdFx	ee-gcc2.96 -O2 -g3 -G0	C
 f2	main	0x0015E7B0	MWSFLIB_SetErrCode	11	decomp	decomp.me/yD9O7	MWSFLIB_SetErrCode	MWSFLIB_SetErrCode	ee-gcc2.96 -O2	C
-f2	main	0x0015EAC0	func_0015EAC0	10	decomp	decomp.me/GITdW	MWSFLIB_SetSeekFlg	MWSFLIB_SetSeekFlg	ee-gcc2.96 -O2	asm
+f2	main	0x0015EAC0	func_0015EAC0	10	decomp	decomp.me/GITdW	MWSFLIB_SetSeekFlg	MWSFLIB_SetSeekFlg	ee-gcc2.96 -O2	C
 f2	main	0x0015F780	mwPlySetAudioSw	24	decomp	decomp.me/F9SIx	mwPlySetAudioSw	mwPlySetAudioSw	ee-gcc2.96 -O2	C
 f2	main	0x0015F7E0	mwPlyGetSfdHn	15	decomp	decomp.me/BFnvF	mwPlyGetSfdHn	mwPlyGetSfdHn	ee-gcc2.96 -O2 -G0 -g3	C
-f2	main	0x0015F820	func_0015F820	20	decomp	decomp.me/QxXsS	mwPlyGetAdxtHn	mwPlyGetAdxtHn	ee-gcc2.96 -O2 -G0 -g3	asm
+f2	main	0x0015F820	func_0015F820	20	decomp	decomp.me/QxXsS	mwPlyGetAdxtHn	mwPlyGetAdxtHn	ee-gcc2.96 -O2 -G0 -g3	C
 f2	main	0x0015F870	mwPlyGetNumDropFrm	25	decomp	decomp.me/kM1kj	mwPlyGetNumDropFrm	mwPlyGetNumDropFrm	ee-gcc2.96 -O2 -G0	C
-f2	main	0x0015F998	func_0015F998	31	decomp	decomp.me/84ZQM	mwPlySetVideoCh	mwPlySetVideoCh	ee-gcc2.96 -O2	asm
-f2	main	0x0015FA70	func_0015FA70	31	decomp	decomp.me/84ZQM	mwPlySetVideoCh	mwPlySetVideoCh	ee-gcc2.96 -O2	asm
+f2	main	0x0015F998	func_0015F998	31	decomp	decomp.me/84ZQM	mwPlySetVideoCh	mwPlySetVideoCh	ee-gcc2.96 -O2	C
+f2	main	0x0015FA70	func_0015FA70	31	decomp	decomp.me/84ZQM	mwPlySetVideoCh	mwPlySetVideoCh	ee-gcc2.96 -O2	C
 f2	main	0x0015FCB0	mwPlySetLimitTime	28	decomp	decomp.me/X2lRZ	mwPlySetLimitTime	mwPlySetLimitTime	ee-gcc2.96 -O2	C
-f2	main	0x001601B8	func_001601B8	20	decomp	decomp.me/QxXsS	mwPlyGetAdxtHn	mwPlyGetAdxtHn	ee-gcc2.96 -O2 -G0 -g3	asm
-f2	main	0x00160660	func_00160660	25	decomp	decomp.me/8x5mt	mwPlyFxSetOutZoffset	mwPlyFxSetOutZoffset	ee-gcc2.96 -O2	asm
+f2	main	0x001601B8	func_001601B8	20	decomp	decomp.me/QxXsS	mwPlyGetAdxtHn	mwPlyGetAdxtHn	ee-gcc2.96 -O2 -G0 -g3	C
+f2	main	0x00160660	func_00160660	25	decomp	decomp.me/8x5mt	mwPlyFxSetOutZoffset	mwPlyFxSetOutZoffset	ee-gcc2.96 -O2	C
 f2	main	0x001607C0	MWSFSFX_Init	10	decomp	decomp.me/68P7J	MWSFSFX_Init	MWSFSFX_Init	ee-gcc2.96 -O2 -G0	C
 f2	main	0x001611A8	MWSFSFX_SetCompoMode	11	decomp	decomp.me/YUGEr	SND_fn_vSetNbVoiceWishedSnd	SND_fn_vSetNbVoiceWishedSnd	ee-gcc2.96 -O2 -G0	C
-f2	main	0x001611D8	func_001611D8	23	decomp	decomp.me/WNSmi	mwPlyFxGetOutZoffset	mwPlyFxGetOutZoffset	ee-gcc2.96 -O2	asm
+f2	main	0x001611D8	func_001611D8	23	decomp	decomp.me/WNSmi	mwPlyFxGetOutZoffset	mwPlyFxGetOutZoffset	ee-gcc2.96 -O2	C
 f2	main	0x00161298	mwPlyFxGetOutBufPitchHeight	31	decomp	decomp.me/sS4SY	mwPlyFxGetOutBufSize	mwPlyFxGetOutBufSize	ee-gcc2.96 -O2	C
-f2	main	0x001613E0	func_001613E0	25	decomp	decomp.me/8x5mt	mwPlyFxSetOutZoffset	mwPlyFxSetOutZoffset	ee-gcc2.96 -O2	asm
-f2	main	0x00161448	func_00161448	23	decomp	decomp.me/WNSmi	mwPlyFxGetOutZoffset	mwPlyFxGetOutZoffset	ee-gcc2.96 -O2	asm
-f2	main	0x001614A8	func_001614A8	25	decomp	decomp.me/8x5mt	mwPlyFxSetOutZoffset	mwPlyFxSetOutZoffset	ee-gcc2.96 -O2	asm
-f2	main	0x00161510	func_00161510	23	decomp	decomp.me/WNSmi	mwPlyFxGetOutZoffset	mwPlyFxGetOutZoffset	ee-gcc2.96 -O2	asm
-f2	main	0x00162108	func_00162108	25	decomp	decomp.me/8x5mt	mwPlyFxSetOutZoffset	mwPlyFxSetOutZoffset	ee-gcc2.96 -O2	asm
-f2	main	0x00162170	func_00162170	23	decomp	decomp.me/WNSmi	mwPlyFxGetOutZoffset	mwPlyFxGetOutZoffset	ee-gcc2.96 -O2	asm
+f2	main	0x001613E0	func_001613E0	25	decomp	decomp.me/8x5mt	mwPlyFxSetOutZoffset	mwPlyFxSetOutZoffset	ee-gcc2.96 -O2	C
+f2	main	0x00161448	func_00161448	23	decomp	decomp.me/WNSmi	mwPlyFxGetOutZoffset	mwPlyFxGetOutZoffset	ee-gcc2.96 -O2	C
+f2	main	0x001614A8	func_001614A8	25	decomp	decomp.me/8x5mt	mwPlyFxSetOutZoffset	mwPlyFxSetOutZoffset	ee-gcc2.96 -O2	C
+f2	main	0x00161510	func_00161510	23	decomp	decomp.me/WNSmi	mwPlyFxGetOutZoffset	mwPlyFxGetOutZoffset	ee-gcc2.96 -O2	C
+f2	main	0x00162108	func_00162108	25	decomp	decomp.me/8x5mt	mwPlyFxSetOutZoffset	mwPlyFxSetOutZoffset	ee-gcc2.96 -O2	C
+f2	main	0x00162170	func_00162170	23	decomp	decomp.me/WNSmi	mwPlyFxGetOutZoffset	mwPlyFxGetOutZoffset	ee-gcc2.96 -O2	C
 f2	main	0x001640E0	MWSTM_SetRdSct	10	decomp	decomp.me/VKDLz	MWSTM_SetRdSct	MWSTM_SetRdSct	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00164110	MWSTM_SeekSct	40	decomp	decomp.me/F6gPf	MWSTM_SeekSct	MWSTM_SeekSct	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00164240	MWSTM_GetFsizeByte	10	decomp	decomp.me/UnTTC	MWSTM_GetFsizeByte	MWSTM_GetFsizeByte	ee-gcc2.96 -O2	C
 f2	main	0x00164398	MWSTM_ReqStop	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.96 -O2 -G0	C
 f2	main	0x001643C0	func_001643C0	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.96 -O2 -G0	C
+f2	main	0x00164658	SFADXT_Finish	10	decomp	decomp.me/ihREB	gsCdvDiscReady	gsCdvDiscReady	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00166540	sfbuf_MakeBufPtr	14	decomp	decomp.me/Uo97w	sfbuf_MakeBufPtr	sfbuf_MakeBufPtr	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00166FA0	sfbuf_PeekChunk	61	decomp	decomp.me/mo6zW	sfbuf_PeekChunk	sfbuf_PeekChunk	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00167098	sfbuf_MoveChunk	22	decomp	decomp.me/CJ2xZ	sfbuf_MoveChunk	sfbuf_MoveChunk	ee-gcc2.96 -O2 -g2	C
-f2	main	0x001679E0	SFBUF_RingGetDataSiz	10	decomp	decomp.me/yBF2f	SFBUF_RingGetDataSiz	SFBUF_RingGetDataSiz	ee-gcc2.96 -O2	asm
-f2	main	0x00167A08	func_00167A08	10	decomp	decomp.me/yBF2f	SFBUF_RingGetDataSiz	SFBUF_RingGetDataSiz	ee-gcc2.96 -O2	asm
+f2	main	0x001679E0	SFBUF_RingGetDataSiz	10	decomp	decomp.me/yBF2f	SFBUF_RingGetDataSiz	SFBUF_RingGetDataSiz	ee-gcc2.96 -O2	C
+f2	main	0x00167A08	func_00167A08	10	decomp	decomp.me/yBF2f	SFBUF_RingGetDataSiz	SFBUF_RingGetDataSiz	ee-gcc2.96 -O2	C
 f2	main	0x00168D28	sfhds_ReadLong	11	decomp	decomp.me/iY8BI	sfhds_ReadLong	sfhds_ReadLong	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00168D58	SFHDS_IsSfdHeader	21	decomp	decomp.me/sTlMO	SFHDS_IsSfdHeader	SFHDS_IsSfdHeader	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00168E68	sfhds_CopyFhd	52	decomp	decomp.me/HCAXb	sfhds_CopyFhd	sfhds_CopyFhd	ee-gcc2.96 -O2 -g2	C
@@ -2176,13 +2211,13 @@ f2	main	0x001723B8	sfply_ExecOneSub	10	decomp	Megami-Decomps/dds-decomp	src/dds1
 f2	main	0x00174FF8	SFD_SetCond	45	decomp	decomp.me/QCpxe	SFD_SetCond	SFD_SetCond	ee-gcc2.96 -O2 -g2 -G0	C
 f2	main	0x00175248	SFD_GetCond	39	decomp	decomp.me/F4BvO	SFD_GetCond	SFD_GetCond	ee-gcc2.96 -O2 -g2 -G0	C
 f2	main	0x001755B0	SFD_GetTrHn	31	decomp	decomp.me/rzrYn	SFD_GetTrHn	SFD_GetTrHn	ee-gcc2.96 -O2 -G0 -g2	C
-f2	main	0x00175910	SFTIM_InitTtu	17	decomp	decomp.me/C28TO	SFTIM_InitTtu	SFTIM_InitTtu	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00175D80	func_00175E00	19	decomp	decomp.me/dTob1	SFTIM_GetAudioStartSample	SFTIM_GetAudioStartSample	ee-gcc2.96 -O2 -g2 -G0	asm
+f2	main	0x00175910	SFTIM_InitTtu	17	decomp	decomp.me/C28TO	SFTIM_InitTtu	SFTIM_InitTtu	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00175D80	func_00175E00	19	decomp	decomp.me/dTob1	SFTIM_GetAudioStartSample	SFTIM_GetAudioStartSample	ee-gcc2.96 -O2 -g2 -G0	C
 f2	main	0x00177130	SFTMR_AddTsum	15	decomp	decomp.me/aSe2o	UTY_AddTsum	UTY_AddTsum	ee-gcc2.96 -O2	C
 f2	main	0x00177170	SFTRN_Init	38	decomp	decomp.me/vXVKf	SFTRN_Init	SFTRN_Init	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00177220	sftrn_CallTrEntry	32	decomp	decomp.me/6s9fm	sftrn_CallTrEntry	sftrn_CallTrEntry	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00177650	sftrn_BuildAudio	39	decomp	decomp.me/3jra3	sftrn_BuildAudio	sftrn_BuildAudio	ee-gcc2.96 -O2 -g2	C
-f2	main	0x00178CD8	SFH_Init	36	decomp	decomp.me/tFn8R	SFH_Init	SFH_Init	ee-gcc2.96 -O2 -g2 -G0	asm
+f2	main	0x00178CD8	SFH_Init	36	decomp	decomp.me/tFn8R	SFH_Init	SFH_Init	ee-gcc2.96 -O2 -g2 -G0	C
 f2	main	0x00178D68	SFH_Finish	17	decomp	decomp.me/pxxYa	SFH_Finish	SFH_Finish	ee-gcc2.96 -O2 -G0	C
 f2	main	0x00178E78	SFH_Destroy	12	decomp	decomp.me/AxhGr	SFH_Destroy	SFH_Destroy	ee-gcc2.96 -O2	C
 f2	main	0x00178EF8	initLibWork	20	decomp	decomp.me/BB8CV	initLibWork	initLibWork	ee-gcc2.96 -O2 -g2	C
@@ -2192,63 +2227,63 @@ f2	main	0x001790B8	SFH_IsExistStmId	27	decomp	decomp.me/whRYv	SFH_IsExistStmId	S
 f2	main	0x00179128	SFH_IsEffFtrInf	52	decomp	decomp.me/gSrUd	SFH_IsEffFtrInf	SFH_IsEffFtrInf	ee-gcc2.96 -O2 -g2	C
 f2	main	0x001791F8	searchStmId	18	decomp	decomp.me/xj2re	searchStmId	searchStmId	ee-gcc2.96 -O2 -g2	C
 f2	main	0x00179240	SFH_AnlySfdFname	28	decomp	decomp.me/wbXpD	SFH_AnlySfdFname	SFH_AnlySfdFname	ee-gcc2.96 -O2 -g2	C
-f2	main	0x001792B0	SFH_AnlySfdTimStmp	27	decomp	decomp.me/yomrq	SFH_AnlySfdTimStmp	SFH_AnlySfdTimStmp	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179320	SFH_AnlyHdrToolInf	36	decomp	decomp.me/2M24x	SFH_AnlyHdrToolInf	SFH_AnlyHdrToolInf	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x001793B0	SFH_AnlyHdrToolVer	20	decomp	decomp.me/iu8hx	SFH_AnlyHdrToolVer	SFH_AnlyHdrToolVer	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179400	SFH_AnalyHdrComment	52	decomp	decomp.me/gSKzg	SFH_AnalyHdrComment	SFH_AnalyHdrComment	ee-gcc2.96 -O2	asm
-f2	main	0x001794D0	SFH_AnlyHdrSiz	18	decomp	decomp.me/krcqq	SFH_AnlyHdrSiz	SFH_AnlyHdrSiz	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179518	SFH_AnlyPackType	18	decomp	decomp.me/1snCt	SFH_AnlyPackType	SFH_AnlyPackType	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179560	SFH_AnlyPketSizLen	18	decomp	decomp.me/1dODG	SFH_AnlyPketSizLen	SFH_AnlyPketSizLen	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x001795A8	SFH_AnlyPackSiz	18	decomp	decomp.me/VfYSS	SFH_AnlyPackSiz	SFH_AnlyPackSiz	ee-gcc2.96 -O2 -g2	asm
+f2	main	0x001792B0	SFH_AnlySfdTimStmp	27	decomp	decomp.me/yomrq	SFH_AnlySfdTimStmp	SFH_AnlySfdTimStmp	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179320	SFH_AnlyHdrToolInf	36	decomp	decomp.me/2M24x	SFH_AnlyHdrToolInf	SFH_AnlyHdrToolInf	ee-gcc2.96 -O2 -g2	C
+f2	main	0x001793B0	SFH_AnlyHdrToolVer	20	decomp	decomp.me/iu8hx	SFH_AnlyHdrToolVer	SFH_AnlyHdrToolVer	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179400	SFH_AnalyHdrComment	52	decomp	decomp.me/gSKzg	SFH_AnalyHdrComment	SFH_AnalyHdrComment	ee-gcc2.96 -O2	C
+f2	main	0x001794D0	SFH_AnlyHdrSiz	18	decomp	decomp.me/krcqq	SFH_AnlyHdrSiz	SFH_AnlyHdrSiz	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179518	SFH_AnlyPackType	18	decomp	decomp.me/1snCt	SFH_AnlyPackType	SFH_AnlyPackType	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179560	SFH_AnlyPketSizLen	18	decomp	decomp.me/1dODG	SFH_AnlyPketSizLen	SFH_AnlyPketSizLen	ee-gcc2.96 -O2 -g2	C
+f2	main	0x001795A8	SFH_AnlyPackSiz	18	decomp	decomp.me/VfYSS	SFH_AnlyPackSiz	SFH_AnlyPackSiz	ee-gcc2.96 -O2 -g2	C
 f2	main	0x001795F0	getToolVer	24	decomp	decomp.me/ASqXM	getToolVer	getToolVer	ee-gcc2.96 -O2 -g2	C
-f2	main	0x001796D8	SFH_AnlyNumElemTot	18	decomp	decomp.me/SJliq	SFH_AnlyNumElemTot	SFH_AnlyNumElemTot	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179720	SFH_AnlyNumElemAud	18	decomp	decomp.me/VlkpF	SFH_AnlyNumElemAud	SFH_AnlyNumElemAud	ee-gcc2.96 -O2	asm
-f2	main	0x00179768	SFH_AnlyNumElemVid	18	decomp	decomp.me/k2Nus	SFH_AnlyNumElemVid	SFH_AnlyNumElemVid	ee-gcc2.96 -O2	asm
-f2	main	0x001797B0	SFH_AnlyNumElemPrv	18	decomp	decomp.me/TUmVg	SFH_AnlyNumElemPrv	SFH_AnlyNumElemPrv	ee-gcc2.96 -O2	asm
-f2	main	0x001797F8	SFH_AnlyByteRate	25	decomp	decomp.me/EPPaC	SFH_AnlyByteRate	SFH_AnlyByteRate	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179860	SFH_AnlyMaxPlyLenAud	18	decomp	decomp.me/sOUZH	SFH_AnlyMaxPlyLenAud	SFH_AnlyMaxPlyLenAud	ee-gcc2.96 -O2	asm
-f2	main	0x001798A8	SFH_AnlyMaxPlyLenVid	18	decomp	decomp.me/BRuLH	SFH_AnlyMaxPlyLenVid	SFH_AnlyMaxPlyLenVid	ee-gcc2.96 -O2	asm
-f2	main	0x001798F0	SFH_AnlyMaxFrmNum	18	decomp	decomp.me/LfmQx	SFH_AnlyMaxFrmNum	SFH_AnlyMaxFrmNum	ee-gcc2.96 -O2	asm
-f2	main	0x00179938	func_00179938	28	decomp	decomp.me/69UDq	SFH_AnlyElemFname	SFH_AnlyElemFname	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x001799A8	func_001799A8	28	decomp	decomp.me/qDzlI	SFH_AnlyElemTimStmp	SFH_AnlyElemTimStmp	ee-gcc2.96 -O2	asm
+f2	main	0x001796D8	SFH_AnlyNumElemTot	18	decomp	decomp.me/SJliq	SFH_AnlyNumElemTot	SFH_AnlyNumElemTot	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179720	SFH_AnlyNumElemAud	18	decomp	decomp.me/VlkpF	SFH_AnlyNumElemAud	SFH_AnlyNumElemAud	ee-gcc2.96 -O2	C
+f2	main	0x00179768	SFH_AnlyNumElemVid	18	decomp	decomp.me/k2Nus	SFH_AnlyNumElemVid	SFH_AnlyNumElemVid	ee-gcc2.96 -O2	C
+f2	main	0x001797B0	SFH_AnlyNumElemPrv	18	decomp	decomp.me/TUmVg	SFH_AnlyNumElemPrv	SFH_AnlyNumElemPrv	ee-gcc2.96 -O2	C
+f2	main	0x001797F8	SFH_AnlyByteRate	25	decomp	decomp.me/EPPaC	SFH_AnlyByteRate	SFH_AnlyByteRate	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179860	SFH_AnlyMaxPlyLenAud	18	decomp	decomp.me/sOUZH	SFH_AnlyMaxPlyLenAud	SFH_AnlyMaxPlyLenAud	ee-gcc2.96 -O2	C
+f2	main	0x001798A8	SFH_AnlyMaxPlyLenVid	18	decomp	decomp.me/BRuLH	SFH_AnlyMaxPlyLenVid	SFH_AnlyMaxPlyLenVid	ee-gcc2.96 -O2	C
+f2	main	0x001798F0	SFH_AnlyMaxFrmNum	18	decomp	decomp.me/LfmQx	SFH_AnlyMaxFrmNum	SFH_AnlyMaxFrmNum	ee-gcc2.96 -O2	C
+f2	main	0x00179938	func_00179938	28	decomp	decomp.me/69UDq	SFH_AnlyElemFname	SFH_AnlyElemFname	ee-gcc2.96 -O2 -g2	C
+f2	main	0x001799A8	func_001799A8	28	decomp	decomp.me/qDzlI	SFH_AnlyElemTimStmp	SFH_AnlyElemTimStmp	ee-gcc2.96 -O2	C
 f2	main	0x00179A18	getElemInfPtr	21	decomp	decomp.me/oJ8Su	getElemInfPtr	getElemInfPtr	ee-gcc2.96 -O2 -g2	C
-f2	main	0x00179A70	SFH_AnlyElemCodecAud	26	decomp	decomp.me/ltCoc	SFH_AnlyElemCodecAud	SFH_AnlyElemCodecAud	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179AD8	SFH_AnlyElemLayer	32	decomp	decomp.me/uDhpv	SFH_AnlyElemLayer	SFH_AnlyElemLayer	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179B58	SFH_AnlyElemChNum	26	decomp	decomp.me/K2NYI	SFH_AnlyElemChNum	SFH_AnlyElemChNum	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179BC0	SFH_AnlyElemSmpHz	26	decomp	decomp.me/hb4b6	SFH_AnlyElemSmpHz	SFH_AnlyElemSmpHz	ee-gcc2.96 -O2	asm
-f2	main	0x00179C28	SFH_AnlyElemCodecVid	26	decomp	decomp.me/uzjn7	SFH_AnlyElemCodecVid	SFH_AnlyElemCodecVid	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179C90	SFH_AnlyElemBitRate	28	decomp	decomp.me/sGXlo	SFH_AnlyElemBitRate	SFH_AnlyElemBitRate	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179D00	SFH_AnlyElemPicSz	42	decomp	decomp.me/yt8IM	SFH_AnlyElemPicSz	SFH_AnlyElemPicSz	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179DA8	SFH_AnlyElemPicRate	27	decomp	decomp.me/NXrCB	SFH_AnlyElemPicRate	SFH_AnlyElemPicRate	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179E18	SFH_AnlyFtrColType	26	decomp	decomp.me/LhNMb	SFH_AnlyFtrColType	SFH_AnlyFtrColType	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179E80	SFH_AnlyFtrPicType	26	decomp	decomp.me/f9yFH	SFH_AnlyFtrPicType	SFH_AnlyFtrPicType	ee-gcc2.96 -O2	asm
-f2	main	0x00179EE8	SFH_AnlyFtrFixFlg	27	decomp	decomp.me/d4sgW	SFH_AnlyFtrFixFlg	SFH_AnlyFtrFixFlg	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179F58	SFH_AnlyFtrShcFixFlg	28	decomp	decomp.me/s83vs	SFH_AnlyFtrShcFixFlg	SFH_AnlyFtrShcFixFlg	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x00179FC8	SFH_AnlyFtrExpand	26	decomp	decomp.me/eOFju	SFH_AnlyFtrExpand	SFH_AnlyFtrExpand	ee-gcc2.96 -O2	asm
-f2	main	0x0017A030	SFH_AnlyFtrGopN	30	decomp	decomp.me/MQxUD	SFH_AnlyFtrGopN	SFH_AnlyFtrGopN	ee-gcc2.96 -O2	asm
-f2	main	0x0017A0A8	SFH_AnlyFtrGopM	30	decomp	decomp.me/wWd1r	SFH_AnlyFtrGopM	SFH_AnlyFtrGopM	ee-gcc2.96 -O2	asm
-f2	main	0x0017A120	SFH_AnlyFtrFxType	33	decomp	decomp.me/Cso1k	SFH_AnlyFtrFxType	SFH_AnlyFtrFxType	ee-gcc2.96 -O2 -g2	asm
-f2	main	0x0017A1A8	getPicRate	28	decomp	decomp.me/3LhVc	getPicRate	getPicRate	ee-gcc2.96 -O2 -g2	asm
+f2	main	0x00179A70	SFH_AnlyElemCodecAud	26	decomp	decomp.me/ltCoc	SFH_AnlyElemCodecAud	SFH_AnlyElemCodecAud	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179AD8	SFH_AnlyElemLayer	32	decomp	decomp.me/uDhpv	SFH_AnlyElemLayer	SFH_AnlyElemLayer	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179B58	SFH_AnlyElemChNum	26	decomp	decomp.me/K2NYI	SFH_AnlyElemChNum	SFH_AnlyElemChNum	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179BC0	SFH_AnlyElemSmpHz	26	decomp	decomp.me/hb4b6	SFH_AnlyElemSmpHz	SFH_AnlyElemSmpHz	ee-gcc2.96 -O2	C
+f2	main	0x00179C28	SFH_AnlyElemCodecVid	26	decomp	decomp.me/uzjn7	SFH_AnlyElemCodecVid	SFH_AnlyElemCodecVid	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179C90	SFH_AnlyElemBitRate	28	decomp	decomp.me/sGXlo	SFH_AnlyElemBitRate	SFH_AnlyElemBitRate	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179D00	SFH_AnlyElemPicSz	42	decomp	decomp.me/yt8IM	SFH_AnlyElemPicSz	SFH_AnlyElemPicSz	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179DA8	SFH_AnlyElemPicRate	27	decomp	decomp.me/NXrCB	SFH_AnlyElemPicRate	SFH_AnlyElemPicRate	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179E18	SFH_AnlyFtrColType	26	decomp	decomp.me/LhNMb	SFH_AnlyFtrColType	SFH_AnlyFtrColType	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179E80	SFH_AnlyFtrPicType	26	decomp	decomp.me/f9yFH	SFH_AnlyFtrPicType	SFH_AnlyFtrPicType	ee-gcc2.96 -O2	C
+f2	main	0x00179EE8	SFH_AnlyFtrFixFlg	27	decomp	decomp.me/d4sgW	SFH_AnlyFtrFixFlg	SFH_AnlyFtrFixFlg	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179F58	SFH_AnlyFtrShcFixFlg	28	decomp	decomp.me/s83vs	SFH_AnlyFtrShcFixFlg	SFH_AnlyFtrShcFixFlg	ee-gcc2.96 -O2 -g2	C
+f2	main	0x00179FC8	SFH_AnlyFtrExpand	26	decomp	decomp.me/eOFju	SFH_AnlyFtrExpand	SFH_AnlyFtrExpand	ee-gcc2.96 -O2	C
+f2	main	0x0017A030	SFH_AnlyFtrGopN	30	decomp	decomp.me/MQxUD	SFH_AnlyFtrGopN	SFH_AnlyFtrGopN	ee-gcc2.96 -O2	C
+f2	main	0x0017A0A8	SFH_AnlyFtrGopM	30	decomp	decomp.me/wWd1r	SFH_AnlyFtrGopM	SFH_AnlyFtrGopM	ee-gcc2.96 -O2	C
+f2	main	0x0017A120	SFH_AnlyFtrFxType	33	decomp	decomp.me/Cso1k	SFH_AnlyFtrFxType	SFH_AnlyFtrFxType	ee-gcc2.96 -O2 -g2	C
+f2	main	0x0017A1A8	getPicRate	28	decomp	decomp.me/3LhVc	getPicRate	getPicRate	ee-gcc2.96 -O2 -g2	C
 f2	main	0x0017A218	isEnableAudFtr	16	decomp	decomp.me/e0bhl	isEnableAudFtr	isEnableAudFtr	ee-gcc2.96 -O2 -g2	C
 f2	main	0x0017A258	isEnableVidFtr	16	decomp	decomp.me/mOVGZ	isEnableVidFtr	isEnableVidFtr	ee-gcc2.96 -O2	C
-f2	main	0x0017A2F8	sfxalp_InitLibWork	15	decomp	decomp.me/xA8Ur	sfxalp_InitLibWork	sfxalp_InitLibWork	ee-gcc2.96 -O2	asm
+f2	main	0x0017A2F8	sfxalp_InitLibWork	15	decomp	decomp.me/xA8Ur	sfxalp_InitLibWork	sfxalp_InitLibWork	ee-gcc2.96 -O2	C
 f2	main	0x0017A340	SFXA_Create	22	decomp	decomp.me/z1rI3	SFXZ_Create	SFXZ_Create	ee-gcc2.96 -O2 -g2	C
 f2	main	0x0017A438	SFXA_MakeAlpLumiTbl	15	decomp	decomp.me/FL671	SFXA_MakeAlpLumiTbl	SFXA_MakeAlpLumiTbl	ee-gcc2.96 -O2 -g2	C
-f2	main	0x0017D3C0	sfxzmv_InitLibWork	16	decomp	decomp.me/t9gxb	sfxzmv_InitLibWork	sfxzmv_InitLibWork	ee-gcc2.96 -O2 -g2	asm
+f2	main	0x0017D3C0	sfxzmv_InitLibWork	16	decomp	decomp.me/t9gxb	sfxzmv_InitLibWork	sfxzmv_InitLibWork	ee-gcc2.96 -O2 -g2	C
 f2	main	0x0017D408	SFXZ_Create	22	decomp	decomp.me/z1rI3	SFXZ_Create	SFXZ_Create	ee-gcc2.96 -O2 -g2	C
 f2	main	0x0017D4E8	SFXZ_SetTagInf	10	decomp	decomp.me/XXIrW	SFXZ_SetTagInf	SFXZ_SetTagInf	ee-gcc2.96 -O2 -g2	C
 f2	main	0x0017D510	sfxzmv_SetTagGrp	58	decomp	decomp.me/OXZVo	sfxzmv_SetTagGrp	sfxzmv_SetTagGrp	ee-gcc2.96 -O2 -g2	C
-f2	main	0x0017D5F8	func_0017D5F8	12	decomp	decomp.me/G0aB2	SFXZ_GetTagInf	SFXZ_GetTagInf	ee-gcc2.96 -O2 -g2	asm
+f2	main	0x0017D5F8	func_0017D5F8	12	decomp	decomp.me/G0aB2	SFXZ_GetTagInf	SFXZ_GetTagInf	ee-gcc2.96 -O2 -g2	C
 f2	main	0x0017DF78	SFXZ_SetZclip	25	decomp	decomp.me/q2RvJ	SFXZ_SetZclip	SFXZ_SetZclip	ee-gcc2.96 -O2 -g2	C
 f2	main	0x0017DFE0	sfxzmv_IsOkZclip	11	decomp	decomp.me/E7rsj	sfxzmv_IsOkZclip	sfxzmv_IsOkZclip	ee-gcc2.96 -O2	C
 f2	main	0x0017E028	SFXZ_IsSetZclip	10	decomp	decomp.me/qM8nG	SFXZ_IsSetZclip	SFXZ_IsSetZclip	ee-gcc2.96 -g2 -O2	C
 f2	main	0x0017E078	SUD_Init	19	decomp	decomp.me/6vhCt	SUD_Init	SUD_Init	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x0017E268	func_0017E268	16	decomp	decomp.me/NR0ku	SUD_AnalyTypeDivField	SUD_AnalyTypeDivField	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x0017E2A8	func_0017E2A8	16	decomp	decomp.me/YjAyx	SUD_AnalyTypeCcs	SUD_AnalyTypeCcs	ee-gcc2.96 -O2 -G0	asm
+f2	main	0x0017E268	func_0017E268	16	decomp	decomp.me/NR0ku	SUD_AnalyTypeDivField	SUD_AnalyTypeDivField	ee-gcc2.96 -O2 -G0	C
+f2	main	0x0017E2A8	func_0017E2A8	16	decomp	decomp.me/YjAyx	SUD_AnalyTypeCcs	SUD_AnalyTypeCcs	ee-gcc2.96 -O2 -G0	C
 f2	main	0x0017E530	UTY_GetTmr	68	decomp	decomp.me/3taxY	UTY_GetTmr	UTY_GetTmr	ee-gcc2.96 -O2 -G0 -g3	asm
-f2	main	0x0017E668	UTY_TmrToUsec	16	decomp	decomp.me/XLklB	UTY_TmrToUsec	UTY_TmrToUsec	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x0017E6A8	UTY_TmrToMsec	13	decomp	decomp.me/Ijdtu	UTY_TmrToMsec	UTY_TmrToMsec	ee-gcc2.96 -O2 -G0	asm
-f2	main	0x0017E728	func_0017E728	15	decomp	decomp.me/aSe2o	UTY_AddTsum	UTY_AddTsum	ee-gcc2.96 -O2	asm
+f2	main	0x0017E668	UTY_TmrToUsec	16	decomp	decomp.me/XLklB	UTY_TmrToUsec	UTY_TmrToUsec	ee-gcc2.96 -O2 -G0	C
+f2	main	0x0017E6A8	UTY_TmrToMsec	13	decomp	decomp.me/Ijdtu	UTY_TmrToMsec	UTY_TmrToMsec	ee-gcc2.96 -O2 -G0	C
+f2	main	0x0017E728	func_0017E728	15	decomp	decomp.me/aSe2o	UTY_AddTsum	UTY_AddTsum	ee-gcc2.96 -O2	C
 f2	main	0x0017F0E8	_sceVu0ecossin	28	decomp	ethteck/kh1	src/lib/libvu0.c	_sceVu0ecossin	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x0017F440	sceVu0RotMatrix	20	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0RotMatrix	ee-gcc2.9-991111 -O2 -G0	C
 f2	main	0x0017F518	sceVu0CameraMatrix	44	decomp	DabDavis/socom2-decomp	src/lib/sdk/libvu0.c	sceVu0CameraMatrix	ee-gcc2.9-991111 -O2 -G0	C
@@ -2388,3 +2423,4 @@ f2	nethttp	0x006B9830	xrealloc	14	decomp	DabDavis/socom2-decomp	src/lib/sdk/inet
 f2	nethttp	0x006D23E0	DSA_set_default_method_verify_cb	10	decomp	decomp.me/GITdW	MWSFLIB_SetSeekFlg	MWSFLIB_SetSeekFlg	ee-gcc2.9-991111-01+as210 -O2 -G0	C
 f2	nethttp	0x006D2408	DSA_set_default_method_p_dup_cb	10	decomp	decomp.me/PEBEU	MWSFD_SetUsePicUsr	MWSFD_SetUsePicUsr	ee-gcc2.9-991111-01+as210 -O2 -G0	C
 f2	nethttp	0x006F8530	sk_pop_free	10	decomp	Megami-Decomps/dds-decomp	src/dds1/sdk/libkernl.c	Exit	ee-gcc2.9-991111-01 -O2 -G0	asm
+f2	nethttp	0x00701920	HttpTaskCleanup	10	decomp	decomp.me/ihREB	gsCdvDiscReady	gsCdvDiscReady	ee-gcc2.9-991111-01+as210 -O2 -G0	C

@@ -498,6 +498,23 @@ void ADXT_EntryFltFunc(ADXT adxt, void (*f)(), void *obj)
     ADXSJD_EntryFltFunc(adxt->sjd, f, obj);
 }
 
+// cc: ee-gcc2.96 -g2 -O2
+void ADXERR_CallErrFunc2(s8*, s8*);                     /* extern */
+s32 LSC_EntryFname(void *);                          /* extern */
+
+void ADXT_EntryFname(ADX_TALK* adxt, s8* fname) {
+    void* lsc = adxt->lsc;
+
+    if (adxt == NULL) {
+        ADXERR_CallErrFunc1("E02080848 ADXT_EntryFname: parameter error");
+        return;
+    }
+
+    if (LSC_EntryFname(lsc) < 0) {
+        ADXERR_CallErrFunc2("E0010601:Can't entry file\n", fname);
+    }
+}
+
 // cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
 Sint32 ADXSTM_GetStat(ADXSTM stm);     
 
@@ -1251,6 +1268,11 @@ void ADXT_Pause(ADXT adxt, Sint32 sw)
 
 }
 
+// cc: ee-gcc2.96 -O2
+void ADXT_ReleaseSeamless(ADXT adxt) {
+    // Do nothing
+}
+
 // cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
 void ADXT_Init(void);                      
 static Sint32 adxt_init_cnt;
@@ -1634,6 +1656,25 @@ void ADXT_StartFname(ADXT adxt, Char8* fname) {
     ADXT_SetLnkSw(adxt, 0);
 }
 
+// cc: ee-gcc2.96 -O2 -g2
+void LSC_SetLpFlg(void*, s32);                           /* extern */
+void LSC_Stop(void*);                                  /* extern */
+
+void ADXT_StartFnameLp(ADX_TALK* adxt, s8* fname) {
+    void* lsc;
+
+    if (adxt == NULL || fname == NULL) {
+        ADXERR_CallErrFunc1("E02080852 ADXT_StartFnameLp: parameter error");
+        return;
+    }
+
+    lsc = adxt->lsc;
+    LSC_Stop(lsc);
+    ADXT_EntryFname(adxt, fname);
+    LSC_SetLpFlg(lsc, 1);
+    ADXT_StartSeamless(adxt);
+}
+
 // cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
 void ADXT_StartMem2(ADXT adxt, void *adxdat, Sint32 datlen);                            
 
@@ -1786,6 +1827,35 @@ void ADXT_StartMemIdx(ADXT adxt, void *acx, Sint32 no)
         
         ADXCRS_Unlock();
     }
+}
+
+// cc: ee-gcc2.96 -O2 -g2
+void ADXCRS_Lock();                                    /* extern */
+void ADXCRS_Unlock();                                  /* extern */
+void ADXT_StopWithoutLsc();                            /* extern */
+void LSC_SetFlowLimit(void*, s32);                     /* extern */
+void LSC_Start(void*);                                 /* extern */
+void adxt_start_sj(ADX_TALK*, SJ_OBJ*);                /* extern */
+
+void ADXT_StartSeamless(ADX_TALK* adxt) {
+    SJ_OBJ* sj;
+    void* lsc = adxt->lsc;
+
+    if (adxt == NULL) {
+        ADXERR_CallErrFunc1("E02080850 ADXT_StartSeamless: parameter error");
+        return;
+    }
+
+    ADXT_StopWithoutLsc();
+    ADXCRS_Lock();
+    adxt_start_sj(adxt, adxt->sjf);
+    sj = adxt->sji;
+    sj->vtbl->Reset(sj);
+    adxt->pmode = 4;
+    LSC_SetFlowLimit(lsc, adxt->minsct << 11);
+    ADXCRS_Unlock();
+    LSC_Start(lsc);
+    ADXT_SetLnkSw(adxt, 1);
 }
 
 // cc: ee-gcc2.9-991111-01 -O2 -g2 -G4

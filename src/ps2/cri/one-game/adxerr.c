@@ -19,6 +19,15 @@ void ADXERR_EntryErrFunc(void (*func)(), void *obj)
     adxerr_obj = obj;
 }
 
+// cc: ee-gcc2.96 -O2 -G0 -g2
+void SVM_SetCbErr(void (*arg0)(void*, s8*), void* arg1);                                   /* extern */
+
+void ADXERR_EntryErrFunc(void (*arg0)(void*, s8*), void* arg1) {
+    adxerr_func = arg0;
+    adxerr_obj = arg1;
+    SVM_SetCbErr(arg0, arg1);
+}
+
 // cc: ee-gcc2.9-991111-01 -O2 -g2
 void ADXERR_Finish(void) {
     memset(&adxerr_msg, 0, sizeof(adxerr_msg));
@@ -40,6 +49,17 @@ void ADXERR_Finish(void)
     adxerr_obj = NULL;
 }
 
+// cc: ee-gcc2.96 -O2 -G0 -g2
+void* adxerr_func;
+char adxerr_msg[0x100];
+void* adxerr_obj;
+
+void ADXERR_Finish() {
+    memset(&adxerr_msg, 0, sizeof(adxerr_msg));
+    adxerr_func = NULL;
+    adxerr_obj = NULL;
+}
+
 // cc: ee-gcc2.9-991111-01 -O2 -g2
 void ADXERR_Init(void) {
     memset(&adxerr_msg, 0, sizeof(adxerr_msg));
@@ -57,6 +77,17 @@ void ADXERR_Init(void)
 {
     memset(adxerr_msg, 0, sizeof(adxerr_msg));
     
+    adxerr_func = NULL;
+    adxerr_obj = NULL;
+}
+
+// cc: ee-gcc2.96 -O2 -G0 -g2
+void* adxerr_func;
+char adxerr_msg[0x100];
+void* adxerr_obj;
+
+void ADXERR_Init(void) {
+    memset(&adxerr_msg, 0, sizeof(adxerr_msg));
     adxerr_func = NULL;
     adxerr_obj = NULL;
 }

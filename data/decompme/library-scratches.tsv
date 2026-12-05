@@ -1,10 +1,35 @@
 platform	library	function	compiler	flags	slug
+ps1	Sony SDK	PadUpdateActuators	psyq4.3	-O2 -G0 -fsigned-char	CqOGL
 ps2	CRI	ADXAMP_Create	ee-gcc2.9-991111-01	-O2 -g2 -G4	d3uJG
+ps2	CRI	ADXAMP_Destroy	ee-gcc2.9-991111-01	-O2 -g2 -G4	EPyMY
+ps2	CRI	ADXAMP_Destroy	ee-gcc2.96	-O2 -g2	bWwKl
+ps2	CRI	ADXAMP_ExecHndl	ee-gcc2.9-991111-01	-O2 -g2	60SUz
+ps2	CRI	ADXAMP_ExecHndl	ee-gcc2.9-991111-01	-O2 -g2 -G4	DdXdN
+ps2	CRI	ADXAMP_ExecServer	ee-gcc2.9-991111-01	-O2 -g2 -G4	AXhBs
+ps2	CRI	ADXAMP_Finish	ee-gcc2.96	-O2 -G0 -g2	bognJ
+ps2	CRI	ADXAMP_Finish	ee-gcc2.96	-O2 -g2 -G0	6dGYp
+ps2	CRI	ADXAMP_Finish	ee-gcc2.9-991111-01	-O2 -g2 -G4	D2fCC
+ps2	CRI	ADXAMP_GetExtractNumSmpl	ee-gcc2.9-991111-01	-O2 -g2 -G4	w4Cl0
+ps2	CRI	ADXAMP_GetFrmLen	ee-gcc2.9-991111-01	-O2 -g2 -G4	kHj9e
+ps2	CRI	ADXAMP_GetFrmPrd	ee-gcc2.9-991111-01	-O2 -g2 -G4	JVD2T
+ps2	CRI	ADXAMP_GetSfreq	ee-gcc2.9-991111-01	-O2 -g2 -G4	xqaQp
+ps2	CRI	ADXAMP_GetStat	ee-gcc2.9-991111-01	-O2 -g2 -G4	kLQnT
+ps2	CRI	ADXAMP_Init	ee-gcc2.9-991111-01	-O2 -g2 -G4	2JS8v
+ps2	CRI	ADXAMP_Init	ee-gcc2.96	-O2 -g2 -G0	LMzcx
+ps2	CRI	ADXAMP_SetFrmLen	ee-gcc2.9-991111-01	-O2 -g2 -G4	K3cdQ
+ps2	CRI	ADXAMP_SetFrmPrd	ee-gcc2.9-991111-01	-O2 -g2 -G4	AzhIW
+ps2	CRI	ADXAMP_SetSfreq	ee-gcc2.9-991111-01	-O2 -g2 -G4	A494t
+ps2	CRI	ADXAMP_Start	ee-gcc2.9-991111-01	-O2 -g2 -G4	njpMB
+ps2	CRI	ADXAMP_Start	ee-gcc2.96	-O2 -g2 -G0	lo9Za
+ps2	CRI	ADXAMP_Start	ee-gcc2.96	-O2 -g2 -G0	H8Yjz
+ps2	CRI	ADXAMP_Start	ee-gcc2.96	-O2 -g2 -G0	spo8C
+ps2	CRI	ADXAMP_Stop	ee-gcc2.9-991111-01	-O2 -g2 -G4	c63jH
 ps2	CRI	ADXB_Ac3TermSupply	ee-gcc2.96	-O2 -G0 -g2	vJ0yf
 ps2	CRI	ADXB_Ac3TermSupply	ee-gcc2.96	-O2 -G0 -g2	Gmp0K
 ps2	CRI	ADXB_AhxTermSupply	ee-gcc2.96	-O2 -G0 -g2	vJ0yf
 ps2	CRI	ADXB_AhxTermSupply	ee-gcc2.96	-O2 -G0 -g2	NBK7e
 ps2	CRI	ADXB_CheckAc3	ee-gcc2.96	-O2 -G0 -g2	vJ0yf
+ps2	CRI	ADXB_CheckAiff	ee-gcc2.9-991111-01	-O2 -g2 -G4	IFt9u
 ps2	CRI	ADXB_CheckAu	ee-gcc2.9-991111-01	-O2 -g2 -G4	9zL7r
 ps2	CRI	ADXB_CheckSpsd	ee-gcc2.9-991111-01	-O2 -g2 -G4	Gg2Fc
 ps2	CRI	ADXB_CheckSpsd	ee-gcc2.96	-O2 -g2 -Wall	kZjx1
@@ -14,6 +39,7 @@ ps2	CRI	ADXB_CopyExtraBufSte	ee-gcc2.9-991111-01	-O2 -g2 -G4	FtoQG
 ps2	CRI	ADXB_CopyExtraBufSte	ee-gcc2.96	-O2 -G0 -g2	fKZRj
 ps2	CRI	ADXB_Create	ee-gcc2.96	-O2 -G0 -g2	kKThb
 ps2	CRI	ADXB_Create	ee-gcc2.9-991111-01	-O2 -g2 -G4	yymCF
+ps2	CRI	ADXB_Create	ee-gcc2.96	-O2 -G0 -g2	4U2J8
 ps2	CRI	ADXB_DecodeHeader	ee-gcc2.9-991111-01	-O2 -g2 -G4	qpdKJ
 ps2	CRI	ADXB_DecodeHeader	ee-gcc2.96	-O2 -G0 -g2	sOQcz
 ps2	CRI	ADXB_DecodeHeaderAc3	ee-gcc2.96	-O2 -G0 -g2	vJ0yf
@@ -26,6 +52,7 @@ ps2	CRI	ADXB_DecodeHeaderSpsd	ee-gcc2.9-991111-01	-O2 -g2 -G4	lkMNe
 ps2	CRI	ADXB_DecodeHeaderSpsd	ee-gcc2.96	-O2 -g2 -Wall	kZjx1
 ps2	CRI	ADXB_DecodeHeaderWav	ee-gcc2.9-991111-01	-O2 -g2 -G4	jSFbt
 ps2	CRI	ADXB_Destroy	ee-gcc2.9-991111-01	-O2 -g2 -G4	z01Sd
+ps2	CRI	ADXB_Destroy	ee-gcc2.96	-O2 -G0 -g2	ssyY3
 ps2	CRI	ADXB_EndDecode	ee-gcc2.9-991111-01	-O2 -g2 -G4	RYOPs
 ps2	CRI	ADXB_EndDecode	ee-gcc2.9-991111-01	-O2 -g2 -G4	oaSnO
 ps2	CRI	ADXB_EndDecode	ee-gcc2.96	-O2 -G0 -g2	Y1s93
@@ -33,6 +60,7 @@ ps2	CRI	ADXB_EntryAddWrFunc	ee-gcc2.9-991111-01	-O2 -g2 -G4	ndGyE
 ps2	CRI	ADXB_EntryData	ee-gcc2.9-991111-01	-O2 -g2 -G4	pqXTu
 ps2	CRI	ADXB_EntryData	ee-gcc2.96	-O2 -G0 -g2	JPCGY
 ps2	CRI	ADXB_EntryGetWrFunc	ee-gcc2.9-991111-01	-O2 -g2 -G4	WU6kY
+ps2	CRI	ADXB_EntryGetWrFunc	ee-gcc2.96	-O2 -G0 -g2	1xLcB
 ps2	CRI	ADXB_EvokeDecode	ee-gcc2.9-991111-01	-O2 -g2 -G4	MIo4A
 ps2	CRI	ADXB_EvokeDecode	ee-gcc2.9-991111-01	-O2 -g2 -G4	xvZr5
 ps2	CRI	ADXB_EvokeDecode	ee-gcc2.96	-O2 -G0 -g2 -Wunused	N26VL
@@ -47,8 +75,10 @@ ps2	CRI	ADXB_ExecOneAdx	ee-gcc2.9-991111-01	-O2 -g2 -G4	WJSfZ
 ps2	CRI	ADXB_ExecOneAdx	ee-gcc2.96	-O2 -G0 -g2	KSS97
 ps2	CRI	ADXB_ExecOneAhx	ee-gcc2.96	-O2 -g2 -Wall	4MVTW
 ps2	CRI	ADXB_ExecOneAhx	ee-gcc2.96	-O2 -G0 -g2	vJ0yf
+ps2	CRI	ADXB_ExecOneAiff	ee-gcc2.9-991111-01	-O2 -g2 -G4	e7SfU
 ps2	CRI	ADXB_ExecOneAiff16	ee-gcc2.9-991111-01	-O2 -g2 -G4	FXqXT
 ps2	CRI	ADXB_ExecOneAiff8	ee-gcc2.9-991111-01	-O2 -g2 -G4	dUo6Y
+ps2	CRI	ADXB_ExecOneAu	ee-gcc2.9-991111-01	-O2 -g2 -G4	95SuS
 ps2	CRI	ADXB_ExecOneAu16	ee-gcc2.9-991111-01	-O2 -g2 -G4	CoHjz
 ps2	CRI	ADXB_ExecOneAu8	ee-gcc2.9-991111-01	-O2 -g2 -G4	tqd0R
 ps2	CRI	ADXB_ExecOneAuUlaw	ee-gcc2.9-991111-01	-O2 -g2 -G4	0Unyg
@@ -60,6 +90,7 @@ ps2	CRI	ADXB_ExecOneWav4	ee-gcc2.9-991111-01	-O2 -g2 -G4	0B5t7
 ps2	CRI	ADXB_ExecOneWav4	ee-gcc2.9-991111-01	-O2 -g2 -G4	ubrAJ
 ps2	CRI	ADXB_ExecOneWav8	ee-gcc2.9-991111-01	-O2 -g2 -G4	J7Y8v
 ps2	CRI	ADXB_ExecServer	ee-gcc2.9-991111-01	-O2 -g2 -G4	9IkrL
+ps2	CRI	ADXB_Finish	ee-gcc2.96	-O2 -G0 -g2	ApkbB
 ps2	CRI	ADXB_GetAdxpd	ee-gcc2.9-991111-01	-O2 -g2 -G4	lXKi0
 ps2	CRI	ADXB_GetBlkLen	ee-gcc2.9-991111-01	-O2 -g2 -G4	i7Q4D
 ps2	CRI	ADXB_GetBlkSmpl	ee-gcc2.9-991111-01	-O2 -g2 -G4	8Gqj7
@@ -79,21 +110,27 @@ ps2	CRI	ADXB_GetNumChan	ee-gcc2.96	-O2 -G0 -g2	jTulv
 ps2	CRI	ADXB_GetNumLoop	ee-gcc2.9-991111-01	-O2 -g2 -G4	rsB3w
 ps2	CRI	ADXB_GetOutBps	ee-gcc2.9-991111-01	-O2 -g2 -G4	7taAq
 ps2	CRI	ADXB_GetOutBps	ee-gcc2.9-991111-01	-O2 -g2 -G4	cdwdi
+ps2	CRI	ADXB_GetOutBps	ee-gcc2.96	-O2 -G0 -g2	slthQ
+ps2	CRI	ADXB_GetOutBps	ee-gcc2.96	-O2 -G0 -g2	cNXSA
+ps2	CRI	ADXB_GetOutBps	ee-gcc2.96	-O2 -G0 -g2	Wb0W6
 ps2	CRI	ADXB_GetPcmBuf	ee-gcc2.9-991111-01	-O2 -g2 -G4	YPe1O
 ps2	CRI	ADXB_GetSfreq	ee-gcc2.9-991111-01	-O2 -g2 -G4	vRdlJ
 ps2	CRI	ADXB_GetStat	ee-gcc2.9-991111-01	-O2 -g2 -G4	WxLMr
 ps2	CRI	ADXB_GetTotalNumSmpl	ee-gcc2.9-991111-01	-O2 -g2 -G4	2aXUT
 ps2	CRI	ADXB_Init	ee-gcc2.9-991111-01	-O2 -g2 -G4	HmVVY
+ps2	CRI	ADXB_Init	ee-gcc2.96	-O2 -G0 -g2	AzRNI
 ps2	CRI	ADXB_Reset	ee-gcc2.9-991111-01	-O2 -g2 -G4	TfG6e
 ps2	CRI	ADXB_Reset	ee-gcc2.96	-O2 -G0 -g2	QCJMb
 ps2	CRI	ADXB_SetAc3DecSmpl	ee-gcc2.96	-O2 -G0 -g2	vJ0yf
 ps2	CRI	ADXB_SetAc3DecSmpl	ee-gcc2.96	-O2 -G0 -g2	ed9dJ
 ps2	CRI	ADXB_SetAc3InSj	ee-gcc2.96	-O2 -G0 -g2	vJ0yf
+ps2	CRI	ADXB_SetAc3InSj	ee-gcc2.96	-O2 -G0 -g2	G3DJ6
 ps2	CRI	ADXB_SetAhxDecSmpl	ee-gcc2.96	-O2 -g2 -Wall	4MVTW
 ps2	CRI	ADXB_SetAhxDecSmpl	ee-gcc2.96	-O2 -G0 -g2	vJ0yf
 ps2	CRI	ADXB_SetAhxDecSmpl	ee-gcc2.96	-O2 -G0 -g2	4ApJq
 ps2	CRI	ADXB_SetAhxInSj	ee-gcc2.96	-O2 -g2 -Wall	4MVTW
 ps2	CRI	ADXB_SetAhxInSj	ee-gcc2.96	-O2 -G0 -g2	vJ0yf
+ps2	CRI	ADXB_SetAhxInSj	ee-gcc2.96	-O2 -G0 -g2	QN0cD
 ps2	CRI	ADXB_Start	ee-gcc2.9-991111-01	-O2 -g2 -G4	wv3hM
 ps2	CRI	ADXB_Start	ee-gcc2.96	-O2 -G0 -g2	edAyt
 ps2	CRI	ADXB_Stop	ee-gcc2.9-991111-01	-O2 -g2 -G4	TeW2R
@@ -104,18 +141,25 @@ ps2	CRI	ADXCRS_Lock	ee-gcc2.9-991111-01	-O2 -g2 -G4	qqhSt
 ps2	CRI	ADXCRS_Unlock	ee-gcc2.96	-O2 -g2	xtovF
 ps2	CRI	ADXCRS_Unlock	ee-gcc2.9-991111-01	-O2 -g2 -G4	11QKY
 ps2	CRI	ADXERR_CallErrFunc1	ee-gcc2.9-991111-01	-O2 -g2 -G4	nxb6h
+ps2	CRI	ADXERR_CallErrFunc1	ee-gcc2.96	-O2 -G0 -g2	JDs12
 ps2	CRI	ADXERR_CallErrFunc2	ee-gcc2.9-991111-01	-O2 -g2 -G4	3p24C
 ps2	CRI	ADXERR_CallErrFunc2	ee-gcc2.9-991111-01	-O2 -g2	6tm3k
+ps2	CRI	ADXERR_CallErrFunc2	ee-gcc2.96	-O2 -G0 -g2	boQoB
 ps2	CRI	ADXERR_EntryErrFunc	ee-gcc2.9-991111-01	-O2 -g2 -G4	3rHTU
 ps2	CRI	ADXERR_EntryErrFunc	ee-gcc2.9-991111-01	-O2 -g2	kP81R
+ps2	CRI	ADXERR_EntryErrFunc	ee-gcc2.96	-O2 -G0 -g2	r0RCH
 ps2	CRI	ADXERR_Finish	ee-gcc2.9-991111-01	-O2 -g2 -G4	HkHd9
 ps2	CRI	ADXERR_Finish	ee-gcc2.9-991111-01	-O2 -g2	NFRHh
+ps2	CRI	ADXERR_Finish	ee-gcc2.96	-O2 -G0 -g2	aYUnA
 ps2	CRI	ADXERR_Init	ee-gcc2.9-991111-01	-O2 -g2 -G4	0mTCu
 ps2	CRI	ADXERR_Init	ee-gcc2.9-991111-01	-O2 -g2	hqqIC
+ps2	CRI	ADXERR_Init	ee-gcc2.96	-O2 -G0 -g2	vZnrF
 ps2	CRI	ADXERR_ItoA	ee-gcc2.9-991111-01	-O2 -g2 -G4	gdTFa
 ps2	CRI	ADXERR_ItoA	ee-gcc2.9-991111-01	-O2 -g2	oD6am
+ps2	CRI	ADXERR_ItoA	ee-gcc2.96	-O2 -G0 -g2	bKvzb
 ps2	CRI	ADXERR_ItoA2	ee-gcc2.9-991111-01	-O2 -g2 -G4	p3au0
 ps2	CRI	ADXERR_ItoA2	ee-gcc2.9-991111-01	-O2 -g2	tkFGb
+ps2	CRI	ADXERR_ItoA2	ee-gcc2.96	-O2 -G0 -g2	GRh9z
 ps2	CRI	ADXF_AddPartition	ee-gcc2.9-991111-01	-O2 -g2 -G0	gf2n3
 ps2	CRI	ADXF_AddRofsVol	ee-gcc2.96	-O2 -g2 -G0	bsRG2
 ps2	CRI	ADXF_CALC_BYTE2SCT	ee-gcc2.96	-O2 -G0 -g2	Sl69L
@@ -159,6 +203,7 @@ ps2	CRI	ADXF_LoadPartitionEx	ee-gcc2.9-991111-01	-O2 -g2 -G0	ydudJ
 ps2	CRI	ADXF_LoadPartitionNw	ee-gcc2.96	-O2 -G0 -g2	YaY9v
 ps2	CRI	ADXF_LoadPartitionNw	ee-gcc2.9-991111-01	-O2 -g2 -G0	u38uw
 ps2	CRI	ADXF_LoadPtNwEx	ee-gcc2.96	-O2 -G0 -g2	TAADT
+ps2	CRI	ADXF_LoadPtNwEx	ee-gcc2.96	-O2 -G0 -g3	FPYH8
 ps2	CRI	ADXF_Ocbi	ee-gcc2.96	-O2 -g2 -Wall	t1ZHP
 ps2	CRI	ADXF_Ocbi	ee-gcc2.96	-O2 -G0 -g2	ffUzd
 ps2	CRI	ADXF_Ocbi	ee-gcc2.96	-O2 -G0 -g2	ZPqNR
@@ -481,8 +526,11 @@ ps2	CRI	ADXT_Destroy	ee-gcc2.9-991111-01	-O2 -g2 -G4	VMl2N
 ps2	CRI	ADXT_Destroy	ee-gcc2.96	-O2 -G0 -g2	leLPI
 ps2	CRI	ADXT_DestroyAll	ee-gcc2.9-991111-01	-O2 -g2 -G4	rriXi
 ps2	CRI	ADXT_DiscardSmpl	ee-gcc2.9-991111-01	-O2 -g2 -G4	J1PiD
+ps2	CRI	ADXT_EntryAfs	ee-gcc2.96	-O2 -g2	EtGe8
 ps2	CRI	ADXT_EntryErrFunc	ee-gcc2.9-991111-01	-O2 -g2 -G4	FyDrt
 ps2	CRI	ADXT_EntryFltFunc	ee-gcc2.9-991111-01	-O2 -g2 -G4	58h1o
+ps2	CRI	ADXT_EntryFname	ee-gcc2.96	-g2 -O2	EiBiv
+ps2	CRI	ADXT_EntryFname	ee-gcc2.96	-g2 -O2	k3XKG
 ps2	CRI	ADXT_ExecErrChk	ee-gcc2.9-991111-01	-O2 -g2 -G4	I1Tcf
 ps2	CRI	ADXT_ExecErrChkPS2	ee-gcc2.9-991111-01	-O2 -g2 -G4	CMmBy
 ps2	CRI	ADXT_ExecFsSvr	ee-gcc2.96	-O2 -g2 -Wall	Eimb7
@@ -509,6 +557,7 @@ ps2	CRI	ADXT_GetInputSj	ee-gcc2.9-991111-01	-O2 -g2 -G4	zw7gw
 ps2	CRI	ADXT_GetLnkSw	ee-gcc2.9-991111-01	-O2 -g2 -G4	ycND6
 ps2	CRI	ADXT_GetLpCnt	ee-gcc2.9-991111-01	-O2 -g2 -G4	cfciU
 ps2	CRI	ADXT_GetNumChan	ee-gcc2.9-991111-01	-O2 -g2 -G4	0a3vd
+ps2	CRI	ADXT_GetNumFiles	ee-gcc2.96	-g2 -O2	H42xY
 ps2	CRI	ADXT_GetNumSctIbuf	ee-gcc2.9-991111-01	-O2 -g2 -G4	VgfoY
 ps2	CRI	ADXT_GetNumSmpl	ee-gcc2.9-991111-01	-O2 -g2 -G4	35hcl
 ps2	CRI	ADXT_GetNumSmplObuf	ee-gcc2.9-991111-01	-O2 -g2 -G4	cQkeF
@@ -531,6 +580,7 @@ ps2	CRI	ADXT_InsertSilence	ee-gcc2.9-991111-01	-O2 -g2 -G4	Tnn4j
 ps2	CRI	ADXT_InsertSilence	ee-gcc2.9-991111-01	-O2 -g2 -G4	2F2sy
 ps2	CRI	ADXT_IsActiveFsSvr	ee-gcc2.96	-O2 -g2 -Wall	Eimb7
 ps2	CRI	ADXT_IsCompleted	ee-gcc2.9-991111-01	-O2 -g2 -G4	M9jh1
+ps2	CRI	ADXT_IsCompleted	mwcps2-2.3.3-000906	-sdatathreshold 0 -O3,p -sym on	BCXSz
 ps2	CRI	ADXT_IsEndcode	ee-gcc2.9-991111-01	-O2 -g2	zl74t
 ps2	CRI	ADXT_IsEndcode	ee-gcc2.9-991111-01	-O2 -g2 -G4	NBBrb
 ps2	CRI	ADXT_IsHeader	ee-gcc2.9-991111-01	-O2 -g2	asMT3
@@ -542,6 +592,8 @@ ps2	CRI	ADXT_LoadFpCacheDvd	ee-gcc2.9-991111-01	-O2 -g2 -G4	14oN3
 ps2	CRI	ADXT_LoadFpCacheHost	ee-gcc2.9-991111-01	-O2 -g2 -G4	uB9Uf
 ps2	CRI	ADXT_Pause	ee-gcc2.96	-O2 -G0 -g2	CeTdJ
 ps2	CRI	ADXT_Pause	mwcps2-2.3.3-000906	-sdatathreshold 0 -O3,p -sym on	n66Pb
+ps2	CRI	ADXT_ReleaseSeamless	ee-gcc2.96	-O2	j5t7B
+ps2	CRI	ADXT_ResetEntry	ee-gcc2.96	-O2 -g2	uXXQL
 ps2	CRI	ADXT_ResetLibrary	ee-gcc2.9-991111-01	-O2 -g2 -G4	g88KP
 ps2	CRI	ADXT_ResetLibrary	ee-gcc2.96	-O2 -G0 -g2	uFe8a
 ps2	CRI	ADXT_SetAutoRcvr	ee-gcc2.9-991111-01	-O2 -g2 -G4	6vQhL
@@ -561,6 +613,7 @@ ps2	CRI	ADXT_SetRdMode	ee-gcc2.9-991111-01	-O2 -g2 -G4	UYTU2
 ps2	CRI	ADXT_SetReloadSct	ee-gcc2.9-991111-01	-O2 -g2 -G4	UPnm1
 ps2	CRI	ADXT_SetReloadTime	ee-gcc2.9-991111-01	-O2 -g2	MSaDa
 ps2	CRI	ADXT_SetReloadTime	ee-gcc2.9-991111-01	-O2 -g2 -G4	0UAWY
+ps2	CRI	ADXT_SetSeamlessLp	ee-gcc2.96	-O2 -g2	pyJIY
 ps2	CRI	ADXT_SetSvrFreq	ee-gcc2.9-991111-01	-O2 -g2 -G4	TcLqe
 ps2	CRI	ADXT_SetTimeMode	ee-gcc2.9-991111-01	-O2 -g2 -G4	sgPRc
 ps2	CRI	ADXT_SetTimeOfst	ee-gcc2.9-991111-01	-O2 -g2 -G4	IH0bY
@@ -573,12 +626,14 @@ ps2	CRI	ADXT_StartAfs	ee-gcc2.9-991111-01	-O2 -g2 -G4	FCJjC
 ps2	CRI	ADXT_StartAfs	ee-gcc2.96	-O2 -G0 -g2	lTqWi
 ps2	CRI	ADXT_StartFname	ee-gcc2.9-991111-01	-O2 -g2 -G4	EmSG5
 ps2	CRI	ADXT_StartFname	ee-gcc2.96	-O2 -G0 -g2	U1P0D
+ps2	CRI	ADXT_StartFnameLp	ee-gcc2.96	-O2 -g2	fcrOI
 ps2	CRI	ADXT_StartMem	ee-gcc2.9-991111-01	-O2 -g2 -G4	6MFMY
 ps2	CRI	ADXT_StartMem	ee-gcc2.96	-O2 -G0 -g2	SqOXl
 ps2	CRI	ADXT_StartMem2	ee-gcc2.9-991111-01	-O2 -g2 -G4	kXUUj
 ps2	CRI	ADXT_StartMem2	ee-gcc2.96	-O2 -G0 -g2	nduAv
 ps2	CRI	ADXT_StartMemIdx	ee-gcc2.9-991111-01	-O2 -g2	u7AIK
 ps2	CRI	ADXT_StartMemIdx	ee-gcc2.9-991111-01	-O2 -g2 -G4	XFGRF
+ps2	CRI	ADXT_StartSeamless	ee-gcc2.96	-O2 -g2	OcCuE
 ps2	CRI	ADXT_StartSj	ee-gcc2.9-991111-01	-O2 -g2 -G4	IWdlb
 ps2	CRI	ADXT_Stop	ee-gcc2.9-991111-01	-O2 -g2 -G4	j1dq7
 ps2	CRI	ADXT_Stop	ee-gcc2.96	-O2 -G0 -g2	wrZ6E
@@ -1197,11 +1252,14 @@ ps2	CRI	mwPlyFxSetOutZoffset	ee-gcc2.96	-O2	8x5mt
 ps2	CRI	mwPlyFxSetOutZscale	ee-gcc2.96	-O2	eesNj
 ps2	CRI	mwPlyGetAdxtHn	ee-gcc2.96	-O2 -G0 -g3	QxXsS
 ps2	CRI	mwPlyGetBright	mwcps2-2.3.3-000906	-sdatathreshold 0 -O3,p -sym on	teon4
+ps2	CRI	mwPlyGetBright	mwcps2-2.3.3-000906	-sdatathreshold 0 -O3,p -sym on	Iq79R
 ps2	CRI	mwPlyGetNumDropFrm	ee-gcc2.96	-O2 -G0	kM1kj
 ps2	CRI	mwPlyGetSfdHn	ee-gcc2.96	-O2 -G0 -g3	BFnvF
 ps2	CRI	mwPlyInitSfdFx	ee-gcc2.96	-O2 -G0	t3uH0
 ps2	CRI	mwPlyInitSofdec	mwcps2-2.3.3-000906	-sdatathreshold 0 -O3,p -sym on	HS714
+ps2	CRI	mwPlyInitSofdec	mwcps2-2.3.3-000906	-sdatathreshold 0 -O3,p -sym on	V6i6f
 ps2	CRI	mwPlyPreInitSofdec	mwcps2-2.3.3-000906	-sdatathreshold 0 -O3,p -sym on	j4K4S
+ps2	CRI	mwPlyPreInitSofdec	mwcps2-2.3.3-000906	-sdatathreshold 0 -O3,p -sym on	ZkPaK
 ps2	CRI	mwPlyResetSfdFx	ee-gcc2.96	-O2 -g3 -G0	ljSFM
 ps2	CRI	mwPlySetAudioCh	ee-gcc2.96	-O2	FxgVw
 ps2	CRI	mwPlySetAudioSw	ee-gcc2.96	-O2	F9SIx
@@ -1269,18 +1327,25 @@ ps2	Sony SDK	CreateThread	ee-gcc2.95.3-107	-O2	m0PAE
 ps2	Sony SDK	DeleteSema	ee-gcc2.95.3-107	-O2 -G0	9U8aH
 ps2	Sony SDK	DeleteThread	ee-gcc2.95.3-107	-O2 -G0	b5NEJ
 ps2	Sony SDK	GsPutIMR	ee-gcc2.9-991111	-O2 -G0	Zvkvg
+ps2	Sony SDK	SifFreeIopHeapAll	ee-gcc2.96	-O2 -g3	RC68D
 ps2	Sony SDK	SifLoadModule	mwcps2-3.0b52-030722	-O3,p -sym on -str readonly -inline deferred	RkxPW
 ps2	Sony SDK	SifLoadModule	mwcps2-3.0b52-030722	-O3,p -sym on -str readonly	KsVXG
 ps2	Sony SDK	SifLoadModule	mwcps2-3.0b52-030722	-O3,p -sym on -sdatathreshold 0	1jul3
 ps2	Sony SDK	SifLoadModule	mwcps2-3.0b52-030722	-O3,p -sym on -sdatathreshold 0	JHaog
 ps2	Sony SDK	SifLoadModuleOne	mwcps2-3.0b52-030722	-O3,p -sym on -str readonly -inline deferred	RkxPW
+ps2	Sony SDK	StartThread	mwcps2-2.3.3-000906	-lang C++ -O3	xEPhj
+ps2	Sony SDK	_sceCallCode	ee-gcc2.9-991111	-O2 -G0 -g3	b7NVx
 ps2	Sony SDK	_sceCd_Poff_Intr	ee-gcc2.9-991111-01	-O2 -g2 -G0	VD2mY
 ps2	Sony SDK	_sceCd_Poff_Intr	ee-gcc2.9-991111-01	-O2 -g2 -G0	ePBVn
+ps2	Sony SDK	_sceFsIobSemaMK	ee-gcc2.9-990721	-O2 -G0 -g	tO8Tw
+ps2	Sony SDK	_sceFsSemInit	ee-gcc2.9-990721	-O2 -G0 -g	A8PM9
+ps2	Sony SDK	_sceFs_Poff_Intr	ee-gcc2.9-991111	-G0 -O2 -g3	jLSDe
 ps2	Sony SDK	_sceVu0RotMatrix	mwcps2-2.4-001213	-O2,p -sdatathreshold 0 -str readonly -sym on -enum min -d DEBUG	NrvGY
 ps2	Sony SDK	_sceVu0RotMatrix	mwcps2-3.0.3-020716	-O3,p -sdatathreshold 0 -sym on	3hhRo
 ps2	Sony SDK	_sceVu0RotMatrix2	mwcps2-2.4-001213	-O2,p -sdatathreshold 0 -str readonly -sym on -enum min -d DEBUG	NrvGY
 ps2	Sony SDK	_sceVu0TransposeMatrix	mwcps2-2.4-001213	-O2,p -sdatathreshold 0 -str readonly -sym on -enum min -d DEBUG	NrvGY
 ps2	Sony SDK	_sceVu0TransposeMatrix	mwcps2-3.0.3-020716	-O3,p -sdatathreshold 0 -sym on	3hhRo
+ps2	Sony SDK	sceAddDrv	ee-gcc2.9-991111	-O2 -g3 -G0	iwmIy
 ps2	Sony SDK	sceCdCallback	ee-gcc2.9-991111-01	-O2 -g2 -G0	YGD9Y
 ps2	Sony SDK	sceCdCallback	ee-gcc2.9-991111-01	-O2 -G0	w39Pd
 ps2	Sony SDK	sceCdStInit	ee-gcc2.9-991111-01	-O2 -g2 -G0	f5Rn9
@@ -1290,16 +1355,65 @@ ps2	Sony SDK	sceCdStSeekF	ee-gcc2.9-991111-01	-O2 -g2 -G0	GL7WL
 ps2	Sony SDK	sceCdStStart	ee-gcc2.9-991111-01	-O2 -g2 -G0	BBkR6
 ps2	Sony SDK	sceCdStStop	ee-gcc2.9-991111-01	-O2 -g2 -G0	59wyq
 ps2	Sony SDK	sceChk01	ee-gcc2.9-991111-01	-G0 -O2	L1l24
+ps2	Sony SDK	sceChstat	ee-gcc2.9-991111	-O2 -G0 -g3	LqahX
+ps2	Sony SDK	sceClose	ee-gcc2.9-991111	-O2 -G0 -g3	I8nps
+ps2	Sony SDK	sceDclose	ee-gcc2.9-991111	-G0 -O2 -g3	gyhva
 ps2	Sony SDK	sceDeci2ExWakeupThread	iop-gcc2.8.1	-O2 -G0 -g	daNGc
 ps2	Sony SDK	sceDevConsAttribute	mwcps2-3.0-011126	-O3,p -inline on -Cpp_exceptions off -lang=c++	0hl1l
+ps2	Sony SDK	sceDevctl	ee-gcc2.9-991111	-O2 -G0 -g3	1Hkcj
+ps2	Sony SDK	sceDmaAddEnd	ee-gcc2.9-991111-01	-O2 -g2	v4fik
+ps2	Sony SDK	sceDmaAddRef	ee-gcc2.9-991111-01	-O2 -g2	v4fik
+ps2	Sony SDK	sceDopen	ee-gcc2.9-991111	-O2 -G0 -g3	XTMMv
+ps2	Sony SDK	sceDread	ee-gcc2.9-991111	-O2 -g3 -G0	a8mrY
+ps2	Sony SDK	sceFormat	ee-gcc2.9-991111	-O2 -G0 -g3	dh08o
+ps2	Sony SDK	sceGetstat	ee-gcc2.9-991111	-G0 -O2 -g3	OWlCn
 ps2	Sony SDK	sceGifPkInit	mwcps2-3.0-011126	-O3,p -inline on -Cpp_exceptions off -lang=c++	UEaFl
+ps2	Sony SDK	sceLseek	ee-gcc2.9-991111	-O2 -G0 -g3	mNYvS
+ps2	Sony SDK	sceMkdir	ee-gcc2.9-991111	-O2 -G0 -g3	lUykm
+ps2	Sony SDK	sceMount	ee-gcc2.9-991111	-O2 -G0 -g3	jFnXs
 ps2	Sony SDK	sceMpegDelete	mwcps2-3.0-011126	-O3,p -inline on -Cpp_exceptions off -lang=c++	syiVg
+ps2	Sony SDK	sceOpen	ee-gcc2.9-991111	-O2 -G0 -g3	m551K
+ps2	Sony SDK	scePP13_Sync	ee-gcc2.9-991111-01	-O2 -g2	SCf2l
+ps2	Sony SDK	scePP1_Disp	ee-gcc2.9-991111-01	-O2 -g2	QOffZ
+ps2	Sony SDK	scePP1_End	ee-gcc2.9-991111-01	-O2 -g2	DsWPv
+ps2	Sony SDK	scePP1_Init	ee-gcc2.9-991111-01	-O2 -g2	YVAag
+ps2	Sony SDK	scePP1_Kick	ee-gcc2.9-991111-01	-O2 -g2	WVNLw
 ps2	Sony SDK	scePcGetCounter0	ee-gcc2.9-991111-01	-O2 -g2	jxpOe
+ps2	Sony SDK	scePcGetCounter0	ee-gcc2.96	-fsigned-char -x c -O1	r5FnB
+ps2	Sony SDK	scePcGetCounter0	ee-gcc2.9-991111-01	-O2 -g2	EZvaA
+ps2	Sony SDK	scePcGetCounter0	ee-gcc2.9-991111-01	-O2 -g2	fg2FY
+ps2	Sony SDK	scePcGetCounter1	ee-gcc2.96	-fsigned-char -x c -O1	r5FnB
+ps2	Sony SDK	scePcStart	ee-gcc2.9-991111-01	-fsigned-char -x c -O1	LBdZ1
+ps2	Sony SDK	scePcStart	ee-gcc2.9-991111-01	-fsigned-char -x c -O3 -g3	2VcyV
+ps2	Sony SDK	scePcStart	ee-gcc2.9-991111-01	-fsigned-char -x c -O1	mR93d
+ps2	Sony SDK	scePcStart	ee-gcc2.9-991111-01	-fsigned-char -x c -O1	UpVwt
+ps2	Sony SDK	scePcStart	ee-gcc2.9-991111-01	-fsigned-char -x c -O1	pB7h4
+ps2	Sony SDK	scePcStart	ee-gcc2.9-990721	-O2 -fsigned-char -x c	1id3i
+ps2	Sony SDK	scePcStart	ee-gcc2.9-990721	-O2 -fsigned-char -x c	4ObXi
+ps2	Sony SDK	scePcStop	ee-gcc2.9-990721	-fsigned-char -O2 -x c	RWGhL
+ps2	Sony SDK	scePowerOffHandler	ee-gcc2.9-991111	-G0 -g3 -O2	If0Ql
+ps2	Sony SDK	sceReadlink	ee-gcc2.9-991111	-O2 -G0 -g3	bwJ3j
+ps2	Sony SDK	sceRename	ee-gcc2.9-991111	-O2 -G0 -g3	Us1uO
 ps2	Sony SDK	sceRotMatrixXYZ	ee-gcc2.9-991111-01	-O2 -g2	B8AKA
 ps2	Sony SDK	sceSifExitRpc	ee-gcc2.9-991111-01	-O2 -G0	dBgUH
+ps2	Sony SDK	sceSymlink	ee-gcc2.9-991111	-O2 -g3 -G0	MagAj
+ps2	Sony SDK	sceSync	ee-gcc2.9-991111	-O2 -G0 -g3	lR9wo
 ps2	Sony SDK	sceVif1PkInit	mwcps2-3.0-011126	-O3,p -inline on -Cpp_exceptions off -lang=c++	VWAqG
 ps2	Sony SDK	sceVu0AddVector	mwcps2-2.4-001213	-O2,p -sdatathreshold 0 -str readonly -sym on -enum min -d DEBUG	Qy6y6
+ps2	Sony SDK	sceVu0CopyVector	ee-gcc2.9-991111-01	-O2 -g2	kv2Kr
+ps2	Sony SDK	sceVu0CopyVector	ee-gcc2.9-991111-01	-O2 -g2	eRe0R
+ps2	Sony SDK	sceVu0CopyVector	ee-gcc2.9-991111-01	-O2 -g2	YfWSE
+ps2	Sony SDK	sceVu0CopyVector	ee-gcc2.9-991111-01	-O2 -g2	Vp1xL
+ps2	Sony SDK	sceVu0CopyVector	ee-gcc2.9-991111-01	-O2 -g2	oKBNO
+ps2	Sony SDK	sceVu0CopyVector	ee-gcc2.9-991111-01	-O2 -g2	x1n3K
+ps2	Sony SDK	sceVu0CopyVector	ee-gcc2.9-991111-01	-O2 -g2	5Z4Ra
+ps2	Sony SDK	sceVu0CopyVector_inline	ee-gcc2.9-991111-01	-O2 -g2	rO1TC
+ps2	Sony SDK	sceVu0CopyVector_inline	ee-gcc2.9-991111-01	-O2 -g2	AQ14O
+ps2	Sony SDK	sceVu0ITOF12Vector	mwcps2-2.3.3-000906	-sdatathreshold 0 -O3,p -sym on	plp5r
+ps2	Sony SDK	sceVu0ITOF12Vector	mwcps2-2.3.3-000906	-sdatathreshold 0 -O3,p -sym on	MU4YU
+ps2	Sony SDK	sceVu0RotCameraMatrix	ee-gcc2.9-991111-01	-O2 -g2	2kOZr
 ps2	Sony SDK	sceVu0SubVector	mwcps2-2.4-001213	-O2,p -sdatathreshold 0 -str readonly -sym on -enum min -d DEBUG	Qy6y6
+ps2	Sony SDK	sceVu0ViewClipMatrix	ee-gcc2.9-991111-01	-O2 -g2	e0kAv
 ps2	Sony SDK	sceVu0ViewVolumeClip	mwcps2-2.4-001213	-O2,p -sdatathreshold 0 -str readonly -sym on -enum min -d DEBUG	jRjd4
 ps2	Sony SDK	sif_check_status	iop-gcc2.8.1	-G0 -O2 -Wall -fsigned-char	kBP7m
 ps2	Sony SDK	sif_check_status	ee-gcc2.9-991111-01	-G0 -O2 -Wall -fsigned-char -fno-strict-aliasing	HWyz7
@@ -1327,12 +1441,15 @@ ps2	Sony SDK	sif_send_direct	iop-gcc2.8.1	-Wall -O2 -G0	ZDfre
 ps2	Sony SDK	sif_send_mem	iop-gcc2.8.1	-G0 -O2 -Wall -fsigned-char	XRjOh
 ps2	Sony SDK	sif_send_mem	ee-gcc2.9-991111-01	-G0 -O2 -Wall -fsigned-char -fno-strict-aliasing	vUG1Z
 ps2	Sony SDK	sif_send_packet_and_data	iop-gcc2.8.1	-Wall -O2 -G0	l3b2H
+ps2	libc	abs	ee-gcc2.9-991111a	-x c++ -O2 -fno-exceptions -gstabs -ffast-math -finline-functions	pC3CR
 ps2	libc	close	mwcps2-3.0-011126	-O3,p -inline on -Cpp_exceptions off -lang=c++	QnGT2
 ps2	libc	getpid	mwcps2-3.0-011126	-O3,p -inline on -Cpp_exceptions off -lang=c++	oVndb
 ps2	libc	isatty	mwcps2-3.0-011126	-O3,p -inline on -Cpp_exceptions off -lang=c++	j8SMM
 ps2	libc	lseek	mwcps2-3.0-011126	-O3,p -inline on -Cpp_exceptions off -lang=c++	MYsLq
 ps2	libc	printf	mwcps2-2.3.3-000906	-O3,p -sdatathreshold 0 -str readonly -enum min -d DEBUG -sym on	gkcqA
+ps2	libc	rand	ee-gcc2.9-991111-01	-x c++ -O2 -gstabs -fno-exceptions	DNCiS
 ps2	libc	sbrk	ee-gcc2.9-991111-01	-O2 -G0 -gstabs	FBkRf
+ps2	libc	srand	ee-gcc2.9-991111-01	-x c++ -O2 -gstabs -fno-exceptions	DNCiS
 ps2	libc	strchr	ee-gcc2.95.2-273a	-x c++ -O2 -g3	Ltd8a
 ps2	libc	strcpy	ee-gcc2.95.2-273a	-x c++ -O2 -G0	T1ERs
 ps2	libc	strlen	iop-gcc2.8.1	-O2	OqVgR
@@ -1342,8 +1459,14 @@ ps2	libc	vprintf	ee-gcc2.95.2-273a	-x c++ -O2 -G0	HjnSN
 ps2	libgcc	__unpack_d	ee-gcc2.9-991111-01	-O2 -g3 -DNO_DENORMALS	wcdbZ
 ps2	libgcc	dpadd	ee-gcc2.9-991111-01	-O2 -g3	6qvtU
 ps2	libgcc	litodp	ee-gcc2.9-991111-01	-O2 -g3	a4wam
+ps2	libm	acosf	ee-gcc2.96	-O2 -g2	XEGdo
+ps2	libm	atan2f	ee-gcc2.96	-O2 -g2	FLvXj
+ps2	libm	fmodf	ee-gcc2.96	-O2 -g2	SvTzu
+ps2	libm	powf	ee-gcc2.96	-O2 -g2	YS0VT
 ps2	libm	sqrt	mwcps2-2.4-001213	-O2,p -sdatathreshold 0 -str readonly	dwVoi
 ps2	libm	sqrt	mwcps2-3.0.3-020716	-sdatathreshold 0 -str readonly -sym on -opt intrinsics -O3,p	bA5Jz
+ps2	libm	sqrt	ee-gcc2.96	-O2 -g2	Fgb1H
+ps2	libm	sqrtf	ee-gcc2.96	-O2 -g2	8JpNx
 ps2	zlib	inflateReset	mwcps2-3.0b38-030307	-O0,p -sdatathreshold 128 -sym on -str readonly -fl divbyzerocheck -DDEBUG	YheB4
 ps2	zlib	inflateReset	mwcps2-3.0b38-030307	-O0,p -sdatathreshold 128 -sym on -str readonly -fl divbyzerocheck -DDEBUG	oKoxn
 ps2	zlib	inflateReset	ee-gcc2.96	-G0 -Wall -Wextra -g0 -O2	LvvNZ
@@ -1355,3 +1478,7 @@ ps2	zlib	inflate_fast	ee-gcc2.96	-O2 -Wall -Wextra	og1aJ
 ps2	zlib	inflate_flush	ee-gcc2.96	-Wall -Wextra -O2	8FMbf
 ps2	zlib	inflate_trees_bits	ee-gcc2.96	-O2 -Wall -G0 -g2	HwYsp
 ps2	zlib	inflate_trees_dynamic	ee-gcc2.96	-O2 -Wall -G0 -g2	w0NUm
+ps2	zlib	zlib_Decompress	mwcps2-3.0b52-030722	-O0,p -sdatathreshold 128 -str readonly -sym on	9bIW0
+ps2	zlib	zlib_Free	mwcps2-3.0b52-030722	-O0,p -sdatathreshold 128 -str readonly -sym on	sI0rZ
+ps2	zlib	zlib_Initialize	mwcps2-3.0b52-030722	-O0,p -sdatathreshold 128 -str readonly -sym on	cBPQB
+ps2	zlib	zlib_Malloc	mwcps2-3.0b52-030722	-O0,p -sdatathreshold 128 -str readonly -sym on	57qSf

@@ -34,7 +34,7 @@ these functions. Take them from here instead of decompiling them again.
 | What | Where | Functions |
 |---|---|---|
 | PS2 library C proven against retail games (Sony SDK, CRI ADX/Sofdec) | [`src/ps2/`](src/ps2) | 1,251 |
-| PS2 library C that rebuilds one retail game exactly, not yet checked against a second (CRI, Sony SDK, libc, zlib, RenderWare), with each compiler version found | `src/ps2/*/one-game/` | 694 in 902 versions |
+| PS2 library C that rebuilds one retail game exactly, not yet checked against a second (CRI, Sony SDK, libc, zlib, RenderWare), with each compiler version found | `src/ps2/*/one-game/` | 736 in 953 versions |
 | PS2 functions proven identical across decomps (Sony SDK, libc, libgcc, libm, zlib), with every version found | [`data/crossmatch/`](data/crossmatch/SUMMARY.md) | 1,352 in 7,593 versions |
 | Original open-source libgcc (GCC 2.95), newlib 1.8–1.12 and zlib 1.1.3–1.2.3, the versions PS2 games shipped | [`upstream/`](upstream) | whole libraries |
 | PS1 library C (PsyQ, libc, zlib, CRI) from PS1 decomps, not yet cross-matched | [`src/ps1/`](src/ps1) | 4,003 |

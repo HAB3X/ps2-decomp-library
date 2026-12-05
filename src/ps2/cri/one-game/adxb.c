@@ -17,6 +17,18 @@ void ADXB_AhxTermSupply(ADXB adxb) {
 
 // cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
 // 100% matching!
+Sint32 ADXB_CheckAiff(Sint8 *ibuf)
+{
+    if ((memcmp(ibuf, "FORM", 4) == 0) && (memcmp(&ibuf[8], "AIFF", 4) == 0))
+    {
+        return 1;
+    }
+    
+    return 0;
+}
+
+// cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
+// 100% matching!
 Sint32 ADXB_CheckSpsd(Sint8 *ibuf)
 {
     return memcmp(ibuf, "SPSD", 4) == 0;
@@ -528,6 +540,34 @@ void ADXB_Destroy(ADXB adxb)
     }
 }
 
+// cc: ee-gcc2.96 -O2 -G0 -g2
+typedef struct {
+    char pad[1];
+} ADXPD_OBJ;
+typedef ADXPD_OBJ *ADXPD;
+
+typedef struct {
+    s16 unk0;
+    char pad2[6];
+    ADXPD adxpd;
+    char padC[0xE4];
+} ADXB_OBJ;
+typedef ADXB_OBJ *ADXB;
+
+void ADXPD_Destroy(ADXPD);
+
+void ADXB_Destroy(ADXB adxb) {
+    ADXPD adxpd;
+
+    if (adxb != NULL) {
+        adxpd = adxb->adxpd;
+        adxb->adxpd = 0;
+        ADXPD_Destroy(adxpd);
+        memset(adxb, 0, sizeof(ADXB_OBJ));
+        adxb->unk0 = 0;
+    }
+}
+
 // cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
 void ADXB_CopyExtraBufMono(Sint16 *obuf, Sint32 obsize, Sint32 xsize, Sint32 nxsmpl);    
 void ADXB_CopyExtraBufSte(Sint16 *obuf, Sint32 obsize, Sint32 obdist, Sint32 nxsmpl);       
@@ -695,6 +735,12 @@ void ADXB_EntryGetWrFunc(ADXB adxb, void* (*func)(), void *obj)
 {
     adxb->getwrfunc = func;
     adxb->getwrobj = obj;
+}
+
+// cc: ee-gcc2.96 -O2 -G0 -g2
+void ADXB_EntryGetWrFunc(ADXB arg0, s32 arg1, s32 arg2) {
+    arg0->unk78 = arg1;
+    arg0->unk7C = arg2;
 }
 
 // cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
@@ -973,6 +1019,23 @@ void ADXB_ExecOneAdx(ADXB adxb) {
 }
 
 // cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
+void ADXB_ExecOneAiff16(ADXB adxb);                          
+void ADXB_ExecOneAiff8(ADXB adxb);   
+
+// 100% matching!
+void ADXB_ExecOneAiff(ADXB adxb)
+{
+    if (adxb->cdctype == 1)
+    {
+        ADXB_ExecOneAiff8(adxb);
+    }
+    else 
+    {
+        ADXB_ExecOneAiff16(adxb);
+    }
+}
+
+// cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
 Sint32 ADXPD_GetStat(ADXPD xpd);                        
 
 // 100% matching!
@@ -1103,6 +1166,28 @@ void ADXB_ExecOneAiff8(ADXB adxb)
         adxb->addwrfunc(adxb->addwrobj, adxb->total_decdtlen, adxb->total_decsmpl);
         
         adxb->stat = 3;
+    }
+}
+
+// cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
+void ADXB_ExecOneAu16(ADXB adxb);                          
+void ADXB_ExecOneAu8(ADXB adxb);                            
+void ADXB_ExecOneAuUlaw(ADXB adxb);                       
+
+// 100% matching!
+void ADXB_ExecOneAu(ADXB adxb)
+{
+    if (adxb->cdctype == 2) 
+    {
+        ADXB_ExecOneAuUlaw(adxb);
+    } 
+    else if (adxb->cdctype == 1)
+    {
+        ADXB_ExecOneAu8(adxb);
+    } 
+    else
+    {
+        ADXB_ExecOneAu16(adxb);
     }
 }
 
@@ -1409,6 +1494,17 @@ void ADXB_ExecServer(void)
     }
 }
 
+// cc: ee-gcc2.96 -O2 -G0 -g2
+void ADXPD_Finish();                                   /* extern */
+void SKG_Finish();                                     /* extern */
+char adxb_obj[3840] = { 0 };
+
+void ADXB_Finish() {
+    ADXPD_Finish();
+    SKG_Finish();
+    memset(&adxb_obj, 0, sizeof(adxb_obj));
+}
+
 // cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
 // 100% matching!
 ADXPD ADXB_GetAdxpd(ADXB adxb) 
@@ -1549,6 +1645,28 @@ Sint32 ADXB_GetOutBps(ADXB adxb)
     }
 }
 
+// cc: ee-gcc2.96 -O2 -G0 -g2
+s32 ADXB_GetOutBps(ADXB adxb) {
+    
+    if (adxb->unk98 == 0) {
+        return 16;
+    }
+
+    if (adxb->unk98 == 2) {
+        if (adxb->unk9A == adxb->unk98) {
+            return 4;
+        }
+
+        return (adxb->unk9A == 1) ? 8 : 16;
+    }
+
+    if (adxb->unk98 == 1) {
+        return (adxb->unk9A == 2) ? 4 : 16;
+    }
+
+    return 16;
+}
+
 // cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
 // 100% matching!
 Sint16* ADXB_GetPcmBuf(ADXB adxb) 
@@ -1590,9 +1708,36 @@ void ADXB_Init(void)
 }
 
 // cc: ee-gcc2.96 -O2 -G0 -g2
+void ADXPD_Init();                                     /* extern */
+s32 SKG_Init();                                       /* extern */
+char adxb_obj[3840] = { 0 };
+
+void ADXB_Init() {
+    ADXPD_Init();
+    SKG_Init();
+    memset(&adxb_obj, 0, sizeof(adxb_obj));
+}
+
+// cc: ee-gcc2.96 -O2 -G0 -g2
 void ADXB_SetAc3DecSmpl(ADXB adxb, Sint32 arg1) {
     adxb->unkC0 = arg1;
     adxb->unkC4 = arg1 / 1536;
+}
+
+// cc: ee-gcc2.96 -O2 -G0 -g2
+extern void (*ac3setsjifunc)(s32);
+
+typedef struct {
+    char pad0[0xBC];
+    s32 unkBC;
+} ADXB;
+
+void ADXB_SetAc3InSj(ADXB* adxb) {
+    s32 unkBC = adxb->unkBC;
+
+    if (unkBC != 0) {
+        ac3setsjifunc(unkBC);
+    }
 }
 
 // cc: ee-gcc2.96 -O2 -G0 -g2
@@ -1603,6 +1748,15 @@ void ADXB_SetAhxDecSmpl(ADXB adxb, Sint32 arg1) {
 
     adxb->unkB4 = arg1;
     adxb->unkB8 = arg1 / 96;
+}
+
+// cc: ee-gcc2.96 -O2 -G0 -g2
+extern void (*ahxsetsjifunc)(s32);
+
+void ADXB_SetAhxInSj(ADXB adxb) {
+    if (adxb->unkB0 != 0) {
+        ahxsetsjifunc(adxb->unkB0);
+    }
 }
 
 // cc: ee-gcc2.9-991111-01 -O2 -g2 -G4
