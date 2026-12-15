@@ -148,7 +148,7 @@ class Dwarf1:
                 mods, base = b[:-size], b[-size:]
                 base = int.from_bytes(base, "little")
                 text = FUND.get(base, f"fund_0x{base:04X}") if size == 2 else self.named(base, depth)
-                for m in mods:
+                for m in reversed(mods):                     # DWARF 1 lists the outermost modifier first
                     text += {1: " *", 2: " &", 3: " const", 4: " volatile"}.get(m, f" /*mod {m}*/")
                 return text, ""
         return "void", ""
