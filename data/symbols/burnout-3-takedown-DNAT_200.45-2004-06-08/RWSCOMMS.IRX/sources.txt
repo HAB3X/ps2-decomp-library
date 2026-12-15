@@ -1,0 +1,3 @@
+C:\RWStudio\console\Archive\game_framework\source\framework\core\commsserver\psx\commsmodule\main.c
+C:\RWStudio\console\Archive\game_framework\source\framework\core\commsserver\psx\commsmodule\Stubs.s
+C:\RWStudio\console\Archive\game_framework\source\framework\core\commsserver\psx\commsmodule\Server.c

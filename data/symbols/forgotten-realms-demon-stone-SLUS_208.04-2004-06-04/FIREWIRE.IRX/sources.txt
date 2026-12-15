@@ -1,0 +1,5 @@
+C:\Dev\Phoenix\Game\Machine\PS2\FireWire\IOP\SfMain.c
+C:\Dev\Phoenix\Game\Machine\PS2\FireWire\IOP\Stubs.s
+C:\Dev\Phoenix\Game\Machine\PS2\FireWire\IOP\SfFireWireRpc.c
+C:\Dev\Phoenix\Game\Machine\PS2\FireWire\IOP\SfFireWire.c
+C:\Dev\Phoenix\Game\Machine\PS2\IOP\SfIOPDebug.c

@@ -1,0 +1,64 @@
+/* Types, functions and variables as the program's stabs debug information gives them (raw stab
+   strings: name:kind=definition). Names are the original developers'. Generated. */
+
+int:t1=r1;-2147483648;2147483647;
+char:t2=r2;0;127;
+long int:t3=r3;-2147483648;2147483647;
+unsigned int:t4=r4;0;-1;
+long unsigned int:t5=r5;0;-1;
+long long int:t6=r1;01000000000000000000000;0777777777777777777777;
+long long unsigned int:t7=r1;0000000000000;01777777777777777777777;
+short int:t8=r8;-32768;32767;
+short unsigned int:t9=r9;0;65535;
+signed char:t10=r10;-128;127;
+unsigned char:t11=r11;0;255;
+float:t12=r1;4;0;
+double:t13=r1;8;0;
+long double:t14=r1;8;0;
+complex int:t15=s8real:1,0,32;imag:1,32,32;;
+complex float:t16=r16;4;0;
+complex double:t17=r17;8;0;
+complex long double:t18=r18;8;0;
+void:t19=19
+cmp_type:T20=eCMP_SI:0,CMP_DI:1,CMP_SF:2,CMP_DF:3,CMP_MAX:4,;
+delay_type:T21=eDELAY_NONE:0,DELAY_LOAD:1,DELAY_HILO:2,DELAY_FCMP:3,;
+processor_type:T22=ePROCESSOR_DEFAULT:0,PROCESSOR_R3000:1,PROCESSOR_R3900:2,PROCESSOR_R6000:3,PROCESSOR_R4000:4,PROCESSOR_R4100:5,PROCESSOR_R4300:6,PROCESSOR_R4600:7,PROCESSOR_R4650:8,PROCESSOR_R5000:9,PROCESSOR_R8000:10,;
+mips_abi_type:T23=eABI_32:0,ABI_N32:1,ABI_64:2,ABI_EABI:3,;
+mips_abicalls_type:T24=eMIPS_ABICALLS_NO:0,MIPS_ABICALLS_YES:1,;
+block_move_type:T25=eBLOCK_MOVE_NORMAL:0,BLOCK_MOVE_NOT_LAST:1,BLOCK_MOVE_LAST:2,;
+reg_class:T26=eNO_REGS:0,GR_REGS:1,FP_REGS:2,HI_REG:3,LO_REG:4,HILO_REG:5,MD_REGS:6,ST_REGS:7,ALL_REGS:8,LIM_REG_CLASSES:9,;
+mips_frame_info:T27=s60total_size:3,0,32;var_size:3,32,32;args_size:3,64,32;extra_size:3,96,32;gp_reg_size:1,128,32;fp_reg_size:1,160,32;mask:3,192,32;fmask:3,224,32;gp_save_offset:3,256,32;fp_save_offset:3,288,32;gp_sp_offset:3,320,32;fp_sp_offset:3,352,32;initialized:1,384,32;num_gp:1,416,32;num_fp:1,448,32;;
+mips_args:T28=s56gp_reg_found:1,0,32;arg_number:1,32,32;arg_words:1,64,32;fp_arg_words:1,96,32;last_arg_fp:1,128,32;num_adjusts:1,160,32;adjust:29=ar0;0;7;30=*31=xsrtx_def:,192,256;;
+CUMULATIVE_ARGS:t32=28
+machine_mode:T33=eVOIDmode:0,QImode:1,HImode:2,PSImode:3,SImode:4,PDImode:5,DImode:6,TImode:7,OImode:8,QFmode:9,HFmode:10,TQFmode:11,SFmode:12,DFmode:13,XFmode:14,TFmode:15,QCmode:16,HCmode:17,SCmode:18,DCmode:19,XCmode:20,TCmode:21,CQImode:22,CHImode:23,CSImode:24,CDImode:25,CTImode:26,COImode:27,BLKmode:28,CCmode:29,MAX_MACHINE_MODE:30,;
+mode_class:T34=eMODE_RANDOM:0,MODE_INT:1,MODE_FLOAT:2,MODE_PARTIAL_INT:3,MODE_CC:4,MODE_COMPLEX_INT:5,MODE_COMPLEX_FLOAT:6,MAX_MODE_CLASS:7,;
+ptrdiff_t:t35=1
+size_t:t36=4
+wchar_t:t37=1
+wint_t:t38=4
+UQItype:t39=11
+SItype:t40=1
+USItype:t41=4
+DItype:t42=6
+UDItype:t43=7
+SFtype:t44=12
+DFtype:t45=13
+word_type:t46=1
+DIstruct:T47=s8low:40,0,32;high:40,32,32;;
+DIunion:t48=49=u8s:47,0,64;ll:42,0,64;;
+func_ptr:t50=51=*52=f19
+__do_global_dtors:F19
+__do_global_ctors:F19
+__main:F19
+ptr:P50=*19
+__builtin_delete:F19
+vfp:t50=51=*52=f19
+sz:P36
+__builtin_new:F53=*19
+__builtin_vec_delete:F19
+__builtin_vec_new:F50=*19
+__pure_virtual:F19
+__new_handler:G50
+handler:P50
+set_new_handler:F50
+__default_new_handler:F19

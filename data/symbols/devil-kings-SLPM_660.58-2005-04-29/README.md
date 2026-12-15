@@ -1,6 +1,6 @@
 # Devil Kings: Apr 29, 2005 prototype
 
-Original names kept in this prototype's program: every named function and variable with its address and size, the source files it was built from, and the types and prototypes its debug information describes.
+Original names kept in this prototype's programs: every named function and variable with its address and size, the source files it was built from, and the types and prototypes its debug information describes.
 No code, data or game files are included: bring your own copy of the build to use them.
 
 | | |
@@ -9,11 +9,11 @@ No code, data or game files are included: bring your own copy of the build to us
 | Region | Japan (NTSC-J) (from the serial) |
 | Serial | SLPM_660.58 |
 | Build date | Apr 29, 2005 12:45:54 (as Hidden Palace gives it) |
-| Source | [Hidden Palace: Devil Kings (Apr 29, 2005 prototype)](https://hiddenpalace.org/Devil_Kings_(Apr_29,_2005_prototype)); disc image from the Internet Archive item [DevilKingsApr292005prototype](https://archive.org/details/DevilKingsApr292005prototype) |
+| Source | [Hidden Palace: Devil Kings (Apr 29, 2005 prototype)](https://hiddenpalace.org/Devil_Kings_(Apr_29,_2005_prototype)); disc image from the Internet Archive item [DevilKingsApr292005prototype](https://archive.org/details/DevilKingsApr292005prototype), file `Devil Kings (Apr 29, 2005 prototype).7z` |
 
-## Program
+## Programs
 
-`SLPM_660.58` on the disc.
+### `SLPM_660.58`
 
 | | |
 |---|---|
@@ -25,6 +25,19 @@ No code, data or game files are included: bring your own copy of the build to us
 | Source files named | 248 |
 
 Files: [`symbols.tsv`](symbols.tsv), [`sources.txt`](sources.txt), [`types.txt`](types.txt)
+
+### `LINKDATA/MODULES/CSEALPHA.IRX`
+
+| | |
+|---|---|
+| SHA-1 | `289ac5a9494f2305e162e03675ac5237dbcac96b` (50,256 bytes) |
+| Compiler | Metrowerks CodeWarrior (MW MIPS C Compiler (2.4.1.01) PlayStation2_IOP) |
+| Named functions | 125 |
+| Named variables | 136 |
+| Debug information | none |
+| Source files named | 0 |
+
+Files: [`CSEALPHA.IRX/symbols.tsv`](CSEALPHA.IRX/symbols.tsv)
 
 ## The files
 

@@ -1,0 +1,4 @@
+C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\Stubs.s
+C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\bgm_r2s.s
+C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\entry.c
+C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c

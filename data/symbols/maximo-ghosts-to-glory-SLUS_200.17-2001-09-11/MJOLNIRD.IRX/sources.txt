@@ -1,0 +1,3 @@
+F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c
+F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Entry.c
+F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Stubs.s

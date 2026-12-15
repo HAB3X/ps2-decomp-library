@@ -1,0 +1,4 @@
+D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\Stubs.s
+D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\main.c
+D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\procedures.c
+D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\memint.c

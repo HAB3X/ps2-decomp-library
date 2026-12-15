@@ -1,0 +1,909 @@
+/* Types, prototypes and variables as the program's DWARF 1 debug information gives them.
+   Offsets are the debug data's; names are the original developers'. Generated, not compilable as is. */
+
+struct _moduleinfo { /* size 0x8 */
+    /* 0x0 */ char *name;
+    /* 0x4 */ unsigned short version;
+};
+
+struct ThreadParam { /* size 0x14 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ void *entry;
+    /* 0xC */ signed int stackSize;
+    /* 0x10 */ signed int initPriority;
+};
+
+struct @anon0 { /* size 0x8 */
+    /* 0x0 */ signed int thID;
+    /* 0x4 */ signed int mbxID;
+};
+
+struct MbxParam { /* size 0x8 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+};
+
+struct @anon1 { /* size 0x10 */
+    /* 0x0 */ struct MsgPacket packet;
+    /* 0x8 */ unsigned int status;
+    /* 0xC */ signed int thID;
+};
+
+struct MsgPacket { /* size 0x8 */
+    /* 0x0 */ struct MsgPacket *next;
+    /* 0x4 */ unsigned char msgPriority;
+    /* 0x5 */ unsigned char dummy[3];
+};
+
+struct @anon2 { /* size 0x8 */
+    /* 0x0 */ unsigned short core;
+    /* 0x2 */ unsigned short mode;
+    /* 0x4 */ signed short depth;
+    /* 0x6 */ unsigned char delay;
+    /* 0x7 */ unsigned char feedback;
+};
+
+struct @anon3 { /* size 0x28 */
+    /* 0x0 */ struct @anon1 comm;
+    /* 0x10 */ signed int core;
+    /* 0x14 */ struct @anon4 attr;
+};
+
+struct @anon4 { /* size 0x14 */
+    /* 0x0 */ signed int core;
+    /* 0x4 */ signed int mode;
+    /* 0x8 */ signed short depth_L;
+    /* 0xA */ signed short depth_R;
+    /* 0xC */ signed int delay;
+    /* 0x10 */ signed int feedback;
+};
+
+struct @anon0 { /* size 0x10 */
+    /* 0x0 */ signed int thID;
+    /* 0x4 */ signed int timerID;
+    /* 0x8 */ unsigned int interval;
+    /* 0xC */ unsigned int cnt;
+};
+
+struct @anon1 { /* size 0x8 */
+    /* 0x0 */ signed int thID;
+    /* 0x4 */ signed int mbxID;
+};
+
+struct @anon2 { /* size 0x1C */
+    /* 0x0 */ struct @anon0 comm;
+    /* 0x10 */ unsigned char *i_addr;
+    /* 0x14 */ unsigned int s_addr;
+    /* 0x18 */ unsigned int size;
+};
+
+struct @anon0 { /* size 0x1170 */
+    /* 0x0 */ unsigned int RegTouch;
+    /* 0x4 */ struct @anon1 Core[2];
+    /* 0x116C */ unsigned short rSPDIF_MODE;
+};
+
+struct @anon1 { /* size 0x8B4 */
+    /* 0x0 */ unsigned int CoreNo;
+    /* 0x4 */ unsigned int CoreID;
+    /* 0x8 */ unsigned int RegTouch;
+    /* 0xC */ struct @anon2 Voice[48];
+    /* 0x84C */ unsigned short rMMIX;
+    /* 0x84E */ unsigned short rMVOLL;
+    /* 0x850 */ unsigned short rMVOLR;
+    /* 0x852 */ unsigned short rEVOLL;
+    /* 0x854 */ unsigned short rEVOLR;
+    /* 0x856 */ unsigned short rAVOLL;
+    /* 0x858 */ unsigned short rAVOLR;
+    /* 0x85A */ unsigned short rBVOLL;
+    /* 0x85C */ unsigned short rBVOLR;
+    /* 0x85E */ unsigned short rMVOLXL;
+    /* 0x860 */ unsigned short rMVOLXR;
+    /* 0x864 */ unsigned int rPMON;
+    /* 0x868 */ unsigned int rNON;
+    /* 0x86C */ unsigned int rKON;
+    /* 0x870 */ unsigned int rKOFF;
+    /* 0x874 */ unsigned int rENDX;
+    /* 0x878 */ unsigned int rVMIXL;
+    /* 0x87C */ unsigned int rVMIXR;
+    /* 0x880 */ unsigned int rVMIXEL;
+    /* 0x884 */ unsigned int rVMIXER;
+    /* 0x888 */ unsigned int rESA;
+    /* 0x88C */ unsigned int rEEA;
+    /* 0x890 */ unsigned int rTSA;
+    /* 0x894 */ unsigned int rIRQA;
+    /* 0x898 */ unsigned short rEFFECT_ENABLE;
+    /* 0x89A */ unsigned short rIRQ_ENABLE;
+    /* 0x89C */ unsigned short rMUTE_ENABLE;
+    /* 0x89E */ unsigned short rNOISE_CLK;
+    /* 0x8A0 */ struct @anon3 rEFFECT_ATTR;
+};
+
+struct @anon2 { /* size 0x2C */
+    /* 0x0 */ unsigned short CoreNo;
+    /* 0x2 */ unsigned short VoiceNo;
+    /* 0x4 */ unsigned int VoiceID;
+    /* 0x8 */ unsigned int VoiceBit;
+    /* 0xC */ unsigned int RegTouch;
+    /* 0x10 */ unsigned short rVOLL;
+    /* 0x12 */ unsigned short rVOLR;
+    /* 0x14 */ unsigned short rPITCH;
+    /* 0x16 */ unsigned short rADSR1;
+    /* 0x18 */ unsigned short rADSR2;
+    /* 0x1A */ unsigned short rENVX;
+    /* 0x1C */ unsigned short rVOLXL;
+    /* 0x1E */ unsigned short rVOLXR;
+    /* 0x20 */ unsigned int rSSA;
+    /* 0x24 */ unsigned int rLSAX;
+    /* 0x28 */ unsigned int rNAX;
+};
+
+struct @anon3 { /* size 0x14 */
+    /* 0x0 */ signed int core;
+    /* 0x4 */ signed int mode;
+    /* 0x8 */ signed short depth_L;
+    /* 0xA */ signed short depth_R;
+    /* 0xC */ signed int delay;
+    /* 0x10 */ signed int feedback;
+};
+
+struct @anon4 { /* size 0x8 */
+    /* 0x0 */ signed int thID;
+    /* 0x4 */ struct @anon0 *pSPU;
+};
+
+struct _sif_client_data { /* size 0x28 */
+    /* 0x0 */ struct _sif_rpc_data rpcd;
+    /* 0x10 */ unsigned int command;
+    /* 0x14 */ void *buff;
+    /* 0x18 */ void *gp;
+    /* 0x1C */ void (*)(void *) *func;
+    /* 0x20 */ void *para;
+    /* 0x24 */ struct _sif_serve_data *serve;
+};
+
+struct @anon0 { /* size 0xC */
+    /* 0x0 */ signed int thID;
+    /* 0x4 */ unsigned int rpcID;
+    /* 0x8 */ signed int (*)(unsigned int, void *, void *) *pFunc;
+};
+
+struct _sif_serve_data { /* size 0x44 */
+    /* 0x0 */ unsigned int command;
+    /* 0x4 */ void *(*)(unsigned int, void *, signed int) *func;
+    /* 0x8 */ void *buff;
+    /* 0xC */ signed int size;
+    /* 0x10 */ void *(*)(unsigned int, void *, signed int) *cfunc;
+    /* 0x14 */ void *cbuff;
+    /* 0x18 */ signed int csize;
+    /* 0x1C */ struct _sif_client_data *client;
+    /* 0x20 */ void *paddr;
+    /* 0x24 */ unsigned int fno;
+    /* 0x28 */ void *receive;
+    /* 0x2C */ signed int rsize;
+    /* 0x30 */ signed int rmode;
+    /* 0x34 */ unsigned int rid;
+    /* 0x38 */ struct _sif_serve_data *link;
+    /* 0x3C */ struct _sif_serve_data *next;
+    /* 0x40 */ struct _sif_queue_data *base;
+};
+
+struct _sif_queue_data { /* size 0x18 */
+    /* 0x0 */ signed int key;
+    /* 0x4 */ signed int active;
+    /* 0x8 */ struct _sif_serve_data *link;
+    /* 0xC */ struct _sif_serve_data *start;
+    /* 0x10 */ struct _sif_serve_data *end;
+    /* 0x14 */ struct _sif_queue_data *next;
+};
+
+struct _sif_rpc_data { /* size 0x10 */
+    /* 0x0 */ void *paddr;
+    /* 0x4 */ unsigned int pid;
+    /* 0x8 */ signed int tid;
+    /* 0xC */ unsigned int mode;
+};
+
+struct @anon0 { /* size 0x2C */
+    /* 0x0 */ unsigned short CoreNo;
+    /* 0x2 */ unsigned short VoiceNo;
+    /* 0x4 */ unsigned int VoiceID;
+    /* 0x8 */ unsigned int VoiceBit;
+    /* 0xC */ unsigned int RegTouch;
+    /* 0x10 */ unsigned short rVOLL;
+    /* 0x12 */ unsigned short rVOLR;
+    /* 0x14 */ unsigned short rPITCH;
+    /* 0x16 */ unsigned short rADSR1;
+    /* 0x18 */ unsigned short rADSR2;
+    /* 0x1A */ unsigned short rENVX;
+    /* 0x1C */ unsigned short rVOLXL;
+    /* 0x1E */ unsigned short rVOLXR;
+    /* 0x20 */ unsigned int rSSA;
+    /* 0x24 */ unsigned int rLSAX;
+    /* 0x28 */ unsigned int rNAX;
+};
+
+struct @anon1 { /* size 0x1170 */
+    /* 0x0 */ unsigned int RegTouch;
+    /* 0x4 */ struct @anon2 Core[2];
+    /* 0x116C */ unsigned short rSPDIF_MODE;
+};
+
+struct @anon2 { /* size 0x8B4 */
+    /* 0x0 */ unsigned int CoreNo;
+    /* 0x4 */ unsigned int CoreID;
+    /* 0x8 */ unsigned int RegTouch;
+    /* 0xC */ struct @anon0 Voice[48];
+    /* 0x84C */ unsigned short rMMIX;
+    /* 0x84E */ unsigned short rMVOLL;
+    /* 0x850 */ unsigned short rMVOLR;
+    /* 0x852 */ unsigned short rEVOLL;
+    /* 0x854 */ unsigned short rEVOLR;
+    /* 0x856 */ unsigned short rAVOLL;
+    /* 0x858 */ unsigned short rAVOLR;
+    /* 0x85A */ unsigned short rBVOLL;
+    /* 0x85C */ unsigned short rBVOLR;
+    /* 0x85E */ unsigned short rMVOLXL;
+    /* 0x860 */ unsigned short rMVOLXR;
+    /* 0x864 */ unsigned int rPMON;
+    /* 0x868 */ unsigned int rNON;
+    /* 0x86C */ unsigned int rKON;
+    /* 0x870 */ unsigned int rKOFF;
+    /* 0x874 */ unsigned int rENDX;
+    /* 0x878 */ unsigned int rVMIXL;
+    /* 0x87C */ unsigned int rVMIXR;
+    /* 0x880 */ unsigned int rVMIXEL;
+    /* 0x884 */ unsigned int rVMIXER;
+    /* 0x888 */ unsigned int rESA;
+    /* 0x88C */ unsigned int rEEA;
+    /* 0x890 */ unsigned int rTSA;
+    /* 0x894 */ unsigned int rIRQA;
+    /* 0x898 */ unsigned short rEFFECT_ENABLE;
+    /* 0x89A */ unsigned short rIRQ_ENABLE;
+    /* 0x89C */ unsigned short rMUTE_ENABLE;
+    /* 0x89E */ unsigned short rNOISE_CLK;
+    /* 0x8A0 */ struct @anon3 rEFFECT_ATTR;
+};
+
+struct @anon2 { /* size 0x14 */
+    /* 0x0 */ signed int core;
+    /* 0x4 */ signed int mode;
+    /* 0x8 */ signed short depth_L;
+    /* 0xA */ signed short depth_R;
+    /* 0xC */ signed int delay;
+    /* 0x10 */ signed int feedback;
+};
+
+struct EventFlagParam { /* size 0xC */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ unsigned int initPattern;
+};
+
+struct EventFlagInfo { /* size 0x1C */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ unsigned int initPattern;
+    /* 0xC */ unsigned int currentPattern;
+    /* 0x10 */ signed int numWaitThreads;
+    /* 0x14 */ signed int reserved1;
+    /* 0x18 */ signed int reserved2;
+};
+
+struct ThreadInfo { /* size 0x44 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ signed int status;
+    /* 0xC */ void *entry;
+    /* 0x10 */ void *stack;
+    /* 0x14 */ signed int stackSize;
+    /* 0x18 */ void *gpReg;
+    /* 0x1C */ signed int initPriority;
+    /* 0x20 */ signed int currentPriority;
+    /* 0x24 */ signed int waitType;
+    /* 0x28 */ signed int waitId;
+    /* 0x2C */ signed int wakeupCount;
+    /* 0x30 */ unsigned long *regContext;
+    /* 0x34 */ signed int reserved1;
+    /* 0x38 */ signed int reserved2;
+    /* 0x3C */ signed int reserved3;
+    /* 0x40 */ signed int reserved4;
+};
+
+struct voice_node { /* size 0x10 */
+    /* 0x0 */ signed short core;
+    /* 0x2 */ signed short index;
+    /* 0x4 */ struct @anon0 *vwk;
+    /* 0x8 */ struct voice_node *prev;
+    /* 0xC */ struct voice_node *next;
+};
+
+struct @anon0 { /* size 0x40 */
+    /* 0x0 */ unsigned int Status;
+    /* 0x4 */ struct @anon4 *pVoice;
+    /* 0x8 */ struct @anon2 PlayData;
+    /* 0x28 */ unsigned int PlayTime;
+    /* 0x2C */ unsigned int KOffTime;
+    /* 0x30 */ struct @anon1 Pmod;
+    /* 0x38 */ struct @anon1 Amod;
+};
+
+struct @anon2 { /* size 0x20 */
+    /* 0x0 */ unsigned int Guid;
+    /* 0x4 */ unsigned char Attr;
+    /* 0x5 */ unsigned char Prio;
+    /* 0x6 */ unsigned char Bank;
+    /* 0x7 */ unsigned char Note;
+    /* 0x8 */ unsigned char ID1;
+    /* 0x9 */ unsigned char ID2;
+    /* 0xA */ unsigned char PhdPan;
+    /* 0xB */ unsigned char ReqPan;
+    /* 0xC */ unsigned short PhdVol;
+    /* 0xE */ unsigned short ReqVol;
+    /* 0x10 */ signed short PhdPitch;
+    /* 0x12 */ signed short ReqPitch;
+    /* 0x14 */ signed short BendPitch;
+    /* 0x16 */ unsigned short BendHigh;
+    /* 0x18 */ unsigned short BendLow;
+    /* 0x1A */ signed short dummy;
+    /* 0x1C */ signed int Freq;
+};
+
+struct @anon3 { /* size 0x10 */
+    /* 0x0 */ unsigned int ID;
+    /* 0x4 */ unsigned int num;
+    /* 0x8 */ struct voice_node *top;
+    /* 0xC */ struct voice_node *end;
+};
+
+struct @anon4 { /* size 0x2C */
+    /* 0x0 */ unsigned short CoreNo;
+    /* 0x2 */ unsigned short VoiceNo;
+    /* 0x4 */ unsigned int VoiceID;
+    /* 0x8 */ unsigned int VoiceBit;
+    /* 0xC */ unsigned int RegTouch;
+    /* 0x10 */ unsigned short rVOLL;
+    /* 0x12 */ unsigned short rVOLR;
+    /* 0x14 */ unsigned short rPITCH;
+    /* 0x16 */ unsigned short rADSR1;
+    /* 0x18 */ unsigned short rADSR2;
+    /* 0x1A */ unsigned short rENVX;
+    /* 0x1C */ unsigned short rVOLXL;
+    /* 0x1E */ unsigned short rVOLXR;
+    /* 0x20 */ unsigned int rSSA;
+    /* 0x24 */ unsigned int rLSAX;
+    /* 0x28 */ unsigned int rNAX;
+};
+
+struct @anon0 { /* size 0x1C */
+    /* 0x0 */ unsigned short flags;
+    /* 0x2 */ unsigned char attr;
+    /* 0x3 */ unsigned char prio;
+    /* 0x4 */ unsigned char bank;
+    /* 0x5 */ unsigned char note;
+    /* 0x6 */ unsigned char id1;
+    /* 0x7 */ unsigned char id2;
+    /* 0x8 */ signed short vol;
+    /* 0xA */ signed short pan;
+    /* 0xC */ signed short pitch;
+    /* 0xE */ signed short bend;
+    /* 0x10 */ unsigned char limit;
+    /* 0x11 */ unsigned char ___dummy___0;
+    /* 0x12 */ unsigned char ___dummy___1;
+    /* 0x13 */ unsigned char ___dummy___2;
+    /* 0x14 */ unsigned int kofftime;
+    /* 0x18 */ unsigned int guid;
+};
+
+struct @anon1 { /* size 0x40 */
+    /* 0x0 */ unsigned int Status;
+    /* 0x4 */ struct @anon17 *pVoice;
+    /* 0x8 */ struct @anon8 PlayData;
+    /* 0x28 */ unsigned int PlayTime;
+    /* 0x2C */ unsigned int KOffTime;
+    /* 0x30 */ struct @anon15 Pmod;
+    /* 0x38 */ struct @anon15 Amod;
+};
+
+struct @anon3 { /* size 0x38 */
+    /* 0x0 */ unsigned int cmd;
+    /* 0x4 */ unsigned int guid;
+    /* 0x8 */ struct @anon0 reqp;
+    /* 0x24 */ struct @anon11 phdp;
+};
+
+struct @anon5 { /* size 0x8B4 */
+    /* 0x0 */ unsigned int CoreNo;
+    /* 0x4 */ unsigned int CoreID;
+    /* 0x8 */ unsigned int RegTouch;
+    /* 0xC */ struct @anon17 Voice[48];
+    /* 0x84C */ unsigned short rMMIX;
+    /* 0x84E */ unsigned short rMVOLL;
+    /* 0x850 */ unsigned short rMVOLR;
+    /* 0x852 */ unsigned short rEVOLL;
+    /* 0x854 */ unsigned short rEVOLR;
+    /* 0x856 */ unsigned short rAVOLL;
+    /* 0x858 */ unsigned short rAVOLR;
+    /* 0x85A */ unsigned short rBVOLL;
+    /* 0x85C */ unsigned short rBVOLR;
+    /* 0x85E */ unsigned short rMVOLXL;
+    /* 0x860 */ unsigned short rMVOLXR;
+    /* 0x864 */ unsigned int rPMON;
+    /* 0x868 */ unsigned int rNON;
+    /* 0x86C */ unsigned int rKON;
+    /* 0x870 */ unsigned int rKOFF;
+    /* 0x874 */ unsigned int rENDX;
+    /* 0x878 */ unsigned int rVMIXL;
+    /* 0x87C */ unsigned int rVMIXR;
+    /* 0x880 */ unsigned int rVMIXEL;
+    /* 0x884 */ unsigned int rVMIXER;
+    /* 0x888 */ unsigned int rESA;
+    /* 0x88C */ unsigned int rEEA;
+    /* 0x890 */ unsigned int rTSA;
+    /* 0x894 */ unsigned int rIRQA;
+    /* 0x898 */ unsigned short rEFFECT_ENABLE;
+    /* 0x89A */ unsigned short rIRQ_ENABLE;
+    /* 0x89C */ unsigned short rMUTE_ENABLE;
+    /* 0x89E */ unsigned short rNOISE_CLK;
+    /* 0x8A0 */ struct @anon4 rEFFECT_ATTR;
+};
+
+struct @anon6 { /* size 0x2C */
+    /* 0x0 */ unsigned int cmd;
+    /* 0x4 */ unsigned int guid;
+    /* 0x8 */ struct @anon0 reqp;
+    /* 0x24 */ unsigned short pmd_speed;
+    /* 0x26 */ unsigned short pmd_depth;
+    /* 0x28 */ unsigned short amd_speed;
+    /* 0x2A */ unsigned short amd_depth;
+};
+
+struct @anon7 { /* size 0x6 */
+    /* 0x0 */ unsigned short flags;
+    /* 0x2 */ unsigned char prio;
+    /* 0x3 */ unsigned char id1;
+    /* 0x4 */ unsigned char id2;
+};
+
+struct @anon8 { /* size 0x20 */
+    /* 0x0 */ unsigned int Guid;
+    /* 0x4 */ unsigned char Attr;
+    /* 0x5 */ unsigned char Prio;
+    /* 0x6 */ unsigned char Bank;
+    /* 0x7 */ unsigned char Note;
+    /* 0x8 */ unsigned char ID1;
+    /* 0x9 */ unsigned char ID2;
+    /* 0xA */ unsigned char PhdPan;
+    /* 0xB */ unsigned char ReqPan;
+    /* 0xC */ unsigned short PhdVol;
+    /* 0xE */ unsigned short ReqVol;
+    /* 0x10 */ signed short PhdPitch;
+    /* 0x12 */ signed short ReqPitch;
+    /* 0x14 */ signed short BendPitch;
+    /* 0x16 */ unsigned short BendHigh;
+    /* 0x18 */ unsigned short BendLow;
+    /* 0x1A */ signed short dummy;
+    /* 0x1C */ signed int Freq;
+};
+
+struct @anon9 { /* size 0xC */
+    /* 0x0 */ unsigned int cmd;
+    /* 0x4 */ unsigned int guid;
+    /* 0x8 */ unsigned char bank;
+    /* 0x9 */ unsigned char vol;
+};
+
+struct @anon10 { /* size 0xC */
+    /* 0x0 */ signed short Volume;
+    /* 0x2 */ signed short SettedVol;
+    /* 0x4 */ signed int FadeVol;
+    /* 0x4 */ signed short FadeVolL;
+    /* 0x6 */ signed short FadeVolH;
+    /* 0x8 */ signed short FadeSpeed;
+    /* 0xA */ signed short FadeLimit;
+};
+
+struct @anon11 { /* size 0x14 */
+    /* 0x0 */ unsigned char vol;
+    /* 0x1 */ unsigned char pan;
+    /* 0x2 */ signed short pitch;
+    /* 0x4 */ unsigned short bendLow;
+    /* 0x6 */ unsigned short bendHigh;
+    /* 0x8 */ unsigned short adsr1;
+    /* 0xA */ unsigned short adsr2;
+    /* 0xC */ unsigned int freq;
+    /* 0x10 */ unsigned int s_addr;
+};
+
+struct @anon12 { /* size 0x2C */
+    /* 0x0 */ unsigned int cmd;
+    /* 0x4 */ unsigned int guid;
+    /* 0x8 */ struct @anon0 reqp;
+    /* 0x24 */ struct @anon7 cond;
+};
+
+struct @anon13 { /* size 0xC */
+    /* 0x0 */ unsigned int cmd;
+    /* 0x4 */ unsigned int guid;
+    /* 0x8 */ unsigned char bank;
+    /* 0x9 */ unsigned char speed;
+    /* 0xA */ unsigned char limit;
+};
+
+union @anon14 { /* size 0x40 */
+    /* 0x0 */ unsigned int cmd;
+    /* 0x4 */ unsigned char data[0];
+    /* 0x0 */ unsigned char dummy[64];
+};
+
+struct @anon15 { /* size 0x8 */
+    /* 0x0 */ unsigned int index;
+    /* 0x4 */ unsigned short speed;
+    /* 0x6 */ unsigned short depth;
+};
+
+struct @anon16 { /* size 0x8 */
+    /* 0x0 */ unsigned short core;
+    /* 0x2 */ unsigned short mode;
+    /* 0x4 */ signed short depth;
+    /* 0x6 */ unsigned char delay;
+    /* 0x7 */ unsigned char feedback;
+};
+
+struct @anon17 { /* size 0x2C */
+    /* 0x0 */ unsigned short CoreNo;
+    /* 0x2 */ unsigned short VoiceNo;
+    /* 0x4 */ unsigned int VoiceID;
+    /* 0x8 */ unsigned int VoiceBit;
+    /* 0xC */ unsigned int RegTouch;
+    /* 0x10 */ unsigned short rVOLL;
+    /* 0x12 */ unsigned short rVOLR;
+    /* 0x14 */ unsigned short rPITCH;
+    /* 0x16 */ unsigned short rADSR1;
+    /* 0x18 */ unsigned short rADSR2;
+    /* 0x1A */ unsigned short rENVX;
+    /* 0x1C */ unsigned short rVOLXL;
+    /* 0x1E */ unsigned short rVOLXR;
+    /* 0x20 */ unsigned int rSSA;
+    /* 0x24 */ unsigned int rLSAX;
+    /* 0x28 */ unsigned int rNAX;
+};
+
+struct SysClock { /* size 0x8 */
+    /* 0x0 */ unsigned int low;
+    /* 0x4 */ unsigned int hi;
+};
+
+union @anon0 { /* size 0x40 */
+    /* 0x0 */ unsigned int cmd;
+    /* 0x4 */ unsigned char data[0];
+    /* 0x0 */ unsigned char dummy[64];
+};
+
+struct @anon1 { /* size 0x14 */
+    /* 0x0 */ unsigned int ixTop;
+    /* 0x4 */ unsigned int ixEnd;
+    /* 0x8 */ unsigned int Num;
+    /* 0xC */ unsigned int MaxNum;
+    /* 0x10 */ union @anon0 *pQueue;
+};
+
+struct _sif_receive_data { /* size 0x1C */
+    /* 0x0 */ struct _sif_rpc_data rpcd;
+    /* 0x10 */ void *src;
+    /* 0x14 */ void *dest;
+    /* 0x18 */ signed int size;
+};
+
+struct @anon1 { /* size 0x20 */
+    /* 0x0 */ signed int result;
+    /* 0x4 */ unsigned int guid;
+    /* 0x8 */ unsigned int free_bit0;
+    /* 0xC */ unsigned int used_bit0;
+    /* 0x10 */ unsigned int free_bit1;
+    /* 0x14 */ unsigned int used_bit1;
+    /* 0x18 */ unsigned char free_num0;
+    /* 0x19 */ unsigned char free_num1;
+    /* 0x1A */ unsigned char used_num1;
+    /* 0x1B */ unsigned char used_num0;
+    /* 0x1C */ unsigned char used_total;
+};
+
+struct @anon3 { /* size 0x8 */
+    /* 0x0 */ unsigned int index;
+    /* 0x4 */ unsigned short speed;
+    /* 0x6 */ unsigned short depth;
+};
+
+struct @anon4 { /* size 0x20 */
+    /* 0x0 */ unsigned int Guid;
+    /* 0x4 */ unsigned char Attr;
+    /* 0x5 */ unsigned char Prio;
+    /* 0x6 */ unsigned char Bank;
+    /* 0x7 */ unsigned char Note;
+    /* 0x8 */ unsigned char ID1;
+    /* 0x9 */ unsigned char ID2;
+    /* 0xA */ unsigned char PhdPan;
+    /* 0xB */ unsigned char ReqPan;
+    /* 0xC */ unsigned short PhdVol;
+    /* 0xE */ unsigned short ReqVol;
+    /* 0x10 */ signed short PhdPitch;
+    /* 0x12 */ signed short ReqPitch;
+    /* 0x14 */ signed short BendPitch;
+    /* 0x16 */ unsigned short BendHigh;
+    /* 0x18 */ unsigned short BendLow;
+    /* 0x1A */ signed short dummy;
+    /* 0x1C */ signed int Freq;
+};
+
+struct @anon5 { /* size 0x40 */
+    /* 0x0 */ unsigned int Status;
+    /* 0x4 */ struct @anon0 *pVoice;
+    /* 0x8 */ struct @anon4 PlayData;
+    /* 0x28 */ unsigned int PlayTime;
+    /* 0x2C */ unsigned int KOffTime;
+    /* 0x30 */ struct @anon3 Pmod;
+    /* 0x38 */ struct @anon3 Amod;
+};
+
+struct @anon2 { /* size 0x40 */
+    /* 0x0 */ unsigned int Status;
+    /* 0x4 */ struct @anon3 *pVoice;
+    /* 0x8 */ struct @anon1 PlayData;
+    /* 0x28 */ unsigned int PlayTime;
+    /* 0x2C */ unsigned int KOffTime;
+    /* 0x30 */ struct @anon0 Pmod;
+    /* 0x38 */ struct @anon0 Amod;
+};
+
+struct @anon3 { /* size 0x2C */
+    /* 0x0 */ unsigned short CoreNo;
+    /* 0x2 */ unsigned short VoiceNo;
+    /* 0x4 */ unsigned int VoiceID;
+    /* 0x8 */ unsigned int VoiceBit;
+    /* 0xC */ unsigned int RegTouch;
+    /* 0x10 */ unsigned short rVOLL;
+    /* 0x12 */ unsigned short rVOLR;
+    /* 0x14 */ unsigned short rPITCH;
+    /* 0x16 */ unsigned short rADSR1;
+    /* 0x18 */ unsigned short rADSR2;
+    /* 0x1A */ unsigned short rENVX;
+    /* 0x1C */ unsigned short rVOLXL;
+    /* 0x1E */ unsigned short rVOLXR;
+    /* 0x20 */ unsigned int rSSA;
+    /* 0x24 */ unsigned int rLSAX;
+    /* 0x28 */ unsigned int rNAX;
+};
+
+struct @anon1 { /* size 0xC */
+    /* 0x0 */ unsigned int cmd;
+    /* 0x4 */ unsigned int guid;
+    /* 0x8 */ unsigned char core;
+    /* 0x9 */ unsigned char voice;
+};
+
+struct @anon5 { /* size 0x8 */
+    /* 0x0 */ signed int result;
+    /* 0x4 */ unsigned int guid;
+    /* 0x8 */ unsigned char data[0];
+};
+
+struct @anon6 { /* size 0x14 */
+    /* 0x0 */ unsigned int cmd;
+    /* 0x4 */ unsigned int guid;
+    /* 0x8 */ unsigned int e_addr;
+    /* 0xC */ unsigned int s_addr;
+    /* 0x10 */ unsigned int size;
+};
+
+struct th_node { /* size 0x20 */
+    /* 0x0 */ unsigned int thID;
+    /* 0x4 */ char thName[28];
+};
+
+struct ThreadRunStatus { /* size 0x2C */
+    /* 0x0 */ signed int status;
+    /* 0x4 */ signed int currentPriority;
+    /* 0x8 */ signed int waitType;
+    /* 0xC */ signed int waitId;
+    /* 0x10 */ signed int wakeupCount;
+    /* 0x14 */ unsigned long *regContext;
+    /* 0x18 */ struct SysClock runClocks;
+    /* 0x20 */ unsigned int intrPreemptCount;
+    /* 0x24 */ unsigned int threadPreemptCount;
+    /* 0x28 */ unsigned int releaseCount;
+};
+
+/* ---- functions, by address ---- */
+
+signed int module_init2(void); /* 0x000002D0 D:\src\sndtest\IOP\main.c */
+signed int module_init(void); /* 0x000003A4 D:\src\sndtest\IOP\main.c */
+signed int start(void); /* 0x0000042C D:\src\sndtest\IOP\main.c */
+signed int SetupEffectThread(signed int th_prio); /* 0x000004BC D:\src\sndtest\IOP\ThEffect.c */
+signed int SetEffect(signed int core, struct @anon2 *pParam); /* 0x000005D4 D:\src\sndtest\IOP\ThEffect.c */
+static signed int ThEffectSet(struct @anon0 *pEffectCtx); /* 0x00000720 D:\src\sndtest\IOP\ThEffect.c */
+signed int SetupHTimerThread(signed int th_prio); /* 0x0000089C D:\src\sndtest\IOP\ThHTimer.c */
+signed int StartHTimer(void); /* 0x000009BC D:\src\sndtest\IOP\ThHTimer.c */
+signed int SleepHTimer(unsigned int times); /* 0x000009E4 D:\src\sndtest\IOP\ThHTimer.c */
+static unsigned int HTimerTimeupHandler(void *pCtx); /* 0x00000A28 D:\src\sndtest\IOP\ThHTimer.c */
+static void ThHTimer(void); /* 0x00000A68 D:\src\sndtest\IOP\ThHTimer.c */
+signed int SetupVTransThread(signed int th_prio); /* 0x00000AAC D:\src\sndtest\IOP\ThVTrans.c */
+signed int ReqVTrans(unsigned char *i_addr, unsigned int s_addr, unsigned int size); /* 0x00000BC4 D:\src\sndtest\IOP\ThVTrans.c */
+static signed int ThVTrans(struct @anon1 *pVTransCtx); /* 0x00000CC4 D:\src\sndtest\IOP\ThVTrans.c */
+signed int InitSpu(void); /* 0x00000DE8 D:\src\sndtest\IOP\ThSPU.c */
+signed int SetupSpuThread(signed int th_prio); /* 0x00000E18 D:\src\sndtest\IOP\ThSPU.c */
+signed int ReqSpuUpdate(void); /* 0x00000EC8 D:\src\sndtest\IOP\ThSPU.c */
+unsigned int ReqSpuGetReg(void); /* 0x00000EE8 D:\src\sndtest\IOP\ThSPU.c */
+static void ThSpu(struct @anon0 *pSPU); /* 0x00000EFC D:\src\sndtest\IOP\ThSPU.c */
+signed int SetupSifRpcCommThread(signed int th_prio); /* 0x00000F44 D:\src\sndtest\IOP\ThSifRpc.c */
+signed int SetupSifRpcStatThread(signed int th_prio); /* 0x00000FFC D:\src\sndtest\IOP\ThSifRpc.c */
+signed int RegistSifRpcDispatchFunc(signed int thID, signed int (*)(unsigned int, void *, void *) *pDispatchFunc); /* 0x000010B4 D:\src\sndtest\IOP\ThSifRpc.c */
+static signed int ThSifRpcComm(struct @anon0 *pCtx); /* 0x0000113C D:\src\sndtest\IOP\ThSifRpc.c */
+static signed int ThSifRpcStat(struct @anon0 *pCtx); /* 0x000011A8 D:\src\sndtest\IOP\ThSifRpc.c */
+static void * SifRpcCommCallback(unsigned int FuncType, void *pRecvData); /* 0x00001214 D:\src\sndtest\IOP\ThSifRpc.c */
+static void * SifRpcStatCallback(unsigned int FuncType, void *pRecvData); /* 0x0000129C D:\src\sndtest\IOP\ThSifRpc.c */
+signed int SpuInit(struct @anon1 *pSPU); /* 0x000012FC D:\src\sndtest\IOP\fl\flRsSpu.c */
+unsigned int SpuUpdate(struct @anon1 *pSPU); /* 0x00001394 D:\src\sndtest\IOP\fl\flRsSpu.c */
+unsigned int SpuGetReg(struct @anon1 *pSPU); /* 0x00001450 D:\src\sndtest\IOP\fl\flRsSpu.c */
+struct @anon1 * flRsGetSpuAdrs(void); /* 0x000014BC D:\src\sndtest\IOP\fl\flRsSpu.c */
+struct @anon2 * flRsGetCoreAdrs(unsigned int c); /* 0x000014C8 D:\src\sndtest\IOP\fl\flRsSpu.c */
+struct @anon0 * flRsGetVoiceAdrs(unsigned int c, unsigned int v); /* 0x00001508 D:\src\sndtest\IOP\fl\flRsSpu.c */
+void SpuCoreInit(struct @anon1 *pC, unsigned int no_core); /* 0x0000156C D:\src\sndtest\IOP\fl\flRsSpuCore.c */
+void SpuCoreUpdate(struct @anon1 *pC); /* 0x000016BC D:\src\sndtest\IOP\fl\flRsSpuCore.c */
+void SpuCoreGetReg(struct @anon1 *pC); /* 0x00001BA8 D:\src\sndtest\IOP\fl\flRsSpuCore.c */
+void SpuVoiceInit(struct @anon0 *pV, unsigned int core_no, unsigned int voice_no); /* 0x00001C60 D:\src\sndtest\IOP\fl\flRsSpuVoice.c */
+void SpuVoiceUpdate(struct @anon0 *pV); /* 0x00001CD4 D:\src\sndtest\IOP\fl\flRsSpuVoice.c */
+void SpuVoiceGetReg(struct @anon0 *pV); /* 0x00001E58 D:\src\sndtest\IOP\fl\flRsSpuVoice.c */
+signed int flInitRsEventFlag(unsigned int initial_pattern); /* 0x00001EEC D:\src\sndtest\IOP\flRsEventFlag.c */
+signed int flSetEventFlag(unsigned int bitpattern); /* 0x00001F40 D:\src\sndtest\IOP\flRsEventFlag.c */
+signed int flClearEventFlag(unsigned int bitpattern); /* 0x00001F98 D:\src\sndtest\IOP\flRsEventFlag.c */
+signed int flWaitEventFlag(unsigned int bitpattern); /* 0x00001FF0 D:\src\sndtest\IOP\flRsEventFlag.c */
+unsigned int flReferEventFlag(void); /* 0x00002050 D:\src\sndtest\IOP\flRsEventFlag.c */
+signed int InitRsSPUDMA(void); /* 0x000020A8 D:\src\sndtest\IOP\flRsSPUDMA.c */
+signed int GetSPUDMA(void *pMbx); /* 0x00002198 D:\src\sndtest\IOP\flRsSPUDMA.c */
+signed int FreeSPUDMA(signed int ch); /* 0x00002238 D:\src\sndtest\IOP\flRsSPUDMA.c */
+static signed int (*)(signed int, void *) * SpuTransCallbackFunc(signed int ch, void *pCtx); /* 0x00002280 D:\src\sndtest\IOP\flRsSPUDMA.c */
+signed int SetupSndDrvThread(signed int th_prio); /* 0x00002370 D:\src\sndtest\IOP\ThSndDrv.c */
+unsigned int RegistSndDrvMain(void (*)(unsigned int) *pFunc); /* 0x00002420 D:\src\sndtest\IOP\ThSndDrv.c */
+static void ThSndDrv(struct @anon0 *pSndDrvCtx); /* 0x00002430 D:\src\sndtest\IOP\ThSndDrv.c */
+signed int InitRsVList(void); /* 0x00002498 D:\src\sndtest\IOP\mlRsVList.c */
+unsigned int GetFreeVoiceNum(signed int core); /* 0x00002794 D:\src\sndtest\IOP\mlRsVList.c */
+unsigned int GetUsedVoiceNum(void); /* 0x000027C4 D:\src\sndtest\IOP\mlRsVList.c */
+struct @anon0 * ReferFreeVoiceWorkTop(signed int core); /* 0x000027D4 D:\src\sndtest\IOP\mlRsVList.c */
+struct @anon0 * ReferFreeVoiceWorkNext(void); /* 0x00002830 D:\src\sndtest\IOP\mlRsVList.c */
+struct @anon0 * ReferUsedVoiceWorkTop(void); /* 0x00002888 D:\src\sndtest\IOP\mlRsVList.c */
+struct @anon0 * ReferUsedVoiceWorkNext(void); /* 0x000028CC D:\src\sndtest\IOP\mlRsVList.c */
+struct @anon0 * AcquireVoiceWork(signed int core); /* 0x00002940 D:\src\sndtest\IOP\mlRsVList.c */
+signed int ReleaseVoiceWork(struct @anon0 *pVwk); /* 0x00002A14 D:\src\sndtest\IOP\mlRsVList.c */
+signed int mlInitSndDrv(void); /* 0x00002B18 D:\src\sndtest\IOP\mlSndDrv.c */
+signed int mlSndDrvMain(unsigned int ThCount); /* 0x00002B58 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int SoundWorkFrameMove(void); /* 0x00002D70 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int UpdateVolPanPitch(struct @anon1 *pWk); /* 0x00002EC4 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int StopVoice(struct @anon1 *pWk); /* 0x0000318C D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int RemoveStoppedVoice(void); /* 0x00003260 D:\src\sndtest\IOP\mlSndDrv.c */
+static unsigned int MakeConditions(struct @anon0 *pReqp); /* 0x000032D8 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int CheckConditions(struct @anon8 *pPdata, struct @anon0 *pReqp, unsigned int Conditions); /* 0x0000336C D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int ChangeVWork(struct @anon0 *pReqp, unsigned int Conditions, unsigned int Command); /* 0x00003514 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int ChangeCondition(struct @anon0 *pReqp, unsigned int Conditions, struct @anon7 *pCond); /* 0x0000390C D:\src\sndtest\IOP\mlSndDrv.c */
+static struct @anon1 * GetLowestPrioWk(struct @anon0 *pReqp); /* 0x00003A40 D:\src\sndtest\IOP\mlSndDrv.c */
+unsigned int GetCategoryVoiceNum(struct @anon0 *pReqp); /* 0x00003B30 D:\src\sndtest\IOP\mlSndDrv.c */
+static void InitSysVolumes(void); /* 0x00003BAC D:\src\sndtest\IOP\mlSndDrv.c */
+static void InitVolume(struct @anon10 *pSdVol); /* 0x00003C04 D:\src\sndtest\IOP\mlSndDrv.c */
+static void UpdateSysVolumes(void); /* 0x00003C24 D:\src\sndtest\IOP\mlSndDrv.c */
+static void UpdateVolume(struct @anon10 *pSdVol); /* 0x00003CB8 D:\src\sndtest\IOP\mlSndDrv.c */
+static void InitLfo(struct @anon15 *pLfo, unsigned int speed, unsigned int depth); /* 0x00003D68 D:\src\sndtest\IOP\mlSndDrv.c */
+static void MoveLfo(struct @anon15 *pLfo); /* 0x00003D78 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int GetLfoVal(struct @anon15 *pLfo); /* 0x00003D90 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed short GetSquare(signed int index); /* 0x00003DE8 D:\src\sndtest\IOP\mlSndDrv.c */
+static void SysInitSnddrv(void); /* 0x00003E30 D:\src\sndtest\IOP\mlSndDrv.c */
+static void SysSetMono(void *pCmdQueue); /* 0x00003E38 D:\src\sndtest\IOP\mlSndDrv.c */
+static void SysSetVol(void *pCmdQueue); /* 0x00003E4C D:\src\sndtest\IOP\mlSndDrv.c */
+static void SysSetFade(void *pCmdQueue); /* 0x00003EC0 D:\src\sndtest\IOP\mlSndDrv.c */
+static void SysResetFade(void *pCmdQueue); /* 0x00003FD8 D:\src\sndtest\IOP\mlSndDrv.c */
+static void SysSetEffect(void *pCmdQueue); /* 0x00004024 D:\src\sndtest\IOP\mlSndDrv.c */
+static void SeKeyOn(void *pCmdQueue); /* 0x0000402C D:\src\sndtest\IOP\mlSndDrv.c */
+static void SeKeyOff(void *pCmdQueue); /* 0x00004430 D:\src\sndtest\IOP\mlSndDrv.c */
+static void SeStop(void *pCmdQueue); /* 0x00004438 D:\src\sndtest\IOP\mlSndDrv.c */
+static void SeChange(void *pCmdQueue); /* 0x00004440 D:\src\sndtest\IOP\mlSndDrv.c */
+static void SeSetLfo(void *pCmdQueue); /* 0x00004448 D:\src\sndtest\IOP\mlSndDrv.c */
+static void SeChgCond(void *pCmdQueue); /* 0x00004558 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int DoInitSndDrv(void); /* 0x00004568 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int DoSeDrop(struct @anon0 *pReqp); /* 0x00004624 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int DoSeKeyoff(struct @anon0 *pReqp); /* 0x00004754 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int DoSeStop(struct @anon0 *pReqp); /* 0x000047B8 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int DoSeChange(struct @anon0 *pReqp); /* 0x0000481C D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int DoSeChgCond(struct @anon0 *pReqp, struct @anon7 *pChgCond); /* 0x00004870 D:\src\sndtest\IOP\mlSndDrv.c */
+static signed int DoSetEffect(struct @anon2 *pParam); /* 0x000048C0 D:\src\sndtest\IOP\mlSndDrv.c */
+void InitRsRpcQueue(void); /* 0x000049B0 D:\src\sndtest\IOP\mlRsRpcQueue.c */
+signed int MoveRpcDataToQ(unsigned int type, void *pData, unsigned int size); /* 0x00004A10 D:\src\sndtest\IOP\mlRsRpcQueue.c */
+signed int MoveRpcDataFromQ(unsigned int type, union @anon0 *pData); /* 0x00004AC8 D:\src\sndtest\IOP\mlRsRpcQueue.c */
+signed int SetupSifDmaThread(signed int th_prio); /* 0x00004B70 D:\src\sndtest\IOP\ThSifDma.c */
+signed int ReqSifDma(unsigned int e_addr, unsigned int s_addr, unsigned int size); /* 0x00004C9C D:\src\sndtest\IOP\ThSifDma.c */
+unsigned int CheckSifDmaMbx(void); /* 0x00004DD8 D:\src\sndtest\IOP\ThSifDma.c */
+unsigned int GetSifDmaMbxRemain(void); /* 0x00004DE8 D:\src\sndtest\IOP\ThSifDma.c */
+static signed int ThSifDma(struct @anon0 *pSifDmaCtx); /* 0x00004DF8 D:\src\sndtest\IOP\ThSifDma.c */
+signed int GetVoiceState(void *pOutput); /* 0x00004FD0 D:\src\sndtest\IOP\mlStatus.c */
+signed int GetUsedVoiceNumOnCond(void *pOutput, struct @anon2 *pReqp); /* 0x00005124 D:\src\sndtest\IOP\mlStatus.c */
+signed int InitRsVWork(void); /* 0x00005158 D:\src\sndtest\IOP\mlRsVWork.c */
+struct @anon2 * GetVWorkAddr(unsigned int index); /* 0x00005228 D:\src\sndtest\IOP\mlRsVWork.c */
+signed int mlSifRpcCommDispatchFunc(void *pRecvData, void *pSendData); /* 0x00005250 D:\src\sndtest\IOP\mlSifRpc.c */
+static unsigned int mlCreateGuid(void); /* 0x000053B8 D:\src\sndtest\IOP\mlSifRpc.c */
+signed int mlSifRpcStatDispatchFunc(void *pRecvData, void *pSendData); /* 0x000053D4 D:\src\sndtest\IOP\mlSifRpc.c */
+signed int SetupThMonThread(signed int th_prio); /* 0x00005574 D:\src\sndtest\IOP\ThThreadMon.c */
+static void ThThMon(struct @anon0 *pCtx); /* 0x00005680 D:\src\sndtest\IOP\ThThreadMon.c */
+static void * ThMonCallback(void); /* 0x000056E8 D:\src\sndtest\IOP\ThThreadMon.c */
+signed int RegistToThreadMon(unsigned int th_id, char *th_name); /* 0x0000570C D:\src\sndtest\IOP\ThThreadMon.c */
+static signed int ReferThMonData(void); /* 0x000057B0 D:\src\sndtest\IOP\ThThreadMon.c */
+
+/* ---- global variables ---- */
+
+unsigned int time1;
+unsigned int time2;
+unsigned int time3;
+unsigned int time4;
+unsigned int time5;
+unsigned int tmp;
+signed int (*)(void) module_init; /* 0x000003A4 */
+signed int (*)(struct @anon0 *) ThEffectSet; /* 0x00000720 */
+unsigned int (*)(void *) HTimerTimeupHandler; /* 0x00000A28 */
+void (*)(struct @anon0 *) ThHTimer; /* 0x00000A68 */
+signed int (*)(struct @anon1 *) ThVTrans; /* 0x00000CC4 */
+void (*)(struct @anon0 *) ThSpu; /* 0x00000EFC */
+signed int (*)(struct @anon0 *) ThSifRpcComm; /* 0x0000113C */
+signed int (*)(struct @anon0 *) ThSifRpcStat; /* 0x000011A8 */
+void *(*)(unsigned int, void *, signed int) SifRpcCommCallback; /* 0x00001214 */
+void *(*)(unsigned int, void *, signed int) SifRpcStatCallback; /* 0x0000129C */
+signed int (*)(signed int, void *) *(*)(signed int, void *) SpuTransCallbackFunc; /* 0x00002280 */
+void (*)(struct @anon0 *) ThSndDrv; /* 0x00002430 */
+signed int (*)(unsigned int) mlSndDrvMain; /* 0x00002B58 */
+signed int (*)(struct @anon0 *) ThSifDma; /* 0x00004DF8 */
+signed int (*)(unsigned int, void *, void *) mlSifRpcCommDispatchFunc; /* 0x00005250 */
+signed int (*)(unsigned int, void *, void *) mlSifRpcStatDispatchFunc; /* 0x000053D4 */
+void (*)(struct @anon0 *) ThThMon; /* 0x00005680 */
+void *(*)(unsigned int, void *, signed int) ThMonCallback; /* 0x000056E8 */
+struct _moduleinfo Module; /* 0x0000594C */
+struct @anon0 EffectCtx; /* 0x00005FE0 */
+struct @anon3 EffectMbx[4]; /* 0x00005FE8 */
+struct @anon0 HTimerCtx; /* 0x00006088 */
+struct @anon1 VTransCtx; /* 0x00006098 */
+struct @anon2 VTransMbx[2]; /* 0x000060A0 */
+struct @anon4 SpuCtx; /* 0x000060D8 */
+struct @anon0 *pVSpu; /* 0x000060E0 */
+unsigned char StatSend[32]; /* 0x000060E4 */
+unsigned char StatRecv[32]; /* 0x00006104 */
+unsigned char CommSend[64]; /* 0x00006124 */
+unsigned char CommRecv[64]; /* 0x00006164 */
+struct @anon0 SifRpcStatCtx; /* 0x000061A4 */
+struct @anon0 SifRpcCommCtx; /* 0x000061B0 */
+struct @anon1 spu; /* 0x000061BC */
+signed int evfID; /* 0x0000732C */
+struct @anon1 SpuDmaCtx[2]; /* 0x00007330 */
+struct @anon0 SndDrvCtx; /* 0x00007350 */
+struct @anon3 UsedList; /* 0x00007364 */
+struct @anon3 FreeList1; /* 0x00007374 */
+struct @anon3 FreeList0; /* 0x00007384 */
+struct voice_node UsedListSen[2]; /* 0x00007394 */
+struct voice_node FreeListSen1[2]; /* 0x000073B4 */
+struct voice_node FreeListSen0[2]; /* 0x000073D4 */
+struct voice_node VoiceNode[48]; /* 0x000073F4 */
+struct SysClock SysClockPast; /* 0x000076F4 */
+unsigned int TimeEd; /* 0x000076FC */
+unsigned int TimeSt; /* 0x00007700 */
+unsigned int MonoSw; /* 0x00007704 */
+struct @anon10 BankVol[16]; /* 0x00007708 */
+struct @anon10 MasterVol; /* 0x000077C8 */
+struct @anon1 CmdQueue; /* 0x000077D4 */
+union @anon0 CmdQ[32]; /* 0x000077E8 */
+unsigned char SifDmaBuff[393216]; /* 0x00007FE8 */
+struct @anon0 SifDmaCtx; /* 0x00067FE8 */
+struct @anon2 SifDmaMbx[16]; /* 0x00067FF0 */
+unsigned int NumNotProcessed; /* 0x000681B0 */
+unsigned int SifDmaMbxRemain; /* 0x000681B4 */
+struct @anon2 VoiceWork[48]; /* 0x000681B8 */
+signed int ReferIndex; /* 0x00068DBC */
+unsigned int NumThData; /* 0x00068DC0 */
+struct th_node ThMonData[16]; /* 0x00068DC4 */
+unsigned char ThMonSend[1024]; /* 0x00068FC4 */
+unsigned char ThMonRecv[16]; /* 0x000693C4 */
+struct @anon0 ThMonCtx; /* 0x000693D4 */

@@ -40,7 +40,7 @@ these functions. Take them from here instead of decompiling them again.
 | PS1 library C (PsyQ, libc, zlib, CRI) from PS1 decomps, not yet cross-matched | [`src/ps1/`](src/ps1) | 4,003 |
 | Every library function found in 334 public decomps, with how many have it as C | [`data/catalog/`](data/catalog/SUMMARY.md) | ~44,800 names |
 | The list of every public PS2 and PS1 decomp, by game | [`data/INDEX.md`](data/INDEX.md) | 315 decomps |
-| Original function and variable names, source file names and debug types kept in prototype and debug builds (no code or game data) | [`data/symbols/`](data/symbols/INDEX.md) | 15 builds of 14 games, 159,364 functions |
+| Original function and variable names, source file names and debug types kept in prototype and debug builds (no code or game data) | [`data/symbols/`](data/symbols/INDEX.md) | 54 builds of 49 games, 449,909 functions |
 
 Indexes for scripts: [`ps2-functions.csv`](ps2-functions.csv), [`ps2-one-game-functions.csv`](ps2-one-game-functions.csv), [`ps1-functions.csv`](ps1-functions.csv),
 [`data/crossmatch/matches.tsv`](data/crossmatch/matches.tsv).

@@ -1,0 +1,6 @@
+entry.c
+command.c
+adpcm.c
+spu.c
+synth.c
+C:\tmp\cca00260_ilb_stub.s

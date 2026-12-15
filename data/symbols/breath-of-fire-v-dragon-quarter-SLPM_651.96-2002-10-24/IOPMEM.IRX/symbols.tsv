@@ -1,0 +1,9 @@
+address	size	section	kind	name
+0x00000000	0x0	.text	data	_ftext
+0x00000000	0x58	.text	func	start
+0x00000060	0x0	.text	data	sysmem_stub
+0x00000074	0x0	.text	data	QueryMaxFreeMemSize
+0x0000007C	0x0	.text	data	QueryTotalFreeMemSize
+0x0000008C	0x0	.text	data	stdio_stub
+0x000000A0	0x0	.text	data	printf
+0x000000B0	0x0	.rodata	data	_fdata

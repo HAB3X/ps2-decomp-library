@@ -1,0 +1,16 @@
+sound_main.c
+sound_com.c
+sd_main.c
+sd_sub1.c
+sd_sub2.c
+sd_vox.c
+sd_str.c
+sd_vedit.c
+DmaControl.c
+CdControl.c
+SdLoader.c
+sdcode0.c
+sdcode1.c
+sdcode2.c
+sdcode3.c
+/tmp/cca15843_ilb_stub.s

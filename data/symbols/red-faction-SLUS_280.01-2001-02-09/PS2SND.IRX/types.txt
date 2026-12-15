@@ -1,0 +1,263 @@
+/* Types, prototypes and variables as the program's DWARF 1 debug information gives them.
+   Offsets are the debug data's; names are the original developers'. Generated, not compilable as is. */
+
+struct _moduleinfo { /* size 0x8 */
+    /* 0x0 */ char *name;
+    /* 0x4 */ unsigned short version;
+};
+
+struct ThreadParam { /* size 0x14 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ void *entry;
+    /* 0xC */ signed int stackSize;
+    /* 0x10 */ signed int initPriority;
+};
+
+struct voice { /* size 0x2C */
+    /* 0x0 */ struct snd_2d_info info;
+    /* 0x8 */ struct snd_2d_info last_info;
+    /* 0x10 */ signed int timer_value;
+    /* 0x14 */ signed int in_use : 1;
+    /* 0x14 */ signed int is_keyed_on : 1;
+    /* 0x14 */ signed int is_keyed_off : 1;
+    /* 0x14 */ signed int force_keyoff : 1;
+    /* 0x14 */ signed int source : 12;
+    /* 0x14 */ signed int spu_block : 16;
+    /* 0x18 */ signed int region : 4;
+    /* 0x18 */ signed int next_region : 4;
+    /* 0x18 */ signed int block : 8;
+    /* 0x18 */ signed int block_offset : 16;
+    /* 0x1C */ signed int use_first_half : 1;
+    /* 0x1C */ signed int block_count : 14;
+    /* 0x1C */ signed int paused : 1;
+    /* 0x20 */ signed int pause_time;
+    /* 0x24 */ signed int next_address;
+    /* 0x28 */ signed int loop_point;
+};
+
+struct sound_source { /* size 0x24 */
+    /* 0x0 */ signed int length : 22;
+    /* 0x0 */ signed int in_use : 1;
+    /* 0x0 */ signed int large_sound : 1;
+    /* 0x0 */ signed int looping : 1;
+    /* 0x0 */ signed int music_track : 1;
+    /* 0x0 */ signed int ambient : 1;
+    /* 0x0 */ signed int spu_block : 5;
+    /* 0x4 */ signed int envelope;
+    /* 0x8 */ signed int loop_start;
+    /* 0xC */ signed short pitch;
+    /* 0xE */ signed short sound_time;
+    /* 0x10 */ signed short keyoff_time;
+    /* 0x12 */ signed int mark_count : 11;
+    /* 0x13 */ signed int region_count : 5;
+    /* 0x14 */ void *spu_addr;
+    /* 0x18 */ signed int spu_size;
+    /* 0x1C */ signed int first_iop_block : 8;
+    /* 0x1C */ signed int iteration_block : 8;
+    /* 0x1C */ signed int queue_prev : 16;
+    /* 0x20 */ signed int queue_next : 16;
+    /* 0x20 */ signed int ref_count : 16;
+};
+
+struct spu_block { /* size 0x8 */
+    /* 0x0 */ signed int source : 16;
+    /* 0x0 */ signed int ref_count : 16;
+    /* 0x4 */ signed int use_count : 16;
+};
+
+struct ambient_sound { /* size 0xC */
+    /* 0x0 */ struct snd_2d_info info;
+    /* 0x8 */ signed int in_use : 1;
+    /* 0x8 */ signed int voice : 7;
+    /* 0x8 */ signed int source : 24;
+};
+
+struct snd_2d_info { /* size 0x8 */
+    /* 0x0 */ signed int vol_left;
+    /* 0x4 */ signed int vol_right;
+};
+
+struct iop_block { /* size 0xC */
+    /* 0x0 */ signed int in_use : 1;
+    /* 0x0 */ signed int source : 15;
+    /* 0x0 */ signed int next_block : 16;
+    /* 0x4 */ signed int size : 16;
+    /* 0x6 */ signed short region_start[1];
+    /* 0x8 */ signed short region_end[1];
+};
+
+struct SysClock { /* size 0x8 */
+    /* 0x0 */ unsigned int low;
+    /* 0x4 */ unsigned int hi;
+};
+
+struct music_info { /* size 0xC */
+    /* 0x0 */ signed int in_use : 1;
+    /* 0x0 */ signed int left_channel : 15;
+    /* 0x0 */ signed int right_channel : 16;
+    /* 0x4 */ signed int voice_left : 8;
+    /* 0x4 */ signed int voice_right : 8;
+    /* 0x4 */ signed int looping : 1;
+    /* 0x4 */ signed int block_snd_time : 15;
+    /* 0x8 */ signed int block_count : 16;
+};
+
+struct rpc_args { /* size 0x8 */
+    /* 0x0 */ signed short cur_pos;
+    /* 0x2 */ signed short len;
+    /* 0x4 */ char *args;
+};
+
+struct _sif_serve_data { /* size 0x44 */
+    /* 0x0 */ unsigned int command;
+    /* 0x4 */ void *(*)(unsigned int, void *, signed int) *func;
+    /* 0x8 */ void *buff;
+    /* 0xC */ signed int size;
+    /* 0x10 */ void *(*)(unsigned int, void *, signed int) *cfunc;
+    /* 0x14 */ void *cbuff;
+    /* 0x18 */ signed int csize;
+    /* 0x1C */ struct _sif_client_data *client;
+    /* 0x20 */ void *paddr;
+    /* 0x24 */ unsigned int fno;
+    /* 0x28 */ void *receive;
+    /* 0x2C */ signed int rsize;
+    /* 0x30 */ signed int rmode;
+    /* 0x34 */ unsigned int rid;
+    /* 0x38 */ struct _sif_serve_data *link;
+    /* 0x3C */ struct _sif_serve_data *next;
+    /* 0x40 */ struct _sif_queue_data *base;
+};
+
+struct _sif_queue_data { /* size 0x18 */
+    /* 0x0 */ signed int key;
+    /* 0x4 */ signed int active;
+    /* 0x8 */ struct _sif_serve_data *link;
+    /* 0xC */ struct _sif_serve_data *start;
+    /* 0x10 */ struct _sif_serve_data *end;
+    /* 0x14 */ struct _sif_queue_data *next;
+};
+
+struct _sif_rpc_data { /* size 0x10 */
+    /* 0x0 */ void *paddr;
+    /* 0x4 */ unsigned int pid;
+    /* 0x8 */ signed int tid;
+    /* 0xC */ unsigned int mode;
+};
+
+struct rpc_result { /* size 0x100 */
+    /* 0x0 */ signed int values[64];
+};
+
+struct _sif_client_data { /* size 0x28 */
+    /* 0x0 */ struct _sif_rpc_data rpcd;
+    /* 0x10 */ unsigned int command;
+    /* 0x14 */ void *buff;
+    /* 0x18 */ void *cbuff;
+    /* 0x1C */ void (*)(void *) *func;
+    /* 0x20 */ void *para;
+    /* 0x24 */ struct _sif_serve_data *serve;
+};
+
+/* ---- functions, by address ---- */
+
+signed int start(signed int argc, char **argv); /* 0x00000000 D:\sce\iop\install\lib\crt0.c */
+signed int main(void); /* 0x00000054 E:\PROJECTS\rf\ps2sound\main.c */
+static void snd_2d_init(struct snd_2d_info *info); /* 0x00000284 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void sound_source_init(signed int index); /* 0x00000298 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void sound_link(signed int idx, signed int prev, signed int next); /* 0x000003F8 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void sound_unlink(signed int idx); /* 0x00000704 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void voice_init(signed int index); /* 0x000008C0 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void music_info_init(void); /* 0x00000A68 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void ambient_init(signed int index); /* 0x00000AE0 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void spu_block_init(signed int index); /* 0x00000B90 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void iop_block_init(signed int index); /* 0x00000BC8 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_get_current_time(void); /* 0x00000C3C E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static signed int snd_get_free_voice(void); /* 0x00000CC0 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void snd_source_finished_playing(signed int voice_num, signed int source); /* 0x00000D54 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void snd_update_voice_volume(struct snd_2d_info *info, signed int voice_index); /* 0x00000F94 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_set_voice_volume(signed int voice_index, struct snd_2d_info *info); /* 0x00001128 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static signed int snd_setup_for_keyon(struct snd_2d_info *info, signed int source); /* 0x000011CC E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void snd_init_voice_registers(signed int voice_index, struct snd_2d_info *info); /* 0x00001464 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+char * snd_get_spu_block_addr(signed int block); /* 0x000016A8 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void snd_dma_wait(void); /* 0x000016B8 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void snd_dma_to_spu(void *iop_addr, void *spu_addr, signed int len); /* 0x000016E0 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void snd_iop_deallocate_blocks(signed int idx); /* 0x00001730 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void snd_iop_deallocate(signed int idx); /* 0x000017C8 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static signed int snd_iop_allocate_iop_blocks(signed int blocks_needed, signed int source); /* 0x00001930 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static signed int music_channel_init(signed int handle); /* 0x00001B10 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void music_channel_block_load_done(signed int handle, signed int block_size, signed int region_start); /* 0x00001C04 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void snd_iop_pause_voice(signed int voice_index); /* 0x00001CB0 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void snd_iop_unpause_voice(signed int voice_index); /* 0x00001E88 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static signed int snd_iop_get_spu_block(signed int handle); /* 0x000021F0 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void snd_iop_download_to_spu(signed int handle, signed int voice_num, char *spu_addr, signed int download_size, signed int buffer_flags); /* 0x00002494 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+char * snd_get_iop_block(signed int block); /* 0x00002A4C E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static signed int music_channel_start(signed int handle, signed int pitch); /* 0x00002A64 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void * snd_get_iop_buffer(void); /* 0x00002B9C E:\PROJECTS\rf\ps2sound\sound_iop.c */
+signed int snd_iop_is_in_memory(signed int handle); /* 0x00002BAC E:\PROJECTS\rf\ps2sound\sound_iop.c */
+signed int snd_iop_create(signed int handle); /* 0x00002C48 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+signed int snd_iop_allocate(signed int handle, signed int size, signed int looping, signed int pitch, signed int sound_time, signed int keyoff_time, signed int envelope, signed int region_count, signed int loop_start_offset); /* 0x00002DBC E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void * snd_iop_get_first_block(signed int handle); /* 0x000032A4 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void * snd_iop_get_next_block(signed int handle); /* 0x00003350 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_set_block_length(signed int handle, signed int block_size); /* 0x00003468 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_set_region(signed int handle, signed int region, signed int start, signed int end); /* 0x00003530 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void * snd_iop_ambient_get_block(signed int *block_size); /* 0x00003768 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_move_ambient_buf_to_spu(void *spu_addr); /* 0x00003790 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+signed int snd_iop_music_block_free(void); /* 0x000037CC E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void * snd_iop_music_get_block(signed int left_channel_block); /* 0x000038C0 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_music_block_load_done(signed int block_size, signed int region_start); /* 0x0000396C E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_music_play(signed int volume, signed int block_count, signed int pitch, signed int looping, signed int block_sound_time); /* 0x000039D4 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_music_change_vol(signed int volume); /* 0x00003B6C E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_music_stop(void); /* 0x00003C90 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+signed int snd_iop_play(signed int handle, struct snd_2d_info *info, signed int initially_paused); /* 0x00003ED4 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+signed int snd_iop_ambient_create(signed int index, signed int len, signed int looping, signed int pitch, signed int sound_time, signed int keyoff_time, signed int envelope, signed int loop_start); /* 0x00004334 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+signed int snd_iop_ambient_create_instance(signed int ambient_handle, struct snd_2d_info *info); /* 0x00004514 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+signed int snd_iop_ambient_change(signed int ambient_instance_handle, struct snd_2d_info *info); /* 0x00004684 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+signed int snd_iop_change(signed int instance_handle, struct snd_2d_info *info); /* 0x0000470C E:\PROJECTS\rf\ps2sound\sound_iop.c */
+signed int snd_iop_is_playing(signed int instance_handle); /* 0x00004844 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_stop(signed int instance_handle); /* 0x000048B8 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_pause_music(signed int paused); /* 0x00004A60 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_pause_ambients(signed int paused); /* 0x0000512C E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_pause_all(signed int paused); /* 0x00005204 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_update_sounds(void); /* 0x000055BC E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_mark(void); /* 0x00005F7C E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_release(void); /* 0x000060B4 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+signed int snd_iop_init(void); /* 0x00006518 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+void snd_iop_term(void); /* 0x000069B0 E:\PROJECTS\rf\ps2sound\sound_iop.c */
+static void snd_command_exec(unsigned int command); /* 0x00006A3C E:\PROJECTS\rf\ps2sound\sound_iop_rpc.c */
+struct snd_2d_info * rpc_get_2d_info(void); /* 0x00006FEC E:\PROJECTS\rf\ps2sound\sound_iop_rpc.c */
+signed int rpc_get_int(void); /* 0x000070A8 E:\PROJECTS\rf\ps2sound\sound_iop_rpc.c */
+static void * snd_request_func(unsigned int command, void *data, signed int size); /* 0x00007168 E:\PROJECTS\rf\ps2sound\sound_iop_rpc.c */
+signed int snd_rpc_loop(void); /* 0x00007228 E:\PROJECTS\rf\ps2sound\sound_iop_rpc.c */
+
+/* ---- global variables ---- */
+
+struct _moduleinfo Module;
+void *(*)(unsigned int, void *, signed int) snd_request_func; /* 0x00007168 */
+signed int (*)(void) snd_rpc_loop; /* 0x00007228 */
+signed int exitbuf[12]; /* 0x000074E0 */
+signed int Spu_block_use_count; /* 0x00007554 */
+signed int Current_time; /* 0x00007558 */
+char * Marked_ambient_starts[8]; /* 0x0000755C */
+signed int Mark_count; /* 0x0000757C */
+signed int Music_paused; /* 0x00007580 */
+signed int Sound_system_paused; /* 0x00007584 */
+signed int Sound_queue_tail; /* 0x00007588 */
+signed int Sound_queue_head; /* 0x0000758C */
+struct ambient_sound Ambient_sounds[32]; /* 0x00007590 */
+struct music_info Music; /* 0x00007710 */
+struct voice Voices[48]; /* 0x0000771C */
+struct sound_source Sounds[1024]; /* 0x00007F5C */
+struct spu_block Spu_blocks[15]; /* 0x00010F5C */
+signed int Iop_block_free_count; /* 0x00010FD4 */
+struct iop_block Iop_blocks[70]; /* 0x00010FD8 */
+char Iop_mem_start[1146880]; /* 0x00011340 */
+signed int Loop_point_addr[48]; /* 0x00129340 */
+signed int Loop_point_voices[48]; /* 0x00129400 */
+signed int Loop_point_count; /* 0x001294C0 */
+signed int Core_1_voices; /* 0x001294C4 */
+signed int Core_0_voices; /* 0x001294C8 */
+char Ambient_temp_buf[16384]; /* 0x00129500 */
+struct rpc_args Rpc_args; /* 0x0012D500 */
+struct rpc_result Rpc_result; /* 0x0012D540 */
+char Rpc_arg_buf[256]; /* 0x0012D640 */

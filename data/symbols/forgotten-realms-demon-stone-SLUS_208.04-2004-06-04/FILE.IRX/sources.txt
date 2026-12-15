@@ -1,0 +1,6 @@
+C:\Dev\Phoenix\Game\Machine\File\IOP\SfMain.c
+C:\Dev\Phoenix\Game\Machine\File\IOP\Entry.s
+C:\Dev\Phoenix\Game\Machine\File\IOP\Stubs.s
+C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c
+C:\Dev\Phoenix\Game\Machine\File\IOP\SfFileRpc.c
+C:\Dev\Phoenix\Game\Machine\PS2\IOP\SfIOPDebug.c

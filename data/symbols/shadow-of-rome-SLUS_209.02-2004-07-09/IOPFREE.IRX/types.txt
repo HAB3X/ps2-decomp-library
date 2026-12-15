@@ -1,0 +1,12 @@
+/* Types, prototypes and variables as the program's DWARF 1 debug information gives them.
+   Offsets are the debug data's; names are the original developers'. Generated, not compilable as is. */
+
+
+
+/* ---- functions, by address ---- */
+
+signed int _CpFreeMem(void); /* 0x00000000 D:\work\IOPFree\main.c */
+
+/* ---- global variables ---- */
+
+

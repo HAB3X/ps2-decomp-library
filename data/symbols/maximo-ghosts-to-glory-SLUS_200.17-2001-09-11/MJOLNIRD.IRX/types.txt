@@ -1,0 +1,351 @@
+/* Types, prototypes and variables as the program's DWARF 1 debug information gives them.
+   Offsets are the debug data's; names are the original developers'. Generated, not compilable as is. */
+
+struct SysClock { /* size 0x8 */
+    /* 0x0 */ unsigned int low;
+    /* 0x4 */ unsigned int hi;
+};
+
+struct TimerCtx { /* size 0xC */
+    /* 0x0 */ signed int thread_id;
+    /* 0x4 */ signed int timer_id;
+    /* 0x8 */ signed int count;
+};
+
+struct @anon0 { /* size 0xA4 */
+    /* 0x0 */ unsigned int SPUAddress;
+    /* 0x4 */ unsigned int IOPAddress;
+    /* 0x8 */ unsigned int IOPCurrentAddress;
+    /* 0xC */ signed int IOPCurrentRemainder;
+    /* 0x10 */ unsigned char Status;
+    /* 0x11 */ unsigned char iStatus;
+    /* 0x12 */ unsigned char ResidentFlag;
+    /* 0x13 */ unsigned char PlayingHalf;
+    /* 0x14 */ unsigned char Channel;
+    /* 0x15 */ unsigned char LoopInfo;
+    /* 0x16 */ unsigned char StreamID;
+    /* 0x18 */ signed short VolL;
+    /* 0x1A */ signed short VolR;
+    /* 0x1C */ signed short Pitch;
+    /* 0x20 */ signed int ID;
+    /* 0x24 */ signed int SPUCurrent;
+    /* 0x28 */ signed int KeyStat;
+    /* 0x2C */ signed int AR;
+    /* 0x30 */ signed int USR_Channel;
+    /* 0x34 */ signed int USR_VolL;
+    /* 0x38 */ signed int USR_VolR;
+    /* 0x3C */ signed int USR_StrID;
+    /* 0x40 */ signed int USR_Pitch;
+    /* 0x44 */ signed int USR_LInfo;
+    /* 0x48 */ signed int USR_AR;
+    /* 0x4C */ unsigned int AllocSize;
+    /* 0x50 */ unsigned int AllocHalfSize;
+    /* 0x54 */ unsigned int AllocDoubleSize;
+    /* 0x58 */ unsigned int AllocSPUAddress;
+    /* 0x5C */ signed int Error;
+    /* 0x60 */ unsigned short ChainList[9];
+    /* 0x74 */ unsigned int ChainFileSize[9];
+    /* 0x98 */ unsigned short ChainPos;
+    /* 0x9A */ char EndCheck;
+    /* 0x9C */ unsigned int HeaderSize;
+    /* 0xA0 */ signed int IsStereo;
+};
+
+struct _sif_client_data { /* size 0x28 */
+    /* 0x0 */ struct _sif_rpc_data rpcd;
+    /* 0x10 */ unsigned int command;
+    /* 0x14 */ void *buff;
+    /* 0x18 */ void *cbuff;
+    /* 0x1C */ void (*)(void *) *func;
+    /* 0x20 */ void *para;
+    /* 0x24 */ struct _sif_serve_data *serve;
+};
+
+struct _sif_serve_data { /* size 0x44 */
+    /* 0x0 */ unsigned int command;
+    /* 0x4 */ void *(*)(unsigned int, void *, signed int) *func;
+    /* 0x8 */ void *buff;
+    /* 0xC */ signed int size;
+    /* 0x10 */ void *(*)(unsigned int, void *, signed int) *cfunc;
+    /* 0x14 */ void *cbuff;
+    /* 0x18 */ signed int csize;
+    /* 0x1C */ struct _sif_client_data *client;
+    /* 0x20 */ void *paddr;
+    /* 0x24 */ unsigned int fno;
+    /* 0x28 */ void *receive;
+    /* 0x2C */ signed int rsize;
+    /* 0x30 */ signed int rmode;
+    /* 0x34 */ unsigned int rid;
+    /* 0x38 */ struct _sif_serve_data *link;
+    /* 0x3C */ struct _sif_serve_data *next;
+    /* 0x40 */ struct _sif_queue_data *base;
+};
+
+struct _sif_queue_data { /* size 0x18 */
+    /* 0x0 */ signed int key;
+    /* 0x4 */ signed int active;
+    /* 0x8 */ struct _sif_serve_data *link;
+    /* 0xC */ struct _sif_serve_data *start;
+    /* 0x10 */ struct _sif_serve_data *end;
+    /* 0x14 */ struct _sif_queue_data *next;
+};
+
+struct @anon1 { /* size 0x4 */
+    /* 0x0 */ unsigned char trycount;
+    /* 0x1 */ unsigned char spindlctrl;
+    /* 0x2 */ unsigned char datapattern;
+    /* 0x3 */ unsigned char pad;
+};
+
+struct ADPCMFILE { /* size 0x10 */
+    /* 0x0 */ signed short ID;
+    /* 0x4 */ unsigned int size;
+    /* 0x8 */ unsigned int lsn;
+    /* 0xC */ signed int Source;
+};
+
+struct FILEINFO { /* size 0x18 */
+    /* 0x0 */ unsigned int FileSize;
+    /* 0x4 */ unsigned int FileRemainder;
+    /* 0x8 */ unsigned int FileSeek;
+    /* 0xC */ unsigned int FileHandle;
+    /* 0x10 */ signed int Source;
+    /* 0x14 */ unsigned int SectorStart;
+};
+
+struct ADPCM_SPOTINFO { /* size 0x10 */
+    /* 0x0 */ unsigned char BaseVolume;
+    /* 0x1 */ unsigned char Fading;
+    /* 0x4 */ unsigned int ID;
+    /* 0x8 */ unsigned int SPUAddress;
+    /* 0xC */ unsigned short PitchLow;
+    /* 0xE */ unsigned short PitchHigh;
+};
+
+struct @anon2 { /* size 0x20 */
+    /* 0x0 */ unsigned int lsn;
+    /* 0x4 */ unsigned int size;
+    /* 0x8 */ char name[16];
+    /* 0x18 */ unsigned char date[8];
+};
+
+struct SemaParam { /* size 0x10 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ signed int initCount;
+    /* 0xC */ signed int maxCount;
+};
+
+struct _sif_rpc_data { /* size 0x10 */
+    /* 0x0 */ void *paddr;
+    /* 0x4 */ unsigned int pid;
+    /* 0x8 */ signed int tid;
+    /* 0xC */ unsigned int mode;
+};
+
+struct @anon3 { /* size 0x8 */
+    /* 0x0 */ unsigned short func;
+    /* 0x2 */ unsigned short entry;
+    /* 0x4 */ unsigned int value;
+};
+
+struct @anon4 { /* size 0x14 */
+    /* 0x0 */ signed int core;
+    /* 0x4 */ signed int mode;
+    /* 0x8 */ signed short depth_L;
+    /* 0xA */ signed short depth_R;
+    /* 0xC */ signed int delay;
+    /* 0x10 */ signed int feedback;
+};
+
+struct ThreadParam { /* size 0x14 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ void *entry;
+    /* 0xC */ signed int stackSize;
+    /* 0x10 */ signed int initPriority;
+};
+
+struct ADPCM_FILENAME_INFO { /* size 0x8 */
+    /* 0x0 */ char *Filename;
+    /* 0x4 */ signed int ID;
+};
+
+struct _moduleinfo { /* size 0x8 */
+    /* 0x0 */ char *name;
+    /* 0x4 */ unsigned short version;
+};
+
+/* ---- functions, by address ---- */
+
+signed int start(void); /* 0x00000000 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Entry.c */
+signed int InitStreamData(signed int type); /* 0x000000AC F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int GetFileID(signed int ID); /* 0x00000278 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+static signed int makeMyThread(void); /* 0x0000031C F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void StopStream(signed int Ch, signed int flag); /* 0x00000378 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int USR_StartStream(signed int SPUChannel, signed int VolL, signed int VolR, signed int StreamID, signed int Pitch, signed int LoopInfo, signed int AR, signed int Stereo); /* 0x0000057C F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int StartStream(signed int Stream, signed int SPUChannel, signed int VolL, signed int VolR, signed int StreamID, signed int Pitch, signed int LoopInfo, signed int AR); /* 0x000006E4 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int setTimer(struct TimerCtx *timer); /* 0x00000880 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int startTimer(struct TimerCtx *timer); /* 0x00000994 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int TimerFunc(void *common); /* 0x000009EC F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+static signed int _AdpcmDmaInt(void); /* 0x00000A40 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int _CdStreamInit(void); /* 0x00000A7C F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int _CdStreamStart(signed int startsec, signed int readptr, signed int writeptr, signed int filelen, signed int size, signed int i, void (*)(signed int) *endfunc); /* 0x00000ADC F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+static signed int _CdStreamInt(void); /* 0x00000D8C F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+static signed int _CdHandleEvent(void); /* 0x00000DC4 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void cdend1(void); /* 0x0000163C F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void cdend2(void); /* 0x00001700 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void cdend3(void); /* 0x00001748 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void cdend4(void); /* 0x00001788 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void cdend5(void); /* 0x000017A4 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SetVoiceData(signed int Channel, signed int Pitch, signed int VolL, signed int VolR, signed int SPUAddress, signed int AR); /* 0x000017BC F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void CDError_PauseStreams(void); /* 0x000019A0 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void CDError_ResumeStreams(void); /* 0x00001A54 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+unsigned int GetNAX(signed int core, signed int ch); /* 0x00001B5C F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int StreamADPCM(void); /* 0x00001C20 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SetIOPRequest(signed int stream); /* 0x00002698 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int UpdateStream(signed int StreamNumber, signed int Size, signed int BufferHalf, void (*)(signed int) *endfunc); /* 0x000026FC F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int NewUpdateStream(signed int Size, void (*)(signed int) *endfunc); /* 0x00002D78 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void cdend10(void); /* 0x00002FF0 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void cdend12(void); /* 0x00003020 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int LoadDataFromDisk(signed int i, signed int Size, void (*)(signed int) *endfunc); /* 0x000030C8 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void InitADPCMFiles(void); /* 0x00003478 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int OpenADPCMFile(signed int StreamID); /* 0x00003720 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void AdpcmSetMasterVolume(signed int core, unsigned int vol); /* 0x000037F4 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void ADPCM_AllocIOPMemory(signed int i, signed int spuaddr, signed int size); /* 0x0000385C F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void AdpcmSdInit(void); /* 0x00003914 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+static void * ProcessEECommand(unsigned int command, void *data_); /* 0x000039A0 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int sce_adpcm_loop(void); /* 0x00003A28 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int AdpcmGetStatus(void); /* 0x00003AD4 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int GetSpotFXID(signed int ID); /* 0x00003DD8 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int TransferResidentSampleBank(signed int id, signed int slot); /* 0x00003E7C F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+signed int SpotFX_LoadAndTransfer(signed int ID, signed int Slot); /* 0x00003F4C F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void PlayResidentSFX(signed int ID, signed int Channel, signed int VolL, signed int VolR, signed int AR); /* 0x00004024 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SetChannelVolume(signed int Channel, signed int VolL, signed int VolR); /* 0x000042B8 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SetChannelPitch(signed int Channel, signed int Pitch); /* 0x00004444 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void PauseAll(void); /* 0x000044FC F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void ResumeAll(void); /* 0x000045D4 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void AdpcmSetParam(signed short *jdata); /* 0x00004668 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void CheckCDStatus(void); /* 0x00005010 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void translate_cderror(signed int cderror); /* 0x00005050 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void HandleEERequest(signed int i); /* 0x000051B8 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void GetChannelStatus(void); /* 0x00005554 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SOUND_EnableEffects(signed int core, signed int type, signed int depl, signed int depr, signed int delay, signed int feedback); /* 0x000056AC F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SOUND_DisableEffects(signed int core); /* 0x0000594C F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SOUND_SetEffectMasterVolume(signed int core, signed int voll, signed int volr); /* 0x000059A4 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SOUND_SetChannelEffectOn(signed int channel); /* 0x00005A10 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SOUND_SetChannelEffectOff(signed int channel); /* 0x00005AE0 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SOUND_AllChannelEffectsOn(signed int core); /* 0x00005BB4 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SOUND_AllChannelEffectsOff(signed int core); /* 0x00005C34 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SOUND_PatchExternalFile(signed int slot, signed int source, signed int id, unsigned int size); /* 0x00005CA4 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void SOUND_ChainStreams(unsigned int SPUChan, signed int Count, unsigned short *data); /* 0x00005D3C F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void ProcessSoundDataHeader(void); /* 0x00005E88 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void CheckMusicVolume(void); /* 0x00006014 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+void FadeMusicVolume(signed int Time); /* 0x00006134 F:\Cds\DEVELOPMENT\Maximo\MaximoPSX\Sound\Mjolnir\Mjolnir_Module.c */
+
+/* ---- global variables ---- */
+
+signed int Direction;
+signed int INTERNAL_LoadComplete;
+signed int cd_currevent;
+signed int fdd;
+signed int kl;
+struct @anon3 JPB;
+unsigned int EXT_LD_CDEND;
+unsigned int EXT_LOOP;
+unsigned int SPOT_IOPAddress;
+unsigned int iStreamMemoryEnd;
+signed int (*)(void *) TimerFunc; /* 0x000009EC */
+signed int (*)(void *) _AdpcmDmaInt; /* 0x00000A40 */
+signed int (*)(signed int) _CdStreamInt; /* 0x00000D8C */
+void (*)(signed int) cdend1; /* 0x0000163C */
+void (*)(signed int) cdend2; /* 0x00001700 */
+void (*)(signed int) cdend3; /* 0x00001748 */
+void (*)(signed int) cdend4; /* 0x00001788 */
+void (*)(signed int) cdend5; /* 0x000017A4 */
+signed int (*)(signed int) StreamADPCM; /* 0x00001C20 */
+void (*)(signed int) cdend10; /* 0x00002FF0 */
+void (*)(signed int) cdend12; /* 0x00003020 */
+void *(*)(unsigned int, void *, signed int) ProcessEECommand; /* 0x000039A0 */
+signed int (*)(void) sce_adpcm_loop; /* 0x00003A28 */
+struct ADPCM_FILENAME_INFO ADPCM_FileNames[35]; /* 0x00006928 */
+unsigned int g_ReverbChans[2]; /* 0x00006A40 */
+signed int LoadFromEE; /* 0x00006A48 */
+signed int IOPRequestLoad; /* 0x00006A4C */
+unsigned short SPU_PausePitch[48]; /* 0x00006A50 */
+unsigned char SPU_KeyStatus[48]; /* 0x00006AB0 */
+signed int CD_IDLE; /* 0x00006AE0 */
+unsigned char EXTERNAL_CDLOAD_FLAG; /* 0x00006AE4 */
+signed int CurrentReverb[2]; /* 0x00006EC4 */
+signed int CurrentRevDepL[2]; /* 0x00006ECC */
+signed int CurrentRevDepR[2]; /* 0x00006ED4 */
+signed int CurrentRevFeed[2]; /* 0x00006EDC */
+signed int CurrentRevDelay[2]; /* 0x00006EE4 */
+unsigned int CurrentReverbAddr[2]; /* 0x00006EEC */
+struct _moduleinfo Module; /* 0x00006F60 */
+signed int SDInitialized; /* 0x00006F70 */
+signed int nSongFading; /* 0x00006F74 */
+signed int nGlobalSPUTransferFlag; /* 0x00006F78 */
+signed int LastLoadCheck; /* 0x00006F7C */
+signed int SYSTEMWAIT; /* 0x00006F80 */
+signed int SYSTEMWAIT2; /* 0x00006F84 */
+signed int ResStatus; /* 0x00006F88 */
+signed int StereoStarted; /* 0x00006F8C */
+signed int StereoChan1; /* 0x00006F90 */
+signed int StereoChan2; /* 0x00006F94 */
+unsigned int StereoPitch; /* 0x00006F98 */
+unsigned int CD_SPOT_FILE_ID; /* 0x00006F9C */
+signed int VCount; /* 0x00006FA0 */
+signed int gThid; /* 0x00006FA4 */
+signed int gSem; /* 0x00006FA8 */
+signed int total_read; /* 0x00006FAC */
+signed int Jcderror; /* 0x00006FB0 */
+signed int PAUSEMODE; /* 0x00006FB4 */
+signed int AnyFiles; /* 0x00006FB8 */
+signed int StreamBusy; /* 0x00006FBC */
+signed int FilesOnCD; /* 0x00006FC0 */
+signed int CD_EVENT_OCCURED; /* 0x00006FC4 */
+signed int cd_stage; /* 0x00006FC8 */
+unsigned char EXTERNAL_CDLOAD; /* 0x00006FCC */
+unsigned int EXT_LD_IOP_ADDR; /* 0x00006FD0 */
+unsigned int EXT_LD_SIZE; /* 0x00006FD4 */
+unsigned int EXT_LD_SEEK; /* 0x00006FD8 */
+unsigned int EXT_LD_ID; /* 0x00006FDC */
+signed int EXT_LD_CNTR; /* 0x00006FE0 */
+signed int MyCounter; /* 0x00006FE4 */
+signed int LoadEECounter; /* 0x00006FE8 */
+signed int CDErrorCheck; /* 0x00006FEC */
+signed int SlotCount; /* 0x00006FF0 */
+signed int HighestID; /* 0x00006FF4 */
+signed int ldd_remain; /* 0x00006FF8 */
+void (*)(signed int) *endfunc_load; /* 0x00006FFC */
+void (*)(signed int) *cd_func; /* 0x00007000 */
+struct @anon1 cd_cdrmode; /* 0x00007004 */
+unsigned char cd_buffer[2048]; /* 0x00007040 */
+signed int cd_source; /* 0x00007840 */
+signed int cd_localstart; /* 0x00007844 */
+signed int cd_localcopy; /* 0x00007848 */
+signed int cd_readlen; /* 0x0000784C */
+signed int cd_stream; /* 0x00007850 */
+signed int cd_filelen; /* 0x00007854 */
+unsigned int cd_jdatalen; /* 0x00007858 */
+signed int cd_datalen; /* 0x0000785C */
+signed int cd_writeptr; /* 0x00007860 */
+signed int cd_readptr; /* 0x00007864 */
+signed int cd_startsec; /* 0x00007868 */
+struct FILEINFO TheFileInfo; /* 0x0000786C */
+struct @anon0 StreamBuffer; /* 0x00007884 */
+unsigned int StreamMemoryEnd; /* 0x00007928 */
+signed int ret[128]; /* 0x0000792C */
+signed int rpc_arg[512]; /* 0x00007B2C */
+struct @anon4 effect_attribute; /* 0x00008340 */
+struct ADPCMFILE ADPCM_FileInfo[101]; /* 0x00008354 */
+struct ADPCM_SPOTINFO ADPCM_SpotFX[301]; /* 0x000089A4 */
+signed int ChannelBaseVolume[48]; /* 0x00009C74 */
+void (*)(signed int) *pGlobalEndFunc; /* 0x00009D34 */
+signed int nGlobalBufferHalf; /* 0x00009D38 */
+signed int nFadeSpeed; /* 0x00009D3C */
+signed int nCurrentMusicVolume; /* 0x00009D40 */
+signed int nTargetMusicVolume; /* 0x00009D44 */
+signed int nMusicVolume; /* 0x00009D48 */
+struct TimerCtx timer; /* 0x00009D4C */

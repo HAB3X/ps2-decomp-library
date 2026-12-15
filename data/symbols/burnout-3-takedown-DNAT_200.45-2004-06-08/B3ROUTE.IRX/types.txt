@@ -1,0 +1,106 @@
+/* Types, prototypes and variables as the program's DWARF 1 debug information gives them.
+   Offsets are the debug data's; names are the original developers'. Generated, not compilable as is. */
+
+struct _sif_client_data { /* size 0x28 */
+    /* 0x0 */ struct _sif_rpc_data rpcd;
+    /* 0x10 */ unsigned int command;
+    /* 0x14 */ void *buff;
+    /* 0x18 */ void *gp;
+    /* 0x1C */ void (*)(void *) *func;
+    /* 0x20 */ void *para;
+    /* 0x24 */ struct _sif_serve_data *serve;
+};
+
+struct _sif_serve_data { /* size 0x44 */
+    /* 0x0 */ unsigned int command;
+    /* 0x4 */ void *(*)(unsigned int, void *, signed int) *func;
+    /* 0x8 */ void *buff;
+    /* 0xC */ signed int size;
+    /* 0x10 */ void *(*)(unsigned int, void *, signed int) *cfunc;
+    /* 0x14 */ void *cbuff;
+    /* 0x18 */ signed int csize;
+    /* 0x1C */ struct _sif_client_data *client;
+    /* 0x20 */ void *paddr;
+    /* 0x24 */ unsigned int fno;
+    /* 0x28 */ void *receive;
+    /* 0x2C */ signed int rsize;
+    /* 0x30 */ signed int rmode;
+    /* 0x34 */ unsigned int rid;
+    /* 0x38 */ struct _sif_serve_data *link;
+    /* 0x3C */ struct _sif_serve_data *next;
+    /* 0x40 */ struct _sif_queue_data *base;
+};
+
+struct _sif_queue_data { /* size 0x18 */
+    /* 0x0 */ signed int key;
+    /* 0x4 */ signed int active;
+    /* 0x8 */ struct _sif_serve_data *link;
+    /* 0xC */ struct _sif_serve_data *start;
+    /* 0x10 */ struct _sif_serve_data *end;
+    /* 0x14 */ struct _sif_queue_data *next;
+};
+
+struct ThreadParam { /* size 0x14 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ void *entry;
+    /* 0xC */ signed int stackSize;
+    /* 0x10 */ signed int initPriority;
+};
+
+struct @anon0 { /* size 0x10 */
+    /* 0x0 */ unsigned int data;
+    /* 0x4 */ unsigned int addr;
+    /* 0x8 */ unsigned int size;
+    /* 0xC */ unsigned int mode;
+};
+
+struct _moduleinfo { /* size 0x8 */
+    /* 0x0 */ char *name;
+    /* 0x4 */ unsigned short version;
+};
+
+struct _sif_rpc_data { /* size 0x10 */
+    /* 0x0 */ void *paddr;
+    /* 0x4 */ unsigned int pid;
+    /* 0x8 */ signed int tid;
+    /* 0xC */ unsigned int mode;
+};
+
+struct @anon1 { /* size 0x18 */
+    /* 0x0 */ struct @anon0 chdr;
+    /* 0x10 */ signed int rno;
+    /* 0x14 */ unsigned int value;
+};
+
+/* ---- functions, by address ---- */
+
+static signed int B3DistIntHandler(signed int core_bit, void *data); /* 0x00000170 D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\main.c */
+static void B3DIST_CmdHandler(signed int func, void *data); /* 0x000002C0 D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\main.c */
+void B3RouteSetup(void); /* 0x0000045C D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\main.c */
+signed int start(void); /* 0x00000560 D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\main.c */
+void B3RouteInit(signed int lnChannelMask); /* 0x00000630 D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\procedures.c */
+void B3RouteQuit(void); /* 0x00000704 D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\procedures.c */
+void B3RouteStartDist(void); /* 0x0000070C D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\procedures.c */
+void B3RouteStopDist(void); /* 0x00000768 D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\procedures.c */
+void HitMemIntPositionA(void); /* 0x000007E0 D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\memint.c */
+void HitMemIntPositionB(void); /* 0x000008BC D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\memint.c */
+void HitMemIntPositionC(void); /* 0x00000944 D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\memint.c */
+void HitMemIntPositionD(void); /* 0x00000A24 D:\projects\CG1Code\GameSource\Sound\IOP\b3distrouter\memint.c */
+
+/* ---- global variables ---- */
+
+struct @anon0 g_DmaData;
+struct _moduleinfo Module;
+unsigned int _temp;
+signed int (*)(signed int, void *) B3DistIntHandler; /* 0x00000170 */
+void (*)(signed int, void *, signed int) B3DIST_CmdHandler; /* 0x000002C0 */
+void (*)(void) B3RouteSetup; /* 0x0000045C */
+unsigned int g_EECleanBuffer; /* 0x00000E74 */
+signed short g_IF[1024]; /* 0x00000E80 */
+signed short g_IC1[768]; /* 0x00001680 */
+signed short g_IC0[768]; /* 0x00001C80 */
+signed int g_rpc_arg[256]; /* 0x00002280 */
+signed int g_ThreadID; /* 0x00002680 */
+void *gp_PreviousHandlerParams; /* 0x00002684 */
+struct @anon1 g_PacketData; /* 0x000026C0 */

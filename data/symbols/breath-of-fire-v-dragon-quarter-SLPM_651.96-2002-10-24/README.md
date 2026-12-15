@@ -1,6 +1,6 @@
 # Breath of Fire V: Dragon Quarter: Oct 24, 2002 prototype
 
-Original names kept in this prototype's program: every named function and variable with its address and size, the source files it was built from, and the types and prototypes its debug information describes.
+Original names kept in this prototype's programs: every named function and variable with its address and size, the source files it was built from, and the types and prototypes its debug information describes.
 No code, data or game files are included: bring your own copy of the build to use them.
 
 | | |
@@ -11,9 +11,9 @@ No code, data or game files are included: bring your own copy of the build to us
 | Build date | Oct 24, 2002 10:33:54 (as Hidden Palace gives it) |
 | Source | [Hidden Palace: Breath of Fire V: Dragon Quarter (Oct 24, 2002 prototype)](https://hiddenpalace.org/Breath_of_Fire_V:_Dragon_Quarter_(Oct_24,_2002_prototype)); disc image from the Internet Archive item [BreathofFireVDragonQuarterOct242002prototype](https://archive.org/details/BreathofFireVDragonQuarterOct242002prototype), file `Breath of Fire V - Dragon Quarter (Oct 24, 2002 prototype).7z` |
 
-## Program
+## Programs
 
-`SLPM_651.96` on the disc.
+### `SLPM_651.96`
 
 | | |
 |---|---|
@@ -25,6 +25,45 @@ No code, data or game files are included: bring your own copy of the build to us
 | Source files named | 564 |
 
 Files: [`symbols.tsv`](symbols.tsv), [`sources.txt`](sources.txt), [`types.txt`](types.txt)
+
+### `IMAGE/MODULES/IOPMEM.IRX`
+
+| | |
+|---|---|
+| SHA-1 | `d823f35cdc899c0bc28213d09666875bf19ec516` (2,426 bytes) |
+| Compiler | unknown |
+| Named functions | 1 |
+| Named variables | 7 |
+| Debug information | file names only (.mdebug) |
+| Source files named | 2 |
+
+Files: [`IOPMEM.IRX/symbols.tsv`](IOPMEM.IRX/symbols.tsv), [`IOPMEM.IRX/sources.txt`](IOPMEM.IRX/sources.txt)
+
+### `IMAGE/MODULES/SNDDRV.IRX`
+
+| | |
+|---|---|
+| SHA-1 | `ee90c51ccf9fd7bfa850149cc501b9a2c652bf91` (146,354 bytes) |
+| Compiler | unknown |
+| Named functions | 163 |
+| Named variables | 198 |
+| Debug information | file names only (.mdebug) |
+| Source files named | 9 |
+
+Files: [`SNDDRV.IRX/symbols.tsv`](SNDDRV.IRX/symbols.tsv), [`SNDDRV.IRX/sources.txt`](SNDDRV.IRX/sources.txt)
+
+### `IMAGE/MODULES/USBMOUSE.IRX`
+
+| | |
+|---|---|
+| SHA-1 | `fd2f4972f7b9531bac43e031baa081c439090063` (13,521 bytes) |
+| Compiler | unknown |
+| Named functions | 15 |
+| Named variables | 30 |
+| Debug information | file names only (.mdebug) |
+| Source files named | 2 |
+
+Files: [`USBMOUSE.IRX/symbols.tsv`](USBMOUSE.IRX/symbols.tsv), [`USBMOUSE.IRX/sources.txt`](USBMOUSE.IRX/sources.txt)
 
 ## The files
 

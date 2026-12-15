@@ -1,0 +1,7 @@
+entry.c
+command.c
+command2.c
+file.c
+file_main.c
+file_error.c
+/tmp/ccTJUMBQ_ilb_stub.s

@@ -1,0 +1,718 @@
+/* Types, prototypes and variables as the program's DWARF 1 debug information gives them.
+   Offsets are the debug data's; names are the original developers'. Generated, not compilable as is. */
+
+struct jamloadsetcom { /* size 0x320 */
+    /* 0x0 */ signed int no;
+    /* 0x4 */ signed int com;
+    /* 0x8 */ unsigned int arg_1;
+    /* 0xC */ unsigned int arg_2;
+    /* 0x10 */ unsigned int arg_3;
+    /* 0x14 */ unsigned int arg_4;
+    /* 0x18 */ unsigned int arg_5;
+    /* 0x1C */ unsigned int arg_6;
+    /* 0x20 */ struct @anon7 pack[48];
+};
+
+struct vch_status { /* size 0x10 */
+    /* 0x0 */ unsigned int se_core0_vch;
+    /* 0x4 */ unsigned int se_core1_vch;
+    /* 0x8 */ unsigned int bgm_play;
+    /* 0xC */ unsigned int ads_play;
+};
+
+struct @anon0 { /* size 0x10 */
+    /* 0x0 */ unsigned int data;
+    /* 0x4 */ unsigned int addr;
+    /* 0x8 */ unsigned int size;
+    /* 0xC */ unsigned int mode;
+};
+
+struct arg_cpwatingforeventthread { /* size 0x10 */
+    /* 0x0 */ unsigned int keyOnOffSw_CORE0;
+    /* 0x4 */ unsigned int keyOnOffSw_CORE1;
+    /* 0x8 */ unsigned int dummy[2];
+};
+
+struct _sif_client_data { /* size 0x28 */
+    /* 0x0 */ struct _sif_rpc_data rpcd;
+    /* 0x10 */ unsigned int command;
+    /* 0x14 */ void *buff;
+    /* 0x18 */ void *gp;
+    /* 0x1C */ void (*)(void *) *func;
+    /* 0x20 */ void *para;
+    /* 0x24 */ struct _sif_serve_data *serve;
+};
+
+struct spu2reg { /* size 0x40 */
+    /* 0x0 */ unsigned short C0_P_MVOLL;
+    /* 0x2 */ unsigned short C0_P_MVOLR;
+    /* 0x4 */ unsigned short C1_P_MVOLL;
+    /* 0x6 */ unsigned short C1_P_MVOLR;
+    /* 0x8 */ unsigned short C0_P_BVOLL;
+    /* 0xA */ unsigned short C0_P_BVOLR;
+    /* 0xC */ unsigned short C1_P_BVOLL;
+    /* 0xE */ unsigned short C1_P_BVOLR;
+    /* 0x10 */ unsigned short C0_P_MMIX;
+    /* 0x12 */ unsigned short C1_P_MMIX;
+    /* 0x14 */ unsigned short res_1;
+    /* 0x16 */ unsigned short res_2;
+    /* 0x18 */ unsigned short res_3;
+    /* 0x1A */ unsigned short res_4;
+    /* 0x1C */ unsigned short res_5;
+    /* 0x1E */ unsigned short res_6;
+    /* 0x20 */ unsigned int C0_S_VMIXL;
+    /* 0x24 */ unsigned int C0_S_VMIXR;
+    /* 0x28 */ unsigned int C1_S_VMIXL;
+    /* 0x2C */ unsigned int C1_S_VMIXR;
+    /* 0x30 */ unsigned int C0_S_VMIXEL;
+    /* 0x34 */ unsigned int C0_S_VMIXER;
+    /* 0x38 */ unsigned int C1_S_VMIXEL;
+    /* 0x3C */ unsigned int C1_S_VMIXER;
+};
+
+struct datafromHD { /* size 0xE8 */
+    /* 0x0 */ unsigned int prgMaxProgramNum;
+    /* 0x4 */ unsigned int prgParamParamBlockAddr;
+    /* 0x8 */ unsigned int prgparamSplitBlockAddr;
+    /* 0xC */ unsigned char prgparamNSplit;
+    /* 0xD */ unsigned char prgparamSizeSplitBlock;
+    /* 0xE */ unsigned char prgparamVol;
+    /* 0xF */ char prgparamPan;
+    /* 0x10 */ char prgparamTrans;
+    /* 0x11 */ char prgparamDetune;
+    /* 0x12 */ unsigned short prgSplitSampleSetIndex;
+    /* 0x14 */ unsigned char prgSplitRangeLow;
+    /* 0x15 */ unsigned char prgSplitRangeHigh;
+    /* 0x16 */ unsigned char prgSplitNumber;
+    /* 0x17 */ unsigned char prgSplitVol;
+    /* 0x18 */ char prgSplitPan;
+    /* 0x19 */ char prgSplitTrans;
+    /* 0x1A */ char prgSplitDetune;
+    /* 0x1C */ unsigned int ssetMaxSampleSetNo;
+    /* 0x20 */ unsigned int ssetSampleSetParamTopAddr;
+    /* 0x24 */ unsigned char ssetparmNSample;
+    /* 0x26 */ unsigned short ssetparamSampleIndex[8];
+    /* 0x38 */ unsigned int sampleMaxSampleNum;
+    /* 0x3C */ unsigned int sampleParamTopAddr;
+    /* 0x40 */ unsigned int vaginfoMaxVagInfoNum;
+    /* 0x44 */ unsigned int vaginfoVagInfoTopAddr;
+    /* 0x48 */ struct sampleInSplit vagInSplit[8];
+};
+
+struct _sif_serve_data { /* size 0x44 */
+    /* 0x0 */ unsigned int command;
+    /* 0x4 */ void *(*)(unsigned int, void *, signed int) *func;
+    /* 0x8 */ void *buff;
+    /* 0xC */ signed int size;
+    /* 0x10 */ void *(*)(unsigned int, void *, signed int) *cfunc;
+    /* 0x14 */ void *cbuff;
+    /* 0x18 */ signed int csize;
+    /* 0x1C */ struct _sif_client_data *client;
+    /* 0x20 */ void *paddr;
+    /* 0x24 */ unsigned int fno;
+    /* 0x28 */ void *receive;
+    /* 0x2C */ signed int rsize;
+    /* 0x30 */ signed int rmode;
+    /* 0x34 */ unsigned int rid;
+    /* 0x38 */ struct _sif_serve_data *link;
+    /* 0x3C */ struct _sif_serve_data *next;
+    /* 0x40 */ struct _sif_queue_data *base;
+};
+
+struct _sif_queue_data { /* size 0x18 */
+    /* 0x0 */ signed int key;
+    /* 0x4 */ signed int active;
+    /* 0x8 */ struct _sif_serve_data *link;
+    /* 0xC */ struct _sif_serve_data *start;
+    /* 0x10 */ struct _sif_serve_data *end;
+    /* 0x14 */ struct _sif_queue_data *next;
+};
+
+struct sampleInSplit { /* size 0x14 */
+    /* 0x0 */ unsigned char sparamBaseNote;
+    /* 0x1 */ char sparamDetune;
+    /* 0x2 */ char sparamPan;
+    /* 0x3 */ unsigned char sparamVol;
+    /* 0x4 */ unsigned short sparamADSR_1;
+    /* 0x6 */ unsigned short sparamADSR_2;
+    /* 0x8 */ unsigned char sparamSampleSpuAttr;
+    /* 0xC */ unsigned int vagTopAddr;
+    /* 0x10 */ unsigned short vagSampleRate;
+    /* 0x12 */ unsigned char vagAttrbute;
+};
+
+struct @anon1 { /* size 0x10 */
+    /* 0x0 */ unsigned int Creator;
+    /* 0x4 */ unsigned int Type;
+    /* 0x8 */ unsigned int chunkSize;
+    /* 0xC */ unsigned int maxProgramNumber;
+    /* 0x10 */ unsigned int programOffsetAddr[0];
+};
+
+struct @anon2 { /* size 0x24 */
+    /* 0x0 */ unsigned int Creator;
+    /* 0x4 */ unsigned int Type;
+    /* 0x8 */ unsigned int chunkSize;
+    /* 0xC */ unsigned int headerSuze;
+    /* 0x10 */ unsigned int bodySize;
+    /* 0x14 */ unsigned int programChunkAddr;
+    /* 0x18 */ unsigned int sampleSetChunkAddr;
+    /* 0x1C */ unsigned int sampleChunkAddr;
+    /* 0x20 */ unsigned int vagInfoChunkAddr;
+};
+
+struct @anon3 { /* size 0x10 */
+    /* 0x0 */ unsigned int Creator;
+    /* 0x4 */ unsigned int Type;
+    /* 0x8 */ unsigned int chunkSize;
+    /* 0xC */ unsigned int maxSampleNumber;
+    /* 0x10 */ unsigned int sampleOffsetAddr[0];
+};
+
+struct snddrvglobal { /* size 0x1C */
+    /* 0x0 */ signed int bgmMasterVol[4];
+    /* 0x10 */ signed int seMasterVol;
+    /* 0x14 */ signed int outputMode;
+    /* 0x18 */ signed int bgmSt;
+};
+
+struct @anon4 { /* size 0x8 */
+    /* 0x0 */ unsigned int vagOffsetAddr;
+    /* 0x4 */ unsigned short vagSampleRate;
+    /* 0x6 */ unsigned char vagAttribute;
+    /* 0x7 */ unsigned char dmy;
+};
+
+struct spu2CAtr { /* size 0x8 */
+    /* 0x0 */ unsigned short effect_enable;
+    /* 0x2 */ unsigned short irq_enable;
+    /* 0x4 */ unsigned short mute_enable;
+    /* 0x6 */ unsigned short noise_clk;
+};
+
+struct @anon5 { /* size 0x4 */
+    /* 0x0 */ unsigned char velCurve;
+    /* 0x1 */ unsigned char velLimitLow;
+    /* 0x2 */ unsigned char velLimitHigh;
+    /* 0x3 */ unsigned char nSample;
+    /* 0x4 */ unsigned short sampleIndex[0];
+};
+
+struct slotstatus { /* size 0x20 */
+    /* 0x0 */ char prio;
+    /* 0x1 */ char stat;
+    /* 0x4 */ unsigned int pauseAdr;
+    /* 0x8 */ unsigned short pauseEnv;
+    /* 0xA */ unsigned short spuAtrMode;
+    /* 0xC */ unsigned int vVol;
+    /* 0x10 */ unsigned short vPitch;
+    /* 0x12 */ unsigned short adsr_1;
+    /* 0x14 */ unsigned short adsr_2;
+    /* 0x18 */ unsigned int startAdr;
+    /* 0x1C */ unsigned int startLoop;
+};
+
+struct @anon6 { /* size 0x10 */
+    /* 0x0 */ unsigned int Creator;
+    /* 0x4 */ unsigned int Type;
+    /* 0x8 */ unsigned int chunkSize;
+    /* 0xC */ unsigned int maxVagInfoNumber;
+    /* 0x10 */ unsigned int vagInfoOffsetAddr[0];
+};
+
+struct @anon7 { /* size 0x10 */
+    /* 0x0 */ unsigned int volume;
+    /* 0x4 */ char tune;
+    /* 0x5 */ char pitch;
+    /* 0x6 */ char pan;
+    /* 0x7 */ unsigned char slot;
+    /* 0x8 */ unsigned char id;
+    /* 0x9 */ unsigned char prog;
+    /* 0xA */ unsigned char split;
+    /* 0xB */ unsigned char monopoly;
+    /* 0xC */ char etc;
+    /* 0xD */ char data_flg;
+    /* 0xE */ char data_flg2;
+    /* 0xF */ char dummy[1];
+};
+
+struct spu2Core { /* size 0x18 */
+    /* 0x0 */ unsigned short spdif_mode;
+    /* 0x2 */ unsigned short dummy[3];
+    /* 0x8 */ struct spu2CAtr core_0;
+    /* 0x10 */ struct spu2CAtr core_1;
+};
+
+struct @anon8 { /* size 0x10 */
+    /* 0x0 */ unsigned int Creator;
+    /* 0x4 */ unsigned int Type;
+    /* 0x8 */ unsigned int chunkSize;
+    /* 0xC */ unsigned int maxSampleSetNumber;
+    /* 0x10 */ unsigned int sampleSetOffsetAddr[0];
+};
+
+struct EFFECTATTR { /* size 0x28 */
+    /* 0x0 */ struct @anon12 core[2];
+};
+
+struct se_slot_status { /* size 0xC10 */
+    /* 0x0 */ struct slotstatus slot[48];
+    /* 0x600 */ struct slotstatus pause_slot[48];
+    /* 0xC00 */ signed int DAllocaStartVoice;
+    /* 0xC04 */ signed int Core1_start_vch;
+    /* 0xC08 */ signed int res_1;
+    /* 0xC0C */ signed int res_2;
+};
+
+struct @anon9 { /* size 0x14 */
+    /* 0x0 */ unsigned short sampleSetIndex;
+    /* 0x2 */ unsigned char splitRangeLow;
+    /* 0x3 */ unsigned char splitCrossFade;
+    /* 0x4 */ unsigned char splitRangeHigh;
+    /* 0x5 */ unsigned char splitNumber;
+    /* 0x6 */ unsigned short splitBendRangeLow;
+    /* 0x8 */ unsigned short splitBendRangeHigh;
+    /* 0xA */ char keyFollowPitch;
+    /* 0xB */ unsigned char keyFollowPitchCenter;
+    /* 0xC */ char keyFollowAmp;
+    /* 0xD */ unsigned char keyFollowAmpCenter;
+    /* 0xE */ char keyFollowPan;
+    /* 0xF */ unsigned char keyFollowPanCenter;
+    /* 0x10 */ unsigned char splitVolume;
+    /* 0x11 */ char splitPanpot;
+    /* 0x12 */ char splitTranspose;
+    /* 0x13 */ char splitDetune;
+};
+
+struct _sif_rpc_data { /* size 0x10 */
+    /* 0x0 */ void *paddr;
+    /* 0x4 */ unsigned int pid;
+    /* 0x8 */ signed int tid;
+    /* 0xC */ unsigned int mode;
+};
+
+struct ee_iop_share { /* size 0x80 */
+    /* 0x0 */ signed int com;
+    /* 0x4 */ unsigned int arg_1;
+    /* 0x8 */ unsigned int arg_2;
+    /* 0xC */ unsigned int arg_3;
+    /* 0x10 */ unsigned int arg_4;
+    /* 0x14 */ unsigned int arg_5;
+    /* 0x18 */ unsigned int arg_6;
+    /* 0x1C */ unsigned int arg_7;
+    /* 0x20 */ unsigned int stat_1;
+    /* 0x24 */ unsigned int stat_2;
+    /* 0x28 */ unsigned int stat_3;
+    /* 0x2C */ unsigned int stat_4;
+    /* 0x30 */ unsigned int stat_5;
+    /* 0x34 */ unsigned int stat_6;
+    /* 0x38 */ unsigned int stat_7;
+    /* 0x3C */ unsigned int stat_8;
+    /* 0x40 */ unsigned int stat_9;
+    /* 0x44 */ unsigned int stat_10;
+    /* 0x48 */ unsigned int stat_11;
+    /* 0x4C */ unsigned int stat_12;
+    /* 0x50 */ unsigned int stat_13;
+    /* 0x54 */ unsigned int stat_14;
+    /* 0x58 */ unsigned int stat_15;
+    /* 0x5C */ unsigned int stat_16;
+    /* 0x60 */ unsigned int stat_17;
+    /* 0x64 */ unsigned int stat_18;
+    /* 0x68 */ unsigned int stat_19;
+    /* 0x6C */ unsigned int stat_20;
+    /* 0x70 */ unsigned int stat_21;
+    /* 0x74 */ unsigned int stat_22;
+    /* 0x78 */ unsigned int stat_23;
+    /* 0x7C */ unsigned int stat_24;
+};
+
+struct jamloadset { /* size 0xB0 */
+    /* 0x0 */ char filename[128];
+    /* 0x80 */ void *hdIOPAdr;
+    /* 0x84 */ void *bdIOPBufAdr;
+    /* 0x88 */ void *bdSPU2Adr;
+    /* 0x8C */ void *sqIOPAdr;
+    /* 0x90 */ void *sdtIOPAdr;
+    /* 0x94 */ signed int hdIOPSize;
+    /* 0x98 */ signed int bdIOPBufSize;
+    /* 0x9C */ signed int bdSPU2Size;
+    /* 0xA0 */ signed int sqIOPSize;
+    /* 0xA4 */ signed int sdtIOPSize;
+    /* 0xA8 */ char outPort;
+    /* 0xA9 */ char hSynBank;
+    /* 0xAA */ char sqslot;
+    /* 0xAB */ char sqPlayBlk;
+    /* 0xAC */ signed int stFlag;
+};
+
+struct arg_cpdriverthread { /* size 0x20 */
+    /* 0x0 */ unsigned int SPU2Core_0_EffectEnd;
+    /* 0x4 */ unsigned int SPU2Core_1_EffectEnd;
+    /* 0x8 */ unsigned int SnddrvInitFlag;
+    /* 0xC */ unsigned int SnddrvIOPTimerVal;
+    /* 0x10 */ unsigned short SnddrvDriverTHPrio;
+    /* 0x12 */ unsigned short SnddrvComReceiveTHPrio;
+    /* 0x14 */ unsigned short SnddrvComReceiveTH_2Prio;
+    /* 0x16 */ unsigned short SnddrvWaitEventTHPrio;
+    /* 0x18 */ unsigned short SnddrvADSDriverTH;
+    /* 0x1A */ unsigned short SnddrvComMode;
+    /* 0x1C */ unsigned short res[2];
+};
+
+struct ThreadParam { /* size 0x14 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ void *entry;
+    /* 0xC */ signed int stackSize;
+    /* 0x10 */ signed int initPriority;
+};
+
+struct @anon10 { /* size 0x24 */
+    /* 0x0 */ unsigned int splitBlockAddr;
+    /* 0x4 */ unsigned char nSplit;
+    /* 0x5 */ unsigned char sizeSplitBlock;
+    /* 0x6 */ unsigned char progVolume;
+    /* 0x7 */ char progPanpot;
+    /* 0x8 */ char progTranspose;
+    /* 0x9 */ char progDetune;
+    /* 0xA */ char KeyFollowPan;
+    /* 0xB */ unsigned char keyFollowPanCenter;
+    /* 0xC */ unsigned char progAttr;
+    /* 0xD */ unsigned char dmy;
+    /* 0xE */ unsigned char progLfoWave;
+    /* 0xF */ unsigned char progLfoWave2;
+    /* 0x10 */ unsigned char progLfoStartPhase;
+    /* 0x11 */ unsigned char progLfoStartPhase2;
+    /* 0x12 */ unsigned char progLfoPhaseRandom;
+    /* 0x13 */ unsigned char progLfoPhaseRandom2;
+    /* 0x14 */ unsigned short progLfoFreq;
+    /* 0x16 */ unsigned short progLfoFreq2;
+    /* 0x18 */ signed short progLfoPitchDepth;
+    /* 0x1A */ signed short progLfoPitchDepth2;
+    /* 0x1C */ signed short progLfoMidiPitchDepth;
+    /* 0x1E */ signed short progLfoMidiPitchDepth2;
+    /* 0x20 */ char progLfoAmpDepth;
+    /* 0x21 */ char progLfoAmpDepth2;
+    /* 0x22 */ char progLfoMidiAmpDepth;
+    /* 0x23 */ char progLfoMidiAmpDepth2;
+    /* 0x24 */ struct @anon9 splitBlock[0];
+};
+
+struct @anon11 { /* size 0x2A */
+    /* 0x0 */ unsigned short VagIndex;
+    /* 0x2 */ unsigned char velRangeLow;
+    /* 0x3 */ unsigned char velCrossFade;
+    /* 0x4 */ unsigned char velRangeHigh;
+    /* 0x5 */ char velFollowPitch;
+    /* 0x6 */ unsigned char velFollowPitchCenter;
+    /* 0x7 */ unsigned char velFollowPitchVelCurve;
+    /* 0x8 */ char velFollowAmp;
+    /* 0x9 */ unsigned char velFollowAmpCenter;
+    /* 0xA */ unsigned char velFollowAmpVelCurve;
+    /* 0xB */ unsigned char sampleBaseNote;
+    /* 0xC */ char sampleDetune;
+    /* 0xD */ char samplePanpot;
+    /* 0xE */ unsigned char sampleGroup;
+    /* 0xF */ unsigned char samplePriority;
+    /* 0x10 */ unsigned char sampleVolume;
+    /* 0x11 */ unsigned char dmy;
+    /* 0x12 */ unsigned short sampleAdsr1;
+    /* 0x14 */ unsigned short sampleAdsr2;
+    /* 0x16 */ char keyFollowAr;
+    /* 0x17 */ unsigned char keyFollowArCenter;
+    /* 0x18 */ char keyFollowDr;
+    /* 0x19 */ unsigned char keyFollowDrCenter;
+    /* 0x1A */ char keyFollowSr;
+    /* 0x1B */ unsigned char keyFollowSrCenter;
+    /* 0x1C */ char keyFollowRr;
+    /* 0x1D */ unsigned char keyFollowRrCenter;
+    /* 0x1E */ char keyFollowSl;
+    /* 0x1F */ unsigned char keyFollowSlCenter;
+    /* 0x20 */ unsigned short samplePitchLfoDelay;
+    /* 0x22 */ unsigned short samplePitchLfoFade;
+    /* 0x24 */ unsigned short sampleAmpLfoDelay;
+    /* 0x26 */ unsigned short sampleAmpLfoFade;
+    /* 0x28 */ unsigned char sampleLfoAttr;
+    /* 0x29 */ unsigned char sampleSpuAttr;
+};
+
+struct @anon12 { /* size 0x14 */
+    /* 0x0 */ signed int core;
+    /* 0x4 */ signed int mode;
+    /* 0x8 */ signed short depth_L;
+    /* 0xA */ signed short depth_R;
+    /* 0xC */ signed int delay;
+    /* 0x10 */ signed int feedback;
+};
+
+struct SysClock { /* size 0x8 */
+    /* 0x0 */ unsigned int low;
+    /* 0x4 */ unsigned int hi;
+};
+
+struct _tag_ads_env { /* size 0x88 */
+    /* 0x0 */ signed int streammode;
+    /* 0x4 */ signed int eeOrgAdr;
+    /* 0x8 */ char fname[64];
+    /* 0x48 */ signed int loop;
+    /* 0x4C */ signed int buf[2];
+    /* 0x54 */ signed int buf_size;
+    /* 0x58 */ signed int buf_half;
+    /* 0x5C */ signed int core;
+    /* 0x60 */ signed int ch_l;
+    /* 0x64 */ signed int ch_r;
+    /* 0x68 */ signed int vol;
+    /* 0x6C */ unsigned int iopRingBufPtr;
+    /* 0x70 */ unsigned int iopRingBufSect;
+    /* 0x74 */ unsigned int iopRingBufCutNum;
+    /* 0x78 */ signed int iopCDVDBackReadTHPrio;
+    /* 0x7C */ signed int iopCDVDBackReadTHStackSize;
+    /* 0x80 */ unsigned int topSector;
+    /* 0x84 */ signed int dum;
+};
+
+struct toAdsSpu2TransInt { /* size 0x90 */
+    /* 0x0 */ signed int stat;
+    /* 0x4 */ signed int sema;
+    /* 0x8 */ struct _tag_ads_env adsEnv;
+};
+
+struct @anon0 { /* size 0x14 */
+    /* 0x0 */ signed int core;
+    /* 0x4 */ signed int mode;
+    /* 0x8 */ signed short depth_L;
+    /* 0xA */ signed short depth_R;
+    /* 0xC */ signed int delay;
+    /* 0x10 */ signed int feedback;
+};
+
+struct toAdsSpu2Int { /* size 0xA4 */
+    /* 0x0 */ signed int stat;
+    /* 0x4 */ signed int sema;
+    /* 0x8 */ signed int *pgAdsStop;
+    /* 0xC */ signed int *pgTransLastRemainFlag;
+    /* 0x10 */ signed int *pgAdsEnv_loop;
+    /* 0x14 */ signed int *pgAdsStatus;
+    /* 0x18 */ signed int spu2IntrFlag;
+    /* 0x1C */ struct _tag_ads_env adsEnv;
+};
+
+struct SemaParam { /* size 0x10 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ signed int initCount;
+    /* 0xC */ signed int maxCount;
+};
+
+struct @anon2 { /* size 0x10 */
+    /* 0x0 */ unsigned int volume;
+    /* 0x4 */ char tune;
+    /* 0x5 */ char pitch;
+    /* 0x6 */ char pan;
+    /* 0x7 */ unsigned char slot;
+    /* 0x8 */ unsigned char id;
+    /* 0x9 */ unsigned char prog;
+    /* 0xA */ unsigned char split;
+    /* 0xB */ unsigned char monopoly;
+    /* 0xC */ char etc;
+    /* 0xD */ char data_flg;
+    /* 0xE */ char data_flg2;
+    /* 0xF */ char dummy[1];
+};
+
+struct _libhead { /* size 0x14 */
+    /* 0x0 */ struct _libhead *next;
+    /* 0x4 */ struct _libcaller *client;
+    /* 0x8 */ unsigned short version;
+    /* 0xA */ unsigned short flags;
+    /* 0xC */ char name[8];
+};
+
+struct _libcaller { /* size 0x14 */
+    /* 0x0 */ unsigned long magic;
+    /* 0x4 */ struct _libcaller *client;
+    /* 0x8 */ unsigned short version;
+    /* 0xA */ unsigned short flags;
+    /* 0xC */ char name[8];
+};
+
+struct _moduleinfo { /* size 0x8 */
+    /* 0x0 */ char *name;
+    /* 0x4 */ unsigned short version;
+};
+
+struct ThreadInfo { /* size 0x44 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ signed int status;
+    /* 0xC */ void *entry;
+    /* 0x10 */ void *stack;
+    /* 0x14 */ signed int stackSize;
+    /* 0x18 */ void *gpReg;
+    /* 0x1C */ signed int initPriority;
+    /* 0x20 */ signed int currentPriority;
+    /* 0x24 */ signed int waitType;
+    /* 0x28 */ signed int waitId;
+    /* 0x2C */ signed int wakeupCount;
+    /* 0x30 */ unsigned long *regContext;
+    /* 0x34 */ signed int reserved1;
+    /* 0x38 */ signed int reserved2;
+    /* 0x3C */ signed int reserved3;
+    /* 0x40 */ signed int reserved4;
+};
+
+struct @anon1 { /* size 0x14 */
+    /* 0x0 */ signed int core;
+    /* 0x4 */ signed int mode;
+    /* 0x8 */ signed short depth_L;
+    /* 0xA */ signed short depth_R;
+    /* 0xC */ signed int delay;
+    /* 0x10 */ signed int feedback;
+};
+
+/* ---- functions, by address ---- */
+
+static void ClearJamLoadSet(struct jamloadset *jls); /* 0x000003AC D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+static void GetDataFromHD_Ext(char prog, char split, void *iopHDAdr, void *spuBDAdr); /* 0x000003F8 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpInitCapcomSoundDriver(signed int c); /* 0x000008B8 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+unsigned int CpGetgIOPStatAddress(struct jamloadsetcom *jc); /* 0x00000B70 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpSetSPU2DMAChannel(struct jamloadsetcom *jc); /* 0x00000BB4 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpGetStatusFlag(signed int no); /* 0x00000C3C D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+struct snddrvglobal * CpGetStatusParam(void); /* 0x00000C8C D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpSaveSPU2Register(void); /* 0x00000CC8 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpRestoreSPU2Register(void); /* 0x00000EC0 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpSifDmaTransIOPToEE(struct jamloadsetcom *jc); /* 0x000010C4 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpChangeIOPTimerInterval(struct jamloadsetcom *jc); /* 0x00001228 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpInitSnddrv(void); /* 0x00001304 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpRegisterJLS(struct jamloadset *jls, signed int no); /* 0x00001378 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpClearJLS(signed int no); /* 0x00001430 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpHdLoadToIOP(struct jamloadsetcom *jc); /* 0x00001534 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpSDTLoadToIOP(struct jamloadsetcom *jc); /* 0x000017E0 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpSendWaveToSPU2(struct jamloadsetcom *jc); /* 0x00001A8C D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpSendDataIOPToSPU2(struct jamloadsetcom *jc); /* 0x00001E68 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpSetEffect(struct jamloadsetcom *jc); /* 0x00001FBC D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpSetOutputMode(struct jamloadsetcom *jc); /* 0x000021C4 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpSDTSetMasterVolume(struct jamloadsetcom *jc); /* 0x0000225C D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpBdSetDinamicAllocVoice(struct jamloadsetcom *jc); /* 0x000022C0 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpBdStopFreeSlotSE(struct jamloadsetcom *jc); /* 0x000022F8 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpTestFunc(void); /* 0x000025A4 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpBdPlaySE51_Ext(struct jamloadsetcom *jc); /* 0x000025BC D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpBdStopSE_Ext(struct jamloadsetcom *jc); /* 0x000031AC D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpBdPauseSE_Ext(struct jamloadsetcom *jc); /* 0x00003220 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpBdReplaySE_Ext(struct jamloadsetcom *jc); /* 0x000033F0 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+struct vch_status * CpGetPlayStatus(void); /* 0x00003760 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+signed int CpSetDSPSetting(struct jamloadsetcom *jc); /* 0x00003784 D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c */
+static unsigned int CpTimerHandler(void *common); /* 0x000037CC D:\work\PS2_Test\51_in_i_202\source\cptimer.c */
+void CpSetTimer(void); /* 0x00003840 D:\work\PS2_Test\51_in_i_202\source\cptimer.c */
+void CpStartTimer(void); /* 0x0000393C D:\work\PS2_Test\51_in_i_202\source\cptimer.c */
+void CpStopTimer(void); /* 0x0000398C D:\work\PS2_Test\51_in_i_202\source\cptimer.c */
+void CpClrTimer(void); /* 0x000039E8 D:\work\PS2_Test\51_in_i_202\source\cptimer.c */
+signed int _CpSoundInitEntry(signed int argc, char **argv); /* 0x00003A38 D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+static void CpIOPInit_RpcClient(void); /* 0x00003EBC D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+static void _CpDriverThread(void); /* 0x00003F28 D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+static signed int CpCreateSndDriveThread(signed int prio, signed int stacksize, struct arg_cpdriverthread *arg); /* 0x00003FD4 D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+static void _CpIOPComRecieveThread(void); /* 0x000040B4 D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+static signed int CpCreateIOPComRecieveThread(signed int prio, signed int stacksize); /* 0x00004140 D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+static void _CpIOPComRecieve_2Thread(void); /* 0x000041D0 D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+static signed int CpCreateIOPComRecieve_2Thread(signed int prio, signed int stacksize); /* 0x0000425C D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+static void _CpWaitEventThread(void); /* 0x000042EC D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+static signed int CpCreateWaitEventThread(signed int prio, signed int stacksize, struct arg_cpwatingforeventthread *arg); /* 0x000043F8 D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+static void * _CpDivideIOPCom_Recieve_Instance(unsigned int com, void *data); /* 0x00004508 D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+static void * _CpDivideIOPCom_Recieve(unsigned int com, void *data); /* 0x00004918 D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+static void * _CpDivideIOPCom_Dispose(void); /* 0x00004A34 D:\work\PS2_Test\51_in_i_202\source\i_entry.c */
+void CpInitGvar(void); /* 0x00005030 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpIOPDisableIntr(void); /* 0x00005060 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpIOPEnableIntr(void); /* 0x000050A0 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpMemCopy(unsigned int dst, unsigned int src, unsigned int size); /* 0x000050EC D:\work\PS2_Test\51_in_i_202\source\tool.c */
+unsigned short CpSlot2Voice(unsigned short slot); /* 0x0000513C D:\work\PS2_Test\51_in_i_202\source\tool.c */
+unsigned short CpGetCoreNoFromVoice(unsigned short slot); /* 0x00005184 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+unsigned short CpGetVoiceNoFromVoice(unsigned short slot); /* 0x000051A8 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+signed long CpGetFileSize(signed int fd); /* 0x000051D0 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpAllSlotKeyOff(void); /* 0x00005238 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+signed short CpGetFreeDMAChan(void); /* 0x00005278 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpSetVPSlotVolume(unsigned short slot, unsigned short lval, unsigned short rval, unsigned short mode); /* 0x000052BC D:\work\PS2_Test\51_in_i_202\source\tool.c */
+unsigned long CpGetVPSlotVolume(unsigned short slot); /* 0x0000539C D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpSetVPSlotEnvelope(unsigned short slot, struct @anon0 *obj, unsigned int dVal); /* 0x000053F8 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpSetCoreMasterVol(unsigned short core, unsigned short lval, unsigned short rval, unsigned short mode); /* 0x00005530 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpSetCoreEffectRetVol(unsigned short core, unsigned short lval, unsigned short rval); /* 0x000055F8 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpSetCoreEffectAttr(unsigned short core); /* 0x00005698 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpSetSWVoiceKeyOn(unsigned short slot, unsigned int dVal); /* 0x000056E4 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpSetSWVoiceKeyOff(unsigned short slot, unsigned int dVal); /* 0x00005798 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpSetSWVoiceMixing(unsigned short slot, unsigned short mode); /* 0x0000584C D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpSetADREffectWorkEnd(unsigned short core, unsigned int address); /* 0x000059E4 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpSetADRWaveStart(unsigned short slot, unsigned int address); /* 0x00005A38 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpSetVPSlotVolume51(unsigned short slot, signed short lval, signed short rval, unsigned short mode); /* 0x00005A94 D:\work\PS2_Test\51_in_i_202\source\tool.c */
+void CpGetVPNowEnvlopeVal(void); /* 0x00005B8C D:\work\PS2_Test\51_in_i_202\source\tool.c */
+
+/* ---- global variables ---- */
+
+signed int Snd_Random;
+signed int gNowStatNewFlag;
+struct jamloadsetcom gIOPJSLCom;
+struct toAdsSpu2Int gToSPU2HandlerData;
+struct toAdsSpu2TransInt gToTransHandlerData;
+unsigned int gIOP_RetBuf[200];
+void *gBDTransBufPtr;
+struct _libhead CpSound_entry; /* 0x00000330 */
+unsigned int (*)(void *) CpTimerHandler; /* 0x000037CC */
+void (*)(void) _CpDriverThread; /* 0x00003F28 */
+void (*)(void) _CpIOPComRecieveThread; /* 0x000040B4 */
+void (*)(void) _CpIOPComRecieve_2Thread; /* 0x000041D0 */
+void (*)(void) _CpWaitEventThread; /* 0x000042EC */
+void *(*)(unsigned int, void *, signed int) _CpDivideIOPCom_Recieve_Instance; /* 0x00004508 */
+void *(*)(unsigned int, void *, signed int) _CpDivideIOPCom_Recieve; /* 0x00004918 */
+void *(*)(void) _CpDivideIOPCom_Dispose; /* 0x00004A34 */
+struct _moduleinfo Module; /* 0x00006944 */
+unsigned int IntrInterval; /* 0x00006EF4 */
+struct datafromHD gDataFromHD; /* 0x00006EF8 */
+signed int gSEMasterVol; /* 0x00006FE0 */
+signed int gSemaReceiveDisposeID2; /* 0x00006FE4 */
+struct SemaParam gSemaReceiveDisposeParam2; /* 0x00006FE8 */
+signed int gSemaReceiveDisposeID; /* 0x00006FF8 */
+struct SemaParam gSemaReceiveDisposeParam; /* 0x00006FFC */
+signed int gDriveTHID_test; /* 0x0000700C */
+struct ThreadParam gDriveTHParam_test; /* 0x00007010 */
+struct se_slot_status gSESlot; /* 0x00007024 */
+struct vch_status gIOPVchStat; /* 0x00007C40 */
+unsigned int gAdrEEStat; /* 0x00007C50 */
+struct ee_iop_share gIOPStat; /* 0x00007C80 */
+unsigned int gTransDmaDataIOPToEECueNo; /* 0x00007D00 */
+struct @anon0 gTransDmaDataIOPToEE; /* 0x00007D04 */
+struct @anon1 gTransDmaDataIOPToEE; /* 0x00007D04 */
+signed short gSPU2DMAChan; /* 0x00007D14 */
+signed int gOutputMode; /* 0x00007D18 */
+struct snddrvglobal gSndDrvParam; /* 0x00007D1C */
+struct jamloadset gJamTB[64]; /* 0x00007D38 */
+signed int gTimerID; /* 0x0000A938 */
+signed int gWaitFlag; /* 0x0000A93C */
+struct EFFECTATTR gEffectAtr; /* 0x0000A940 */
+struct _sif_client_data gIOP_CliendData; /* 0x0000A968 */
+unsigned int gIOPRpcArg_2[200]; /* 0x0000A9C0 */
+unsigned int gIOPRpcArg[200]; /* 0x0000AD00 */
+unsigned int gCounter_16ms; /* 0x0000B020 */
+unsigned int gCounter_8ms; /* 0x0000B024 */
+unsigned int gCounter_4ms; /* 0x0000B028 */
+signed int gBlockTHSemaID; /* 0x0000B02C */
+struct SemaParam gBlockTHSemaParam; /* 0x0000B030 */
+signed int gWaitEventTHSemaID; /* 0x0000B040 */
+struct SemaParam gWaitEventTHSemaParam; /* 0x0000B044 */
+signed int gWaitEventTHID; /* 0x0000B054 */
+struct ThreadParam gWaitEventTHParam; /* 0x0000B058 */
+signed int gIOPComRecieve_2THID; /* 0x0000B06C */
+struct ThreadParam gIOPComRecieve_2THParam; /* 0x0000B070 */
+signed int gIOPComRecieveTHID; /* 0x0000B084 */
+struct ThreadParam gIOPComRecieveTHParam; /* 0x0000B088 */
+signed int gDriveTHSemaID; /* 0x0000B09C */
+struct SemaParam gDriveTHSemaParam; /* 0x0000B0A0 */
+signed int gDriveTHID; /* 0x0000B0B0 */
+struct ThreadParam gDriveTHParam; /* 0x0000B0B4 */
+struct spu2Core gSPU2CoreAttr; /* 0x0000B0C8 */
+struct spu2reg gSPU2Reg; /* 0x0000B0E0 */
+signed int gMyDebugVal; /* 0x0000B120 */
+signed int gOldStatCount; /* 0x0000B124 */
+signed int gOldStat; /* 0x0000B128 */
+struct arg_cpwatingforeventthread gArg_CpWaitEventThread; /* 0x0000B12C */
+struct arg_cpdriverthread gArg_CpDriverThread; /* 0x0000B13C */
+unsigned char flip; /* 0x0000B162 */
+struct jamloadsetcom[256] data_transportor[2]; /* 0x0000B224 */
+unsigned int[256] trans_command[2]; /* 0x0006F224 */

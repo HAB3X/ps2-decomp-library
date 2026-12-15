@@ -1,0 +1,3 @@
+D:\PS2\CMS\CMS_IOP\Stubs.s
+D:\PS2\CMS\Entry.s
+D:\PS2\CMS\cms_main.c

@@ -1,6 +1,6 @@
 # Devil Kings: Aug 6, 2005 prototype
 
-Original names kept in this prototype's program: every named function and variable with its address and size, the source files it was built from, and the types and prototypes its debug information describes.
+Original names kept in this prototype's programs: every named function and variable with its address and size, the source files it was built from, and the types and prototypes its debug information describes.
 No code, data or game files are included: bring your own copy of the build to use them.
 
 | | |
@@ -11,9 +11,9 @@ No code, data or game files are included: bring your own copy of the build to us
 | Build date | Aug 6, 2005 18:09:12 (as Hidden Palace gives it) |
 | Source | [Hidden Palace: Devil Kings (Aug 6, 2005 prototype)](https://hiddenpalace.org/Devil_Kings_(Aug_6,_2005_prototype)); disc image from the Internet Archive item [DevilKingsAug62005prototype](https://archive.org/details/DevilKingsAug62005prototype), file `Devil Kings (Aug 6, 2005 prototype).7z` |
 
-## Program
+## Programs
 
-`SLUS_212.97` on the disc.
+### `SLUS_212.97`
 
 | | |
 |---|---|
@@ -25,6 +25,45 @@ No code, data or game files are included: bring your own copy of the build to us
 | Source files named | 393 |
 
 Files: [`symbols.tsv`](symbols.tsv), [`sources.txt`](sources.txt), [`types.txt`](types.txt)
+
+### `LINKDATA/MODULES/CSEALPHA.IRX`
+
+| | |
+|---|---|
+| SHA-1 | `289ac5a9494f2305e162e03675ac5237dbcac96b` (50,256 bytes) |
+| Compiler | Metrowerks CodeWarrior (MW MIPS C Compiler (2.4.1.01) PlayStation2_IOP) |
+| Named functions | 125 |
+| Named variables | 136 |
+| Debug information | none |
+| Source files named | 0 |
+
+Files: [`CSEALPHA.IRX/symbols.tsv`](CSEALPHA.IRX/symbols.tsv)
+
+### `LINKDATA/MODULES/USBKEYBD.IRX`
+
+| | |
+|---|---|
+| SHA-1 | `6fb8adb2dd8cfad4f660cf4142fd888f33283277` (41,188 bytes) |
+| Compiler | unknown |
+| Named functions | 18 |
+| Named variables | 4 |
+| Debug information | stabs: 145 entries |
+| Source files named | 1 |
+
+Files: [`USBKEYBD.IRX/symbols.tsv`](USBKEYBD.IRX/symbols.tsv), [`USBKEYBD.IRX/sources.txt`](USBKEYBD.IRX/sources.txt), [`USBKEYBD.IRX/types.txt`](USBKEYBD.IRX/types.txt)
+
+### `LINKDATA/MODULES/USBMOUSE.IRX`
+
+| | |
+|---|---|
+| SHA-1 | `9a9145977631f535c25b125279390fa53b4aba6c` (16,456 bytes) |
+| Compiler | unknown |
+| Named functions | 16 |
+| Named variables | 36 |
+| Debug information | file names only (.mdebug) |
+| Source files named | 2 |
+
+Files: [`USBMOUSE.IRX/symbols.tsv`](USBMOUSE.IRX/symbols.tsv), [`USBMOUSE.IRX/sources.txt`](USBMOUSE.IRX/sources.txt)
 
 ## The files
 

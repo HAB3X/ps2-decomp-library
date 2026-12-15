@@ -1,0 +1,13 @@
+D:/ps2/snd_iop/prog/sdi_dma.c
+D:/ps2/snd_iop/prog/sdi_dvd0.c
+D:/ps2/snd_iop/prog/sdi_dvd1.c
+D:/ps2/snd_iop/prog/sdi_efx.c
+D:/ps2/snd_iop/prog/sdi_main.c
+D:/ps2/snd_iop/prog/sdi_ram.c
+D:/ps2/snd_iop/prog/sdi_rpc.c
+D:/ps2/snd_iop/prog/sdi_str0.c
+D:/ps2/snd_iop/prog/sdi_str1.c
+D:/ps2/snd_iop/prog/sdi_sub0.c
+D:/ps2/snd_iop/prog/sdi_sub1.c
+D:/ps2/snd_iop/prog/sdi_sync.c
+D:/ps2/snd_iop/prog/sdi_vo0.c

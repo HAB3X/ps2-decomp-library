@@ -1,0 +1,7 @@
+D:\work\PS2_Test\51_in_i_202\pax_project\Stubs.s
+D:\work\PS2_Test\51_in_i_202\source\Entry.s
+D:\work\PS2_Test\51_in_i_202\source\cpsnd_i.c
+D:\work\PS2_Test\51_in_i_202\source\cptimer.c
+D:\work\PS2_Test\51_in_i_202\source\gvar.c
+D:\work\PS2_Test\51_in_i_202\source\i_entry.c
+D:\work\PS2_Test\51_in_i_202\source\tool.c

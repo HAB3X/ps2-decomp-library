@@ -1,0 +1,736 @@
+/* Types, prototypes and variables as the program's DWARF 1 debug information gives them.
+   Offsets are the debug data's; names are the original developers'. Generated, not compilable as is. */
+
+struct _moduleinfo { /* size 0x8 */
+    /* 0x0 */ char *name;
+    /* 0x4 */ unsigned short version;
+};
+
+struct ThreadParam { /* size 0x14 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ void *entry;
+    /* 0xC */ signed int stackSize;
+    /* 0x10 */ signed int initPriority;
+};
+
+struct ADPCMFILE { /* size 0x28 */
+    /* 0x0 */ signed int ID;
+    /* 0x4 */ unsigned int size;
+    /* 0x8 */ unsigned int offset;
+    /* 0xC */ unsigned int PlayOffset;
+    /* 0x10 */ unsigned int PlaySize;
+    /* 0x14 */ unsigned int lsn;
+    /* 0x18 */ signed int Source;
+    /* 0x1C */ char *FileName;
+    /* 0x20 */ unsigned short MIBTracks;
+    /* 0x22 */ unsigned char OpenFlag;
+    /* 0x24 */ signed int OpenID;
+};
+
+struct SPUDMA { /* size 0x80 */
+    /* 0x0 */ unsigned int IOPAddress[2];
+    /* 0x8 */ signed int IOPSize[2];
+    /* 0x10 */ unsigned int SPUAddress;
+    /* 0x14 */ unsigned int SPUSize;
+    /* 0x18 */ unsigned int Packets[2];
+    /* 0x20 */ unsigned char Status[2];
+    /* 0x22 */ unsigned char TransType[2];
+    /* 0x24 */ unsigned char Stream;
+    /* 0x25 */ unsigned char StreamType[2];
+    /* 0x28 */ unsigned int TransCount;
+    /* 0x2C */ unsigned int TotalSize;
+    /* 0x30 */ unsigned int FinalEnd[2];
+    /* 0x38 */ unsigned int CurrentBuffer;
+    /* 0x3C */ unsigned int UsedBuffer;
+    /* 0x40 */ unsigned int SizeCount;
+    /* 0x44 */ unsigned int PlayHalf;
+    /* 0x48 */ unsigned int InitIOPAddress;
+    /* 0x4C */ unsigned int InitIOPSize;
+    /* 0x50 */ unsigned int InitSize;
+    /* 0x54 */ unsigned int PacketSize[2];
+    /* 0x5C */ unsigned char CurrentStat[2];
+    /* 0x60 */ unsigned int TranSize;
+    /* 0x64 */ unsigned int TranRemain;
+    /* 0x68 */ unsigned int TranPos;
+    /* 0x6C */ unsigned int ForceSwap;
+    /* 0x70 */ unsigned int TranHalfSize;
+    /* 0x74 */ unsigned int TempCheck;
+    /* 0x78 */ unsigned char Initialised;
+    /* 0x7C */ unsigned int JP;
+};
+
+struct TimerCtx { /* size 0xC */
+    /* 0x0 */ signed int thread_id;
+    /* 0x4 */ signed int timer_id;
+    /* 0x8 */ signed int count;
+};
+
+struct ADPCM_SPOTINFO { /* size 0x10 */
+    /* 0x0 */ signed int ID;
+    /* 0x4 */ unsigned int SPUAddress;
+    /* 0x8 */ unsigned int PlayOffset;
+    /* 0xC */ unsigned short LoopFlag;
+};
+
+struct _sif_client_data { /* size 0x28 */
+    /* 0x0 */ struct _sif_rpc_data rpcd;
+    /* 0x10 */ unsigned int command;
+    /* 0x14 */ void *buff;
+    /* 0x18 */ void *gp;
+    /* 0x1C */ void (*)(void *) *func;
+    /* 0x20 */ void *para;
+    /* 0x24 */ struct _sif_serve_data *serve;
+};
+
+struct _sif_serve_data { /* size 0x44 */
+    /* 0x0 */ unsigned int command;
+    /* 0x4 */ void *(*)(unsigned int, void *, signed int) *func;
+    /* 0x8 */ void *buff;
+    /* 0xC */ signed int size;
+    /* 0x10 */ void *(*)(unsigned int, void *, signed int) *cfunc;
+    /* 0x14 */ void *cbuff;
+    /* 0x18 */ signed int csize;
+    /* 0x1C */ struct _sif_client_data *client;
+    /* 0x20 */ void *paddr;
+    /* 0x24 */ unsigned int fno;
+    /* 0x28 */ void *receive;
+    /* 0x2C */ signed int rsize;
+    /* 0x30 */ signed int rmode;
+    /* 0x34 */ unsigned int rid;
+    /* 0x38 */ struct _sif_serve_data *link;
+    /* 0x3C */ struct _sif_serve_data *next;
+    /* 0x40 */ struct _sif_queue_data *base;
+};
+
+struct @anon0 { /* size 0x4 */
+    /* 0x0 */ unsigned char trycount;
+    /* 0x1 */ unsigned char spindlctrl;
+    /* 0x2 */ unsigned char datapattern;
+    /* 0x3 */ unsigned char pad;
+};
+
+struct _sif_queue_data { /* size 0x18 */
+    /* 0x0 */ signed int key;
+    /* 0x4 */ signed int active;
+    /* 0x8 */ struct _sif_serve_data *link;
+    /* 0xC */ struct _sif_serve_data *start;
+    /* 0x10 */ struct _sif_serve_data *end;
+    /* 0x14 */ struct _sif_queue_data *next;
+};
+
+struct SOUND_SMOOTH_VOL_FADE { /* size 0xC */
+    /* 0x0 */ signed int CurrentVol;
+    /* 0x4 */ signed int DestVol;
+    /* 0x8 */ unsigned char Status;
+    /* 0x9 */ unsigned char RevPhase;
+    /* 0xA */ unsigned char FadeDir;
+};
+
+struct SPUDMA_TRANS { /* size 0x14 */
+    /* 0x0 */ unsigned int IOPAddress;
+    /* 0x4 */ unsigned int SPUAddress;
+    /* 0x8 */ unsigned int DataSize;
+    /* 0xC */ unsigned int TranSize;
+    /* 0x10 */ unsigned char Stream;
+    /* 0x11 */ unsigned char Status;
+    /* 0x12 */ unsigned char TranType;
+    /* 0x13 */ unsigned char TransFlag;
+};
+
+struct @anon1 { /* size 0x24 */
+    /* 0x0 */ unsigned int lsn;
+    /* 0x4 */ unsigned int size;
+    /* 0x8 */ char name[16];
+    /* 0x18 */ unsigned char date[8];
+    /* 0x20 */ unsigned int flag;
+};
+
+struct @anon2 { /* size 0x8 */
+    /* 0x0 */ unsigned short func;
+    /* 0x2 */ unsigned short entry;
+    /* 0x4 */ unsigned int value;
+};
+
+struct @anon3 { /* size 0x14 */
+    /* 0x0 */ signed int core;
+    /* 0x4 */ signed int mode;
+    /* 0x8 */ signed short depth_L;
+    /* 0xA */ signed short depth_R;
+    /* 0xC */ signed int delay;
+    /* 0x10 */ signed int feedback;
+};
+
+struct SOUND_TRANS { /* size 0x10 */
+    /* 0x0 */ unsigned int IOPAddr;
+    /* 0x4 */ unsigned int Size;
+    /* 0x8 */ unsigned int SPUAddr;
+    /* 0xC */ unsigned char TranMode;
+    /* 0xD */ unsigned char Status;
+    /* 0xE */ unsigned char TranStatus;
+};
+
+struct @anon4 { /* size 0x10 */
+    /* 0x0 */ unsigned int data;
+    /* 0x4 */ unsigned int addr;
+    /* 0x8 */ unsigned int size;
+    /* 0xC */ unsigned int mode;
+};
+
+struct _sif_rpc_data { /* size 0x10 */
+    /* 0x0 */ void *paddr;
+    /* 0x4 */ unsigned int pid;
+    /* 0x8 */ signed int tid;
+    /* 0xC */ unsigned int mode;
+};
+
+struct SOUND_USER_TRANSFER { /* size 0x10 */
+    /* 0x0 */ unsigned int SPUAddress;
+    /* 0x4 */ unsigned int IOPAddress;
+    /* 0x8 */ unsigned int Size;
+    /* 0xC */ unsigned char Status;
+};
+
+struct @anon5 { /* size 0x270 */
+    /* 0x0 */ unsigned int RequestLoad;
+    /* 0x4 */ unsigned int SPUAddress;
+    /* 0x8 */ unsigned int IOPAddress;
+    /* 0xC */ unsigned int IOPAllocAddress;
+    /* 0x10 */ unsigned int IOPBufferSize;
+    /* 0x14 */ unsigned int IOPBufferHalfSize;
+    /* 0x18 */ unsigned int IOPCurrentRemainder;
+    /* 0x1C */ unsigned int IOPCurrentAddress;
+    /* 0x20 */ unsigned int FileSize;
+    /* 0x24 */ unsigned int FileStart;
+    /* 0x28 */ unsigned int FileRemainder;
+    /* 0x2C */ unsigned int FileSeek;
+    /* 0x30 */ unsigned int AP_FileSize;
+    /* 0x34 */ unsigned int AP_FileStart;
+    /* 0x38 */ unsigned int AP_FileRemainder;
+    /* 0x3C */ unsigned int AP_FileSeek;
+    /* 0x40 */ signed int AP_FileID;
+    /* 0x44 */ unsigned int AP_FilePlaySize;
+    /* 0x48 */ unsigned int PlayOffset;
+    /* 0x4C */ unsigned char Status;
+    /* 0x4D */ unsigned char iStatus;
+    /* 0x4E */ unsigned char ResidentFlag;
+    /* 0x4F */ unsigned char PlayingHalf;
+    /* 0x50 */ unsigned char SPUChannel;
+    /* 0x51 */ unsigned char LoopInfo;
+    /* 0x52 */ signed short VolL;
+    /* 0x54 */ signed short VolR;
+    /* 0x56 */ signed short Pitch;
+    /* 0x58 */ signed int FileID;
+    /* 0x5C */ unsigned int SectorStart;
+    /* 0x60 */ signed int SPUCurrent;
+    /* 0x64 */ signed int KeyStat;
+    /* 0x68 */ signed int AR;
+    /* 0x6C */ signed int USR_SPUChannel;
+    /* 0x70 */ signed int USR_StrID;
+    /* 0x74 */ signed int USR_Pitch;
+    /* 0x78 */ signed int USR_LInfo;
+    /* 0x7C */ signed int USR_AR;
+    /* 0x80 */ unsigned int AllocSize;
+    /* 0x84 */ unsigned int AllocHalfSize;
+    /* 0x88 */ unsigned int MaxSize;
+    /* 0x8C */ unsigned int AllocSPUAddress;
+    /* 0x90 */ signed int Error;
+    /* 0x94 */ signed int Source;
+    /* 0x98 */ signed int ChainList[9];
+    /* 0xBC */ unsigned int ChainFileSeek[9];
+    /* 0xE0 */ unsigned int ChainFileSize[9];
+    /* 0x104 */ unsigned int ChainPlaySize[9];
+    /* 0x128 */ unsigned short ChainPos;
+    /* 0x12A */ unsigned char ChainCount;
+    /* 0x12B */ unsigned char ParentChildFlag;
+    /* 0x12C */ unsigned char TransCounter;
+    /* 0x130 */ signed int ParentStream;
+    /* 0x134 */ unsigned int IntTransOffset;
+    /* 0x138 */ unsigned int IntTransSize;
+    /* 0x13C */ unsigned char IntKeyOn;
+    /* 0x140 */ unsigned int core0;
+    /* 0x144 */ unsigned int core1;
+    /* 0x148 */ char AllowKON;
+    /* 0x14C */ unsigned int LastTranSize;
+    /* 0x150 */ unsigned int LastBufferSize;
+    /* 0x154 */ unsigned int FilePlaySize;
+    /* 0x158 */ unsigned int TempSeek;
+    /* 0x15C */ unsigned int TempFileSize;
+    /* 0x160 */ unsigned int TempPlaySize;
+    /* 0x164 */ unsigned char MemoryAllocated;
+    /* 0x165 */ char KeyOffFlag;
+    /* 0x166 */ char LoadSource;
+    /* 0x167 */ char LoadSource2;
+    /* 0x168 */ unsigned char MIBEnd;
+    /* 0x16C */ unsigned int MIBLoop;
+    /* 0x170 */ unsigned int MIBAddress;
+    /* 0x174 */ unsigned int LastLoadAddress;
+    /* 0x178 */ unsigned short SPUChannel2[3];
+    /* 0x17E */ unsigned short VolL2[3];
+    /* 0x184 */ unsigned short VolR2[3];
+    /* 0x18A */ unsigned short Ch2Flag;
+    /* 0x18C */ unsigned int TranSize;
+    /* 0x190 */ unsigned char VAGPitch;
+    /* 0x194 */ unsigned int TotalTranSize;
+    /* 0x198 */ unsigned char EEAllow;
+    /* 0x199 */ unsigned char Priority;
+    /* 0x19C */ unsigned int Priority2;
+    /* 0x1A0 */ unsigned char PriorityRequest;
+    /* 0x1A4 */ struct SPUDMA DMAInfo;
+    /* 0x224 */ unsigned char Chld;
+    /* 0x225 */ unsigned char ChldWait;
+    /* 0x228 */ unsigned int SPUBufferSize;
+    /* 0x22C */ unsigned int LSAXLowAddr;
+    /* 0x230 */ unsigned int LSAXHiAddr;
+    /* 0x234 */ unsigned int LSAXLowAddr_Old;
+    /* 0x238 */ unsigned int LSAXHiAddr_Old;
+    /* 0x23C */ unsigned char LSAXSwap;
+    /* 0x23D */ unsigned char LSAXSwapOld;
+    /* 0x240 */ unsigned int LastSPUAddr;
+    /* 0x244 */ unsigned int SamplesPlayed;
+    /* 0x248 */ unsigned int FastLoadCounter;
+    /* 0x24C */ unsigned int MIBEndOffset;
+    /* 0x250 */ unsigned int ATWinFile;
+    /* 0x254 */ unsigned char NextLoad;
+    /* 0x258 */ unsigned int NextFileID;
+    /* 0x25C */ unsigned int NextAddress;
+    /* 0x260 */ unsigned int NextFileID_FOAPS;
+    /* 0x264 */ unsigned int NextFileOffset_FOAPS;
+    /* 0x268 */ unsigned int NextFileSize_FOAPS;
+    /* 0x26C */ char AppendFlag;
+};
+
+struct SemaParam { /* size 0x10 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ signed int initCount;
+    /* 0xC */ signed int maxCount;
+};
+
+struct SysClock { /* size 0x8 */
+    /* 0x0 */ unsigned int low;
+    /* 0x4 */ unsigned int hi;
+};
+
+/* ---- functions, by address ---- */
+
+signed int start(void); /* 0x000004D4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\entry.c */
+signed int msabs(signed int a); /* 0x00000570 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_DisplayStats(void); /* 0x00000584 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_InitStreamData(signed int type, signed int maxfiles, signed int maxsfx, unsigned short priority); /* 0x0000084C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_CloseIOPResources(void); /* 0x00000A20 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int GetFileID(signed int ID); /* 0x00000AB4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int makeMyThread(unsigned int priority); /* 0x00000B04 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void StopStream(signed int Ch, signed int KeyOffFlag); /* 0x00000B48 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_PlayStream(signed int SPUChannel, signed int VolL, signed int VolR, signed int FileID, signed int Pitch, signed int LoopInfo, signed int AR); /* 0x00000E98 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int StartStream(signed int Stream, signed int SPUChannel, signed int FileID, signed int LoopInfo, signed int AR); /* 0x00001454 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_AppendStream(signed int i, signed int FileID, signed int flag); /* 0x00001C8C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetStreamStartPosition(signed int i, unsigned int offset); /* 0x00001F6C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void setTimer(struct TimerCtx *timer); /* 0x0000205C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void startTimer(struct TimerCtx *timer); /* 0x00002124 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int TimerFunc(void *common); /* 0x0000215C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int _AdpcmDmaInt(void *common); /* 0x0000219C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int _CdStreamStart(signed int startsec, signed int readptr, signed int writeptr, signed int filelen, signed int size, signed int i, void (*)(signed int) *endfunc); /* 0x000021C8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int _CdStreamInt(void); /* 0x000023DC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_FindEndOfData(signed int i); /* 0x00002558 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_StartCDRead(char type, unsigned int u_start, unsigned int u_size, void *u_buff, struct @anon0 *u_mode); /* 0x00002760 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_HandleCDEvent(void); /* 0x000027E4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void CheckToWakeRPC(void); /* 0x00003618 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_EnableRPC(void); /* 0x0000365C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_DisableRPC(void); /* 0x00003678 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void cdend_PreloadDataNowInIOP(void); /* 0x000036C0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void cdend_PreloadedDataNowInSPU(void); /* 0x00003788 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void cdend_IntPreloadedDataNowInSPU(void); /* 0x000037D8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void cdend_InterleavedSecondTransfer(void); /* 0x00003828 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void cdend_KeyedOn(void); /* 0x00003878 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void cdend_FirstHalfPlayed(void); /* 0x000038D0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void cdend_SecondHalfPlayed(void); /* 0x00003920 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SetVoiceData(signed int Channel, signed int Pitch, signed int VolL, signed int VolR, signed int SPUAddress, signed int AR, signed int flag); /* 0x0000396C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void CDError_PauseStreams(void); /* 0x00003A4C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void CDError_ResumeStreams(void); /* 0x00003C5C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_CheckUpdate(void); /* 0x0000400C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_HandleEEWait(void); /* 0x000040D0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int StreamADPCM(void); /* 0x00004128 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_CheckStreamSPUStatus(signed int i); /* 0x00004608 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_CheckForNextLoad(signed int i); /* 0x000046B0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_CheckForHalfBufferPlayed(signed int i); /* 0x00004808 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_UpdateMemoryEndPosition(signed int i); /* 0x00004A24 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_CopyValues(signed int i, signed int dir); /* 0x00004B2C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_HandlePreTransfer(signed int i); /* 0x00004E90 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_CheckForEERequest(void); /* 0x00004FD0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_HandleCDErrorChecking(void); /* 0x00005474 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_RestartFromCDError(void); /* 0x0000552C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_CheckCDError(void); /* 0x000055E4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_GetActiveStreamInfo(void); /* 0x00005628 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SetIOPRequest(signed int stream); /* 0x00005740 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_UpdateParentChild(signed int i); /* 0x00005998 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_StreamReadyToDie(signed int i, signed int BufferHalf, unsigned int Size, signed int flag); /* 0x00005A74 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_StreamPreLoading(signed int i, unsigned int Size); /* 0x00005F48 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+unsigned int CheckVAGHeader(signed int i, unsigned int IOPAddr); /* 0x000060D4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_HandleSPUTransfer(signed int i, unsigned int IOPAddr, unsigned int SPUAddr, unsigned int Size, signed int TranType); /* 0x000062F0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+unsigned int SOUND_CheckLoopingMIB(signed int i); /* 0x00006400 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_StreamTransferToSPU(signed int i, unsigned int Size, unsigned int BufferHalf); /* 0x0000648C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void UpdateStream(signed int i, signed int Size, signed int BufferHalf, void (*)(signed int) *endfunc); /* 0x000065FC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_StartLoad(signed int i, void (*)(signed int) *endfunc); /* 0x00006D60 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void cdend_LoadedFirstHalf(void); /* 0x00006DF0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void cdend_LoadedNonAudio(void); /* 0x00006E70 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void cdend_LoadedSecondHalf(void); /* 0x00006EF0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void cdend_StreamFullBuffer(void); /* 0x00006F70 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void cdend_StreamOnceOff(void); /* 0x00006F84 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+unsigned int SOUND_GetFileLSN(signed int i); /* 0x00007048 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_CopyEXTERNALData(signed int i); /* 0x00007084 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int LoadDataFromDisk(signed int i, signed int Size, void (*)(signed int) *endfunc); /* 0x00007258 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int OpenADPCMFile(signed int Stream, signed int StreamID, signed int tempflag); /* 0x00007658 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void AdpcmSetMasterVolume(signed int core, unsigned int vol); /* 0x000077D0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetStreamBuffer(signed int strm, unsigned int iopaddr, unsigned int iopsize, unsigned int spuaddr, unsigned int spusize); /* 0x00007844 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_AllocateStreamBuffer(signed int i, unsigned int spuaddr, unsigned int size); /* 0x00007944 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_ResizeSPUBuffer(signed int i, unsigned int size); /* 0x00007AB4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_ResizeStreamBuffer(signed int i, unsigned int size); /* 0x00007C48 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_InitSPU(void); /* 0x00007D90 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetDTSMode(void); /* 0x00007DFC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void * ProcessEECommand(unsigned int command, void *data_); /* 0x00007E44 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int sce_adpcm_loop(void); /* 0x00007E94 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_GetStatus(void); /* 0x00007F00 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+struct ADPCM_SPOTINFO * GetSFXSlot(signed int ID); /* 0x00008854 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_ModifyEETransferAddress(signed int i, unsigned int addr); /* 0x000088D8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_PlaySFX(signed int ID, signed int Channel, signed int VolL, signed int VolR, signed int Pitch, signed int AR, signed int Loop); /* 0x000089D4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_KeyOnChannel(signed int Channel); /* 0x00008C20 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetChannelVolume(signed int Channel, signed int VolL, signed int VolR, signed int flag); /* 0x00008C78 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetChannelPitch(signed int Channel, signed int Pitch); /* 0x00008DB4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_Pause(void); /* 0x00008E24 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_FastPitch0(void); /* 0x00009094 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_PauseSPUChannels(unsigned int First, unsigned int Last); /* 0x0000934C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_GetStreamSPUChan(signed int i); /* 0x00009664 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_Resume(void); /* 0x000096C8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_ResumeSPUChannels(unsigned int First, unsigned int Last); /* 0x00009D9C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_DelayKeyOnOff(void); /* 0x0000A43C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_CloseStreamBuffer(signed int i); /* 0x0000A444 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void AdpcmSetParam(signed short *jdata); /* 0x0000A52C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_StreamAddSPUChannel(signed int StrmChan, signed int SPUChan, signed int VolL, signed int VolR); /* 0x0000B588 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int HandleEERequest(signed int i, signed int child); /* 0x0000B778 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void InitCheckStereoStatus(signed int channel1, signed int channel2, unsigned int pitch); /* 0x0000BBFC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void ClearCheckStereoStatus(void); /* 0x0000BC24 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void CheckTwoStreamsStatus(signed int channel1, signed int channel2, unsigned int Pitch); /* 0x0000BC30 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void GetChannelStatus(void); /* 0x0000BD54 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_UpdateLoopingSFX(void); /* 0x0000BE44 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_EnableEffects(signed int core, signed int type, signed int depl, signed int depr, signed int delay, signed int feedback); /* 0x0000BFC0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_DisableEffects(signed int core); /* 0x0000C164 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetEffectMasterVolume(signed int core, signed int voll, signed int volr); /* 0x0000C1C0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetChannelEffectOn(signed int channel); /* 0x0000C20C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetChannelEffectOff(signed int channel); /* 0x0000C310 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_AllChannelEffectsOn(signed int core); /* 0x0000C418 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_AllChannelEffectsOff(signed int core); /* 0x0000C4D4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_ChainStreams(unsigned int Chan, signed int Count, unsigned short *data); /* 0x0000C594 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_PatchSFX(signed int ID, unsigned int SPUAddr); /* 0x0000C798 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_GetMaxIOPRAM(void); /* 0x0000C808 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_GetFileInfo(unsigned short count, unsigned short *filename); /* 0x0000C858 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_StoreHOST0FileName(signed int id, unsigned short *filename); /* 0x0000CA20 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+struct ADPCMFILE * SearchForFileID(signed int Reqid); /* 0x0000CB88 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_SetFileInfo(signed int id, signed int lsn, unsigned int size, signed int source, unsigned int offset); /* 0x0000CC08 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_FreeFileID(signed int ID); /* 0x0000CD80 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_CreateFileInfo(signed int id, unsigned int offset, unsigned short *filename); /* 0x0000CF68 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_FreeAllFileIDs(void); /* 0x0000D048 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_AllocateFileMemory(signed int maxfiles); /* 0x0000D1AC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_FreeFileMemory(void); /* 0x0000D2E0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_AllocateSpotFXMemory(signed int maxfx); /* 0x0000D370 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_FreeSpotFXMemory(void); /* 0x0000D468 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_FreeAllSpotFXIDs(void); /* 0x0000D4F0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_FreeSpotFXID(signed int ID); /* 0x0000D574 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SearchForSpotFXID(signed int Reqid); /* 0x0000D620 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_GetSpotFXSlot(signed int id); /* 0x0000D6AC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetFileOffsetAndPlaySize(signed int ID, unsigned int offset, unsigned int size); /* 0x0000D778 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_InitCD(unsigned short type); /* 0x0000D8A4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_DisableCDCallback(void); /* 0x0000DA3C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_DisableSPUCallback(void); /* 0x0000DA44 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_EnableSPUCallback(void); /* 0x0000DA78 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetOutput(signed int flag); /* 0x0000DAB4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_EnableBitStream(void); /* 0x0000DB24 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_EnablePCM(void); /* 0x0000DB30 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetStreamChild_Int(signed int CP, signed int SPUChan, signed int Track, signed int VolL, signed int VolR, unsigned int SPUAddr); /* 0x0000DB3C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_PerformKeyOn(signed int i); /* 0x0000E09C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_StopStream(signed int i, signed int KeyOffFlag); /* 0x0000ED98 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_GetCore(signed int Channel); /* 0x0000EF1C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_GetSPUChannel(signed int Channel); /* 0x0000EF38 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_CheckSPUMemory(unsigned int Address, unsigned int Size); /* 0x0000EF54 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_CheckStream(signed int stream); /* 0x0000F160 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_StreamDisableKeyOn(unsigned int i); /* 0x0000F1EC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_StreamAllowKeyOn(unsigned int i); /* 0x0000F324 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetStreamTrack_Int(signed int i, signed int track); /* 0x0000F914 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetStreamParent_Int(signed int S, signed int Track, unsigned int TrackSize); /* 0x0000FA20 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_TransferDataToEE(unsigned int source, unsigned int dest, unsigned int size); /* 0x0000FD80 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+struct ADPCMFILE * SOUND_FindFile(signed int FileID); /* 0x0000FEB4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_GetFileIDInfo(unsigned int count, signed int FileID); /* 0x0000FF04 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_TransIOPToSPU(unsigned int IOPAddress, unsigned int SPUAddress, unsigned int Size); /* 0x0000FFC8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_EXTERNAL_CDErrorPause(void); /* 0x000100E4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_EXTERNAL_CDErrorRestart(void); /* 0x0001016C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetStreamLoadSource(signed int stream, signed int source); /* 0x000101E8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_StreamIgnoreVAGPitch(signed int i); /* 0x000102F0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetPCMVolume(signed int VolL, signed int VolR); /* 0x000103DC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_InitPCMPlayback(signed int stream, signed int format, signed int stereo); /* 0x0001043C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_InitPCMPlaybackNoStream(unsigned int size, signed int mode); /* 0x00010644 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetPCMType(signed int Format, signed int Stereo); /* 0x00010748 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_ClosePCMPlayback(void); /* 0x000108A0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_StartPCM(void); /* 0x0001094C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_StopPCM(void); /* 0x00010A18 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_PausePCM(void); /* 0x00010AA0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_ResumePCM(void); /* 0x00010B00 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_TransferPCM(unsigned int source, unsigned int dest, unsigned int size); /* 0x00010B80 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_PCMOnceOff(signed int i); /* 0x00010D60 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+unsigned int SOUND_FastINTERNAL_RPC(signed int i, unsigned int totalsize, unsigned int lastsize, unsigned int status); /* 0x00010DE8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_InitINTERNALFastLoad(signed int type, signed int flag); /* 0x0001109C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void USR_HALT_MULTISTREAM_SET(void); /* 0x0001119C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void USR_HALT_MULTISTREAM_CLR(void); /* 0x000111AC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetChannelOutputOn(signed int channel); /* 0x000111B8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetChannelOutputOff(signed int channel); /* 0x000112BC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_AllChannelOutputOn(signed int core); /* 0x000113C4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_AllChannelOutputOff(signed int core); /* 0x00011480 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetTVOutputOn(void); /* 0x00011540 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetTVOutputOff(void); /* 0x00011570 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetLoadRequest(signed int i, unsigned int IOPAddr, unsigned int Size, unsigned int FinalEnd); /* 0x000115A0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_InitLoadRequest(signed int i); /* 0x00011770 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetSPUTransRequest(unsigned int IOPAddr, unsigned int SPUAddr, unsigned int Size, unsigned int i); /* 0x00011878 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_CheckSPUTransfer(void); /* 0x000118F4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_UpdateSPUTrans(unsigned int size); /* 0x00011ABC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_SPUProcessUpdate(signed int i, signed int b, struct SPUDMA *ptr); /* 0x00011CA4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SPUHandleEndTransfer(signed int i, signed int b, struct SPUDMA *ptr); /* 0x00011E7C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SPUPreloadEnd(signed int i, signed int b, struct SPUDMA *ptr); /* 0x00011F94 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SPUEndSFX(signed int i, signed int b, struct SPUDMA *ptr); /* 0x00012250 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SPUEndHalfRemain(signed int i, signed int b, struct SPUDMA *ptr); /* 0x000122D8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SPUEndHalfSize(signed int i, signed int b, struct SPUDMA *ptr); /* 0x00012370 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_SPUInitPreload(signed int i, signed int b, struct SPUDMA *ptr); /* 0x00012454 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_SPUInitHalfSize(signed int i, signed int b, struct SPUDMA *ptr); /* 0x000125DC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_SPUInitSFXTransfer(signed int i, signed int b, struct SPUDMA *ptr); /* 0x00012680 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_SPUCheckParentChild(signed int i); /* 0x000126B8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_SPUGetTranSizeAndRemain(signed int b, struct SPUDMA *ptr); /* 0x000127FC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_SPUCheckValidPlaying(signed int i, struct SPUDMA *ptr); /* 0x000128C4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+unsigned int SOUND_SPUGetStreamAddress(signed int i); /* 0x0001296C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SPUCheckForOutOfRange(signed int i, struct SPUDMA *ptr); /* 0x000129D4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_SPUCheckForHalfUpdate(signed int i, signed int b, struct SPUDMA *ptr); /* 0x00012AB8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SPUTransferComplete(signed int i, signed int b, struct SPUDMA *ptr); /* 0x00012BE0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SPUHalfSizeTransInit(signed int i, signed int b, struct SPUDMA *ptr); /* 0x00012D10 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SPUHalfRemainTransInit(signed int i, signed int b, struct SPUDMA *ptr); /* 0x00012E28 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void WaitForValidSPUAddress(signed int i, struct SPUDMA *ptr); /* 0x00012F68 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SPUFinalEndHalf(signed int i, signed int b, struct SPUDMA *ptr); /* 0x00013034 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetCalcPlayingTime(signed int i, unsigned int low, unsigned int hi); /* 0x000133F4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_CalcPlayingTime(void); /* 0x00013494 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_UpdateStreamTimer(signed int i); /* 0x00013644 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetSwitch(unsigned short coreANDcommand, unsigned int bitmask); /* 0x000136A4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetParam(unsigned short coreANDcommandANDchannel, unsigned short value); /* 0x00013714 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetAddr(unsigned short coreANDcommandANDchannel, unsigned int address); /* 0x00013784 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetCoreAttr(unsigned short coreANDcommand, unsigned short value); /* 0x000137F4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_BlockTrans(unsigned short DMAChan, unsigned short Flags, unsigned int IOPAddr, unsigned int Size, unsigned int Offset); /* 0x00013864 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_CheckSdrOutOfRange(unsigned short com, unsigned int low, unsigned int high); /* 0x00013890 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SmoothFadeOff(signed int i); /* 0x000138C8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_InitSmoothFade(void); /* 0x000138F8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_UpdateSmoothVols(void); /* 0x00013930 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetChannelVolumeSmooth(signed int i, signed int voll, signed int volr); /* 0x000139F0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_ModifySmoothVol(signed int i, signed int flag); /* 0x00013BF4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_SmoothFindClosest(signed int val); /* 0x00013E98 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetMultiChannelPitch(unsigned short Pitch, unsigned int core0, unsigned int core1); /* 0x00013EE0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetThreadPriority(signed int priority); /* 0x00013FF0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetMIBEndOffset(signed int i, unsigned int Offset); /* 0x00014054 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetEffectBufferAddress(unsigned int address1, unsigned int address2); /* 0x000140F8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetStreamPriority(unsigned int i, unsigned int priority); /* 0x00014178 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_SortStreamPriorities(void); /* 0x000143D4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_GetNextStreamPriority(unsigned int j, unsigned int end); /* 0x000144FC C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_ATWinMonOpenFile(unsigned int id); /* 0x000145E8 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_ATWinMonCloseFile(unsigned int id); /* 0x000147C0 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetSFXPlayOffset(unsigned int ID, unsigned short LoopFlag, unsigned int Offset); /* 0x00014884 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+void SOUND_SetMultiStreamVoices(unsigned int core0, unsigned int core1); /* 0x0001491C C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int _AdpcmSetMarkFINAL(signed int i, unsigned int addr, unsigned int size); /* 0x00014930 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int _AdpcmSetMarkSTART(signed int i, unsigned int addr); /* 0x00014A08 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int _AdpcmSetMarkEND(signed int i, unsigned int addr, unsigned int size); /* 0x00014AC4 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int _AdpcmSetMarkRESTART(signed int i, unsigned int addr, unsigned int size); /* 0x00014B94 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int _AdpcmSetMarkRESTART2(signed int i, unsigned int addr, unsigned int size); /* 0x00014C64 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int _AdpcmSetMarkClearEND(signed int i, unsigned int addr, unsigned int size); /* 0x00014D34 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_CheckADPCMSize(signed int i, unsigned int addr); /* 0x00014E00 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+signed int SOUND_GetParent(signed int i); /* 0x00014E68 C:\Documents and Settings\ZeZu\Desktop\multistreamV7.0\iop\stream.c */
+
+/* ---- global variables ---- */
+
+signed int cd_currevent;
+signed int cd_startptr;
+signed int cs;
+signed int ct;
+signed int loadtest;
+signed int ooooooo;
+struct ADPCMFILE *JPOLDTESTFILE;
+struct ADPCMFILE *JPTESTFILE;
+unsigned int JPTESTADDR;
+unsigned int SFX_COUNTER;
+unsigned int SPOT_IOPAddress;
+unsigned int cd_playlen;
+signed int (*)(void *) TimerFunc; /* 0x0000215C */
+signed int (*)(signed int, void *) _AdpcmDmaInt; /* 0x0000219C */
+signed int (*)(void) _CdStreamInt; /* 0x000023DC */
+void (*)(void) cdend_PreloadDataNowInIOP; /* 0x000036C0 */
+void (*)(void) cdend_PreloadedDataNowInSPU; /* 0x00003788 */
+void (*)(void) cdend_IntPreloadedDataNowInSPU; /* 0x000037D8 */
+void (*)(void) cdend_InterleavedSecondTransfer; /* 0x00003828 */
+void (*)(void) cdend_FirstHalfPlayed; /* 0x000038D0 */
+void (*)(void) cdend_SecondHalfPlayed; /* 0x00003920 */
+signed int (*)(void) StreamADPCM; /* 0x00004128 */
+void (*)(void) cdend_LoadedFirstHalf; /* 0x00006DF0 */
+void (*)(void) cdend_LoadedNonAudio; /* 0x00006E70 */
+void (*)(void) cdend_LoadedSecondHalf; /* 0x00006EF0 */
+void (*)(void) cdend_StreamFullBuffer; /* 0x00006F70 */
+void (*)(void) cdend_StreamOnceOff; /* 0x00006F84 */
+void *(*)(unsigned int, void *) ProcessEECommand; /* 0x00007E44 */
+signed int (*)(void) sce_adpcm_loop; /* 0x00007E94 */
+struct _moduleinfo Module; /* 0x00015090 */
+unsigned int g_MSChannelUseMask[2]; /* 0x000150C0 */
+unsigned int g_OutputChans[2]; /* 0x000150C8 */
+unsigned int SOUND_ReverbAddress[2]; /* 0x000150D0 */
+unsigned int CurrentReverbAddr[2]; /* 0x000150D8 */
+unsigned int ReverbSizes[10]; /* 0x000150E0 */
+signed int SOUND_FILE_AT_OPEN; /* 0x00015108 */
+signed int SOUND_FILE_AT_ID; /* 0x0001510C */
+unsigned int StreamMemoryEnd; /* 0x00015110 */
+signed int IOPRequestLoad; /* 0x00015114 */
+signed int LoadFromEE; /* 0x00015118 */
+signed int CD_IDLE; /* 0x0001511C */
+unsigned char EXTERNAL_CDLOAD_FLAG; /* 0x00015120 */
+signed int PCMStream; /* 0x00015124 */
+char SOUND_FastLoadDCache; /* 0x00015128 */
+signed int MS_RPCThreadID; /* 0x00018230 */
+unsigned int MAX_ADPCM_FILES; /* 0x0001823C */
+unsigned int MAX_SPOT_FX; /* 0x00018240 */
+unsigned int FILE_COUNTER; /* 0x00018244 */
+char SPOTFX_List_Allocated; /* 0x00018248 */
+char ADPCM_FileList_Allocated; /* 0x00018249 */
+unsigned int g_ReverbChans[2]; /* 0x0001824C */
+signed int CurrentReverb[2]; /* 0x00018254 */
+unsigned int CurrentReverbSize[2]; /* 0x0001825C */
+unsigned int SOUND_FILE_LSN; /* 0x00018264 */
+unsigned int SOUND_FILE_SIZE; /* 0x00018268 */
+unsigned int SOUND_FILE_SOURCE; /* 0x0001826C */
+unsigned int SOUND_FILE_COUNT; /* 0x00018270 */
+signed int MyCounter; /* 0x00018274 */
+signed int LoadEECounter; /* 0x00018278 */
+signed int E_CDErrorCheck; /* 0x0001827C */
+signed int I_CDErrorCheck; /* 0x00018280 */
+unsigned long MaxIOPRAM; /* 0x00018284 */
+signed int UserMaxStreams; /* 0x00018288 */
+signed int LastLoadCheck; /* 0x0001828C */
+unsigned char StreamMemoryEndFlag; /* 0x00018290 */
+unsigned char StreamEEFlag; /* 0x00018291 */
+unsigned char StreamIOPFlag; /* 0x00018292 */
+signed int StereoStarted; /* 0x00018294 */
+signed int StereoChan1; /* 0x00018298 */
+signed int StereoChan2; /* 0x0001829C */
+unsigned int StereoPitch; /* 0x000182A0 */
+signed int gThid; /* 0x000182A4 */
+signed int gSem; /* 0x000182A8 */
+signed int SOUND_TimerUpdate; /* 0x000182AC */
+signed int SPU_DMA_TRANS_FLAG; /* 0x000182B0 */
+signed int USR_HALT_MULTISTREAM; /* 0x000182B4 */
+signed int SOUND_MasterEnable; /* 0x000182B8 */
+signed int StreamBusy; /* 0x000182BC */
+signed int Cntr1; /* 0x000182C0 */
+unsigned char CDCheck; /* 0x000182CD */
+signed int FilesOnCD; /* 0x000182D0 */
+signed int CD_EVENT_OCCURED; /* 0x000182D4 */
+signed int cd_stage; /* 0x000182D8 */
+unsigned char CD_READ_STARTED; /* 0x000182DC */
+unsigned char SPU_KeyStatus[48]; /* 0x000182E0 */
+signed short SPU_VolL[48]; /* 0x00018310 */
+signed short SPU_VolR[48]; /* 0x00018370 */
+signed int SPU_LoopCounter[48]; /* 0x000183D0 */
+unsigned short SPU_PausePitch[48]; /* 0x00018490 */
+unsigned short SPU_CDError[48]; /* 0x000184F0 */
+unsigned int SPU_NAX[48]; /* 0x00018550 */
+unsigned int DTS_MAX_SIZE; /* 0x00018610 */
+unsigned char EXTERNAL_CDLOAD; /* 0x00018614 */
+unsigned int EXT_LD_IOP_ADDR; /* 0x00018618 */
+unsigned int EXT_LD_SIZE; /* 0x0001861C */
+signed int EXT_LD_CNTR; /* 0x00018620 */
+signed int SOUND_KeyOnBitmask[2]; /* 0x00018624 */
+signed int SOUND_SFXAllowKeyOn; /* 0x0001862C */
+unsigned int EE_TranCount; /* 0x00018630 */
+unsigned int EE_LastTranSize; /* 0x00018634 */
+unsigned int SOUND_WaitEEAddress; /* 0x00018638 */
+unsigned int SOUND_WaitCounter; /* 0x0001863C */
+unsigned int PCMBuffer; /* 0x00018640 */
+unsigned int PCMBufferSize; /* 0x00018644 */
+unsigned int PCMLastAddr; /* 0x00018648 */
+unsigned char PCMPlaying; /* 0x0001864C */
+unsigned char PCMMonoAlloc; /* 0x0001864D */
+unsigned char PCMStereo; /* 0x0001864E */
+unsigned char PCMType; /* 0x0001864F */
+signed int PCMHalf; /* 0x00018650 */
+unsigned char PCMPause; /* 0x00018654 */
+unsigned char PCMCDPause; /* 0x00018655 */
+char SOUND_INTERNAL_FastLoad; /* 0x00018656 */
+char SOUND_BIND_FastLoad; /* 0x00018657 */
+signed int SOUND_DTS_Surround; /* 0x00018658 */
+signed int CDCallbackFlag; /* 0x0001865C */
+signed int jh; /* 0x00018670 */
+unsigned char SOUND_StreamPriorityNum[48]; /* 0x00018680 */
+unsigned char SOUND_StreamPriorityPrimary[48]; /* 0x000186B0 */
+unsigned int S_Data; /* 0x000186E0 */
+unsigned short S_Pitch; /* 0x000186E4 */
+unsigned int S_Chans; /* 0x000186E8 */
+unsigned int S_Cores; /* 0x000186EC */
+struct @anon2 JPB[192]; /* 0x000186F0 */
+struct SOUND_USER_TRANSFER SOUND_UserTransfer; /* 0x00018CF0 */
+struct _sif_client_data INTERNALrpc; /* 0x00018D00 */
+unsigned int PCMPausePos; /* 0x00018D28 */
+signed int PCMVolR; /* 0x00018D2C */
+signed int PCMVolL; /* 0x00018D30 */
+unsigned int CD_ERR_Req; /* 0x00018D34 */
+unsigned int CD_ERR_LoopInfo; /* 0x00018D38 */
+unsigned int CD_ERR_TransCounter; /* 0x00018D3C */
+unsigned int CD_ERR_IOPCurrentRemainder; /* 0x00018D40 */
+unsigned int CD_ERR_IOPCurrentAddress; /* 0x00018D44 */
+unsigned int CD_ERR_SectorStart; /* 0x00018D48 */
+unsigned int CD_ERR_FileSize; /* 0x00018D4C */
+unsigned int CD_ERR_FileRemainder; /* 0x00018D50 */
+unsigned int CD_ERR_SPUAddress; /* 0x00018D54 */
+unsigned int CD_ERR_FileSeek; /* 0x00018D58 */
+signed int CD_ERR_FileID; /* 0x00018D5C */
+unsigned short CD_ERR_ChainPos; /* 0x00018D60 */
+unsigned char CD_ERR_Stream; /* 0x00018D62 */
+unsigned char CD_ERR_iStatus; /* 0x00018D63 */
+unsigned char CD_ERR_PlayingHalf; /* 0x00018D64 */
+unsigned char CD_ERR_SPUChan; /* 0x00018D65 */
+unsigned int EXT_LD_OFFSET; /* 0x00018D68 */
+unsigned int EXT_LD_REMAIN; /* 0x00018D6C */
+unsigned int EXT_LD_LSN[9]; /* 0x00018D70 */
+unsigned int EXT_LD_PLAYSIZE[9]; /* 0x00018D94 */
+unsigned int EXT_LD_ID[9]; /* 0x00018DB8 */
+unsigned int EXT_LD_SEEK[9]; /* 0x00018DDC */
+unsigned int EXT_LD_CHAIN_POS; /* 0x00018E00 */
+unsigned int EXT_LD_CHAIN_COUNT; /* 0x00018E04 */
+unsigned int EXT_LD_DEST; /* 0x00018E08 */
+struct SPUDMA_TRANS SOUND_SPUTransfer; /* 0x00018E0C */
+unsigned char SOUND_PauseStreamCheck[48]; /* 0x00018E20 */
+struct @anon0 cd_cdrmode; /* 0x00018E50 */
+void (*)(signed int) *endfunc_load; /* 0x00018E54 */
+void (*)(signed int) *cd_func; /* 0x00018E58 */
+signed int cd_source; /* 0x00018E5C */
+signed int cd_localstart2; /* 0x00018E60 */
+signed int cd_localstart; /* 0x00018E64 */
+signed int cd_localcopy; /* 0x00018E68 */
+signed int cd_readlen; /* 0x00018E6C */
+signed int cd_stream; /* 0x00018E70 */
+signed int cd_filelen; /* 0x00018E74 */
+unsigned int cd_jdatalen; /* 0x00018E78 */
+signed int cd_datalen; /* 0x00018E7C */
+signed int cd_writeptr; /* 0x00018E80 */
+signed int cd_readptr; /* 0x00018E84 */
+signed int cd_startsec; /* 0x00018E88 */
+unsigned char cd_buffer[2048]; /* 0x00018EC0 */
+unsigned int SOUND_INTPacket[16]; /* 0x000196C0 */
+unsigned int SOUND_INTBuffer[10]; /* 0x00019700 */
+struct TimerCtx timer; /* 0x00019728 */
+struct @anon5 StreamBuffer[48]; /* 0x00019734 */
+unsigned int StreamIOPAddress; /* 0x00020C34 */
+unsigned int StreamEEAddress; /* 0x00020C38 */
+signed int aret[512]; /* 0x00020C3C */
+signed int rpc_arg[512]; /* 0x0002143C */
+struct SOUND_SMOOTH_VOL_FADE[2] SOUND_SmoothFade[48]; /* 0x00021C3C */
+struct @anon3 effect_attribute; /* 0x000220C0 */
+signed int MS_IntrFlagPrevious; /* 0x000220D4 */
+struct SOUND_TRANS SOUND_Transfer; /* 0x000220D8 */
+struct ADPCMFILE *JADPCM; /* 0x000220E8 */
+struct ADPCM_SPOTINFO *JSPOTFX; /* 0x000220EC */

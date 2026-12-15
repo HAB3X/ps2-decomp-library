@@ -1,0 +1,5 @@
+D:\sce\iop\install\lib\crt0.c
+E:\PROJECTS\rf\ps2sound\main.c
+E:\PROJECTS\rf\ps2sound\Stubs.s
+E:\PROJECTS\rf\ps2sound\sound_iop.c
+E:\PROJECTS\rf\ps2sound\sound_iop_rpc.c

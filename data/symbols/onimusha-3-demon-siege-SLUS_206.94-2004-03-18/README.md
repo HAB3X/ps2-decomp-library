@@ -13,19 +13,6 @@ No code, data or game files are included: bring your own copy of the build to us
 
 ## Programs
 
-### `IMAGE/MODULES/SNDDRV.IRX`
-
-| | |
-|---|---|
-| SHA-1 | `c4bd9562315332e4e47ea8ca7eac50b07c425646` (41,584 bytes) |
-| Compiler | Metrowerks CodeWarrior (MW MIPS C Compiler (2.4.1.01) PlayStation2_IOP) |
-| Named functions | 71 |
-| Named variables | 79 |
-| Debug information | none |
-| Source files named | 0 |
-
-Files: [`SNDDRV.IRX/symbols.tsv`](SNDDRV.IRX/symbols.tsv)
-
 ### `IMAGE/MODULES/CRI_ADXI.IRX`
 
 | | |
@@ -38,6 +25,19 @@ Files: [`SNDDRV.IRX/symbols.tsv`](SNDDRV.IRX/symbols.tsv)
 | Source files named | 23 |
 
 Files: [`CRI_ADXI.IRX/symbols.tsv`](CRI_ADXI.IRX/symbols.tsv), [`CRI_ADXI.IRX/sources.txt`](CRI_ADXI.IRX/sources.txt)
+
+### `IMAGE/MODULES/SNDDRV.IRX`
+
+| | |
+|---|---|
+| SHA-1 | `c4bd9562315332e4e47ea8ca7eac50b07c425646` (41,584 bytes) |
+| Compiler | Metrowerks CodeWarrior (MW MIPS C Compiler (2.4.1.01) PlayStation2_IOP) |
+| Named functions | 71 |
+| Named variables | 79 |
+| Debug information | none |
+| Source files named | 0 |
+
+Files: [`SNDDRV.IRX/symbols.tsv`](SNDDRV.IRX/symbols.tsv)
 
 ## The files
 

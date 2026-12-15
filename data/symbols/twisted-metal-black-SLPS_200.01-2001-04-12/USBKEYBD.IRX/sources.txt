@@ -1,0 +1,2 @@
+C:/usr/local/sce/iop/sample/usb/usbkeybd/usbkeybd.c
+C:/WINDOWS/TEMP/PQ2.s

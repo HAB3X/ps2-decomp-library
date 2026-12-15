@@ -1,0 +1,391 @@
+/* Types, prototypes and variables as the program's DWARF 1 debug information gives them.
+   Offsets are the debug data's; names are the original developers'. Generated, not compilable as is. */
+
+struct _libhead { /* size 0x14 */
+    /* 0x0 */ struct _libhead *next;
+    /* 0x4 */ struct _libcaller *client;
+    /* 0x8 */ unsigned short version;
+    /* 0xA */ unsigned short flags;
+    /* 0xC */ char name[8];
+};
+
+struct _libcaller { /* size 0x14 */
+    /* 0x0 */ unsigned long magic;
+    /* 0x4 */ struct _libcaller *client;
+    /* 0x8 */ unsigned short version;
+    /* 0xA */ unsigned short flags;
+    /* 0xC */ char name[8];
+};
+
+struct ThreadParam { /* size 0x14 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ void *entry;
+    /* 0xC */ signed int stackSize;
+    /* 0x10 */ signed int initPriority;
+};
+
+struct ClDirNode { /* size 0x1C */
+    /* 0x0 */ char maName[12];
+    /* 0xC */ struct ClDirNode *mpNext;
+    /* 0x10 */ struct ClDirNode *mpChild;
+    /* 0x14 */ unsigned int mSizeInBytes;
+    /* 0x18 */ unsigned int mSectorNumber;
+};
+
+struct ClQueueNode { /* size 0xC0 */
+    /* 0x0 */ struct ClQueueNode *mpPrevious;
+    /* 0x4 */ struct ClQueueNode *mpNext;
+    /* 0x8 */ unsigned int mStatus : 5;
+    /* 0x8 */ unsigned int mQueueStatus : 1;
+    /* 0x8 */ unsigned int mBounceStatus : 1;
+    /* 0x8 */ unsigned int mFreeStatus : 1;
+    /* 0x8 */ unsigned int mAbortStatus : 1;
+    /* 0x8 */ unsigned int mStopStatus : 1;
+    /* 0x8 */ unsigned int mAllowBufferOverflow : 1;
+    /* 0x8 */ unsigned int mIsReload : 1;
+    /* 0xC */ signed int mDmaId;
+    /* 0x10 */ signed int mStartSectorNumber;
+    /* 0x14 */ signed int mFileSizeInBytes;
+    /* 0x18 */ signed int mSizeInBytes;
+    /* 0x1C */ signed int mLoadSizeInBytes;
+    /* 0x20 */ signed int mSourceOffset;
+    /* 0x24 */ signed int mDestinationBufferCount;
+    /* 0x28 */ struct ClDestinationBuffer maDestinationBuffer[2];
+    /* 0x40 */ char maFilename[128];
+};
+
+struct ClData { /* size 0xE91F0 */
+    /* 0x0 */ unsigned char[32768] maBounceBuffer[2];
+    /* 0x10000 */ struct ClSyncNode maSyncNode[2];
+    /* 0x14060 */ char maRoot[128];
+    /* 0x140E0 */ char maBase[128];
+    /* 0x14160 */ signed int mDirNodeCount;
+    /* 0x14164 */ signed int mQueueNodeCount;
+    /* 0x14168 */ signed int mFreeQueueNodeCount;
+    /* 0x1416C */ signed int mLoadedQueueNodeCount;
+    /* 0x14170 */ signed int mTrayStatus;
+    /* 0x14174 */ signed int mLoadStatus;
+    /* 0x14178 */ signed int mRetryCount;
+    /* 0x1417C */ signed int mBounceThreadId;
+    /* 0x14180 */ signed int mSemaphoreId;
+    /* 0x14184 */ signed int mBounceStreamThreadId;
+    /* 0x14188 */ signed int mIsLocked;
+    /* 0x1418C */ signed int mPrintLevel;
+    /* 0x14190 */ signed int mBounceBufferIndex;
+    /* 0x14194 */ struct ClQueueNode *mpQueueNodeLoad;
+    /* 0x14198 */ struct ClQueueNode *mpQueueNodeHead;
+    /* 0x1419C */ struct ClQueueNode *mpQueueNodeTail;
+    /* 0x141A0 */ struct ClQueueNode *mpQueueNodeFree;
+    /* 0x141A4 */ struct ClQueueNode maQueueNodeBuffer[8];
+    /* 0x147A4 */ struct ClDirNode maDirNodeBuffer[10000];
+    /* 0x58D70 */ struct ClStreamNode maStreamNode[6];
+};
+
+struct ClStreamNode { /* size 0x180C0 */
+    /* 0x0 */ unsigned char[16384] maBuffer[6];
+    /* 0x18000 */ signed int maBufferSize[6];
+    /* 0x18018 */ signed int mIndex;
+    /* 0x1801C */ unsigned int mIsAvailable : 1;
+    /* 0x1801C */ unsigned int mIsLooping : 1;
+    /* 0x1801C */ unsigned int mIsGetting : 1;
+    /* 0x18020 */ signed int mThreadId;
+    /* 0x18024 */ signed int mSemaphoreId;
+    /* 0x18028 */ signed int mEventId;
+    /* 0x1802C */ signed int mLoopOffset;
+    /* 0x18030 */ signed int mStatus;
+    /* 0x18034 */ signed int mRingCount;
+    /* 0x18038 */ signed int mRingHead;
+    /* 0x1803C */ signed int mRingTail;
+    /* 0x18040 */ char maFilename[128];
+};
+
+struct ClDestinationBuffer { /* size 0xC */
+    /* 0x0 */ signed int mType;
+    /* 0x4 */ signed int mBufferSize;
+    /* 0x8 */ void *mpBuffer;
+};
+
+struct ClSyncNode { /* size 0x2030 */
+    /* 0x0 */ unsigned char maBuffer[8192];
+    /* 0x2000 */ unsigned int mOffset;
+    /* 0x2004 */ unsigned int mBufferSize;
+    /* 0x2008 */ unsigned int mBufferOffset;
+    /* 0x200C */ signed int mSectorOffset;
+    /* 0x2010 */ signed int mIsAvailable;
+    /* 0x2014 */ signed int mStatus;
+    /* 0x2018 */ signed int mFd;
+    /* 0x201C */ unsigned char mUngetCharacter;
+    /* 0x2020 */ signed int mIsLastBuffer;
+    /* 0x2024 */ signed int mIsUngetCharacter;
+    /* 0x2028 */ unsigned char *mpTmpBuffer;
+};
+
+struct @anon0 { /* size 0x10 */
+    /* 0x0 */ unsigned int data;
+    /* 0x4 */ unsigned int addr;
+    /* 0x8 */ unsigned int size;
+    /* 0xC */ unsigned int mode;
+};
+
+struct SemaParam { /* size 0x10 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ signed int initCount;
+    /* 0xC */ signed int maxCount;
+};
+
+struct ClDescField { /* size 0xC */
+    /* 0x0 */ signed int mIdentifier;
+    /* 0x4 */ signed int mStart;
+    /* 0x8 */ signed int mEnd;
+};
+
+struct ClDesc { /* size 0x8 */
+    /* 0x0 */ signed int mDescFieldCount;
+    /* 0x4 */ struct ClDescField *mpDescField;
+};
+
+struct @anon1 { /* size 0x4 */
+    /* 0x0 */ unsigned char trycount;
+    /* 0x1 */ unsigned char spindlctrl;
+    /* 0x2 */ unsigned char datapattern;
+    /* 0x3 */ unsigned char pad;
+};
+
+struct EventFlagParam { /* size 0xC */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ unsigned int initPattern;
+};
+
+struct ClFileLoadEeSpuArg { /* size 0x80 */
+    /* 0x0 */ char maFilename[96];
+    /* 0x60 */ signed int mLoadSizeEe;
+    /* 0x64 */ void *mpBufferEe;
+    /* 0x68 */ signed int mBufferSizeSpu;
+    /* 0x6C */ void *mpBufferSpu;
+    /* 0x70 */ signed int mAllowBufferOverflow;
+};
+
+struct _sif_client_data { /* size 0x28 */
+    /* 0x0 */ struct _sif_rpc_data rpcd;
+    /* 0x10 */ unsigned int command;
+    /* 0x14 */ void *buff;
+    /* 0x18 */ void *cbuff;
+    /* 0x1C */ void (*)(void *) *func;
+    /* 0x20 */ void *para;
+    /* 0x24 */ struct _sif_serve_data *serve;
+};
+
+struct ClFileReloadArg { /* size 0x20 */
+    /* 0x0 */ signed int mHandle;
+    /* 0x4 */ signed int mBufferSize;
+    /* 0x8 */ void *mpBuffer;
+    /* 0xC */ signed int mOffsetBytes;
+    /* 0x10 */ signed int mAllowBufferOverflow;
+};
+
+struct _sif_serve_data { /* size 0x44 */
+    /* 0x0 */ unsigned int command;
+    /* 0x4 */ void *(*)(unsigned int, void *, signed int) *func;
+    /* 0x8 */ void *buff;
+    /* 0xC */ signed int size;
+    /* 0x10 */ void *(*)(unsigned int, void *, signed int) *cfunc;
+    /* 0x14 */ void *cbuff;
+    /* 0x18 */ signed int csize;
+    /* 0x1C */ struct _sif_client_data *client;
+    /* 0x20 */ void *paddr;
+    /* 0x24 */ unsigned int fno;
+    /* 0x28 */ void *receive;
+    /* 0x2C */ signed int rsize;
+    /* 0x30 */ signed int rmode;
+    /* 0x34 */ unsigned int rid;
+    /* 0x38 */ struct _sif_serve_data *link;
+    /* 0x3C */ struct _sif_serve_data *next;
+    /* 0x40 */ struct _sif_queue_data *base;
+};
+
+struct _sif_queue_data { /* size 0x18 */
+    /* 0x0 */ signed int key;
+    /* 0x4 */ signed int active;
+    /* 0x8 */ struct _sif_serve_data *link;
+    /* 0xC */ struct _sif_serve_data *start;
+    /* 0x10 */ struct _sif_serve_data *end;
+    /* 0x14 */ struct _sif_queue_data *next;
+};
+
+struct ClFileHandleArg { /* size 0x10 */
+    /* 0x0 */ signed int mHandle;
+};
+
+struct ClFileRpcData { /* size 0x440 */
+    /* 0x0 */ struct ClFileRpcOutput mRpcOutput;
+    /* 0x300 */ struct _sif_queue_data mQueueData;
+    /* 0x318 */ struct _sif_serve_data mServeData;
+    /* 0x360 */ union @anon0 mArgs;
+};
+
+struct ClFileFilenameArg { /* size 0x60 */
+    /* 0x0 */ char maFilename[96];
+};
+
+struct ClFileReadArg { /* size 0x10 */
+    /* 0x0 */ signed int mHandle;
+    /* 0x4 */ signed int mSize;
+    /* 0x8 */ signed int mType;
+    /* 0xC */ void *mpReadBuffer;
+};
+
+union @anon0 { /* size 0xC0 */
+    /* 0x0 */ struct ClFileInitializeArg mInitializeArg;
+    /* 0x0 */ struct ClFilePrintLevelArg mPrintLevelArg;
+    /* 0x0 */ struct ClFileLoadArg mLoadArg;
+    /* 0x0 */ struct ClFileLoadEeSpuArg mLoadEeSpuArg;
+    /* 0x0 */ struct ClFileReloadArg mReloadArg;
+    /* 0x0 */ struct ClFileHandleArg mHandleArg;
+    /* 0x0 */ struct ClFileFilenameArg mFilenameArg;
+    /* 0x0 */ struct ClFileReadArg mReadArg;
+    /* 0x0 */ struct ClFileUnreadArg mUnreadArg;
+    /* 0x0 */ struct ClFileStreamGetArg mStreamGetArg;
+};
+
+struct ClFileUnreadArg { /* size 0x10 */
+    /* 0x0 */ signed int mHandle;
+    /* 0x4 */ unsigned char mData;
+};
+
+struct ClFileStreamGetArg { /* size 0x20 */
+    /* 0x0 */ signed int mHandle;
+    /* 0x4 */ signed int mType;
+    /* 0x8 */ signed int mOffset;
+    /* 0xC */ signed int mSize;
+    /* 0x10 */ void *mpBuffer;
+};
+
+struct ClFileRpcOutput { /* size 0x300 */
+    /* 0x0 */ signed int mStatus;
+    /* 0x4 */ signed int mHandle;
+    /* 0x4 */ signed int mSize;
+    /* 0x4 */ signed int mExists;
+    /* 0x4 */ signed int mActualReadSize;
+    /* 0x4 */ signed int mVersion;
+    /* 0x4 */ signed int mIsReady;
+    /* 0x4 */ signed int mBufferCount;
+    /* 0x4 */ signed int mBufferSize;
+    /* 0x4 */ signed int mTrayStatus;
+    /* 0x8 */ signed int mLoadHandle;
+    /* 0xC */ signed int mLoadStatus;
+    /* 0x10 */ signed int mLoadSize;
+    /* 0x14 */ signed int mLoadFileSize;
+    /* 0x18 */ signed int mFlags;
+    /* 0x1C */ signed int mSector;
+    /* 0x20 */ char maLoadFilename[96];
+    /* 0x80 */ signed int maStreamStatus[6];
+    /* 0x98 */ char[96] maStreamFilename[6];
+};
+
+struct _sif_rpc_data { /* size 0x10 */
+    /* 0x0 */ void *paddr;
+    /* 0x4 */ unsigned int pid;
+    /* 0x8 */ signed int tid;
+    /* 0xC */ unsigned int mode;
+};
+
+struct ClFileInitializeArg { /* size 0xC0 */
+    /* 0x0 */ char maRoot[96];
+    /* 0x60 */ char maBase[96];
+};
+
+struct ClFilePrintLevelArg { /* size 0x10 */
+    /* 0x0 */ signed int mPrintLevel;
+};
+
+struct ClFileLoadArg { /* size 0x70 */
+    /* 0x0 */ char maFilename[96];
+    /* 0x60 */ signed int mBufferSize;
+    /* 0x64 */ void *mpBuffer;
+    /* 0x68 */ signed int mAllowBufferOverflow;
+};
+
+/* ---- functions, by address ---- */
+
+signed int start(void); /* 0x00000000 C:\Dev\Phoenix\Game\Machine\File\IOP\SfMain.c */
+void SfTerminate(void); /* 0x000000C8 C:\Dev\Phoenix\Game\Machine\File\IOP\SfMain.c */
+void SfFileInitialize(char *pRoot, char *pBase); /* 0x00000458 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileTerminate(void); /* 0x00000528 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileSetRoot(char *pRoot); /* 0x0000056C C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileSetBase(char *pBase); /* 0x000005DC C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileSetPrintLevel(signed int PrintLevel); /* 0x00000660 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+char * SfFileGetRoot(void); /* 0x00000674 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetVersion(void); /* 0x00000684 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileLock(void); /* 0x00000690 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileUnlock(void); /* 0x00000704 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static void SfGetFilename(struct ClData *pData, char *pSrcFilename, char *pDstFilename); /* 0x0000076C C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileLoad(signed int Type, char *pFilename, signed int BufferSize, void *pBuffer, signed int AllowBufferOverflow, signed int *pHandle); /* 0x0000081C C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileLoadEeSpu(char *pFilename, signed int LoadSizeEe, void *pBufferEe, signed int BufferSizeSpu, void *pBufferSpu, signed int AllowBufferOverflow, signed int *pHandle); /* 0x00000960 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileReload(signed int Handle, signed int BufferSize, void *pBuffer, signed int OffsetBytes, signed int AllowBufferOverflow); /* 0x00000AC0 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileAbortLoad(signed int Handle); /* 0x00000C08 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileStopLoad(signed int Handle); /* 0x00000DA4 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetStatus(signed int Handle, signed int *pReadSize); /* 0x00000F44 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetTrayStatus(void); /* 0x000010F4 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetLoadStatus(void); /* 0x0000117C C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetQueueStatus(void); /* 0x00001204 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetQueueLoadHandle(void); /* 0x000012D0 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetQueueLoadStatus(signed int *pReadSize, signed int *pFileSize); /* 0x000012FC C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+char * SfFileGetQueueLoadFilename(void); /* 0x000013A0 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetFlags(void); /* 0x000013F4 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetSector(void); /* 0x000014B0 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileSync(void); /* 0x000014BC C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileTick(void); /* 0x000015D0 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetSize(signed int Handle); /* 0x00001650 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetInfo(char *pFilename); /* 0x0000185C C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileExists(char *pFilename); /* 0x000018BC C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileOpen(char *pFilename); /* 0x0000198C C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileClose(signed int Handle); /* 0x00001B70 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileRead(signed int Type, signed int Handle, void *pBuffer, signed int Size); /* 0x00001D98 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileUnread(signed int Handle, unsigned char Data); /* 0x00002468 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileGetStreamSlotFilename(signed int Slot, char *pFilename); /* 0x00002614 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetStreamSlotStatus(signed int Slot); /* 0x000026F0 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetStreamPartitionSize(void); /* 0x000027B8 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileOpenStream(char *pFilename); /* 0x000027C4 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileSetStreamLoop(signed int Handle, signed int Offset); /* 0x00002B28 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetStreamStatus(signed int Handle); /* 0x00002C7C C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileGetStreamBufferCount(signed int Handle); /* 0x00002DBC C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileBeginGetStream(signed int Handle); /* 0x00002F00 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileGetStream(signed int Handle, signed int Type, signed int Offset, signed int Size, void *pBuffer); /* 0x000030F8 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileEndGetStream(signed int Handle); /* 0x0000347C C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+void SfFileCloseStream(signed int Handle); /* 0x00003694 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static signed int SfDataInitialize(struct ClData *pData); /* 0x00003860 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static void SfThreadInitialize(struct ClData *pData); /* 0x00003A44 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static void SfThreadTerminate(struct ClData *pData); /* 0x00003DF4 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static signed int SfGetFileSize(char *pFilename); /* 0x00003F70 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static struct ClQueueNode * SfDataEnqueue(struct ClData *pData, char *pFilename, signed int SourceOffset, signed int DestinationBufferCount, struct ClDestinationBuffer *pDestinationBuffer, signed int AllowBufferOverflow); /* 0x00003FEC C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static void SfDataReEnqueue(struct ClData *pData, struct ClQueueNode *pQueueNode, signed int SourceOffset, signed int DestinationBufferCount, struct ClDestinationBuffer *pDestinationBuffer, signed int AllowBufferOverflow); /* 0x00004384 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static void SfDataDequeue(struct ClData *pData, struct ClQueueNode *pQueueNode); /* 0x00004554 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static void SfDataFreeQueueNode(struct ClData *pData, struct ClQueueNode *pQueueNode); /* 0x00004770 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static void SfDataTickQueue(struct ClData *pData); /* 0x00004908 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static struct ClQueueNode * SfDataGetNextQueueNode(struct ClData *pData); /* 0x00004A24 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static void SfDataLoad(struct ClData *pData, struct ClQueueNode *pQueueNode); /* 0x00004A7C C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static signed int SfFileBounceLoadLoop(void); /* 0x00004B70 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static void SfFileBounceLoadTick(void); /* 0x00004BB4 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static void SfFileStreamThread(signed int Index); /* 0x00005258 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+static void SfFileStreamTick(signed int Index); /* 0x00005278 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFile.c */
+signed int SfFileRpcLoop(void); /* 0x00005724 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFileRpc.c */
+static void * SfFileRpcServerFunc(unsigned int Command); /* 0x000057A0 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFileRpc.c */
+static void SfFileRpcDataTick(struct ClFileRpcData *pData); /* 0x00005CE0 C:\Dev\Phoenix\Game\Machine\File\IOP\SfFileRpc.c */
+void SfDebugAssertFail(char *pExpression, char *pFileString, unsigned int LineNumber); /* 0x00005D30 C:\Dev\Phoenix\Game\Machine\PS2\IOP\SfIOPDebug.c */
+void SfDebugVerifyFail(char *pExpression, char *pFileString, unsigned int LineNumber); /* 0x00005D6C C:\Dev\Phoenix\Game\Machine\PS2\IOP\SfIOPDebug.c */
+void SfDebugFill(void *pData, unsigned int Size); /* 0x00005DAC C:\Dev\Phoenix\Game\Machine\PS2\IOP\SfIOPDebug.c */
+
+/* ---- global variables ---- */
+
+struct ClDesc gcDirectoryRecord;
+struct ClDesc gcPrimaryVolumeDescriptor;
+struct _libhead File_entry; /* 0x000000D0 */
+signed int (*)(void) SfFileBounceLoadLoop; /* 0x00004B70 */
+void (*)(signed int) SfFileStreamThread; /* 0x00005258 */
+signed int (*)(void) SfFileRpcLoop; /* 0x00005724 */
+void *(*)(unsigned int, void *, signed int) SfFileRpcServerFunc; /* 0x000057A0 */
+struct ClData sData; /* 0x00006630 */
+struct ClFileRpcData sData; /* 0x000EF840 */

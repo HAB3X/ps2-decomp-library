@@ -1,0 +1,175 @@
+/* Types, prototypes and variables as the program's DWARF 1 debug information gives them.
+   Offsets are the debug data's; names are the original developers'. Generated, not compilable as is. */
+
+struct _sif_serve_data { /* size 0x44 */
+    /* 0x0 */ unsigned int command;
+    /* 0x4 */ void *(*)(unsigned int, void *, signed int) *func;
+    /* 0x8 */ void *buff;
+    /* 0xC */ signed int size;
+    /* 0x10 */ void *(*)(unsigned int, void *, signed int) *cfunc;
+    /* 0x14 */ void *cbuff;
+    /* 0x18 */ signed int csize;
+    /* 0x1C */ struct _sif_client_data *client;
+    /* 0x20 */ void *paddr;
+    /* 0x24 */ unsigned int fno;
+    /* 0x28 */ void *receive;
+    /* 0x2C */ signed int rsize;
+    /* 0x30 */ signed int rmode;
+    /* 0x34 */ unsigned int rid;
+    /* 0x38 */ struct _sif_serve_data *link;
+    /* 0x3C */ struct _sif_serve_data *next;
+    /* 0x40 */ struct _sif_queue_data *base;
+};
+
+struct @anon0 { /* size 0x4C */
+    /* 0x0 */ signed int iopSdBuff[8];
+    /* 0x20 */ signed int iopSdBuffSize[8];
+    /* 0x40 */ signed int iopMixBuff;
+    /* 0x44 */ unsigned char core;
+    /* 0x45 */ unsigned char stream_num;
+    /* 0x46 */ unsigned short master_vol[2];
+    /* 0x4A */ unsigned short volume;
+};
+
+struct _sif_queue_data { /* size 0x18 */
+    /* 0x0 */ signed int key;
+    /* 0x4 */ signed int active;
+    /* 0x8 */ struct _sif_serve_data *link;
+    /* 0xC */ struct _sif_serve_data *start;
+    /* 0x10 */ struct _sif_serve_data *end;
+    /* 0x14 */ struct _sif_queue_data *next;
+};
+
+struct _cms_bgm_str { /* size 0x3C */
+    /* 0x0 */ signed int IopTransBuff;
+    /* 0x4 */ signed int IopTransBuffSize;
+    /* 0x8 */ unsigned int IopTransOfs;
+    /* 0xC */ unsigned int IopBuffOfs;
+    /* 0x10 */ char IopTransReqNo;
+    /* 0x11 */ char IopTransBuffNo;
+    /* 0x12 */ char IopTransReqFlag;
+    /* 0x13 */ unsigned char BgmStrStatus;
+    /* 0x14 */ unsigned char BgmStrRno0;
+    /* 0x15 */ unsigned char BgmStrCnt0;
+    /* 0x16 */ char BgmStrPauseFlag;
+    /* 0x17 */ unsigned char BgmStrFadeStorFlag;
+    /* 0x18 */ unsigned short BgmStrRate;
+    /* 0x1C */ signed int BgmStrVol;
+    /* 0x20 */ signed int BgmStrVolFadeEnd;
+    /* 0x24 */ signed int BgmStrVolFadeTime;
+    /* 0x28 */ signed int BgmStrVolFadeDelay;
+    /* 0x2C */ signed int BgmStrVolFadeRate;
+    /* 0x30 */ signed short BgmStrLastSample[2];
+    /* 0x34 */ signed short BgmStrLastDisp[2];
+    /* 0x38 */ signed int BgmStrRemain;
+};
+
+struct @anon1 { /* size 0xC */
+    /* 0x0 */ unsigned int status;
+    /* 0x4 */ signed int size;
+    /* 0x8 */ unsigned int adrs;
+};
+
+struct _cms_iop_man { /* size 0x1F0 */
+    /* 0x0 */ unsigned char core;
+    /* 0x1 */ unsigned char mode;
+    /* 0x2 */ unsigned char stream_num;
+    /* 0x3 */ unsigned char pad;
+    /* 0x4 */ unsigned short master_vol[2];
+    /* 0x8 */ signed int IopMixBuff;
+    /* 0xC */ signed int IopMixBuffSize;
+    /* 0x10 */ struct _cms_bgm_str BgmStr[8];
+};
+
+struct _sif_rpc_data { /* size 0x10 */
+    /* 0x0 */ void *paddr;
+    /* 0x4 */ unsigned int pid;
+    /* 0x8 */ signed int tid;
+    /* 0xC */ unsigned int mode;
+};
+
+struct _libhead { /* size 0x14 */
+    /* 0x0 */ struct _libhead *next;
+    /* 0x4 */ struct _libcaller *client;
+    /* 0x8 */ unsigned short version;
+    /* 0xA */ unsigned short flags;
+    /* 0xC */ char name[8];
+};
+
+struct _libcaller { /* size 0x14 */
+    /* 0x0 */ unsigned long magic;
+    /* 0x4 */ struct _libcaller *client;
+    /* 0x8 */ unsigned short version;
+    /* 0xA */ unsigned short flags;
+    /* 0xC */ char name[8];
+};
+
+struct _sif_client_data { /* size 0x28 */
+    /* 0x0 */ struct _sif_rpc_data rpcd;
+    /* 0x10 */ unsigned int command;
+    /* 0x14 */ void *buff;
+    /* 0x18 */ void *gp;
+    /* 0x1C */ void (*)(void *) *func;
+    /* 0x20 */ void *para;
+    /* 0x24 */ struct _sif_serve_data *serve;
+};
+
+struct _moduleinfo { /* size 0x8 */
+    /* 0x0 */ char *name;
+    /* 0x4 */ unsigned short version;
+};
+
+struct @anon2 { /* size 0x10 */
+    /* 0x0 */ unsigned char stream_no;
+    /* 0x1 */ unsigned char stream_cmd;
+    /* 0x2 */ unsigned short stream_arg16;
+    /* 0x4 */ signed int stream_arg[3];
+};
+
+struct SemaParam { /* size 0x10 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ signed int initCount;
+    /* 0xC */ signed int maxCount;
+};
+
+struct ThreadParam { /* size 0x14 */
+    /* 0x0 */ unsigned int attr;
+    /* 0x4 */ unsigned int option;
+    /* 0x8 */ void *entry;
+    /* 0xC */ signed int stackSize;
+    /* 0x10 */ signed int initPriority;
+};
+
+/* ---- functions, by address ---- */
+
+signed int CmsInitEntry(void); /* 0x000001A0 D:\PS2\CMS\cms_main.c */
+static signed int IntFunc(void *common); /* 0x000001E4 D:\PS2\CMS\cms_main.c */
+signed int CmsCreateEEToIOPRecieveThread(signed int prio, signed int stacksize); /* 0x00000214 D:\PS2\CMS\cms_main.c */
+static void CmsEEToIOPRecieveThread(void); /* 0x0000027C D:\PS2\CMS\cms_main.c */
+static void * CmsRpcServer(unsigned int cmd, void *dataPtr); /* 0x000002F0 D:\PS2\CMS\cms_main.c */
+static signed int CmsInit(struct @anon0 *env); /* 0x00000430 D:\PS2\CMS\cms_main.c */
+static void BgmSetMasterVolume(signed int ch, unsigned short l_vol, unsigned short r_vol); /* 0x0000068C D:\PS2\CMS\cms_main.c */
+static void BgmSetVolumeDirect(signed int ch, unsigned int vol); /* 0x000006D4 D:\PS2\CMS\cms_main.c */
+static signed int CmsPreload(void); /* 0x00000724 D:\PS2\CMS\cms_main.c */
+static signed int CmsStart(struct @anon2 *env); /* 0x0000072C D:\PS2\CMS\cms_main.c */
+static void _MoviePlay(void); /* 0x00000958 D:\PS2\CMS\cms_main.c */
+static signed int _BgmPlay(void); /* 0x00000D3C D:\PS2\CMS\cms_main.c */
+static void Mixing_sub(struct _cms_bgm_str *str, signed short *in, signed short *out, signed int cnt, signed int mix_cnt); /* 0x00001300 D:\PS2\CMS\cms_main.c */
+static void _CmsStreamInitSub(struct _cms_bgm_str *str); /* 0x00001420 D:\PS2\CMS\cms_main.c */
+static void BgmQuit(struct _cms_bgm_str *str); /* 0x00001454 D:\PS2\CMS\cms_main.c */
+
+/* ---- global variables ---- */
+
+struct _libhead CMS_entry; /* 0x00000170 */
+signed int (*)(signed int, void *) IntFunc; /* 0x000001E4 */
+void (*)(void) CmsEEToIOPRecieveThread; /* 0x0000027C */
+void *(*)(unsigned int, void *, signed int) CmsRpcServer; /* 0x000002F0 */
+signed int (*)(void) _BgmPlay; /* 0x00000D3C */
+struct _moduleinfo Module; /* 0x000014A8 */
+signed int gIOPRpcArg[200]; /* 0x00001580 */
+unsigned char CmsTransDataRenewFlag; /* 0x000018A0 */
+signed int oldstat; /* 0x000018A4 */
+struct _cms_iop_man IopMan; /* 0x000018A8 */
+struct @anon1 CmsTransReqTemp[8]; /* 0x00001AA0 */
+struct @anon1 CmsTransReqData[8]; /* 0x00001B00 */

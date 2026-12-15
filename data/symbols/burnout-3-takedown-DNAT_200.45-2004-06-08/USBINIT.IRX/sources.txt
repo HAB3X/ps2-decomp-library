@@ -1,0 +1,3 @@
+usbinit.c
+/tmp/ccwzZEHb.ilb.stub.s
+/tmp/ccwzZEHb.ctors.s
