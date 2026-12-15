@@ -1,6 +1,6 @@
 # Onimusha 3: Demon Siege: Mar 18, 2004 prototype
 
-Original names kept in this prototype's programs: every named function and variable with its address and size, the source files it was built from.
+Original names kept in this prototype's programs: every named function and variable with its address and size and the source files it was built from.
 No code, data or game files are included: bring your own copy of the build to use them.
 
 | | |
@@ -47,6 +47,6 @@ Files: [`CRI_ADXI.IRX/symbols.tsv`](CRI_ADXI.IRX/symbols.tsv), [`CRI_ADXI.IRX/so
 
 ## How they were extracted
 
-The program was streamed out of the disc image and read with `python3 -I tools/symbols/ps2_symbols.py <program> <folder>` from this repository. It reads the ELF symbol table, the `.debug` section (DWARF 1), `.stab` and the `.mdebug` symbolic table. Names, addresses and sizes are as the program stores them; nothing was renamed or guessed.
+The program was taken from the disc image and read with `python3 -I tools/symbols/ps2_symbols.py <program> <folder>` from this repository. It reads the ELF symbol table, the `.debug` section (DWARF 1), `.stab` and the `.mdebug` symbolic table. Names, addresses and sizes are as the program stores them; nothing was renamed or guessed.
 
 Check your copy against the SHA-1 above before relying on the addresses.

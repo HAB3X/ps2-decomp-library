@@ -14,6 +14,7 @@ PS2 prototype and debug builds whose programs kept their original names. Each fo
 | Mega Man X8 | SLUS_209.60 | 2004-10-20 | SLUS_209.60 | 22,825 | 14,264 | none | 0 | [mega-man-x8-SLUS_209.60-2004-10-20](mega-man-x8-SLUS_209.60-2004-10-20/) |
 | Mega Man X: Command Mission | SLUS_209.03 | 2004-07-23 | SLUS_209.03 | 6,261 | 27,418 | DWARF 1: 1,011 types, 3,576 prototypes, 1,457 variables | 632 | [mega-man-x-command-mission-SLUS_209.03-2004-07-23](mega-man-x-command-mission-SLUS_209.03-2004-07-23/) |
 | Mega Man X: Command Mission | SLUS_209.03 | 2004-07-23 | X8/SLPM_999.99 | 17,621 | 10,445 | none | 0 | [mega-man-x-command-mission-SLUS_209.03-2004-07-23](mega-man-x-command-mission-SLUS_209.03-2004-07-23/) |
+| Monster Hunter | SLPM_654.95 | v1.02 | SLPM_654.95 | 15,510 | 21,180 | none | 0 | [monster-hunter-SLPM_654.95-v1.02](monster-hunter-SLPM_654.95-v1.02/) |
 | Onimusha 3: Demon Siege | SLUS_206.94 | 2004-03-18 | IMAGE/MODULES/SNDDRV.IRX | 71 | 79 | none | 0 | [onimusha-3-demon-siege-SLUS_206.94-2004-03-18](onimusha-3-demon-siege-SLUS_206.94-2004-03-18/) |
 | Onimusha 3: Demon Siege | SLUS_206.94 | 2004-03-18 | IMAGE/MODULES/CRI_ADXI.IRX | 275 | 152 | file names only (.mdebug) | 23 | [onimusha-3-demon-siege-SLUS_206.94-2004-03-18](onimusha-3-demon-siege-SLUS_206.94-2004-03-18/) |
 | Onimusha: Dawn of Dreams | SLUS_213.62 | 2005-12-07 | SLUS_213.62 | 12,165 | 23,933 | DWARF 1: 1,779 types, 7,796 prototypes, 1,945 variables | 557 | [onimusha-dawn-of-dreams-SLUS_213.62-2005-12-07](onimusha-dawn-of-dreams-SLUS_213.62-2005-12-07/) |

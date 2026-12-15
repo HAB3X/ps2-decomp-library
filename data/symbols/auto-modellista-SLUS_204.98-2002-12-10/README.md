@@ -1,6 +1,6 @@
 # Auto Modellista: Dec 10, 2002 prototype
 
-Original names kept in this prototype's program: every named function and variable with its address and size, the source files it was built from.
+Original names kept in this prototype's program: every named function and variable with its address and size.
 No code, data or game files are included: bring your own copy of the build to use them.
 
 | | |

@@ -34,6 +34,6 @@ Files: [`symbols.tsv`](symbols.tsv), [`sources.txt`](sources.txt), [`types.txt`]
 
 ## How they were extracted
 
-The program was streamed out of the disc image and read with `python3 -I tools/symbols/ps2_symbols.py <program> <folder>` from this repository. It reads the ELF symbol table, the `.debug` section (DWARF 1), `.stab` and the `.mdebug` symbolic table. Names, addresses and sizes are as the program stores them; nothing was renamed or guessed.
+The program was taken from the disc image and read with `python3 -I tools/symbols/ps2_symbols.py <program> <folder>` from this repository. It reads the ELF symbol table, the `.debug` section (DWARF 1), `.stab` and the `.mdebug` symbolic table. Names, addresses and sizes are as the program stores them; nothing was renamed or guessed.
 
 Check your copy against the SHA-1 above before relying on the addresses.
