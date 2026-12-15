@@ -40,6 +40,7 @@ these functions. Take them from here instead of decompiling them again.
 | PS1 library C (PsyQ, libc, zlib, CRI) from PS1 decomps, not yet cross-matched | [`src/ps1/`](src/ps1) | 4,003 |
 | Every library function found in 334 public decomps, with how many have it as C | [`data/catalog/`](data/catalog/SUMMARY.md) | ~44,800 names |
 | The list of every public PS2 and PS1 decomp, by game | [`data/INDEX.md`](data/INDEX.md) | 315 decomps |
+| Original function and variable names, source file names and debug types kept in prototype builds (no code or game data) | [`data/symbols/`](data/symbols/INDEX.md) | 7 games, 68,515 functions |
 
 Indexes for scripts: [`ps2-functions.csv`](ps2-functions.csv), [`ps2-one-game-functions.csv`](ps2-one-game-functions.csv), [`ps1-functions.csv`](ps1-functions.csv),
 [`data/crossmatch/matches.tsv`](data/crossmatch/matches.tsv).
@@ -64,6 +65,7 @@ All in Python 3; run from the repository root.
 | `tools/crossmatch/` | Compiles their library C with the PS2 compilers and finds functions identical across games |
 | `tools/build/upstream.py` | Compiles the original libgcc, newlib and zlib with Sony's ee-gcc and matches them against a game's splat asm |
 | `tools/catalog/collect_ps1.py` | Collects the PS1 library C into `src/ps1/` |
+| `tools/symbols/ps2_symbols.py <program> <folder>` | Writes down the names a PS2 program kept: symbols, source file names, and DWARF 1 or stabs debug types |
 
 ## Contributing
 
